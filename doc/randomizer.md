@@ -107,6 +107,26 @@ party members.
   "Not found" list shows the locations that you did not check, with their
   items; OK on a location shows the checks that lead to it.
 
+## Changes to the original game
+
+Some ways and conditions differ from the original game in a randomizer game:
+
+- The trapdoor in Don Corneo's mansion leads to Sector 7 whenever you use
+  it.
+- With the Glacier Map, the sign at the entrance of the Great Glacier takes
+  you to Holzoff's hut.
+- Holzoff offers a shortcut back to the entrance of the Great Glacier. After
+  you clear Gaea's Cliff, he also offers a shortcut to the entrance of the
+  Whirlwind Maze.
+- The man next to the back exit of Icicle Inn lets you leave the town that
+  way.
+- The Special Battle of the Battle Square in the Gold Saucer opens once you
+  find Cloud's Ultima Weapon.
+- Diamond WEAPON appears once you have all Huge Materia items.
+- The old man in the cave near Junon gives both of his checks at once when
+  the last two digits of your battle count are the same, whether they are
+  even or odd.
+
 ## Archipelago
 
 1. Download `lifestream-<version>-archipelago-apworld.zip` from the
