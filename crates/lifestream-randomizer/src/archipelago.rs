@@ -250,19 +250,25 @@ fn new_game_state(
     let mut placement = BTreeMap::new();
     let mut items = BTreeMap::new();
     for located in scouted {
-        let (Ok(location), Ok(item)) = (
-            u32::try_from(located.location().id()),
-            u32::try_from(located.item().id()),
-        ) else {
-            warn!("Archipelago location or item id out of range");
+        let Ok(location) = u32::try_from(located.location().id()) else {
+            warn!(
+                "Archipelago location id {} is out of range",
+                located.location().id()
+            );
             continue;
         };
-        let own = located.receiver().slot() == this_slot
-            && definition
-                .items
-                .iter()
-                .any(|candidate| candidate.id == item);
-        if own {
+        // Items of other games can have ids above the range of this world;
+        // only the items of this world need their id.
+        let own = (located.receiver().slot() == this_slot)
+            .then(|| u32::try_from(located.item().id()).ok())
+            .flatten()
+            .filter(|item| {
+                definition
+                    .items
+                    .iter()
+                    .any(|candidate| candidate.id == *item)
+            });
+        if let Some(item) = own {
             placement.insert(location, item);
         } else {
             items.insert(
