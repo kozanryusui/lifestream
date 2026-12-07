@@ -50,8 +50,9 @@ installation folder, its `data` folder or a folder that contains `ff7/data`.
 
 Lifestream runs on Windows 10 and later.
 
-1. Download `lifestream.exe` from the
-   [releases page](../../releases) and put it in a folder of your choice.
+1. Download `lifestream-<version>-windows-x86_64.zip` from the
+   [releases page](../../releases) and extract it into a folder of your
+   choice.
 2. Start `lifestream.exe`.
 3. If the game is not in the default Steam library
    (`C:\Program Files (x86)\Steam`), drag the game folder onto

@@ -109,10 +109,10 @@ party members.
 
 ## Archipelago
 
-1. Download `lifestream.apworld` from the
-   [releases page](../../../releases) and copy it into the `custom_worlds`
-   folder of Archipelago. Use the `lifestream.apworld` of the same release as
-   your Lifestream executable. To build it from source instead, run
+1. Download `lifestream-<version>-archipelago-apworld.zip` from the
+   [releases page](../../../releases), extract it and copy
+   `lifestream.apworld` into the `custom_worlds` folder of Archipelago. Use
+   the apworld of the same release as your Lifestream executable. To build it from source instead, run
    `cargo run -p tools -- randomizer apworld`; the command writes
    `randomizer/generated/lifestream.apworld`.
 2. Generate the multiworld with Archipelago. The option names of the player
