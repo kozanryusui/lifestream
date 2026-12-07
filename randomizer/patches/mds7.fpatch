@@ -1,0 +1,23 @@
+.language field_patch 1
+.field mds7
+.accept produce 282d4ff9a9cf27c0 # ./ff7 en
+.accept item 5a6da072352c6171 # ./ff7 en
+
+# The Sector 7 slums. The Item Store (mds7_im) is open: walkmesh triangle 17
+# in front of its door stays unlocked, and its sign no longer says it is
+# closed.
+
+entity produce {
+    entry init {
+        replace triangle.lock(triangle=17, value=1) {
+        }
+    }
+}
+
+entity item {
+    entry talk {
+        start {
+            return
+        }
+    }
+}

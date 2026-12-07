@@ -1,0 +1,178 @@
+.language field_patch 1
+.field blin63_1
+.accept TAKARA1 f27eee8fe91e7c83 # ./ff7 en
+.accept TAKARA2 4e0aec488c0f00dc # ./ff7 en
+.accept TAKARA3 32aea646121644f2 # ./ff7 en
+.accept MLINE 3640f8119cc7edc5 # ./ff7 en
+.dialog machine_menu "…bing…bing…\n  Enter command\n\tA Coupon\n\tB Coupon\n\tC Coupon\n\tAll Clear\n\tQuit"
+
+# The 63rd floor of the Shinra Building, the maze of doors with the coupons.
+#
+# - The coupon chests (TAKARA1, TAKARA2, TAKARA3) are checks 1040 to 1042
+#   with the flags of the original (Bank2U8[177] bits 1 to 3). They give no
+#   coupon: the coupon byte (Bank1U8[69]) keeps its value, and the A, B and
+#   C Coupon items set the coupon key items.
+# - The prize machine (MLINE) unlocks the doors on the first use, as in the
+#   original. Then its menu names the item of each coupon. Each coupon is
+#   exchanged on its own for checks 1043 to 1045 and leaves the inventory;
+#   the original exchanges all at once by the opened chests. "All Clear"
+#   closes the doors and resets the count of opened doors at any time; the
+#   original refuses it after an exchange and also restores the chests and
+#   takes the coupons.
+
+.flag started at bank2[177] bit 4
+.flag coupon_a at bank1[69] bit 5
+.flag coupon_b at bank1[69] bit 6
+.flag coupon_c at bank1[69] bit 7
+.flag exchanged_a at bank2[185] bit 5
+.flag exchanged_b at bank2[185] bit 7
+.flag exchanged_c at bank2[185] bit 6
+.var coupons: u8 at bank1[69]
+.var opened_doors: u8 at bank2[178]
+.var saved_coupons: u8 at temp[40]
+.var choice: u8 at temp[5]
+
+entity TAKARA1 {
+    entry talk {
+        start {
+            saved_coupons = coupons
+        }
+        after dialog.show(nth=3) {
+            host.signal(id=1040)
+        }
+        before player.enabled(value=0) {
+            coupons = saved_coupons
+        }
+        reward dialog.show(nth=3)
+    }
+}
+
+entity TAKARA2 {
+    entry talk {
+        start {
+            saved_coupons = coupons
+        }
+        after dialog.show(nth=3) {
+            host.signal(id=1041)
+        }
+        before player.enabled(value=0) {
+            coupons = saved_coupons
+        }
+        reward dialog.show(nth=3)
+    }
+}
+
+entity TAKARA3 {
+    entry talk {
+        start {
+            saved_coupons = coupons
+        }
+        after dialog.show(nth=2) {
+            host.signal(id=1042)
+        }
+        before player.enabled(value=0) {
+            coupons = saved_coupons
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity MLINE {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            sound.play(sound=59, channel=1)
+            wait(frames=20)
+            sound.play(sound=61, channel=1)
+            if not started {
+                window.layout(window=1, x=16, y=145, width=261, height=57)
+                dialog.show(window=1, text=2)
+                set started
+                request(entity17.slot3, priority=6)
+                request(entity18.slot3, priority=6)
+                request(entity19.slot3, priority=6)
+                request(entity20.slot3, priority=6)
+                request(entity21.slot3, priority=6)
+                request(entity22.slot3, priority=6)
+                request(entity23.slot3, priority=6)
+                request(entity24.slot3, priority=6)
+                request(entity25.slot3, priority=6)
+                request(entity26.slot3, priority=6)
+                request(entity27.slot3, priority=6)
+                request(entity28.slot3, priority=6)
+                request(entity29.slot3, priority=6)
+                request(entity30.slot3, priority=6)
+                request(entity31.slot3, priority=6)
+                request(entity32.slot3, priority=6)
+                request(entity33.slot3, priority=6)
+                request(entity34.slot3, priority=6)
+                request(entity35.slot3, priority=6)
+                request(entity36.slot3, priority=6)
+                request(entity37.slot3, priority=6)
+                request(entity38.slot3, priority=6)
+                request(entity39.slot3, priority=6)
+                request(entity40.slot3, priority=6)
+                request(entity41.slot3, priority=6)
+            } else {
+                choice = 0
+                window.layout(window=1, x=16, y=110, width=200, height=121)
+                dialog.choice(window=1, text=machine_menu, first=2, last=6, into=choice)
+                if choice == 2 {
+                    if coupon_a {
+                        host.signal(id=1043)
+                        sound.play(sound=360, channel=1)
+                        window.layout(window=0, x=63, y=10, width=177, height=25)
+                        dialog.show(window=0, text=10)
+                        clear coupon_a
+                        set exchanged_a
+                    } else {
+                        window.layout(window=1, x=16, y=145, width=215, height=41)
+                        dialog.show(window=1, text=20)
+                    }
+                }
+                if choice == 3 {
+                    if coupon_b {
+                        host.signal(id=1044)
+                        sound.play(sound=360, channel=1)
+                        window.layout(window=0, x=75, y=10, width=153, height=25)
+                        dialog.show(window=0, text=13)
+                        clear coupon_b
+                        set exchanged_b
+                    } else {
+                        window.layout(window=1, x=16, y=145, width=215, height=41)
+                        dialog.show(window=1, text=20)
+                    }
+                }
+                if choice == 4 {
+                    if coupon_c {
+                        host.signal(id=1045)
+                        sound.play(sound=490, channel=1)
+                        window.layout(window=0, x=69, y=10, width=165, height=25)
+                        dialog.show(window=0, text=12)
+                        clear coupon_c
+                        set exchanged_c
+                    } else {
+                        window.layout(window=1, x=16, y=145, width=215, height=41)
+                        dialog.show(window=1, text=20)
+                    }
+                }
+                if choice == 5 {
+                    opened_doors = 0
+                    sound.play(sound=245, channel=1)
+                    call(AD.slot3, priority=6)
+                    sound.play(sound=245, channel=1)
+                    window.layout(window=1, x=16, y=145, width=271, height=41)
+                    dialog.show(window=1, text=8)
+                }
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        menu dialog.choice(nth=1) "…bing…bing…\n  Enter command\n\tA Coupon: {check:1043}\n\tB Coupon: {check:1044}\n\tC Coupon: {check:1045}\n\tAll Clear\n\tQuit"
+        reward dialog.show(nth=2)
+        reward dialog.show(nth=4)
+        reward dialog.show(nth=6)
+    }
+}

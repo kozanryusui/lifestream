@@ -1,0 +1,12 @@
+.language field_patch 1
+.field junsbd1
+.accept border5 ba5abe6931450942 # ./ff7 en
+
+# The submarine dock: the line that starts the capture of the submarine is
+# not placed; the submarine is an item of the randomizer.
+entity border5 {
+    entry init {
+        replace line.set() {
+        }
+    }
+}

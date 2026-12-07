@@ -1,0 +1,25 @@
+.language field_patch 1
+.field hyou2
+.accept trbox d0b297ed8046a545 # ./ff7 en
+
+# A field of the Great Glacier. The Mind Source chest gives its check; its
+# original flag (Bank1U8[37] bit 3) marks it.
+
+entity trbox {
+    entry talk {
+        # The original lets the player walk while the message shows; a field
+        # change before the taken flag gave the item again.
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+        }
+        after model.visible(value=0) {
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+        replace inventory.add(item=74) {
+            host.signal(id=3174)
+        }
+        reward dialog.show(nth=1)
+    }
+}

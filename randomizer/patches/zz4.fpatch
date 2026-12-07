@@ -1,0 +1,98 @@
+.language field_patch 1
+.field zz4
+.accept l2 1f248b35b389c5f5 # ./ff7 en
+.accept buki 7332c8500974c78f # ./ff7 en
+
+# Lucrecia's Cave. The start sets the scene counter (Bank3U8[143]) to 9, as
+# after Lucrecia's scene, so Lucrecia is gone, the flashback line (l1) stays
+# off and the first scene does not run. The second scene of the original
+# runs without the battle count condition: while Vincent is in the roster
+# and a check of the crystal is not taken, crossing the line in front of the
+# crystal (l2) splits the party, Vincent walks up to the crystal and says
+# "Lucrecia…", the crystal (buki) gives both checks, and the party joins
+# again. Death Penalty keeps its original flag (Bank1U8[51] bit 4), Chaos
+# has a new flag (Bank5U8[190] bit 3). The original needs Vincent in the
+# party; a Vincent of the roster joins the party in slot 2 for the scene,
+# and the party of the player comes back after it. The crystal also gives
+# the checks on a talk.
+
+.flag death_penalty_taken at bank1[51] bit 4
+.flag chaos_taken at bank5[190] bit 3
+.var leader: u8 at temp[240]
+.var member_2: u8 at temp[241]
+.var member_3: u8 at temp[242]
+.var in_party: u8 at temp[243]
+
+entity l2 {
+    entry init {
+        after line.set(y1=502) {
+            line.enabled(value=false)
+            if roster contains Vincent {
+                if not death_penalty_taken {
+                    line.enabled(value=true)
+                }
+                if not chaos_taken {
+                    line.enabled(value=true)
+                }
+            }
+            return
+        }
+        # The main script after the init turns the line off and on again by
+        # the original conditions; it ends at once instead.
+        replace line.enabled(value=0, nth=2) {
+            return
+        }
+    }
+    entry near {
+        start {
+            party.read(into=(leader, member_2, member_3))
+            in_party = 1
+            if leader != 7 {
+                if member_2 != 7 {
+                    if member_3 != 7 {
+                        in_party = 0
+                        party.set(members=(empty, empty, empty))
+                        party.set(members=(leader, Vincent, member_3))
+                    }
+                }
+            }
+        }
+        after party.join() {
+            if in_party == 0 {
+                party.set(members=(empty, empty, empty))
+                party.set(members=(leader, member_2, member_3))
+            }
+        }
+    }
+}
+
+entity buki {
+    entry init {
+        after model.visible(value=0) {
+            if roster contains Vincent {
+                if not death_penalty_taken {
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+                if not chaos_taken {
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+            return
+        }
+    }
+    entry talk {
+        replace inventory.add(item=254) {
+            host.signal(id=3116)
+        }
+        reward dialog.show(nth=1)
+        replace inventory.add(item=93) {
+            set chaos_taken
+            host.signal(id=3117)
+        }
+        reward dialog.show(nth=2)
+    }
+}

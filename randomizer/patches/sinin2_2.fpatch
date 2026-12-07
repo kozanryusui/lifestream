@@ -1,0 +1,15 @@
+.language field_patch 1
+.field sinin2_2
+.accept box0 b9eb30c6d5831bcd # ./ff7 en
+
+# The chest on the mansion's second floor gives its check; its original flag
+# (Bank5U8[35] bit 4) marks it.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=73) {
+            host.signal(id=3089)
+        }
+        reward dialog.show(nth=1)
+    }
+}

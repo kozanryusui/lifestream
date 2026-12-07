@@ -1,0 +1,12 @@
+# T10: holding both page buttons escapes from formation 32 and returns to the field.
+# args: --field md1_2 --encounter 32
+# ticks: 1200
+# expect: Accepted battle session 1
+# expect: Returned from battle session 1 with Escape
+# expect: Scene changed to Battle over [Field]
+# expect: Scene changed to Field over []
+# capture: 1190
+100 hold page_previous
+100 hold page_next
+1100 release page_previous
+1100 release page_next

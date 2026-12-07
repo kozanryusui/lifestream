@@ -1,0 +1,18 @@
+.language field_patch 1
+.field coloss
+.accept h2 8d4424081805744c # ./ff7 en
+
+# The man in the Battle Square lobby gives the Sprint Shoes check after a
+# won run of eight battles (Bank2U8[78] bit 5), once (bit 6). The start
+# flags answer his question of the first talk (bits 3 and 4), so the
+# original trap, in which a refused question and a later won run hide him
+# for good, cannot happen.
+
+entity h2 {
+    entry talk {
+        replace inventory.add(item=304) {
+            host.signal(id=3002)
+        }
+        reward dialog.show(nth=5)
+    }
+}

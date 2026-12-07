@@ -1,0 +1,705 @@
+schema_version = 1
+
+[owner."fields/ancnt1"]
+"st1.L1" = "check_left_jump"
+"st2.L1" = "check_down_or_right_jump"
+"st2.L2" = "finish_jump_input"
+"st3.L1" = "check_down_or_right_jump"
+"st3.L2" = "finish_jump_input"
+"st4.L1" = "check_down_or_right_jump"
+"st4.L2" = "finish_jump_input"
+
+[owner."fields/anfrst_1"]
+"ujp0.L1" = "check_right_jump"
+"ujp0.L3" = "check_right_jump_2"
+
+[owner."fields/anfrst_3"]
+"ujp0.L1" = "check_right_jump"
+"ujp0.L3" = "check_right_jump_2"
+"ujp0.L5" = "check_right_jump_3"
+
+[owner."fields/anfrst_4"]
+"ujp0.L1" = "check_right_jump"
+"ujp0.L3" = "check_right_jump_2"
+"ujp0.L5" = "check_right_jump_3"
+"ujp0.L7" = "check_up_jump"
+"ujp0.L9" = "check_left_jump"
+
+[owner."fields/astage_b"]
+"dic.L1" = "kiss_aerith"
+"dic.L2" = "kiss_king_aerith_play"
+"dic.L3" = "kiss_dragon_aerith_play"
+"dic.L4" = "confront_dragon_with_aerith"
+"dic.L5" = "ruin_aerith_play"
+"dic.L6" = "perform_tifa_play"
+"dic.L7" = "kiss_tifa"
+"dic.L8" = "kiss_king_tifa_play"
+"dic.L9" = "kiss_dragon_tifa_play"
+"dic.L10" = "confront_dragon_with_tifa"
+"dic.L11" = "ruin_tifa_play"
+"dic.L12" = "perform_yuffie_play"
+"dic.L13" = "kiss_yuffie"
+"dic.L14" = "kiss_king_yuffie_play"
+"dic.L15" = "kiss_dragon_yuffie_play"
+"dic.L16" = "confront_dragon_with_yuffie"
+"dic.L17" = "ruin_yuffie_play"
+
+[owner."fields/bigwheel"]
+"dic.L1" = "play_aerith_scene"
+"dic.L2" = "play_yuffie_scene"
+"dic.L3" = "play_barret_scene"
+"dic.L4" = "exit_to_gldgate"
+
+[owner."fields/blackbg2"]
+"ket.L1" = "set_debug_party"
+"ket.L2" = "enter_debug_field"
+
+[owner."fields/blackbg3"]
+"p3.L1" = "check_desert_rose_choice"
+"p3.L2" = "check_earth_harp_choice"
+"p3.L3" = "exit_to_elmpb"
+
+[owner."fields/blackbg4"]
+"yufi.L1" = "check_debug_next_page"
+"yufi.L2" = "apply_debug_command"
+"yufi.L3" = "restore_control"
+"yufi.L4" = "check_debug_previous_page"
+"yufi.L5" = "apply_extra_debug_command"
+"yufi.L6" = "restore_control_2"
+
+[owner."fields/blackbg5"]
+"tifa.L1" = "finish_interaction"
+
+[owner."fields/blackbgi"]
+"obasan.L1" = "enter_additional_debug_field"
+
+[owner."fields/blin61"]
+"ELINEL.L1" = "finish_interaction"
+"ELINER.L1" = "finish_interaction"
+
+[owner."fields/blin62_1"]
+"DOMINO.L1" = "finish_elemental_reward"
+"DOMINO.L2" = "reject_password"
+"DOMINO.L3" = "finish_elixir_reward"
+"DOMINO.L4" = "finish_ether_reward"
+"DOMINO.L5" = "finish_potion_reward"
+"DOMINO.L6" = "award_password_prize"
+"DOMINO.L7" = "give_elemental"
+"DOMINO.L8" = "award_retry_prize"
+"DOMINO.L9" = "restore_control"
+"ELINEL.L1" = "finish_interaction"
+"ELINER.L1" = "finish_interaction"
+"HATT.L4" = "show_misfiled_document_hint"
+"HATT.L6" = "reject_unaffordable_hint"
+"HATT.L7" = "show_library_hint"
+"HATT.L9" = "decline_hint"
+"HATT.L11" = "introduce_hart"
+"HATT.L12" = "finish_interaction"
+
+[owner."fields/blin63_1"]
+"ELINEL.L1" = "finish_interaction"
+"ELINER.L1" = "finish_interaction"
+"MLINE.L1" = "finish_coupon_exchange"
+"MLINE.L2" = "finish_interaction"
+
+[owner."fields/blin64"]
+"ELINEL.L1" = "finish_interaction"
+"ELINER.L1" = "finish_interaction"
+
+[owner."fields/blin65_1"]
+"ELINEL.L1" = "finish_interaction"
+"ELINER.L1" = "finish_interaction"
+"PARTA.L1" = "pickup_midgar_part"
+"PARTA.L2" = "check_carried_midgar_part"
+"PARTB.L1" = "pickup_midgar_part"
+"PARTB.L2" = "check_carried_midgar_part"
+"PARTC.L1" = "pickup_midgar_part"
+"PARTC.L2" = "check_carried_midgar_part"
+"PARTE.L1" = "pickup_midgar_part"
+"PARTE.L2" = "check_carried_midgar_part"
+
+[owner."fields/blin65_2"]
+"CITYA.L1" = "restore_control"
+"CITYB.L1" = "restore_control"
+"CITYC.L1" = "restore_control"
+"CITYD.L1" = "restore_control"
+"CITYE.L1" = "restore_control"
+
+[owner."fields/blin66_1"]
+"entity8.L2" = "visit_toilet"
+"entity9.L1" = "visit_toilet"
+"entity10.L1" = "visit_toilet"
+"entity11.L2" = "visit_toilet"
+
+[owner."fields/blin66_4"]
+"dir.L1" = "check_climb_up"
+
+[owner."fields/blin67_2"]
+"dir.L1" = "rest_party"
+
+[owner."fields/blin69_1"]
+"elel.L1" = "finish_interaction"
+"eler.L1" = "finish_interaction"
+
+[owner."fields/bonevil"]
+"entity4.L1" = "offer_shop"
+"entity4.L2" = "finish_interaction"
+
+[owner."fields/bonevil2"]
+"keyc.L1" = "advance_worker_selection"
+"keyc.L2" = "advance_worker_selection_2"
+"keyc.L3" = "advance_worker_selection_3"
+"keyc.L4" = "advance_worker_selection_4"
+"keyc.L5" = "advance_worker_selection_5"
+
+[owner."fields/bugin1a"]
+"AD.L1" = "enter_highwind"
+"BUGEN.L3" = "finish_interaction"
+"LINESW.L1" = "finish_switch_interaction"
+
+[owner."fields/bugin1b"]
+"HUGEA.L1" = "finish_interaction"
+"HUGED.L1" = "finish_interaction"
+
+[owner."fields/bwhlin"]
+"dic.L1" = "finish_ferris_ride"
+"dic.L2" = "finish_tifa_date_ride"
+"dic.L3" = "finish_aerith_date_ride"
+"dic.L4" = "finish_yuffie_date_ride"
+"dic.L5" = "finish_barret_date_ride"
+
+[owner."fields/colne_6"]
+"COLNEO.L1" = "choose_corneo_activity"
+"COLNEO.L2" = "check_corneo_rejection"
+"COLNEO.L3" = "finish_corneo_reply"
+
+[owner."fields/colne_b3"]
+"dir.L1" = "check_descent_trigger"
+
+[owner."fields/coloin1"]
+"lent1.L1" = "redeem_battle_points"
+"lent1.L2" = "redeem_battle_points_2"
+"lent1.L3" = "redeem_battle_points_3"
+"s2.L1" = "offer_regular_battle"
+"s2.L2" = "start_arena_battle"
+
+[owner."fields/convil_2"]
+"event.L1" = "leave_lookout_view"
+"event.L2" = "leave_lookout_view_2"
+"event.L3" = "leave_lookout_view_3"
+"event.L4" = "show_phoenix_hatching"
+"line10.L1" = "approach_lookout"
+"line11.L1" = "approach_lookout"
+"line12.L1" = "approach_lookout"
+
+[owner."fields/cos_btm"]
+"KENKYU.L2" = "finish_interaction"
+"WATCH.L2" = "finish_interaction"
+"WATCH.L3" = "finish_interaction_2"
+
+[owner."fields/cos_btm2"]
+"EARITH.L1" = "finish_interaction"
+
+[owner."fields/cosin3"]
+"CLERK.L1" = "finish_interaction"
+
+[owner."fields/cosmin4"]
+"GIRL.L3" = "finish_interaction"
+
+[owner."fields/crcin_1"]
+"cloud.L1" = "resolve_race_prize"
+"esto.L1" = "choose_stabled_chocobo"
+
+[owner."fields/datiao_6"]
+"corneo.L1" = "skip_rescue_scene"
+
+[owner."fields/del1"]
+"crew1.L1" = "pay_for_passage"
+
+[owner."fields/del2"]
+"ball.L1" = "play_ball"
+
+[owner."fields/delinn"]
+"man1.L1" = "offer_room"
+"man1.L2" = "finish_interaction"
+"man1.L3" = "finish_interaction_2"
+"man1.L4" = "finish_interaction_3"
+"man1.L5" = "pay_for_rest"
+"man1.L6" = "finish_interaction_4"
+
+[owner."fields/delmin1"]
+"man1.L2" = "reject_unaffordable_villa"
+"man1.L4" = "reject_unaffordable_villa_2"
+"man1.L7" = "finish_interaction"
+
+[owner."fields/delmin2"]
+"direct.L1" = "start_johnny_scene"
+
+[owner."fields/eleout"]
+"cl.L1" = "move_elevator"
+"cl.L2" = "finish_elevator_selection"
+
+[owner."fields/elm"]
+"init.L1" = "exit_to_elmtow"
+"man2.L1" = "play_idle_animations"
+"wmap.L1" = "explain_camera_controls"
+"wmap.L2" = "finish_tutorial"
+"wmap.L3" = "explain_map_indicators"
+"wmap.L4" = "explain_vehicle_controls"
+"woman.L1" = "play_idle_animations"
+
+[owner."fields/elmin4_2"]
+"oman.L1" = "offer_item_trades"
+"oman.L2" = "explain_trade_items"
+
+[owner."fields/elmtow"]
+"line1.L1" = "exit_to_elm"
+
+[owner."fields/frcyo"]
+"gaki.L1" = "check_chocobo_catching_help"
+"gaki.L2" = "check_chocobo_cautions"
+"gaki.L3" = "offer_chocobo_lure"
+"gaki.L4" = "check_mating_help"
+"gaki.L5" = "check_riding_help"
+"gaki.L6" = "check_fenced_chocobo_help"
+"gaki.L7" = "check_class_help"
+"gaki.L8" = "finish_interaction"
+"gaki.L9" = "handle_chocobo_selection"
+"ray.L1" = "check_breeding_cancel"
+"sono2.L1" = "check_feed_reselection"
+"sono2.L2" = "handle_feed_choice"
+"sono2.L3" = "load_chocobo_stats"
+
+[owner."fields/frmin"]
+"jijii.L1" = "offer_stable_rental"
+"jijii.L2" = "explain_chocobo_sage"
+"jijii.L3" = "explain_chocobo_care"
+"jijii.L4" = "finish_interaction"
+
+[owner."fields/fship_2"]
+"fade.L1" = "finish_fade"
+
+[owner."fields/fship_25"]
+"crew3.L1" = "enter_world"
+"direct.L1" = "restore_control"
+"tifa.L1" = "finish_interaction"
+
+[owner."fields/fship_3"]
+"crew.L1" = "choose_crew_service"
+
+[owner."fields/games_1"]
+"cloud.L1" = "double_basketball_reward"
+"cloud.L2" = "check_basketball_hit"
+"cloud.L3" = "double_basketball_reward_2"
+"cloud.L4" = "handle_basketball_miss"
+"cloud.L5" = "restore_camera"
+
+[owner."fields/ghotin_1"]
+"dic.L1" = "check_lobby_arrival"
+
+[owner."fields/ghotin_2"]
+"dic.L1" = "start_aerith_date"
+"dic.L2" = "start_yuffie_date"
+"dic.L3" = "start_barret_date"
+"dic.L4" = "exit_to_gldgate"
+
+[owner."fields/ghotin_4"]
+"cait.L1" = "choose_remaining_party"
+"dic.L1" = "check_tifa_date_score"
+"dic.L2" = "check_barret_date_score"
+"dic.L3" = "exit_to_ghotin_2"
+
+[owner."fields/gidun_1"]
+"SWITCHA.L1" = "wait_for_switch_tile"
+"SWITCHA.L2" = "finish_switch_battle"
+"SWITCHB.L1" = "wait_for_switch_tile"
+"SWITCHB.L2" = "finish_switch_battle"
+"SWITCHC.L1" = "wait_for_switch_tile"
+"SWITCHC.L2" = "finish_switch_battle"
+"SWITCHD.L1" = "wait_for_switch_tile"
+"SWITCHD.L2" = "finish_switch_battle"
+
+[owner."fields/holu_1"]
+"drctr.L1" = "restore_party"
+"drctr.L2" = "restore_control"
+
+[owner."fields/itown12"]
+"man00.L1" = "play_idle_animations"
+"man01.L1" = "play_idle_animations"
+
+[owner."fields/itown1a"]
+"man00.L1" = "play_idle_animations"
+"man01.L1" = "play_idle_animations"
+"timer.L1" = "reset_dog_timer"
+"timer.L2" = "expire_dog_timer"
+
+[owner."fields/itown1b"]
+"baba.L1" = "offer_shop"
+"baba.L2" = "finish_interaction"
+"chokob.L1" = "report_dined_and_dashed"
+"timer.L1" = "reset_dog_timer"
+"timer.L2" = "expire_dog_timer"
+
+[owner."fields/itown_i"]
+"chokob.L1" = "report_dined_and_dashed"
+"obasan.L1" = "show_first_talk"
+"obasan.L2" = "show_later_talk"
+
+[owner."fields/itown_m"]
+"chokob.L1" = "report_dined_and_dashed"
+"obasan.L1" = "show_first_talk"
+"obasan.L2" = "show_later_talk"
+
+[owner."fields/itown_w"]
+"chokob.L1" = "report_dined_and_dashed"
+"obasan.L1" = "show_first_talk"
+"obasan.L2" = "show_later_talk"
+
+[owner."fields/jailin4"]
+"corts.L1" = "finish_interaction"
+
+[owner."fields/jetin1"]
+"dic.L1" = "give_random_score_prize"
+
+[owner."fields/jundoc1a"]
+"hyde.L1" = "give_force_stealer"
+
+[owner."fields/juninn"]
+"uketu2.L1" = "finish_interaction"
+"uketuke.L1" = "finish_interaction"
+
+[owner."fields/kuro_9"]
+"ketcy.L1" = "urge_party_to_escape"
+"ketcy.L2" = "urge_party_to_escape_2"
+
+[owner."fields/las0_4"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las0_5"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las0_6"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las0_7"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las0_8"]
+"lock_2.L1" = "check_yuffie_reply"
+"save.L1" = "leave_save_point"
+
+[owner."fields/las1_1"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las1_2"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las1_3"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las1_4"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las2_1"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las2_2"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las2_3"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las2_4"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las3_1"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las3_2"]
+"cloud.L2" = "climb_up"
+"save.L1" = "leave_save_point"
+
+[owner."fields/las3_3"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/las4_1"]
+"save.L1" = "leave_save_point"
+
+[owner."fields/lastmap"]
+"BAT.L3" = "exit_to_las4_0"
+"BAT.L6" = "exit_to_las4_0_2"
+
+[owner."fields/md8_2"]
+"panpi2.L1" = "start_ambient_walks"
+
+[owner."fields/md8_3"]
+"panpi4.L1" = "start_ambient_walks"
+
+[owner."fields/mds5_dk"]
+"earith.L1" = "prepare_hidden_aerith"
+
+[owner."fields/mds7_im"]
+"oldm1.L1" = "offer_shop"
+
+[owner."fields/mds7pb_1"]
+"AD.L1" = "descend_to_hideout"
+"cloud.L1" = "finish_climb"
+"cloud.L2" = "finish_tracking_marlene"
+"tifa.L1" = "finish_flower_conversation"
+
+[owner."fields/mds7pb_2"]
+"border2.L1" = "finish_interaction"
+
+[owner."fields/mds7plr1"]
+"stagedr.L1" = "finish_interaction"
+
+[owner."fields/mds7st1"]
+"cloud.L1" = "finish_climb"
+"init.L1" = "check_field_exit"
+
+[owner."fields/mds7_w1"]
+"child1.L1" = "reject_small_payment"
+"child1.L2" = "accept_room_payment"
+
+[owner."fields/mds7_w3"]
+"child.L1" = "decline_rest"
+
+[owner."fields/mktinn"]
+"cloud.L1" = "buy_vending_item"
+"cloud.L3" = "buy_vending_item_2"
+"cloud.L5" = "check_middle_vending_choice"
+"cloud.L6" = "buy_vending_item_3"
+"cloud.L8" = "buy_vending_item_4"
+"cloud.L10" = "price_cheapest_vending_item"
+"cloud.L11" = "buy_vending_item_5"
+"cloud.L13" = "buy_vending_item_6"
+"cloud.L14" = "finish_vending_purchase"
+
+[owner."fields/mkt_m"]
+"tensyu.L1" = "restore_control"
+
+[owner."fields/mkt_mens"]
+"aniki1.L1" = "finish_squats"
+"cloud.L1" = "finish_switch_release"
+"cloud.L2" = "finish_cancel_release"
+"cloud.L3" = "finish_confirm_release"
+"cloud.L4" = "finish_squats"
+"event.L1" = "offer_squat_practice"
+"timecnt.L1" = "start_squat_timer"
+
+[owner."fields/mkt_s1"]
+"line00.L1" = "finish_interaction"
+
+[owner."fields/mkt_s2"]
+"line01.L1" = "restore_control"
+
+[owner."fields/mrkt3"]
+"border1.L1" = "finish_interaction"
+
+[owner."fields/mtcrl_9"]
+"AD.L1" = "stop_camera_shake"
+
+[owner."fields/ncoinn"]
+"innman.L1" = "pay_for_rest"
+
+[owner."fields/ncorel2"]
+"kamotu.L1" = "buy_ultima"
+
+[owner."fields/nivgate"]
+"ba.L1" = "finish_tracking_sephiroth"
+"ba.L2" = "finish_tracking_zack"
+"cid.L1" = "finish_tracking_sephiroth"
+"cid.L2" = "finish_tracking_zack"
+"cloud.L1" = "finish_tracking_sephiroth"
+"cloud.L2" = "finish_tracking_zack"
+"ket.L1" = "finish_tracking_sephiroth"
+"ket.L2" = "finish_tracking_zack"
+"red.L1" = "finish_tracking_sephiroth"
+"red.L2" = "finish_tracking_zack"
+"tifa.L1" = "finish_tracking_sephiroth"
+"tifa.L2" = "finish_tracking_zack"
+"vin.L1" = "finish_tracking_sephiroth"
+"vin.L2" = "finish_tracking_zack"
+"yufi.L1" = "finish_tracking_sephiroth"
+"yufi.L2" = "finish_tracking_zack"
+
+[owner."fields/nivl"]
+"produce.L1" = "select_flashback_scene"
+
+[owner."fields/nvmkin1"]
+"cid.L1" = "finish_climb"
+"cid.L2" = "finish_climb_2"
+"cl.L1" = "finish_climb"
+"cl.L2" = "finish_climb_2"
+"ti.L1" = "finish_climb"
+"ti.L2" = "finish_climb_2"
+"ycl.L1" = "finish_climb"
+"ycl.L2" = "finish_climb_2"
+
+[owner."fields/onna_2"]
+"girl3.L1" = "play_idle_animations"
+
+[owner."fields/pillar_3"]
+"ba.L1" = "approach_party"
+[owner."fields/rckt"]
+"oldman.L1" = "offer_rocket_view"
+
+[owner."fields/rcktin2"]
+"cid.L3" = "restore_control"
+"cid.L4" = "explain_rocket_history"
+
+[owner."fields/rcktin5"]
+"cid.L1" = "finish_cabin_tint"
+
+[owner."fields/rcktin6"]
+"siera.L1" = "answer_cid"
+"siera.L4" = "explain_oxygen_tank_checks"
+
+[owner."fields/rktinn1"]
+"hotel.L1" = "ask_about_guest_register"
+
+[owner."fields/rktsid"]
+"ballet.L1" = "signal_party_ready"
+"cloud.L1" = "signal_party_ready"
+"cloud.L2" = "finish_tracking_cid"
+"earith.L1" = "signal_party_ready"
+"ketcy.L1" = "signal_party_ready"
+"red13.L1" = "signal_party_ready"
+"tifa.L1" = "signal_party_ready"
+"vincent.L1" = "signal_party_ready"
+"yufi.L1" = "signal_party_ready"
+
+[owner."fields/sandun_1"]
+"cid.L1" = "finish_climb"
+"cid.L2" = "finish_climb_2"
+"cid.L3" = "finish_climb_3"
+"cid.L5" = "finish_climb_4"
+"cid.L7" = "finish_climb_5"
+"cid.L10" = "finish_climb_6"
+"cid.L12" = "finish_climb_7"
+"cid.L14" = "finish_climb_8"
+"cid.L16" = "finish_climb_9"
+"cid.L18" = "finish_climb_10"
+"cid.L20" = "finish_climb_11"
+"cid.L22" = "finish_climb_12"
+"cl.L1" = "finish_climb"
+"cl.L2" = "finish_climb_2"
+"cl.L3" = "finish_climb_3"
+"cl.L5" = "finish_climb_4"
+"cl.L7" = "finish_climb_5"
+"cl.L10" = "finish_climb_6"
+"cl.L12" = "finish_climb_7"
+"cl.L14" = "finish_climb_8"
+"cl.L16" = "finish_climb_9"
+"cl.L18" = "finish_climb_10"
+"cl.L20" = "finish_climb_11"
+"cl.L22" = "finish_climb_12"
+"ti.L1" = "finish_climb"
+"ti.L2" = "finish_climb_2"
+"ti.L3" = "finish_climb_3"
+"ti.L5" = "finish_climb_4"
+"ti.L7" = "finish_climb_5"
+"ti.L10" = "finish_climb_6"
+"ti.L12" = "finish_climb_7"
+"ti.L14" = "finish_climb_8"
+"ti.L16" = "finish_climb_9"
+"ti.L18" = "finish_climb_10"
+"ti.L20" = "finish_climb_11"
+"ti.L22" = "finish_climb_12"
+[owner."fields/sbwy4_4"]
+"cloud.L1" = "descend_ladder"
+
+[owner."fields/ship_1"]
+"RED2.L1" = "start_turning_patrol"
+"URIKO.L1" = "walk_deck"
+"URIKO.L2" = "restore_control"
+
+[owner."fields/sinin2_1"]
+"cid.L1" = "handle_safe_input"
+"cid.L2" = "retry_safe_input"
+"cid.L3" = "finish_safe_input"
+"cl.L1" = "handle_safe_input"
+"cl.L2" = "retry_safe_input"
+"cl.L3" = "finish_safe_input"
+"ti.L1" = "handle_safe_input"
+"ti.L2" = "retry_safe_input"
+"ti.L3" = "finish_safe_input"
+
+[owner."fields/sninn_1"]
+"ad.L1" = "pay_for_rest"
+
+[owner."fields/snow"]
+"ad.L1" = "finish_instructions"
+
+[owner."fields/startmap"]
+"yufi.L1" = "check_debug_next_page"
+"yufi.L2" = "apply_debug_command"
+"yufi.L3" = "finish_interaction"
+"yufi.L4" = "check_debug_previous_page"
+"yufi.L5" = "apply_extra_debug_command"
+"yufi.L6" = "finish_interaction_2"
+
+[owner."fields/subin_1b"]
+"cloud.L1" = "launch_submarine"
+
+[owner."fields/tin_4"]
+"suri.L1" = "steal_gil"
+"woman3.L1" = "steal_gil"
+
+[owner."fields/tower5"]
+"exit_16.L1" = "trigger_staniv_warning"
+"godoh.L1" = "fight_godo"
+"shake.L1" = "offer_shake_challenge"
+"tiehofu.L1" = "offer_chekhov_challenge"
+
+[owner."fields/tunnel_2"]
+"cloud.L1" = "descend_to_tracks"
+"cloud.L2" = "decline_descent"
+
+[owner."fields/tunnel_3"]
+"cloud.L1" = "fight_guards"
+"cloud.L4" = "offer_guard_rematch"
+"mess.L8" = "signal_alarm_done"
+
+[owner."fields/tunnel_6"]
+"irena.L1" = "decline_turks_battle"
+
+[owner."fields/ujunon1"]
+"sinrah.L1" = "pay_elevator_fare"
+
+[owner."fields/ujunon2"]
+"ad.L1" = "finish_instructions"
+
+[owner."fields/ujunon4"]
+"gameya.L1" = "wait_for_switch_release"
+"gameya.L2" = "start_counting"
+
+[owner."fields/uta_im"]
+"TAKARA.L1" = "finish_interaction"
+
+[owner."fields/uta_wa"]
+"OYAJI.L1" = "offer_shop"
+
+[owner."fields/wcrimb_1"]
+"cloud.L1" = "exit_to_mrkt4"
+"cloud.L2" = "exit_to_wcrimb_2"
+"cloud.L3" = "exit_to_wcrimb_2_2"
+"cloud.L4" = "exit_to_wcrimb_2_3"
+"cloud.L5" = "exit_to_mrkt4_2"
+"cloud.L6" = "exit_to_wcrimb_2_4"
+"cloud.L7" = "exit_to_wcrimb_2_5"
+"cloud.L8" = "exit_to_wcrimb_2_6"
+"cloud.L9" = "restore_control"
+
+[owner."fields/wcrimb_2"]
+"cloud.L1" = "exit_to_wcrimb_1"
+
+[owner."fields/yufy1"]
+"directr.L1" = "check_yuffie_encounter"
+
+[owner."fields/zcoal_1"]
+"cid.L1" = "start_train_chase"
+"tm_out.L1" = "watch_train_timer"
+
+[owner."fields/zcoal_3"]
+"cid.L1" = "board_enemy_train"

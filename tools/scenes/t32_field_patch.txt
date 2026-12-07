@@ -1,0 +1,10 @@
+# T32: a field patch compiled at startup turns the Tent chest of psdun_3 into a signal with a test reward text.
+# Triangle 1 holds the chest; Cloud starts right of it and turns left to face it.
+# args: --field psdun_3 --walkmesh 1 --field-patch randomizer/patches/test/psdun_3.fpatch
+# ticks: 260
+# expect: Applied field patch randomizer/patches/test/psdun_3.fpatch to psdun_3
+# expect: Field script signal 1 from entity trBox
+60 hold left
+64 release left
+80 press ok
+160 press ok

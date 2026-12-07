@@ -1,0 +1,17 @@
+# Name entry: the keyboard grid of the language fits the window. Loads an autosave before the naming dialog.
+# args: --load-save debug/session2/1792620784483_games.las
+# requires: debug/session2/1792620784483_games.las
+# ticks: 950
+# capture: 900
+200 press ok
+260 press ok
+320 press ok
+380 press ok
+440 press ok
+500 press ok
+560 press ok
+620 press ok
+680 press ok
+740 press ok
+800 press ok
+860 press ok

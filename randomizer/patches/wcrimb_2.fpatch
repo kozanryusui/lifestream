@@ -1,0 +1,18 @@
+.language field_patch 1
+.field wcrimb_2
+.accept cloud a59a4ae02bf47a88 # ./ff7 en
+
+# The upper part of the wire climb from Wall Market to Sector 0. The box
+# that a battery opens (cloud slot 14) is check 1055, where the original
+# gives an Ether; its flag (Bank1U8[165] bit 4) is the flag of the original.
+# The box needs the purchase flag of the batteries (Bank1U8[165] bit 7),
+# which the randomizer sets at the start (start.toml).
+
+entity cloud {
+    entry slot14 {
+        replace inventory.add(item=3) {
+            host.signal(id=1055)
+        }
+        reward dialog.show(nth=2)
+    }
+}

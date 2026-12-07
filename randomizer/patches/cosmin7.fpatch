@@ -1,0 +1,33 @@
+.language field_patch 1
+.field cosmin7
+.accept TAKARA fd49a3163d5e491a # ./ff7 en
+.accept TAKARAA dd28ff4f3689ee11 # ./ff7 en
+
+# The item store of Cosmo Canyon. The chest gives two checks, the Elixir
+# and the Magic Source, and the Full Cure materia gives its check; their
+# original flags (Bank1U8[56] bit 5, Bank1U8[59] bit 7) mark them.
+
+.var materia_result: u8 at bank4[31]
+
+entity TAKARA {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3068)
+        }
+        reward dialog.show(nth=1)
+        replace inventory.add(item=73) {
+            host.signal(id=3069)
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity TAKARAA {
+    entry talk {
+        replace materia.add(materia=70) {
+            host.signal(id=3070)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

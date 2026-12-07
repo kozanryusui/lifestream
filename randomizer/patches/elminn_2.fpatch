@@ -1,0 +1,14 @@
+.language field_patch 1
+.field elminn_2
+.accept chest fddd2eec5b65f805 # ./ff7 en
+
+# The fourth search gives the item; the first two messages are "Empty…" and
+# "Can't reach it…".
+entity chest {
+    entry talk {
+        replace inventory.add(item=6) {
+            host.signal(id=2021)
+        }
+        reward dialog.show(nth=3)
+    }
+}

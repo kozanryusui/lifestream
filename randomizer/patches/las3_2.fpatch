@@ -1,0 +1,34 @@
+.language field_patch 1
+.field las3_2
+.accept hako1 2794eb056667034e # ./ff7 en
+.accept hako2 097fc466e2f40977 # ./ff7 en
+.accept mat 25fa7e7a71115dfe # ./ff7 en
+
+# Northern Cave (Right Path). The pickups are checks with the flags of the original.
+
+entity hako1 {
+    entry talk {
+        replace inventory.add(item=4) {
+            host.signal(id=3231)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity hako2 {
+    entry talk {
+        replace inventory.add(item=19) {
+            host.signal(id=3232)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mat {
+    entry talk {
+        replace materia.add(materia=25) {
+            host.signal(id=3233)
+        }
+        reward dialog.show(nth=1)
+    }
+}

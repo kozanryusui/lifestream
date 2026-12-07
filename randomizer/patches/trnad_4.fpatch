@@ -1,0 +1,86 @@
+.language field_patch 1
+.field trnad_4
+.accept tbox1 3fff5c0f935bc71d # ./ff7 en
+.accept cdmtra 3332193520fa8880 # ./ff7 en
+.model jenova_arm from shpin_3 12
+
+# The tornado field of the Whirlwind Maze with Jenova·DEATH. The original
+# fight follows the Sephiroth scene at the discver line, which the
+# randomizer start turns off (Bank1U8[132] bit 4). Here a new entity with
+# the Jenova arm model of the cargo ship (shpin_3) stands where Sephiroth
+# ends his dive (55, 319, triangle 110) while the fight is not won
+# (Bank5U8[191] bit 3, a bit that no field script uses). Touching it starts
+# formation 743 (a boss check) with the Jenova song of the field (track 2),
+# without escape; a lost fight ends the game. After the win the arm is gone
+# and the field song (track 0) plays again; the jump to the Black Materia
+# scene (trnad_1) is not used.
+#
+# The Poison Ring chest and the MP Turbo materia give their checks; their
+# original flags (Bank5U8[2] bits 1 and 3) mark them. The MP Turbo shows
+# only after the Black Materia scene in the original; the randomizer start
+# sets its flag (Bank1U8[133] bit 2).
+
+.flag jenova_death_defeated at bank5[191] bit 3
+.var outcome: u8 at temp[30]
+.var materia_result: u8 at bank4[31]
+
+entity tbox1 {
+    entry talk {
+        replace inventory.add(item=295) {
+            host.signal(id=3192)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity cdmtra {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=26) {
+            host.signal(id=3193)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity jenova new {
+    entry init {
+        start {
+            model.bind(model=jenova_arm)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            if not jenova_death_defeated {
+                place(x=55, y=319, z=-96, triangle=110)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry contact {
+        start {
+            if not jenova_death_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                music.battle(track=2)
+                music.after_battle(track=0)
+                battle.mode(escape=false)
+                battle.start(formation=743)
+                battle.result(into=outcome)
+                # The default battle song and escapable battles again; the
+                # original resets them after this fight as well.
+                music.battle(track=1)
+                battle.mode()
+                if outcome & 1 {
+                } else {
+                    set jenova_death_defeated
+                    collision.enabled(value=false)
+                    model.visible(value=false)
+                }
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+        }
+    }
+}

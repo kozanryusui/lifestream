@@ -1,0 +1,16 @@
+.language field_patch 1
+.field southmk1
+.accept line 44ca50d7f0f372f2 # ./ff7 en
+
+# The walkway out of Reactor 5. The line at its end enters the bridge of
+# the Air Buster fight (southmk2) without the scene of the original, where
+# the President and his guards trap the party.
+
+entity line {
+    entry talk {
+        start {
+            field.enter(field=127, x=7, y=-2677, triangle=5, facing=0)
+            return
+        }
+    }
+}

@@ -1,0 +1,81 @@
+.language field_patch 1
+.field jetin1
+.accept dic aa4dc903bbab806f # ./ff7 en
+
+# The Speed Square. The prize for 5000 points (the Flayer at the late game
+# moment) and the three prizes for 3000 points are checks while the Speed
+# Square option is on (query 44); with the option off they give a Potion.
+# The 3000-point prizes come in a fixed order instead of at random; each is
+# given once (Bank5U8[186] bits 0 to 2), and a later prize is a Potion. The
+# Umbrella, the 5000-point prize before game moment 1008, is in the item pool
+# without a location.
+
+.var prize_checks: u8 at temp[250]
+.var prize_roll: u8 at temp[0]
+.flag soldier_given at bank5[186] bit 0
+.flag sweeper_given at bank5[186] bit 1
+.flag masamune_given at bank5[186] bit 2
+
+entity dic {
+    entry main {
+        replace inventory.add(item=212) {
+            host.query(query=44, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3019)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        # The original roll is below 85, below 170 or above for the three
+        # prizes; the first prize not given yet comes first.
+        replace random.byte(nth=1) {
+            prize_roll = 0
+            if soldier_given {
+                prize_roll = 100
+                if sweeper_given {
+                    prize_roll = 200
+                }
+            }
+        }
+        replace inventory.add(item=95) {
+            host.query(query=44, into=prize_checks)
+            if soldier_given {
+                inventory.add(item=0, count=1)
+            } else if prize_checks == 1 {
+                set soldier_given
+                host.signal(id=3021)
+            } else {
+                set soldier_given
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=96) {
+            host.query(query=44, into=prize_checks)
+            if sweeper_given {
+                inventory.add(item=0, count=1)
+            } else if prize_checks == 1 {
+                set sweeper_given
+                host.signal(id=3022)
+            } else {
+                set sweeper_given
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=97) {
+            host.query(query=44, into=prize_checks)
+            if masamune_given {
+                inventory.add(item=0, count=1)
+            } else if prize_checks == 1 {
+                set masamune_given
+                host.signal(id=3023)
+            } else {
+                set masamune_given
+                inventory.add(item=0, count=1)
+            }
+        }
+        reward dialog.show(text=23)
+        reward dialog.show(text=19)
+        reward dialog.show(text=20)
+        reward dialog.show(text=21)
+    }
+}

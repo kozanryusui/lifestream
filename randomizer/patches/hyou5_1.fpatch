@@ -1,0 +1,25 @@
+.language field_patch 1
+.field hyou5_1
+.accept tr00 a43c4a7330b402cb # ./ff7 en
+
+# A field of the Great Glacier. The Potion chest gives its check; its
+# original flag (Bank1U8[37] bit 1) marks it.
+
+entity tr00 {
+    entry talk {
+        # The original lets the player walk while the message shows; a field
+        # change before the taken flag gave the item again.
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+        }
+        after model.visible(value=0) {
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+        replace inventory.add(item=0) {
+            host.signal(id=3175)
+        }
+        reward dialog.show(nth=1)
+    }
+}

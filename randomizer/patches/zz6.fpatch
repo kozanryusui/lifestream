@@ -1,0 +1,21 @@
+.language field_patch 1
+.field zz6
+.accept mat 1f0f971379ed26b6 # ./ff7 en
+
+# The materia cave near North Corel gives its materia as a check without the
+# text about the Mako crystal; the received message names the placed item.
+# Its original flag (Bank1U8[49]) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity mat {
+    entry talk {
+        reward dialog.show(nth=1)
+        replace materia.add(materia=18) {
+            host.signal(id=3119)
+            materia_result = 0
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+}

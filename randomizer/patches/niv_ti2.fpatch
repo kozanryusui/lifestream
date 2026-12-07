@@ -1,0 +1,85 @@
+.language field_patch 1
+.field niv_ti2
+.accept mant e9945e21753328bd # ./ff7 en
+.accept piano f4fb2f95dd637adf # ./ff7 en
+
+# The upper floor of Tifa's house.
+#
+# The cloaked man walks his round as from game moment 385; the original
+# hides him from game moment 678 on. He gives his check once; his original
+# flag (Bank2U8[25] bit 4) marks it.
+#
+# The piano: with Cloud in the party the player plays the melody as in the
+# original. A correct melody gives two checks, each once:
+# - the Elemental materia (Bank4U8[1] bit 2); the original gives it only
+#   after the flashback piano and without Cloud;
+# - Final Heaven while Tifa is in the roster (Bank4U8[1] bit 0); the
+#   original needs her in the party and plays the scene with Zangan's
+#   letter, which does not play here.
+# The branch without Cloud keeps its conditions and gives the same
+# Elemental check.
+
+.flag final_heaven_taken at bank4[1] bit 0
+.flag elemental_taken at bank4[1] bit 2
+.var materia_result: u8 at bank4[31]
+
+entity mant {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=247, y=282, z=0, triangle=7)
+            turn(angle=180, easing=linear, frames=1, direction=closest)
+            move.speed(per_256_frames=80)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+            loop {
+                move(x=91, y=273)
+                wait(frames=120)
+                move(x=247, y=282)
+                wait(frames=120)
+            }
+        }
+    }
+    entry talk {
+        replace inventory.add(item=153) {
+            host.signal(id=3082)
+        }
+        reward dialog.show(nth=3)
+    }
+}
+
+entity piano {
+    entry talk {
+        replace materia.add(materia=29) {
+            host.signal(id=3084)
+            materia_result = 0
+        }
+        # Final Heaven of the scene; the new code below sets its flag first.
+        replace inventory.add(item=89) {
+        }
+        # The eighth message is "I played it well." of a correct melody.
+        after dialog.show(nth=8) {
+            if not elemental_taken {
+                window.layout(window=0, x=10, y=10, width=168, height=25)
+                dialog.show(window=0, text=20)
+                host.signal(id=3084)
+                window.layout(window=0, x=57, y=20, width=205, height=25)
+                dialog.show(window=0, text=21)
+                set elemental_taken
+                sound.play(sound=490)
+            }
+            if roster contains Tifa {
+                if not final_heaven_taken {
+                    sound.play(sound=490)
+                    window.layout(window=0, x=76, y=50, width=167, height=25)
+                    dialog.show(window=0, text=29)
+                    set final_heaven_taken
+                    host.signal(id=3085)
+                }
+            }
+        }
+        reward dialog.show(nth=10)
+        reward dialog.show(nth=11)
+    }
+}

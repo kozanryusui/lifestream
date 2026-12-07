@@ -1,0 +1,61 @@
+.language field_patch 1
+.field zz7
+.accept l1 dd6b566840a6d173 # ./ff7 en
+.accept l2 37cb241701d541b1 # ./ff7 en
+.accept l3 b4b1ba55234993cf # ./ff7 en
+.accept l4 9612d343f2921579 # ./ff7 en
+
+# The materia cave on the east continent gives its materia as a check
+# without the text about the Mako crystal; the received message names the
+# placed item. Its original flag (Bank1U8[49]) marks it. The crystal answers
+# on every side (l1, l2, l3, l4).
+
+.var materia_result: u8 at bank4[31]
+
+entity l1 {
+    entry talk {
+        reward dialog.show(nth=1)
+        replace materia.add(materia=35) {
+            host.signal(id=3120)
+            materia_result = 0
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+}
+
+entity l2 {
+    entry talk {
+        reward dialog.show(nth=1)
+        replace materia.add(materia=35) {
+            host.signal(id=3120)
+            materia_result = 0
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+}
+
+entity l3 {
+    entry talk {
+        reward dialog.show(nth=1)
+        replace materia.add(materia=35) {
+            host.signal(id=3120)
+            materia_result = 0
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+}
+
+entity l4 {
+    entry talk {
+        reward dialog.show(nth=1)
+        replace materia.add(materia=35) {
+            host.signal(id=3120)
+            materia_result = 0
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+}

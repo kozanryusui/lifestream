@@ -1,0 +1,23 @@
+[package]
+name = "test2"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+toml_edit = { workspace = true }
+image = { workspace = true }
+lifestream-formats = { path = "../crates/lifestream-formats" }
+lifestream-lang = { path = "../crates/lifestream-lang" }
+lifestream-vfs = { path = "../crates/lifestream-vfs" }
+lifestream-vm-battle = { path = "../crates/lifestream-vm-battle" }
+lifestream-vm-field = { path = "../crates/lifestream-vm-field" }
+lifestream-vm-world = { path = "../crates/lifestream-vm-world" }
+lifestream-types = { path = "../crates/lifestream-types" }
+
+[lints]
+workspace = true

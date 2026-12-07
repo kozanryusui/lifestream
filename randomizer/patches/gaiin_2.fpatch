@@ -1,0 +1,27 @@
+.language field_patch 1
+.field gaiin_2
+.accept cloud 59b69c2bdd64262b # ./ff7 en
+.accept icerock 919e2f6d57c2c0da # ./ff7 en
+
+# A cave of Gaea's Cliff with the boulder. After "Push", the original gives
+# the control back at the end of Cloud's push (cloud script 3), while the
+# boulder rolls and the camera scrolls. Here the control comes back when
+# the camera follows the player again.
+
+entity cloud {
+    entry slot3 {
+        replace player.enabled(value=0) {
+        }
+        replace menu.enabled(value=0) {
+        }
+    }
+}
+
+entity icerock {
+    entry talk {
+        after camera.player() {
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+    }
+}

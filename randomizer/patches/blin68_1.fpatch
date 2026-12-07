@@ -1,0 +1,124 @@
+.language field_patch 1
+.field blin68_1
+.accept st0 0af378c27187bd78 # ./ff7 en
+.accept ele0 5def384a92656866 # ./ff7 en
+.accept entity7 b0bb59d5cab500ea # ./ff7 en
+.accept po0 6be609c4856121a3 # ./ff7 en
+.accept po1 f925db257f618c60 # ./ff7 en
+.accept po2 c5ac72ffafa088d6 # ./ff7 en
+.accept po3 acbbf08de0b6217f # ./ff7 en
+.accept dir 16b3f5abf745ec27 # ./ff7 en
+
+# The 68th floor of the Shinra Building.
+#
+# - The floor uses the encounter table of the original after the escape of
+#   Jenova (table 1); the original selects it from game moment 302.
+# - The way to the 67th floor leads to the field after the escape of Jenova
+#   (blin671b) at every game moment (stairs st0, lab elevator ele0).
+# - The man with the Keycard 68 (entity7) gives check 1032 instead; the key
+#   card byte (Bank1U8[68]) and the access level (Bank1U8[224]) keep their
+#   values, as the Shinra Keycard item gives both.
+# - The four Potions (po0 to po3) are checks 1034 to 1037 with the flags of
+#   the original. The field holds 256 dialogs, so their received messages
+#   take dialogs that no script shows.
+
+
+.var access: u8 at bank1[224]
+.var cards: u8 at bank1[68]
+.var saved_access: u8 at temp[40]
+.var saved_cards: u8 at temp[41]
+
+entity dir {
+    entry main {
+        start {
+            battle.table(table=table1)
+        }
+    }
+}
+
+entity st0 {
+    entry slot3 {
+        replace field.enter(field=256) {
+            field.enter(field=257, x=1063, y=-162, triangle=77, facing_steps=64)
+        }
+    }
+}
+
+entity ele0 {
+    entry slot3 {
+        replace field.enter(field=256) {
+            field.enter(field=257, x=-411, y=944, triangle=276, facing_steps=0)
+        }
+    }
+}
+
+entity entity7 {
+    entry talk {
+        start {
+            saved_access = access
+            saved_cards = cards
+        }
+        after dialog.show(nth=3) {
+            host.signal(id=1032)
+            access = saved_access
+            cards = saved_cards
+        }
+        reward dialog.show(nth=3)
+    }
+}
+
+entity po0 {
+    entry talk {
+        # The Potions share their received message; each gets its own, in
+        # a dialog that no script of the field shows (21 to 25).
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=21)
+        }
+        replace inventory.add(item=0) {
+            host.signal(id=1034)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity po1 {
+    entry talk {
+        # The Potions share their received message; each gets its own, in
+        # a dialog that no script of the field shows (21 to 25).
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=22)
+        }
+        replace inventory.add(item=0) {
+            host.signal(id=1035)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity po2 {
+    entry talk {
+        # The Potions share their received message; each gets its own, in
+        # a dialog that no script of the field shows (21 to 25).
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=23)
+        }
+        replace inventory.add(item=0) {
+            host.signal(id=1036)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity po3 {
+    entry talk {
+        # The Potions share their received message; each gets its own, in
+        # a dialog that no script of the field shows (21 to 25).
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=25)
+        }
+        replace inventory.add(item=0) {
+            host.signal(id=1037)
+        }
+        reward dialog.show(nth=1)
+    }
+}

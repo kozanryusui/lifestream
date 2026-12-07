@@ -1,0 +1,62 @@
+.language field_patch 1
+.field mtcrl_4
+.accept produce a316c69e21b68e25 # ./ff7 en
+.accept takara1 a413e00cd5abf1e7 # ./ff7 en
+.accept takara2 aa386bef397c2f21 # ./ff7 en
+.accept takara3 dffc27abaaab7c8f # ./ff7 en
+
+# The rails of Mt. Corel. The field loads with game moment 1000 (start.rs),
+# so the rails keep their sections instead of all breaking. Entering from
+# mtcrl_3 or mtcrl_6 mends the three sections that break under the player
+# (Bank5U8[115] bits 5 to 7), so the fall to the Star Pendant and the Wizard
+# Staff (mtcrl_5) can be tried again; the return from the fall keeps them
+# broken. The other two sections stay broken, as in the original. The three
+# chests give their checks; their original flags mark them.
+
+.flag rail_2_broken at bank5[115] bit 5
+.flag rail_3_broken at bank5[115] bit 6
+.flag rail_4_broken at bank5[115] bit 7
+.var previous: u16 at temp[30]
+.var materia_result: u8 at bank4[31]
+
+entity produce {
+    entry init {
+        start {
+            field.previous(into=previous)
+            # 463 is mtcrl_5, the fall under the rails.
+            if previous != 463 {
+                clear rail_2_broken
+                clear rail_3_broken
+                clear rail_4_broken
+            }
+        }
+    }
+}
+
+entity takara1 {
+    entry talk {
+        replace inventory.add(item=168) {
+            host.signal(id=2049)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity takara2 {
+    entry talk {
+        replace materia.add(materia=58) {
+            host.signal(id=2050)
+            materia_result = 0
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity takara3 {
+    entry talk {
+        replace inventory.add(item=4) {
+            host.signal(id=2051)
+        }
+        reward dialog.show(nth=1)
+    }
+}

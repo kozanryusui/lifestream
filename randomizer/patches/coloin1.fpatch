@@ -1,0 +1,331 @@
+.language field_patch 1
+.field coloin1
+.accept lent1 d20e87e7a1b99729 # ./ff7 en
+.accept dic 5c2472d4d922110b # ./ff7 en
+.accept s1 17474c56ef3630a6 # ./ff7 en
+.accept s2 f757bdbcbfa42eab # ./ff7 en
+.dialog potion_text "Received “Potion”!"
+
+# The Battle Square BP exchange. Its ten rows are always checks (locations
+# 3040 to 3049). The two menu pages name the item of each row; a bought row
+# names a Potion and gives a Potion at the same price. The first eight rows
+# are bought once each (Bank5U8[188] bits 0 to 7); Omnislash and W-Summon
+# keep their flags of the original (Bank2U8[79] bits 5 and 6), which the
+# Special Battle needs, and their "out of this prize" answer sells a Potion
+# instead. The anchors name the last copy of each instruction, which belongs
+# to the table of the late game moment.
+#
+# The Special Battle opens when the player received Cloud's Ultima Weapon
+# (query 53). The tests of the original (Ultimate WEAPON defeated, Omnislash
+# and W-Summon bought, 10 GP, the item test) are removed, and the battle
+# costs no GP: the special flag (Bank3U8[151]) adds the 10 GP back that the
+# registration takes. Every win gives the five prizes as checks (locations
+# 3050 to 3054): the win counter (Bank3U8[152]) is reset before the win
+# adds to it, so each win takes the branch of win 1, which shows the five
+# received texts. Repeated checks give nothing. The man by the entrance
+# names the five prizes.
+#
+# The exchange opens also with 0 BP: the two BP tests of the original before
+# the menu are removed, so the player always sees the prizes. The price
+# test of each row still refuses a prize without enough BP.
+
+.var bp: u16 at bank2[80]
+.var potion_row: u8 at temp[250]
+.var gp: u16 at bank2[74]
+.var special_wins: u8 at bank3[152]
+.var special_ready: u8 at temp[14]
+.var materia_result: u8 at bank4[31]
+.flag row_0_bought at bank5[188] bit 0
+.flag row_1_bought at bank5[188] bit 1
+.flag row_2_bought at bank5[188] bit 2
+.flag row_3_bought at bank5[188] bit 3
+.flag row_4_bought at bank5[188] bit 4
+.flag row_5_bought at bank5[188] bit 5
+.flag row_6_bought at bank5[188] bit 6
+.flag row_7_bought at bank5[188] bit 7
+
+entity lent1 {
+    entry talk {
+        # Both tests match the anchor; the later one goes first.
+        replace opcode.IFUWL(left=80, right=0, nth=2) {
+        }
+        replace opcode.IFUWL(left=80, right=0, nth=1) {
+        }
+        menu dialog.choice(text=49) "{line:0}\n\t Next Page\n\t {check:3040} = 100\n\t {check:3041} = 250\n\t {check:3042} = 500\n\t {check:3043} = 1000\n\t {check:3044} = 2000\n\t Changed my mind"
+        menu dialog.choice(text=50) "{line:0}\n\t Previous Page\n\t {check:3045} = 4000\n\t {check:3046} = 8000\n\t {check:3047} = 16000\n\t {check:3048} = 32000\n\t {check:3049} = 64000\n\t Changed my mind"
+        replace dialog.show(text=63, nth=2) {
+            potion_row = 0
+            if row_0_bought {
+                potion_row = 1
+            } else {
+                set row_0_bought
+                host.signal(id=3040)
+            }
+            if potion_row == 1 {
+                dialog.show(window=1, text=potion_text)
+            } else {
+                dialog.show(window=1, text=63)
+            }
+        }
+        replace inventory.add(item=15, nth=2) {
+            if potion_row == 1 {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace materia.add(materia=8, nth=3) {
+            potion_row = 0
+            if row_1_bought {
+                potion_row = 1
+            } else {
+                set row_1_bought
+                host.signal(id=3041)
+            }
+            if potion_row == 1 {
+                inventory.add(item=0, count=1)
+            }
+            materia_result = 0
+        }
+        replace dialog.show(text=59, nth=3) {
+            if potion_row == 1 {
+                dialog.show(window=1, text=potion_text)
+            } else {
+                dialog.show(window=1, text=59)
+            }
+        }
+        replace dialog.show(text=67, nth=1) {
+            potion_row = 0
+            if row_2_bought {
+                potion_row = 1
+            } else {
+                set row_2_bought
+                host.signal(id=3042)
+            }
+            if potion_row == 1 {
+                dialog.show(window=1, text=potion_text)
+            } else {
+                dialog.show(window=1, text=67)
+            }
+        }
+        replace inventory.add(item=22, nth=1) {
+            if potion_row == 1 {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace materia.add(materia=10, nth=3) {
+            potion_row = 0
+            if row_3_bought {
+                potion_row = 1
+            } else {
+                set row_3_bought
+                host.signal(id=3043)
+            }
+            if potion_row == 1 {
+                inventory.add(item=0, count=1)
+            }
+            materia_result = 0
+        }
+        replace dialog.show(text=60, nth=3) {
+            if potion_row == 1 {
+                dialog.show(window=1, text=potion_text)
+            } else {
+                dialog.show(window=1, text=60)
+            }
+        }
+        replace dialog.show(text=68, nth=1) {
+            potion_row = 0
+            if row_4_bought {
+                potion_row = 1
+            } else {
+                set row_4_bought
+                host.signal(id=3044)
+            }
+            if potion_row == 1 {
+                dialog.show(window=1, text=potion_text)
+            } else {
+                dialog.show(window=1, text=68)
+            }
+        }
+        replace inventory.add(item=63, nth=1) {
+            if potion_row == 1 {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace materia.add(materia=2, nth=3) {
+            potion_row = 0
+            if row_5_bought {
+                potion_row = 1
+            } else {
+                set row_5_bought
+                host.signal(id=3045)
+            }
+            if potion_row == 1 {
+                inventory.add(item=0, count=1)
+            }
+            materia_result = 0
+        }
+        replace dialog.show(text=61, nth=3) {
+            if potion_row == 1 {
+                dialog.show(window=1, text=potion_text)
+            } else {
+                dialog.show(window=1, text=61)
+            }
+        }
+        replace dialog.show(text=69, nth=1) {
+            potion_row = 0
+            if row_6_bought {
+                potion_row = 1
+            } else {
+                set row_6_bought
+                host.signal(id=3046)
+            }
+            if potion_row == 1 {
+                dialog.show(window=1, text=potion_text)
+            } else {
+                dialog.show(window=1, text=69)
+            }
+        }
+        replace inventory.add(item=40, nth=1) {
+            if potion_row == 1 {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace dialog.show(text=62, nth=3) {
+            potion_row = 0
+            if row_7_bought {
+                potion_row = 1
+            } else {
+                set row_7_bought
+                host.signal(id=3047)
+            }
+            if potion_row == 1 {
+                dialog.show(window=1, text=potion_text)
+            } else {
+                dialog.show(window=1, text=62)
+            }
+        }
+        replace inventory.add(item=294, nth=3) {
+            if potion_row == 1 {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=87, nth=2) {
+            host.signal(id=3048)
+        }
+        replace materia.add(materia=20, nth=1) {
+            host.signal(id=3049)
+            materia_result = 0
+        }
+        replace dialog.show(text=52, nth=2) {
+            bp -= 32000 wrap
+            inventory.add(item=0, count=1)
+            dialog.show(window=1, text=potion_text)
+        }
+        replace dialog.show(text=52, nth=2) {
+            bp -= 64000 wrap
+            inventory.add(item=0, count=1)
+            dialog.show(window=1, text=potion_text)
+        }
+        reward dialog.show(text=63, nth=2)
+        reward dialog.show(text=59, nth=3)
+        reward dialog.show(text=67, nth=1)
+        reward dialog.show(text=60, nth=3)
+        reward dialog.show(text=68, nth=1)
+        reward dialog.show(text=61, nth=3)
+        reward dialog.show(text=69, nth=1)
+        reward dialog.show(text=62, nth=3)
+        reward dialog.show(text=66, nth=2)
+        reward dialog.show(text=70, nth=1)
+    }
+}
+
+entity dic {
+    entry main {
+        after dialog.show(text=33) {
+            special_wins = 0
+        }
+        replace materia.add(materia=32) {
+            host.signal(id=3050)
+            host.signal(id=3051)
+            host.signal(id=3052)
+            host.signal(id=3053)
+            host.signal(id=3054)
+            materia_result = 0
+        }
+        after dialog.show(text=77) {
+            dialog.show(window=1, text=74)
+            dialog.show(window=1, text=75)
+            dialog.show(window=1, text=76)
+            dialog.show(window=1, text=73)
+        }
+        replace inventory.add(item=100, nth=1) {
+            host.signal(id=3051)
+        }
+        replace inventory.add(item=99, nth=1) {
+            host.signal(id=3052)
+        }
+        replace inventory.add(item=101, nth=1) {
+            host.signal(id=3053)
+        }
+        replace inventory.add(item=306) {
+            host.signal(id=3054)
+        }
+        replace dialog.show(text=74, nth=2) {
+            dialog.show(window=1, text=potion_text)
+        }
+        replace inventory.add(item=100, nth=1) {
+            inventory.add(item=0, count=1)
+        }
+        replace dialog.show(text=75, nth=2) {
+            dialog.show(window=1, text=potion_text)
+        }
+        replace inventory.add(item=99, nth=1) {
+            inventory.add(item=0, count=1)
+        }
+        replace dialog.show(text=76, nth=2) {
+            dialog.show(window=1, text=potion_text)
+        }
+        replace inventory.add(item=101, nth=1) {
+            inventory.add(item=0, count=1)
+        }
+        reward dialog.show(text=77)
+        reward dialog.show(text=74, nth=1)
+        reward dialog.show(text=75, nth=1)
+        reward dialog.show(text=76, nth=1)
+        reward dialog.show(text=73, nth=1)
+    }
+}
+
+entity s2 {
+    entry talk {
+        replace opcode.IFUBL(left=123, right=0) {
+        }
+        replace opcode.IFUBL(left=79, right=5) {
+        }
+        replace opcode.IFUBL(left=79, right=6) {
+        }
+        replace opcode.IFSWL(left=74, right=10, nth=1) {
+        }
+        # The test after it continues when the value is 0.
+        replace inventory.count(item=87) {
+            host.query(query=53, into=special_ready)
+            if special_ready == 1 {
+                special_ready = 0
+            } else {
+                special_ready = 1
+            }
+        }
+        after opcode.SETBYTE(address=151, value=1, nth=1) {
+            gp += 10 wrap
+        }
+        after opcode.SETBYTE(address=151, value=1, nth=2) {
+            gp += 10 wrap
+        }
+    }
+}
+
+entity s1 {
+    entry talk {
+        menu dialog.show(text=1) "“The Special Battle prizes are\n  {check:3050}, {check:3051},\n  {check:3052}, {check:3053}\n  and {check:3054}.”"
+    }
+}
+

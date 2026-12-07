@@ -1,0 +1,128 @@
+# Randomizer
+
+The randomizer shuffles the items of the game over its locations: chests,
+gifts, boss drops, shops and more. It plays on its own, or as a game of an
+[Archipelago](https://archipelago.gg) multiworld. A logic makes sure that
+every seed can be finished.
+
+Almost all regions and bosses of the game are playable in a randomizer game.
+Areas open under different conditions than in the original, such as keys,
+vehicles or party members. In your first games, use the reachable checks of
+the tracker (see [Playing](#playing)) to learn which conditions open which
+areas.
+
+The randomizer and its Archipelago connection are English only for now. They
+do not change vanilla games.
+
+## Starting a game
+
+On the title screen, Right on the `NEW GAME` row selects `RANDOMIZER`. The
+options window opens with a page per topic and a Seed page:
+
+- The topic pages set the options, as listed below.
+- The Seed page sets the seed text, loads, saves and deletes presets, and
+  copies or pastes a share code through the clipboard. A share code holds the
+  seed and the options, so another player can generate the same game.
+- Start generates the game and writes a spoiler log.
+
+| File | Folder |
+| --- | --- |
+| Presets | `randomizer/presets` in the user configuration folder (`~/.config/lifestream` on Linux, `%APPDATA%\lifestream` on Windows) |
+| Spoiler logs | `randomizer/spoilers/<seed>.txt` in the user data folder (`~/.local/share/lifestream` on Linux, `%APPDATA%\lifestream` on Windows) |
+
+A randomizer game starts in the town square of Kalm, with the world in its
+late-game state. Cloud and the start roster are available, all chocobo
+stables are rented, and the scenes and tutorials that would block the way are
+done.
+
+## Options
+
+### Goals
+
+| Goal | Condition |
+| --- | --- |
+| Sephiroth | Defeat Sephiroth at the bottom of the Northern Cave |
+| Holy | Collect the needed Holy Materia fragments |
+| Weapon Hunt | Defeat Emerald WEAPON, Ruby WEAPON, or both |
+| Item Collection | Check a share of the locations |
+
+With Find Huge Materia, the crater barrier stays closed until the needed
+Huge Materia are found. Jenova Hunt, Boss Hunt, Holy Hunt, Item Hunt and
+Looking for Friends add conditions that open the final descent: defeated
+Jenova bosses, defeated bosses, Holy fragments, checked locations or found
+party members.
+
+### Locations
+
+- The locations that hold random items: chests and events, boss drops,
+  Emerald and Ruby WEAPON, enemy drops (once per enemy), shop checks, Gold
+  Saucer minigame prizes and Huge Materia merges.
+- Boss shuffle starts another boss in each boss fight. Enemy shuffle swaps the
+  random encounters with each other.
+- Shop stock keeps the goods of the shops, changes them within their kind or
+  lets any shop sell anything.
+- Town keys, dungeon keys and the Midgar key lock areas until their key
+  arrives. A locked way shows the key that opens it, such as "Locked. The
+  Mythril Mine Key opens it.".
+
+### Balance
+
+- Experience, gil and AP gains in percent.
+- Enemy stats in percent.
+- Level scaling: enemies scale toward the highest level of the recruited
+  characters, or toward a level that rises with the items received from
+  checks. Further options limit the scaling for strong enemies, for the last
+  bosses and for Emerald and Ruby WEAPON.
+
+### Party
+
+- The characters that can join, including Sephiroth.
+- The size and members of the start roster, fixed or random.
+- Limit breaks as in the original, as items, as progressive items or as a
+  random start set.
+- Random equipment when characters join, starting materia, materia with
+  random AP and the Enemy Skills of Enemy Skill materia.
+- The copies of Master Command, Master Magic and Master Summon in the pool.
+- Extended items: equipment that the original game does not have.
+
+### Extras
+
+- Traps: a share of the items are traps that play sounds, cause Sadness or
+  Fury, cut the party's HP or reset the limit gauges.
+- Hints: some townspeople name a progression item and its location. A share
+  of the hints are jokes. Hints do not work yet.
+
+## Playing
+
+- Items that you find show in the field dialog. Items from other worlds of an
+  Archipelago game show in the top right corner.
+- Keys, goal items and vehicles show in the key item menu.
+- Assist on the party menu opens the tracker. It shows the goal progress,
+  the checks per area, the checks that you can reach, the enemies with drops
+  and the stock of visited shops. The lists of reachable checks and enemies
+  stay hidden until you open them. The reachable checks show where you can go
+  with the items that you have.
+- Cancel can skip the ending credits. After the credits, a statistics window
+  shows the checks, the play time, the battles and the levels. Its
+  "Not found" list shows the locations that you did not check, with their
+  items; OK on a location shows the checks that lead to it.
+
+## Archipelago
+
+1. Download `lifestream.apworld` from the
+   [releases page](../../../releases) and copy it into the `custom_worlds`
+   folder of Archipelago. Use the `lifestream.apworld` of the same release as
+   your Lifestream executable. To build it from source instead, run
+   `cargo run -p tools -- randomizer apworld`; the command writes
+   `randomizer/generated/lifestream.apworld`.
+2. Generate the multiworld with Archipelago. The option names of the player
+   YAML file are the keys of
+   [randomizer/data/options.toml](../randomizer/data/options.toml).
+3. In Lifestream, select `ARCHIPELAGO` on the `NEW GAME` row of the title
+   screen. Enter the server, the port, the slot name and the password, then
+   Connect. The game starts when the connection is made.
+
+A materia in the bottom right corner shows the connection: green when
+connected, yellow while connecting, red when disconnected. The game stays
+playable without a connection. Checks made offline go to the server after the
+next connection, and loading a save connects with its login again.

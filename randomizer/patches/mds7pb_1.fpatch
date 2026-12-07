@@ -1,0 +1,60 @@
+.language field_patch 1
+.field mds7pb_1
+.accept produce 6062f430f09fba00 # ./ff7 en
+.accept tifa d03d56f8b8ed5bd5 # ./ff7 en
+.accept ballet c0f376cf70bd779a # ./ff7 en
+.accept marine ced178a5ecc7d495 # ./ff7 en
+
+# 7th Heaven. The bar is empty: the scene director places Tifa (tifa slot
+# 6), Barret (ballet slot 9) and Marlene (marine slot 3) at the randomizer
+# moment; these scripts hide them instead. The field plays the song of the
+# market (song 36), like the other Sector 7 fields, instead of Barret's or
+# Tifa's theme; the song continues from the street. The scene at the first visit, where
+# Marlene runs to Barret, is off by the preset of Bank2U8[211] bit 2
+# (start.toml).
+
+.song market 36
+
+entity produce {
+    entry init {
+        replace music.play(track=0) {
+            music.play(track=market)
+        }
+        replace music.play(track=1) {
+            music.play(track=market)
+        }
+    }
+}
+
+entity tifa {
+    entry slot6 {
+        start {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            return
+        }
+    }
+}
+
+entity ballet {
+    entry slot9 {
+        start {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            return
+        }
+    }
+}
+
+entity marine {
+    entry slot3 {
+        start {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            return
+        }
+    }
+}

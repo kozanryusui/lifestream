@@ -1,0 +1,26 @@
+.language field_patch 1
+.field rkt_w
+.accept line1 03677b37006b7473 # ./ff7 en
+.accept tre 705d64dbb021e646 # ./ff7 en
+
+# The Rocket Town weapons store. The exit leads to the town before the launch
+# (rckt) at every game moment; the original leads to the town after the
+# launch (rckt2) from game moment 1308. The chest gives its check; its
+# original flag (Bank5U8[85] bit 5) marks it.
+
+entity line1 {
+    entry near {
+        replace field.enter(field=551) {
+            field.enter(field=557, x=-101, y=-749, triangle=3, facing_steps=64)
+        }
+    }
+}
+
+entity tre {
+    entry talk {
+        replace inventory.add(item=273) {
+            host.signal(id=3106)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,15 @@
+.language field_patch 1
+.field rktinn1
+.accept line1 b0106702d28ee774 # ./ff7 en
+
+# The Shanghai Inn. The exit leads to the town before the launch (rckt) at
+# every game moment; the original leads to the town after the launch (rckt2)
+# from game moment 1308.
+
+entity line1 {
+    entry near {
+        replace field.enter(field=551) {
+            field.enter(field=557, x=99, y=-501, triangle=7, facing_steps=208)
+        }
+    }
+}

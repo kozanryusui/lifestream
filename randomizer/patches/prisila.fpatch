@@ -1,0 +1,16 @@
+.language field_patch 1
+.field prisila
+.accept drctr fb6988ddea60bb39 # ./ff7 en
+
+# Priscilla's house in lower Junon. From game moment 1022 the director
+# (drctr) plays a scene with Priscilla at each entry, and from 1199 her
+# reunion scene once (Bank1U8[134] bit 7). Here the director's main code
+# ends at once: Priscilla stands at her place and the player keeps control.
+
+entity drctr {
+    entry main {
+        start {
+            return
+        }
+    }
+}

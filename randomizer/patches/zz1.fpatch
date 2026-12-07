@@ -1,0 +1,75 @@
+.language field_patch 1
+.field zz1
+.accept m1 3bf5d6e418e2631d # ./ff7 en
+
+# The sleeping man in the old man's house gives two checks when the last two
+# digits of the battle count are equal (00, 11, ..., 99). The original gives
+# the Mythril on 00 or an odd pair and the Bolt Ring on an even pair; here
+# each of the two gifts also gives the other one, with its original flag
+# (Bank1U8[48] bit 7 for the Mythril, Bank1U8[50] bit 7 for the Bolt Ring).
+# The Mythril is a key item flag that a patch cannot anchor: the patch keeps
+# the flag of the player and restores it after the gift.
+#
+# Without a gift he tells the battle count, which the player needs for the
+# gifts. The original picks the battle count, the escape count or a hint by
+# a random byte of each visit; here the talk always picks the battle count.
+# The first hint of the late game does not play (Bank3U8[132] bit 3,
+# start.toml).
+
+.dialog bolt_received "Received"
+.dialog mythril_received "Received"
+
+.flag mythril at bank1[70] bit 1
+.flag mythril_given at bank1[48] bit 7
+.flag bolt_given at bank1[50] bit 7
+.var kept_mythril: u8 at temp[240]
+.var line_roll: u8 at temp[0]
+
+entity m1 {
+    entry talk {
+        # 164 and above selects the battle count.
+        start {
+            line_roll = 200
+        }
+        before dialog.show(nth=3) {
+            kept_mythril = 0
+            if mythril {
+                kept_mythril = 1
+            }
+        }
+        after animation.play(first=24, last=49, nth=1) {
+            if kept_mythril == 0 {
+                clear mythril
+            }
+            # After the restore, so a Mythril placed here stays.
+            host.signal(id=2034)
+            if not bolt_given {
+                set bolt_given
+                host.signal(id=2035)
+                sound.play(sound=360)
+                window.layout(window=0, x=73, y=40, width=180, height=25)
+                dialog.show(window=0, text=bolt_received)
+            }
+        }
+        before animation.play(first=24, last=49, nth=2) {
+            if not mythril_given {
+                set mythril_given
+                host.signal(id=2034)
+                sound.play(sound=360)
+                window.layout(window=0, x=73, y=40, width=180, height=25)
+                dialog.show(window=0, text=mythril_received)
+            }
+        }
+        replace inventory.add(item=309) {
+            host.signal(id=2035)
+        }
+        # The received texts in the order of their checks; a text with the
+        # item name names the check of the next received text: the Mythril
+        # of the Bolt Ring gift, the Mythril, the Bolt Ring of the Mythril
+        # gift, the Bolt Ring.
+        reward dialog.show(nth=8) "Received “{item}”!"
+        reward dialog.show(nth=3)
+        reward dialog.show(nth=4) "Received “{item}”!"
+        reward dialog.show(nth=7)
+    }
+}

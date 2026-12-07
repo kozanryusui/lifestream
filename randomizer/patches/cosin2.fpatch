@@ -1,0 +1,152 @@
+.language field_patch 1
+.field cosin2
+.accept directr 8ddba960b3077f79 # ./ff7 en
+.accept AD 3e7cb162ed761977 # ./ff7 en
+.accept D1 54fb3caa66558585 # ./ff7 en
+.accept D2 c5389906f52170c1 # ./ff7 en
+.accept red a08b4579673f3a6c # ./ff7 en
+.accept LINES1 9f3beeb334f470c8 # ./ff7 en
+.dialog red_business "{Character_4}\n“I have unfinished business here.”"
+
+# The Gate of Naught. At the randomizer game moment the original locks the
+# way through the gate (walkmesh triangle 41) unless the party comes from
+# the Sealed Cave (cosin5); Bugenhagen opens it only in the story at game
+# moment 502. Here Red XIII stands beside the gate while he is in the roster
+# and the gate is shut. His entity is the party entity of the field, shown
+# and placed as the bugin2 init places it before he joins the party.
+# Talking to him opens the gate for good (Bank5U8[189] bit 2): Red XIII
+# speaks, the gate opens as in Bugenhagen's scene, the triangle unlocks and
+# he leaves. When he leads the party his entity is the player, so the talk
+# at the gate line (LINES1) opens the gate instead. With the gate open, the
+# field starts with the open gate: the door background, the door lights and
+# no door models.
+
+.flag gate_open at bank5[189] bit 2
+.var door_lit: u8 at temp[0]
+.var leader: u8 at temp[240]
+.var member_2: u8 at temp[241]
+.var member_3: u8 at temp[242]
+
+entity directr {
+    entry init {
+        after sound.play(sound=0) {
+            if gate_open {
+                background.show(state=1, bit=5)
+                door_lit = 1
+            }
+        }
+    }
+}
+
+entity AD {
+    entry main {
+        replace triangle.lock(triangle=41, value=1) {
+            if not gate_open {
+                triangle.lock(triangle=41, value=true)
+            }
+        }
+    }
+}
+
+entity D1 {
+    entry init {
+        after collision.enabled(value=1) {
+            if gate_open {
+                interaction.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+}
+
+entity D2 {
+    entry init {
+        after collision.enabled(value=1) {
+            if gate_open {
+                interaction.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+}
+
+entity red {
+    entry init {
+        after character.bind(character=4) {
+            party.read(into=(leader, member_2, member_3))
+            if roster contains RedXIII {
+                if not gate_open {
+                    # Red XIII leads the party: his entity is the player.
+                    if leader != 4 {
+                        place(x=-99, y=318, z=-1, triangle=31)
+                        interaction.enabled(value=true)
+                        collision.enabled(value=true)
+                        model.visible(value=true)
+                    }
+                }
+            }
+        }
+    }
+    # The contact of Red XIII shares the talk code; only OK starts the talk.
+    entry talk own {
+        start {
+            if gate_open {
+                return
+            }
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=1, x=16, y=10, width=206, height=41)
+            dialog.show(window=1, text=red_business)
+            set gate_open
+            sound.play(sound=165)
+            call(door.slot1, priority=6)
+            wait(frames=30)
+            sound.play(sound=59)
+            call(door.slot3, priority=6)
+            wait(frames=60)
+            sound.play(sound=32)
+            request(D1.slot3, priority=6)
+            request(D2.slot3, priority=6)
+            triangle.lock(triangle=41, value=false)
+            wait(frames=30)
+            # Red XIII stays at the gate until the field loads again; the
+            # init does not show him once the gate is open.
+            interaction.enabled(value=false)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity LINES1 {
+    entry talk {
+        start {
+            if gate_open {
+                return
+            }
+            party.read(into=(leader, member_2, member_3))
+            if leader == 4 {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=1, x=16, y=10, width=206, height=41)
+                dialog.show(window=1, text=red_business)
+                set gate_open
+                sound.play(sound=165)
+                call(door.slot1, priority=6)
+                wait(frames=30)
+                sound.play(sound=59)
+                call(door.slot3, priority=6)
+                wait(frames=60)
+                sound.play(sound=32)
+                request(D1.slot3, priority=6)
+                request(D2.slot3, priority=6)
+                triangle.lock(triangle=41, value=false)
+                wait(frames=30)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+        }
+    }
+}

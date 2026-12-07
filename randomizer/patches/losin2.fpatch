@@ -1,0 +1,15 @@
+.language field_patch 1
+.field losin2
+.accept tre1 f28e4a4a675fbe3c # ./ff7 en
+
+# A house of the Forgotten Capital. The Guard Source pickup gives its check;
+# its original flag (Bank5U8[82] bit 4) marks it.
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=72) {
+            host.signal(id=3163)
+        }
+        reward dialog.show(nth=1)
+    }
+}

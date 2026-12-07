@@ -1,0 +1,19 @@
+.language field_patch 1
+.field hyou12
+.accept mt dff49078d280249b # ./ff7 en
+
+# The cave of the Great Glacier that the glacier world map leads to. The All
+# materia gives its check; its original flag (Bank1U8[199] bit 6) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity mt {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=23) {
+            host.signal(id=3179)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

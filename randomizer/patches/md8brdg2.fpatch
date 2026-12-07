@@ -1,0 +1,54 @@
+.language field_patch 1
+.field md8brdg2
+.accept line_rb ca65da7e5858dd1f # ./ff7 en
+.accept robo e82170e03edca2b6 # ./ff7 en
+
+# The bridge of Sector 8 in front of the Proud Clod. Crossing its line lets
+# the Proud Clod walk up and starts the fight (formation 844, boss check
+# 1202), without the talk before it. After the win the Proud Clod disappears
+# without the collapse scene of the original, and the fight is done
+# (Bank5U8[128] bit 3), so the line stays quiet afterwards.
+
+.flag clod_defeated at bank5[128] bit 3
+
+entity line_rb {
+    entry slot2 {
+        start {
+            if not clod_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                # Cloud steps to his place with his standing animation; the
+                # jump to this level leaves the jump as his idle animation.
+                call(cloud.slot7, priority=6)
+                # The Proud Clod walks up to the party.
+                call(robo.slot3, priority=6)
+                # The walk fades the music out; the original scene turns the
+                # volume up again before the fight.
+                music.volume.fade(audio_ticks=1, from=0, target=127)
+                # The fight keeps the Shinra theme of the field; the field is
+                # silent after it until its own song plays again.
+                music.play(track=1)
+                music.after_battle(track=2)
+                battle.mode(escape=false, victory_music=false, victory_pose=false)
+                battle.start(formation=844)
+                set clod_defeated
+                music.play(track=0)
+                call(robo.slot10, priority=6)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+            return
+        }
+    }
+}
+
+entity robo {
+    entry slot10 {
+        start {
+            model.visible(value=false)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            return
+        }
+    }
+}

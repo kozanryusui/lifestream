@@ -1,0 +1,32 @@
+[package]
+name = "tools"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+lifestream-types = { path = "../crates/lifestream-types" }
+anyhow = { workspace = true }
+lifestream-vm-battle = { path = "../crates/lifestream-vm-battle" }
+binrw = { workspace = true }
+ciborium = { workspace = true }
+clap = { workspace = true }
+env_logger = { workspace = true }
+lifestream-vm-field = { path = "../crates/lifestream-vm-field" }
+lifestream-formats = { path = "../crates/lifestream-formats" }
+lifestream-lang = { path = "../crates/lifestream-lang" }
+lifestream-randomizer-logic = { path = "../crates/lifestream-randomizer-logic" }
+image = { workspace = true }
+log = { workspace = true }
+lifestream-state = { path = "../crates/lifestream-state" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+lifestream-vfs = { path = "../crates/lifestream-vfs" }
+lifestream-vm-world = { path = "../crates/lifestream-vm-world" }
+toml_edit = { workspace = true, features = ["serde"] }
+zip = { version = "9.6.0", default-features = false, features = ["deflate"] }
+
+[lints]
+workspace = true

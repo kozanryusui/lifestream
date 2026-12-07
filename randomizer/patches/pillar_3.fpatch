@@ -1,0 +1,141 @@
+.language field_patch 1
+.field pillar_3
+.accept ren 4563d30c99c0c146 # ./ff7 en
+.accept heli ed6482bcf8d374c9 # ./ff7 en
+.accept ba 6b6637eefa25ba97 # ./ff7 en
+.accept ti e9d9507529b02ae6 # ./ff7 en
+.accept dir 61607ac9c955cf9b # ./ff7 en
+
+# The top of the Sector 7 pillar. The randomizer plays none of the scenes:
+# Reno stands in front of the console from the field start, and talking to
+# him starts his fight (formation 412, boss check) without his lines. He
+# leaves once the fight is done (Bank5U8[193] bit 1). Barret, Tifa and the
+# helicopter stay away, so the console and the zipline scenes, which start
+# the fall of the plate, never run. The stairs (walkmesh triangle 39) are
+# open, and a new line leads back down to pillar_2. The line crosses the
+# platform just past the left screen edge, from beyond the outer rail to
+# beyond the right side behind the pillar, so the player meets it on any way
+# to the stairs; the stairs themselves are far off screen. The field plays
+# the Sector 7 music (song 33) instead of the battle theme of the plate fall.
+
+.song sector7 33
+
+.flag reno_defeated at bank5[193] bit 1
+
+entity ren {
+    entry init {
+        replace place(triangle=211) {
+            place(x=331, y=-162, z=6198, triangle=209)
+        }
+        replace face(nth=1) {
+            face(steps=188)
+        }
+        replace offset(nth=1) {
+            animation.loop(clip=0)
+            if reno_defeated {
+                interaction.enabled(value=false)
+                model.visible(value=false)
+                return
+            }
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+        }
+        replace collision.enabled(value=1) {
+        }
+    }
+    entry slot3 {
+        start {
+            return
+        }
+    }
+    entry talk {
+        start {
+            if not reno_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                music.battle(track=4)
+                battle.mode(escape=false)
+                battle.start(formation=412)
+                # Random battles of the field allow escape again.
+                battle.mode()
+                set reno_defeated
+                music.battle(track=0)
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+            return
+        }
+    }
+}
+
+entity heli {
+    entry init {
+        after offset(nth=1) {
+            model.visible(value=false)
+        }
+    }
+    entry slot3 {
+        start {
+            return
+        }
+    }
+}
+
+entity ba {
+    entry init {
+        replace interaction.enabled(value=0) {
+            interaction.enabled(value=false)
+        }
+        replace collision.enabled(value=0) {
+            collision.enabled(value=false)
+        }
+        replace model.visible(value=1) {
+            model.visible(value=false)
+        }
+    }
+    entry slot4 {
+        start {
+            return
+        }
+    }
+}
+
+entity ti {
+    entry init {
+        replace interaction.enabled(value=0) {
+            interaction.enabled(value=false)
+        }
+        replace collision.enabled(value=0) {
+            collision.enabled(value=false)
+        }
+        replace model.visible(value=1) {
+            model.visible(value=false)
+        }
+    }
+}
+
+entity dir {
+    entry init {
+        replace triangle.lock(triangle=39, value=1) {
+        }
+        replace music.play(track=0) {
+            music.play(track=sector7)
+        }
+    }
+}
+
+entity stairs_down new {
+    entry init {
+        start {
+            line.set(x1=-900, y1=-230, z1=6228, x2=500, y2=-912, z2=6228)
+        }
+    }
+    entry contact {
+        start {
+            field.enter(field=159, x=0, y=-1100, triangle=40, facing=0)
+        }
+    }
+}

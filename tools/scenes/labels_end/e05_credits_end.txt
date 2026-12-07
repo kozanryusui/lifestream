@@ -1,0 +1,4 @@
+# Credits: the caption before the last movie.
+# args: --credits
+# ticks: 29100
+# capture: 28400,28700,29000

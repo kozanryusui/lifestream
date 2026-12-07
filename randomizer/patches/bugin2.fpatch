@@ -1,0 +1,70 @@
+.language field_patch 1
+.field bugin2
+.accept directr c3a28e49b1fdcf90 # ./ff7 en
+.accept BYEBYE dd8db9d1d1f599a3 # ./ff7 en
+.accept BULINE ac17b13dcb38a51c # ./ff7 en
+.accept DOOR 04ebd6e183fe3fd9 # ./ff7 en
+
+# Bugenhagen's room. From game moment 1610 Bugenhagen lies in his bed; the
+# original then plays his last scene with Red XIII on entry (BYEBYE), gives
+# the Limited Moon and sets Bank2U8[191] bit 7, which hides him. Here the
+# scene does not play and Bank2U8[191] bit 7 stays clear, so he stays in his
+# bed. Talking to him with Red XIII in the roster gives the Limited Moon
+# check once (Bank5U8[189] bit 3); without Red XIII he asks for the friends.
+# After the check he says his last words of the original. The door to the
+# stairs (walkmesh triangle 38) stays open; the original locks it on every
+# entry and opens it only in its scenes. Bugenhagen's call through the door
+# on entry does not play (Bank2U8[170] bit 1, start.toml).
+
+.flag moon_given at bank5[189] bit 3
+
+entity directr {
+    entry main {
+        # The scene party of Cloud and Red XIII.
+        replace party.set() {
+        }
+    }
+}
+
+entity DOOR {
+    entry init {
+        replace triangle.lock(triangle=38) {
+        }
+    }
+}
+
+entity BYEBYE {
+    entry slot3 {
+        start {
+            return
+        }
+    }
+}
+
+entity BULINE {
+    entry near {
+        after menu.enabled(value=1) {
+            if moon_given {
+                window.layout(window=1, x=80, y=16, width=241, height=57)
+                dialog.show(window=1, text=49)
+            } else {
+                if roster contains RedXIII {
+                    window.layout(window=3, x=130, y=16, width=125, height=41)
+                    dialog.show(window=3, text=41)
+                    host.signal(id=3065)
+                    set moon_given
+                    sound.play(sound=360)
+                    window.layout(window=0, x=62, y=10, width=180, height=25)
+                    dialog.show(window=0, text=44)
+                } else {
+                    window.layout(window=1, x=16, y=16, width=218, height=73)
+                    dialog.show(window=1, text=30)
+                }
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(text=44)
+    }
+}

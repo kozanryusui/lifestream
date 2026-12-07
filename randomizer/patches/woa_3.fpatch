@@ -1,0 +1,11 @@
+.language field_patch 1
+.field woa_3
+
+# The last wind field of the Whirlwind Maze. Its exit 0 leads to the end of
+# the maze (trnad_51) with the scene of Rufus, Hojo and Scarlet, which runs
+# the story on to its own game moments. Here the exit leads to the door of
+# Holzoff's hut (holu_1), which skips the wake-up of this arrival
+# (holu_1.fpatch). The Nibelheim illusion lines in front of the exit are off
+# (Bank1U8[132] bit 6, start.toml).
+
+.exit 0 field=687 x=115 y=-151 triangle=1 facing=128

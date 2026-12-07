@@ -1,0 +1,16 @@
+# T15: the party menu opens from a field, shows Equip and returns to the field.
+# args: --field jail2
+# ticks: 600
+# expect: Started party-menu transition
+# expect: Completed game-menu transition
+# expect: Scene changed to Menu over [Field]
+# capture: 360
+200 press menu
+240 press down
+255 press down
+270 press down
+290 press ok
+320 press ok
+380 press cancel
+420 press cancel
+460 press cancel

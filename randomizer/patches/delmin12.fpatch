@@ -1,0 +1,35 @@
+.language field_patch 1
+.field delmin12
+.accept takara1 11b404783f3c3536 # ./ff7 en
+.accept takara2 54a728c7908c89da # ./ff7 en
+.accept takara3 80376791cb4d5d72 # ./ff7 en
+
+# The three items in the cellar of the Costa del Sol villa give their
+# checks; their original flags (Bank5U8[114] bits 0 to 2) mark them.
+
+entity takara1 {
+    entry talk {
+        replace inventory.add(item=152) {
+            host.signal(id=2044)
+        }
+        reward dialog.show()
+    }
+}
+
+entity takara2 {
+    entry talk {
+        replace inventory.add(item=307) {
+            host.signal(id=2045)
+        }
+        reward dialog.show()
+    }
+}
+
+entity takara3 {
+    entry talk {
+        replace inventory.add(item=71) {
+            host.signal(id=2046)
+        }
+        reward dialog.show()
+    }
+}

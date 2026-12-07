@@ -1,0 +1,44 @@
+# T11, T13: a field battle defeat shows game over; a button press returns to the title.
+# Formation 900 (Iron Man) defeats the md1_2 party without input. Camera presses do
+# not act in battle and dismiss the game over screen.
+# args: --field md1_2 --encounter 900
+# ticks: 3400
+# expect: Accepted battle session 1
+# expect: Returned from battle session 1 with Defeat
+# expect: Showing game over screen
+# expect: Title screen shown
+# expect: Scene changed to Battle over [Field]
+# expect: Scene changed to GameOver over []
+# expect: Scene changed to Title over []
+# expect: Scene request Goto(GameOver)
+# expect: Scene request Goto(Title)
+1500 press camera
+1560 press camera
+1620 press camera
+1680 press camera
+1740 press camera
+1800 press camera
+1860 press camera
+1920 press camera
+1980 press camera
+2040 press camera
+2100 press camera
+2160 press camera
+2220 press camera
+2280 press camera
+2340 press camera
+2400 press camera
+2460 press camera
+2520 press camera
+2580 press camera
+2640 press camera
+2700 press camera
+2760 press camera
+2820 press camera
+2880 press camera
+2940 press camera
+3000 press camera
+3060 press camera
+3120 press camera
+3180 press camera
+3240 press camera

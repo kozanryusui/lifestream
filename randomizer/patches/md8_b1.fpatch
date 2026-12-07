@@ -1,0 +1,87 @@
+.language field_patch 1
+.field md8_b1
+.accept lad_1_u dd0b5fa225ec1067 # ./ff7 en
+.accept box_1 4a16f961648ef18d # ./ff7 en
+.accept box_2 b3ccb2b5aeffa29f # ./ff7 en
+.accept box_3 0aae107983cd1276 # ./ff7 en
+.accept box_4 4d2941d940bad445 # ./ff7 en
+.dialog return_menu "Return to the Highwind?\n\tYes\n\tNo"
+
+# The Sector 8 underground, where the Midgar Raid starts.
+#
+# The jump from the Highwind deck (fship_12.fpatch) lands next to the ladder
+# up to md8_6 (lad_1_u). The randomizer does not use md8_6 and md8_5, whose
+# scenes show party members the player may not have: the ladder offers the
+# way back to the Highwind instead (world arrival 45, the Highwind at its
+# saved position). The boxes are checks 1001 to 1004 with the flags of the
+# original (Bank5U8[141] bits 5 and 6, Bank5U8[142] bits 2 and 6).
+
+.var choice: u8 at temp[31]
+.flag highwind_boarded at bank1[127] bit 5
+.flag raid_entered at bank5[194] bit 0
+# The rain of the raid (md8brdg2) stops with the Hojo scene in the
+# original; a way out of the raid stops it too.
+.flag rain at bank5[131] bit 7
+
+entity lad_1_u {
+    entry slot2 {
+        start {
+            if key (confirm, alternate) pressed {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=16, y=16, width=184, height=57)
+                dialog.choice(window=0, text=return_menu, first=1, last=2, into=choice)
+                if choice == 1 {
+                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                    fade.wait()
+                    # Arrival 45 boards the Highwind only with this bit, which the
+                    # Highwind interior sets on its field init.
+                    set highwind_boarded
+                    clear raid_entered
+                    clear rain
+                    world.enter(arrival=45)
+                    return
+                }
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+            return
+        }
+    }
+}
+
+entity box_1 {
+    entry talk {
+        replace inventory.add(item=272) {
+            host.signal(id=1001)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_2 {
+    entry talk {
+        replace inventory.add(item=174) {
+            host.signal(id=1002)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_3 {
+    entry talk {
+        replace inventory.add(item=6) {
+            host.signal(id=1003)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_4 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=1004)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,17 @@
+.language field_patch 1
+.field desert1
+.accept dic 942befb236c91753 # ./ff7 en
+
+# The Corel Desert loop. After more than 7 loops (Bank2U8[87]) Chocobo Bill
+# asks whether to leave. Yes takes the party back into the prison (jail3),
+# as before game moment 463; the world map is not reachable from the desert.
+# The way out of the prison is the line at the left edge of the prison yard
+# (jail2).
+
+entity dic {
+    entry main {
+        replace world.enter(arrival=16) {
+            field.enter(field=478, x=0, y=0, triangle=0, facing_steps=0)
+        }
+    }
+}

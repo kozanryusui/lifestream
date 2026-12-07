@@ -1,0 +1,75 @@
+.language field_patch 1
+.field rckt
+.accept oldman fb686e11d6ad15e6 # ./ff7 en
+.dialog gospel_text "Received “Venus Gospel”!"
+
+# Rocket Town before the launch. The randomizer enters this town at every
+# game moment (world map destination 20 and the exits of the houses); the
+# town after the launch (rckt2) is not used. The arrival scene does not play
+# (Bank2U8[130] bit 3, start.toml).
+#
+# The old man at the rocket gives two checks. The first talk plays his look
+# up to the rocket without his lines and his question, then gives the
+# Yoshiyuki check with its original flag (Bank5U8[84] bit 4). The next talk
+# gives the Venus Gospel check, which the original gives in the town after
+# the launch, with its original flag (Bank5U8[84] bit 5). After both he says
+# a line about the rocket.
+
+.flag yoshiyuki_given at bank5[84] bit 4
+.flag gospel_given at bank5[84] bit 5
+
+entity oldman {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            animation.base_rate(per_16_frames=24)
+            animation.play(clip=3, wait=false)
+            turn(party_slot=0, frames=30, direction=closest)
+            animation.wait()
+            if not yoshiyuki_given {
+                call(cloud.slot9, priority=6)
+                wait(frames=8)
+                animation.play(clip=3, wait=false)
+                turn(angle=180, easing=cosine, frames=15, direction=closest)
+                animation.wait()
+                animation.play(clip=4, first=14, last=29, completion=hold, wait=false)
+                request(cloud.slot4, priority=6)
+                animation.play(clip=5, first=0, last=14, completion=hold)
+                camera.scroll(x=19, y=134, frames=96, easing=linear)
+                wait(frames=208)
+                camera.center(easing=3, frames=48, player=true)
+                wait(frames=40)
+                request(cloud.slot5, priority=6)
+                animation.play(clip=3, wait=false)
+                turn(party_slot=0, frames=30, direction=closest)
+                animation.wait()
+                animation.base_rate(per_16_frames=16)
+                animation.play(clip=4, first=14, last=29, completion=hold, wait=false)
+                camera.player()
+                set yoshiyuki_given
+                sound.play(sound=360)
+                window.layout(window=0, x=82, y=16, width=156, height=25)
+                dialog.show(window=0, text=12)
+                host.signal(id=3102)
+            } else if not gospel_given {
+                set gospel_given
+                sound.play(sound=360)
+                window.layout(window=0, x=70, y=16, width=180, height=25)
+                dialog.show(window=0, text=gospel_text)
+                host.signal(id=3103)
+            } else {
+                window.layout(window=3, x=38, y=28, width=168, height=41)
+                dialog.show(window=3, text=46)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            animation.play(clip=3, wait=false)
+            turn(angle=180, easing=cosine, frames=15, direction=closest)
+            animation.wait()
+            return
+        }
+        reward dialog.show(nth=1)
+        reward dialog.show(nth=2)
+    }
+}

@@ -1,0 +1,162 @@
+.language field_patch 1
+.field datiao_8
+.accept fire_1 8ffa6d5b0698524a # ./ff7 en
+.accept fire_2 6eed914205d0e700 # ./ff7 en
+.accept fire_3 8045a63c47624bf0 # ./ff7 en
+.accept box_1 5bf726bb67c3a8fc # ./ff7 en
+.accept materia 354430bdc59a8432 # ./ff7 en
+.accept box_2 163724d18ac318dd # ./ff7 en
+
+# The top of the Da-chao statue. Each of the three fires goes out when the
+# party crosses its line with the Leviathan Scales (key item 43, Bank1U8[69]
+# bit 3). The original tests the chest flag of the scales in the underwater
+# reactor (Bank5U8[141] bit 0) instead, which the randomizer leaves to that
+# chest. Without the scales the first fire sends Cloud, Tifa or Cid as the
+# leader back, as in the original. The two chests and the materia give their
+# checks; their original flags (Bank5U8[142] bit 3, Bank5U8[141] bits 3 and
+# 1) mark them. The Turks of the original scene stay hidden.
+
+.flag leviathan_scales at bank1[69] bit 3
+.flag fire_1_out at bank5[137] bit 0
+.flag fire_2_out at bank5[137] bit 1
+.flag fire_3_out at bank5[137] bit 3
+.var leader: u8 at bank2[9]
+.var materia_result: u8 at bank4[31]
+
+entity fire_1 {
+    entry contact {
+        start {
+            if not fire_1_out {
+                if leviathan_scales {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=32, y=10, width=240, height=25)
+                dialog.show(window=0, text=13)
+                music.volume.fade(audio_ticks=120, from=127, target=31)
+                fade(color=rgb8(160, 224, 240), mode=cover_add, step=4)
+                fade.wait()
+                sound.volume.fade(audio_ticks=120, target=95, channel=1)
+                call(fire_p1.talk, priority=4)
+                music.volume.fade(audio_ticks=120, from=31, target=127)
+                fade(color=rgb8(160, 224, 240), mode=reveal_add, step=4, progress=255)
+                fade.wait()
+                set fire_1_out
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            } else {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                if leader == 0 {
+                    call(cloud.slot3, priority=6)
+                    window.layout(window=0, x=144, y=144, width=137, height=41)
+                    dialog.show(window=0, text=7)
+                    call(cloud.slot4, priority=6)
+                    window.layout(window=0, x=144, y=144, width=252, height=73)
+                    dialog.show(window=0, text=8)
+                }
+                if leader == 2 {
+                    call(tifa.slot3, priority=6)
+                    window.layout(window=0, x=144, y=144, width=137, height=41)
+                    dialog.show(window=0, text=9)
+                    call(tifa.slot4, priority=6)
+                    window.layout(window=0, x=144, y=144, width=183, height=41)
+                    dialog.show(window=0, text=10)
+                }
+                if leader == 8 {
+                    call(cid.slot3, priority=6)
+                    window.layout(window=0, x=144, y=144, width=142, height=41)
+                    dialog.show(window=0, text=11)
+                    call(cid.slot4, priority=6)
+                    window.layout(window=0, x=144, y=144, width=243, height=41)
+                    dialog.show(window=0, text=12)
+                }
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                }
+            }
+            return
+        }
+    }
+}
+
+entity fire_2 {
+    entry contact {
+        start {
+            if not fire_2_out {
+                if leviathan_scales {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=32, y=10, width=240, height=25)
+                dialog.show(window=0, text=13)
+                music.volume.fade(audio_ticks=120, from=127, target=31)
+                fade(color=rgb8(160, 224, 240), mode=cover_add, step=4)
+                fade.wait()
+                sound.volume.fade(audio_ticks=120, target=95, channel=1)
+                call(fire_p2.talk, priority=4)
+                music.volume.fade(audio_ticks=120, from=31, target=127)
+                fade(color=rgb8(160, 224, 240), mode=reveal_add, step=4, progress=255)
+                fade.wait()
+                set fire_2_out
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                }
+            }
+            return
+        }
+    }
+}
+
+entity fire_3 {
+    entry contact {
+        start {
+            if not fire_3_out {
+                if leviathan_scales {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=32, y=10, width=240, height=25)
+                dialog.show(window=0, text=13)
+                music.volume.fade(audio_ticks=120, from=127, target=31)
+                fade(color=rgb8(160, 224, 240), mode=cover_add, step=4)
+                fade.wait()
+                sound.volume.fade(audio_ticks=120, target=95, channel=1)
+                call(fire_p3.talk, priority=4)
+                music.volume.fade(audio_ticks=120, from=31, target=127)
+                fade(color=rgb8(160, 224, 240), mode=reveal_add, step=4, progress=255)
+                fade.wait()
+                set fire_3_out
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                }
+            }
+            return
+        }
+    }
+}
+
+entity box_1 {
+    entry talk {
+        replace inventory.add(item=227) {
+            host.signal(id=3123)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity materia {
+    entry talk {
+        replace materia.add(materia=34) {
+            host.signal(id=3124)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_2 {
+    entry talk {
+        replace inventory.add(item=210) {
+            host.signal(id=3125)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,15 @@
+.language field_patch 1
+.field loslake1
+.accept box0 b689bc208b446dc5 # ./ff7 en
+
+# The lake of the Forgotten Capital. The Aurora Armlet chest gives its
+# check; its original flag (Bank5U8[35] bit 6) marks it.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=279) {
+            host.signal(id=3167)
+        }
+        reward dialog.show(nth=1)
+    }
+}

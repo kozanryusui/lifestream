@@ -1,0 +1,194 @@
+.language field_patch 1
+.field bonevil
+.accept box1 72577fea2a3fe1fc # ./ff7 en
+.accept entity4 8e5b129664b386b1 # ./ff7 en
+
+# The dig result of Bone Village. The dig field (bonevil2) writes the spot
+# of the leader into Bank1U8[234]; spot 1 is the Lunar Harp spot, spots 2 to
+# 4 the good treasure spots and spots 5 to 7 the normal treasure spots. The
+# spots give these checks, each once, without the random fails and the game
+# moment tests of the original:
+#
+# | Spots | Checks in order | Flags |
+# | --- | --- | --- |
+# | 1 | Lunar Harp | Bank1U8[231] bit 3 |
+# | 2 to 4 | Buntline, Megalixir, Mop | Bank5U8[35] bit 5, Bank5U8[38] bits 2 and 1 |
+# | 5 to 7 | Key to Sector 5, Elixir, Turbo Ether | Bank5U8[38] bits 3, 4 and 5 |
+#
+# The Lunar Harp flag also removes the Lunar Harp from the dig menu, as in
+# the original. Bank5U8[38] bits 4 and 5 are not used by a field script. A
+# spot whose checks are all given shows "Nothing". A good or normal treasure
+# spot gives all checks of its kind that are not given, each with its own
+# message. The new code sets the
+# spot to 8 for that message, or to 0 after a check, so that the original
+# results run only for spot 8. A dig outside the spots draws spot 8 or 9 in
+# the original, and spot 9 can give a Potion; here both show "Nothing", so a
+# miss is clear.
+
+.var spot: u8 at bank1[234]
+.flag lunar_harp_dug at bank1[231] bit 3
+.flag buntline_dug at bank5[35] bit 5
+.flag megalixir_dug at bank5[38] bit 2
+.flag mop_dug at bank5[38] bit 1
+.flag sector_5_key_dug at bank5[38] bit 3
+.flag elixir_dug at bank5[38] bit 4
+.flag turbo_ether_dug at bank5[38] bit 5
+.dialog lunar_harp_reward "Lunar Harp"
+.dialog buntline_reward "Buntline"
+.dialog megalixir_reward "Megalixir"
+.dialog mop_reward "Mop"
+.dialog sector_5_key_reward "Key to Sector 5"
+.dialog elixir_reward "Elixir"
+.dialog turbo_ether_reward "Turbo Ether"
+.dialog dig_none "“Want to buy something?”\n\t\tI want to buy something\n\t\tNot right now"
+.dialog dig_hgn "“What do you want us to dig for?”\n\t\tLunar Harp\n\t\tGood treasure\n\t\tNormal treasure"
+.dialog dig_hg "“What do you want us to dig for?”\n\t\tLunar Harp\n\t\tGood treasure"
+.dialog dig_hn "“What do you want us to dig for?”\n\t\tLunar Harp\n\t\tNormal treasure"
+.dialog dig_gn "“What do you want us to dig for?”\n\t\tGood treasure\n\t\tNormal treasure"
+.dialog dig_h "“What do you want us to dig for?”\n\t\tLunar Harp"
+.dialog dig_g "“What do you want us to dig for?”\n\t\tGood treasure"
+.dialog dig_n "“What do you want us to dig for?”\n\t\tNormal treasure"
+.var choice: u8 at temp[2]
+.var open_kinds: u8 at temp[240]
+
+entity box1 {
+    entry talk {
+        after sound.play(sound=360) {
+            window.layout(window=0, x=29, y=10, width=245, height=25)
+            if spot == 9 {
+                spot = 8
+            }
+            if spot == 1 {
+                spot = 8
+                if not lunar_harp_dug {
+                    set lunar_harp_dug
+                    host.signal(id=3147)
+                    dialog.show(window=0, text=lunar_harp_reward)
+                    spot = 0
+                }
+            } else if spot <= 4 {
+                spot = 8
+                if not buntline_dug {
+                    set buntline_dug
+                    host.signal(id=3148)
+                    dialog.show(window=0, text=buntline_reward)
+                    spot = 0
+                }
+                if not megalixir_dug {
+                    set megalixir_dug
+                    host.signal(id=3149)
+                    dialog.show(window=0, text=megalixir_reward)
+                    spot = 0
+                }
+                if not mop_dug {
+                    set mop_dug
+                    host.signal(id=3150)
+                    dialog.show(window=0, text=mop_reward)
+                    spot = 0
+                }
+            } else if spot <= 7 {
+                spot = 8
+                if not sector_5_key_dug {
+                    set sector_5_key_dug
+                    host.signal(id=3151)
+                    dialog.show(window=0, text=sector_5_key_reward)
+                    spot = 0
+                }
+                if not elixir_dug {
+                    set elixir_dug
+                    host.signal(id=3152)
+                    dialog.show(window=0, text=elixir_reward)
+                    spot = 0
+                }
+                if not turbo_ether_dug {
+                    set turbo_ether_dug
+                    host.signal(id=3153)
+                    dialog.show(window=0, text=turbo_ether_reward)
+                    spot = 0
+                }
+            }
+        }
+        # The new messages come first in the entry, in the order of the checks.
+        reward dialog.show(nth=1)
+        reward dialog.show(nth=2)
+        reward dialog.show(nth=3)
+        reward dialog.show(nth=4)
+        reward dialog.show(nth=5)
+        reward dialog.show(nth=6)
+        reward dialog.show(nth=7)
+    }
+}
+
+# The dig foreman (entity 4) offers only the kinds of treasure whose checks
+# are not all given; without any, he offers the shop only. His choice
+# keeps the values of the original menu: 2 Lunar Harp, 3 good treasure,
+# 4 normal treasure, and after the first menu 3 shop and 4 nothing. The
+# kinds are bits of open_kinds: 1 Lunar Harp, 2 good, 4 normal.
+entity entity4 {
+    entry talk {
+        # The second menu comes first: the later edits count the code after it.
+        replace dialog.choice(nth=2) {
+            if open_kinds == 7 {
+                window.layout(window=0, x=10, y=10, width=262, height=73)
+                dialog.choice(window=0, text=dig_hgn, first=1, last=3, into=choice)
+                choice += 1 wrap
+            } else if open_kinds == 3 {
+                window.layout(window=0, x=10, y=10, width=262, height=57)
+                dialog.choice(window=0, text=dig_hg, first=1, last=2, into=choice)
+                choice += 1 wrap
+            } else if open_kinds == 5 {
+                window.layout(window=0, x=10, y=10, width=262, height=57)
+                dialog.choice(window=0, text=dig_hn, first=1, last=2, into=choice)
+                choice += 1 wrap
+                if choice == 3 {
+                    choice = 4
+                }
+            } else if open_kinds == 6 {
+                window.layout(window=0, x=10, y=10, width=262, height=57)
+                dialog.choice(window=0, text=dig_gn, first=1, last=2, into=choice)
+                choice += 2 wrap
+            } else if open_kinds == 1 {
+                window.layout(window=0, x=10, y=10, width=262, height=41)
+                dialog.choice(window=0, text=dig_h, first=1, last=1, into=choice)
+                choice = 2
+            } else if open_kinds == 2 {
+                window.layout(window=0, x=10, y=10, width=262, height=41)
+                dialog.choice(window=0, text=dig_g, first=1, last=1, into=choice)
+                choice = 3
+            } else {
+                window.layout(window=0, x=10, y=10, width=262, height=41)
+                dialog.choice(window=0, text=dig_n, first=1, last=1, into=choice)
+                choice = 4
+            }
+        }
+        before dialog.choice(nth=1) {
+            open_kinds = 0
+            if not lunar_harp_dug {
+                open_kinds |= 1
+            }
+            if not buntline_dug {
+                open_kinds |= 2
+            } else if not megalixir_dug {
+                open_kinds |= 2
+            } else if not mop_dug {
+                open_kinds |= 2
+            }
+            if not sector_5_key_dug {
+                open_kinds |= 4
+            } else if not elixir_dug {
+                open_kinds |= 4
+            } else if not turbo_ether_dug {
+                open_kinds |= 4
+            }
+        }
+        replace dialog.choice(nth=1) {
+            if open_kinds == 0 {
+                window.layout(window=0, x=10, y=10, width=200, height=57)
+                dialog.choice(window=0, text=dig_none, first=1, last=2, into=choice)
+                choice += 2 wrap
+            } else {
+                dialog.choice(window=0, text=49, first=2, last=4, into=choice)
+            }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+# Snowboard: the race time, best time, speed and pause menu of the Gold Saucer game.
+# args: --field games_2 --minigame snowboard-gs
+# ticks: 700
+# capture: 660
+200 press start
+260 hold up
+420 release up
+600 press start
+620 press down

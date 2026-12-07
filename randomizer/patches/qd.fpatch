@@ -1,0 +1,61 @@
+.language field_patch 1
+.field qd
+.accept mate 49a7bb1477de63f6 # ./ff7 en
+.accept tre1 07aec97526f8a30c # ./ff7 en
+.accept tre2 2ed7517f1a417201 # ./ff7 en
+.accept tre3 4a7f8bb8c0c5e2e5 # ./ff7 en
+.accept tre4 0f641f5ce87654ef # ./ff7 en
+
+# The cargo room of the sunken Gelnika. The Hades materia, the Outsider,
+# Spirit Lance and Megalixir chests and the chest with Cid's limit manual
+# Highwind give their checks; their original flags (Bank5U8[81] bits 3, 4
+# and 7, Bank5U8[82] bit 2 and Bank5U8[86] bit 2) mark them.
+
+.var materia_result: u8 at bank4[31]
+
+entity mate {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=86) {
+            host.signal(id=2068)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=253) {
+            host.signal(id=2069)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre2 {
+    entry talk {
+        replace inventory.add(item=213) {
+            host.signal(id=2070)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre3 {
+    entry talk {
+        replace inventory.add(item=6) {
+            host.signal(id=2071)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre4 {
+    entry talk {
+        replace inventory.add(item=94) {
+            host.signal(id=2072)
+        }
+        reward dialog.show(nth=1)
+    }
+}

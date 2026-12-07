@@ -1,0 +1,32 @@
+.language field_patch 1
+.field pillar_1
+.accept dir 188ae5a810b61906 # ./ff7 en
+.accept big 1a154ec6a7022f4a # ./ff7 en
+
+# The foot of the Sector 7 pillar. The field plays the Sector 7 music
+# (song 33) instead of the battle theme of the plate fall, and its battles
+# play the victory music, which the original turns off. Biggs (big) is
+# hidden.
+
+.song sector7 33
+
+entity dir {
+    entry init {
+        replace music.play(track=0) {
+            music.play(track=sector7)
+        }
+        replace battle.mode(nth=1) {
+            battle.mode()
+        }
+    }
+}
+
+entity big {
+    entry init {
+        after place() {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}

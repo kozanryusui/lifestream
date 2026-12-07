@@ -1,0 +1,5 @@
+# Gil Toss: the raise window of Coin. Materia 48 (Master Command) grants Coin.
+# inspector: true
+# args: --formation 100 --actors --ai --party 0 1 2 --equip-materia 0 0 48 0 --party-gil 123456 --menu-input 200:right --menu-input 210:down --menu-input 230:confirm --menu-input 250:up --menu-input 262:right
+# ticks: 300
+# capture: 275

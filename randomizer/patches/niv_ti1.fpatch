@@ -1,0 +1,49 @@
+.language field_patch 1
+.field niv_ti1
+.accept mant 4cea6da5de62f703 # ./ff7 en
+.accept mant2 2d268f7ed7d20dc7 # ./ff7 en
+
+# The ground floor of Tifa's house. The two cloaked men stand and walk as
+# from game moment 385; the original hides them from game moment 678 on.
+# The man at the stairs (mant) gives his check once; his original flag
+# (Bank2U8[25] bit 3) marks it. The other man (mant2) only speaks.
+
+entity mant {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=563, y=-285, z=0, triangle=29)
+            turn(angle=180, easing=linear, frames=1, direction=closest)
+            animation.loop(clip=1)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+        }
+    }
+    entry talk {
+        replace inventory.add(item=4) {
+            host.signal(id=3081)
+        }
+        reward dialog.show(nth=3)
+    }
+}
+
+entity mant2 {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=-319, y=169, z=0, triangle=38)
+            turn(angle=180, easing=linear, frames=1, direction=closest)
+            move.speed(per_256_frames=256)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+            loop {
+                move(x=-311, y=-336)
+                wait(frames=120)
+                move(x=-319, y=169)
+                wait(frames=120)
+            }
+        }
+    }
+}

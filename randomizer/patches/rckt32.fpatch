@@ -1,0 +1,47 @@
+.language field_patch 1
+.field rckt32
+.accept pal 8172f3541292d2cc # ./ff7 en
+
+# The backyard of Cid's house, Palmer variant. Palmer stands at his place of
+# the original scene while his fight is not done (Bank5U8[190] bit 2); the
+# original shows him only at game moment 557. He stands below the ledge, out
+# of the default talk range of the walkable area, so his talk radius is
+# 200 field units: the nearest walkable point lies about 120 units from him.
+# Talking to him starts the fight (formation 600, a boss check) without the
+# scene, its lines, the movie and the jump to the Tiny Bronco (sky). The
+# fight plays the victory music, which the field otherwise turns off. After
+# a won fight he is gone. A lost fight ends the game.
+
+.flag palmer_done at bank5[190] bit 2
+
+entity pal {
+    entry init {
+        after model.visible(value=0) {
+            if not palmer_done {
+                place(x=-411, y=-65, z=-38, triangle=29)
+                face(steps=252)
+                interaction.radius(value=200)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            battle.mode(escape=false)
+            battle.start(formation=600)
+            # Random battles of the field allow escape again.
+            battle.mode()
+            set palmer_done
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

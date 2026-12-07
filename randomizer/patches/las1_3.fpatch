@@ -1,0 +1,51 @@
+.language field_patch 1
+.field las1_3
+.accept tre1 ed68d8faec987da6 # ./ff7 en
+.accept tre2 246a8fa5c16fffd0 # ./ff7 en
+.accept tre3 7af564c40db8291d # ./ff7 en
+.accept tre4 e4a70249d793129c # ./ff7 en
+
+# Northern Cave (Left Path). The pickups are checks with the flags of the original.
+# The second Megalixir chest (tre4) gets its own reward dialog, as the
+# original shares it with the first.
+
+.dialog tre4_reward "Received “Megalixir”!"
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=310) {
+            host.signal(id=3217)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre2 {
+    entry talk {
+        replace inventory.add(item=75) {
+            host.signal(id=3216)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre3 {
+    entry talk {
+        replace inventory.add(item=6) {
+            host.signal(id=3218)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre4 {
+    entry talk {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=tre4_reward)
+        }
+        replace inventory.add(item=6) {
+            host.signal(id=3219)
+        }
+        reward dialog.show(nth=1)
+    }
+}

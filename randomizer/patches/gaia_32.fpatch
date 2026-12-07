@@ -1,0 +1,93 @@
+.language field_patch 1
+.field gaia_32
+.accept tocrtr1 745084739f9fee8d # ./ff7 en
+.accept tocrtr2 c4a8ae4bd56bd0ee # ./ff7 en
+.model holzoff from holu_2 8 scale=1536
+.dialog no_maze_key "Locked. The Whirlwind Maze Key opens it."
+.dialog guide_back "“I followed you to make sure you made it.\nDo you want me to guide you back?”\n\tYes\n\tNo"
+
+# The top of Gaea's Cliff. The lines on to the Northern Crater (tocrtr1,
+# tocrtr2) lead into the Whirlwind Maze (crater_1) only with the Whirlwind
+# Maze Key while the area is locked (query 51); without it they show the lock text.
+# No walkmesh lies behind the lines.
+#
+# A new Holzoff (his model of holu_2, at the model scale of this field, 1536
+# instead of 512) stands at the west end of the top path
+# (triangle 16, a dead end). Talking to him marks him as met (Bank5U8[191]
+# bit 4, a bit that no field script uses), which lets Holzoff in his hut
+# guide the party here (holu_2.fpatch), and offers the way back to the door
+# of the hut (holu_1). The shortcut flag (Bank5U8[191] bit 0) skips the
+# wake-up of that arrival.
+
+.flag hut_shortcut at bank5[191] bit 0
+.flag holzoff_met at bank5[191] bit 4
+# Facing from triangle 16 toward the east along the path in raw steps of
+# 256: (atan2(0, 1) - 3π/2) * 256 / 2π, modulo 256, is 64.
+.const toward_east = 64
+.var maze_open: u8 at temp[30]
+.var choice: u8 at temp[31]
+
+entity tocrtr1 {
+    entry contact {
+        start {
+            host.query(query=51, into=maze_open)
+            if maze_open == 0 {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=16, y=16, width=288, height=25)
+                dialog.show(window=0, text=no_maze_key)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+        }
+    }
+}
+
+entity tocrtr2 {
+    entry contact {
+        start {
+            host.query(query=51, into=maze_open)
+            if maze_open == 0 {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=16, y=16, width=288, height=25)
+                dialog.show(window=0, text=no_maze_key)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+        }
+    }
+}
+
+entity holzoff new {
+    entry init {
+        start {
+            model.bind(model=holzoff)
+            place(x=28, y=-27747, z=8622, triangle=16)
+            face(angle=toward_east)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            set holzoff_met
+            window.layout(window=0, x=16, y=8, width=288, height=73)
+            dialog.choice(window=0, text=guide_back, first=2, last=3, into=choice)
+            if choice == 2 {
+                set hut_shortcut
+                fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                fade.wait()
+                field.enter(field=687, x=115, y=-151, triangle=1, facing_steps=128)
+                return
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+    }
+}

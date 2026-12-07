@@ -1,0 +1,22 @@
+.language field_patch 1
+.field hyou13_2
+.accept mt 7e2f1bf9fd67cdf7 # ./ff7 en
+
+# The cave of Snow in the Great Glacier. The fight with Snow (formation 679,
+# a boss check) stays as in the original: she fights after the bath in the
+# hot spring of hyou10. After the win the Alexander materia (mt) lies where
+# she stood and gives its check; its original flag (Bank1U8[199] bit 4)
+# marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity mt {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=83) {
+            host.signal(id=3180)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

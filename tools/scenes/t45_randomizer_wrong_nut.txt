@@ -1,0 +1,49 @@
+# T45: Chole refuses a nut that is not the recipe of the pair: the Good male and the Great female get the Saraha Nut, Choco Billy says that it won't help, and the nut stays.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# The walk is the first visit of t44 with the Saraha Nut (Down twice); the capture shows the message. The refusal leaves through the quit answer before the nut is taken.
+# args: --skip-intro --randomizer-start farm:950:1650:77 --randomizer-seed 0 --randomizer-receive chocobo_good_male --randomizer-receive chocobo_great_female --randomizer-receive saraha_nut
+# ticks: 2150
+# capture: 1990
+# expect: Randomizer chocobo 5102 moves into a stable
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+300 hold up
+420 release up
+480 hold up
+617 release up
+620 hold left
+630 release left
+640 press ok
+670 press ok
+760 press down
+775 press down
+790 press down
+805 press down
+830 press ok
+870 press ok
+910 press ok
+950 press ok
+990 hold down
+1145 release down
+1150 hold right
+1210 release right
+1220 press ok
+1260 press ok
+1300 hold left
+1400 release left
+1410 press ok
+1450 press ok
+1500 press ok
+1660 press ok
+1770 press down
+1785 press down
+1870 press ok
+1920 press ok

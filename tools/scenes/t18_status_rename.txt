@@ -1,0 +1,18 @@
+# T18: Status opens a rename of the first character, the name is confirmed and Status shows again.
+# args: --field jail2
+# ticks: 640
+# expect: Started party-menu transition
+# expect: Scene changed to Menu over [Field]
+# capture: 410,500
+200 press menu
+240 press down
+255 press down
+270 press down
+285 press down
+305 press ok
+335 press ok
+380 press assist
+420 press start
+440 press ok
+540 press cancel
+580 press cancel

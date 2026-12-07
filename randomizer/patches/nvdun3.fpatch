@@ -1,0 +1,18 @@
+.language field_patch 1
+.field nvdun3
+.accept mtr 3c46a7defb6615b8 # ./ff7 en
+
+# The Mt. Nibel cave with the Elemental materia. The materia gives its
+# check; its original flag (Bank5U8[36] bit 6) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity mtr {
+    entry talk {
+        replace materia.add(materia=29) {
+            host.signal(id=3100)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,14 @@
+# T26: the Gold Saucer snowboard game starts from games_2, rides the start area, quits through the pause menu and returns to the field.
+# args: --field games_2 --minigame snowboard-gs
+# ticks: 900
+# expect: Starting the snowboard run (story: false)
+# expect: Scene changed to Minigame(SnowboardGoldSaucer) over []
+# expect: Snowboard game ended
+# capture: 590
+200 press start
+260 hold up
+420 release up
+600 press start
+620 press down
+640 press down
+660 press ok

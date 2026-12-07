@@ -1,0 +1,5 @@
+# Location groups that goals count; rules test `<key>_defeated`.
+
+[[group]]
+key = "jenova"
+name = "Jenova"

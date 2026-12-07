@@ -1,0 +1,116 @@
+.language field_patch 1
+.field del2
+.accept yufi 96e6d10b5f926cf3 # ./ff7 en
+.accept oyaji1 41787e30ecf7919e # ./ff7 en
+.accept red af8241dfdb0b86cd # ./ff7 en
+.model yuffie from del2 4
+
+# The streets of Costa del Sol with the materia shop. In the original,
+# Yuffie takes over its counter and sells shop 27 while she is in the roster,
+# not in the party and the party has not left Costa del Sol yet
+# (Bank2U8[224] bit 5); the shopkeeper (oyaji1) then stands beside the
+# counter and sells nothing, so shop 61 is lost.
+#
+# Here a new Yuffie stands at the counter whenever Yuffie is in the roster,
+# and the original one stays hidden. The counter line (border2) calls the
+# counter shop of the shopkeeper (oyaji1 slot 3) or the talk of the original
+# Yuffie; both lead to the shop 27 of the new Yuffie then, and the counter
+# shop sells shop 61 otherwise. Beside the counter, the shopkeeper sells
+# shop 61 when spoken to.
+#
+# Red XIII rests in the street while he is not in the party and the party
+# has not left Costa del Sol; the original does not check that he has
+# joined. He shows only while he is in the roster.
+
+entity yufi {
+    entry talk {
+        start {
+            call(yuffie_shop.talk, priority=1)
+            return
+        }
+    }
+    entry main {
+        replace model.visible(value=1) {
+            model.visible(value=false)
+        }
+        replace interaction.enabled(value=0) {
+            interaction.enabled(value=false)
+        }
+        replace collision.enabled(value=0) {
+            collision.enabled(value=false)
+        }
+    }
+}
+
+entity yuffie_shop new {
+    entry init {
+        start {
+            model.bind(model=yuffie)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            if roster contains Yuffie {
+                place(x=620, y=2228, z=0, triangle=69)
+                face(steps=248)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=2, x=8, y=8, width=250, height=57)
+            dialog.show(window=2, text=30)
+            wait(frames=4)
+            menu.open(screen=shop, shop=27)
+            wait(frames=1)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+    }
+}
+
+entity oyaji1 {
+    entry main {
+        # After the placement of the original code, which puts him at the
+        # counter while Yuffie is in the party or the party has left.
+        before animation.play(clip=1, first=0, last=14) {
+            if roster contains Yuffie {
+                place(x=826, y=2046, z=0, triangle=34)
+                face(steps=216)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains Yuffie {
+                call(yuffie_shop.talk, priority=1)
+                return
+            }
+        }
+    }
+    entry talk {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=49)
+            wait(frames=4)
+            menu.open(screen=shop, shop=61)
+            wait(frames=1)
+        }
+    }
+}
+
+entity red {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains RedXIII {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+}

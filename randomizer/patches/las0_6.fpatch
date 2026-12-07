@@ -1,0 +1,24 @@
+.language field_patch 1
+.field las0_6
+.accept box_1 2ef61695fc6c7620 # ./ff7 en
+.accept box_2 4ed8f767c2371494 # ./ff7 en
+
+# Northern Cave. The pickups are checks with the flags of the original.
+
+entity box_1 {
+    entry talk {
+        replace inventory.add(item=74) {
+            host.signal(id=3209)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_2 {
+    entry talk {
+        replace inventory.add(item=18) {
+            host.signal(id=3210)
+        }
+        reward dialog.show(nth=1)
+    }
+}

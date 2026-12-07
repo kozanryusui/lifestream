@@ -1,0 +1,16 @@
+.language field_patch 1
+.field jundoc1a
+.accept border2 d40751f881063828 # ./ff7 en
+
+# The gangway line of the cargo ship enters the under deck (shpin_2) at the
+# spot of the first boarding in the story. The original line starts the
+# departure of the ship to the world map.
+
+entity border2 {
+    entry slot2 {
+        start {
+            field.enter(field=439, x=13, y=-640, triangle=24, facing_steps=128)
+            return
+        }
+    }
+}

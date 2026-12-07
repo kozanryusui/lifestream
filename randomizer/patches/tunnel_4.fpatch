@@ -1,0 +1,20 @@
+.language field_patch 1
+.field tunnel_4
+.accept materia a35ace710dc8f8c7 # ./ff7 en
+
+# The even sections of the Winding Tunnel in the Midgar Raid. The W-Item
+# materia at the dead end (section 18) is check 1007 with the flag of the
+# original (Bank5U8[141] bit 4).
+
+.var materia_result: u8 at bank4[31]
+
+entity materia {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=21) {
+            host.signal(id=1007)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

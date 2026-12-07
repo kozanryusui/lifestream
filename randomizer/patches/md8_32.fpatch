@@ -1,0 +1,25 @@
+.language field_patch 1
+.field md8_32
+.accept box_1 a8f53f144417607c # ./ff7 en
+.accept box_2 d6fd29f649919c39 # ./ff7 en
+
+# Sector 8 in front of the Sister Ray. The boxes are checks 1012 and 1013
+# with the flags of the original (Bank5U8[146] bits 3 and 5).
+
+entity box_1 {
+    entry talk {
+        replace inventory.add(item=284) {
+            host.signal(id=1012)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_2 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=1013)
+        }
+        reward dialog.show(nth=1)
+    }
+}

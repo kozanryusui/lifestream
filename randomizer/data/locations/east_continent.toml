@@ -1,0 +1,1698 @@
+# Locations of the east continent.
+# Ids 2000 to 2999.
+
+[[location]]
+key = "psdun_2_mind_source"
+id = 2001
+name = "Mythril Mine: Mind Source chest"
+region = "mythril_mine"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "psdun_2", entity = "tre1", patch = "psdun_2" } }
+
+[[location]]
+key = "psdun_3_ether"
+id = 2002
+name = "Mythril Mine: Ether"
+region = "mythril_mine"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "psdun_3", entity = "item1", patch = "psdun_3" } }
+
+[[location]]
+key = "psdun_3_long_range"
+id = 2003
+name = "Mythril Mine: Long Range Materia"
+region = "mythril_mine"
+kind = "original"
+vanilla = "long_range"
+binding = { site = { field = "psdun_3", entity = "mate", patch = "psdun_3" } }
+
+[[location]]
+key = "psdun_3_tent"
+id = 2004
+name = "Mythril Mine: Tent chest"
+region = "mythril_mine"
+kind = "original"
+vanilla = "tent"
+binding = { site = { field = "psdun_3", entity = "trBox", patch = "psdun_3" } }
+
+[[location]]
+key = "psdun_4_hi_potion"
+id = 2005
+name = "Mythril Mine: Hi-Potion"
+region = "mythril_mine"
+kind = "original"
+vanilla = "hi_potion"
+binding = { site = { field = "psdun_4", entity = "item2", patch = "psdun_4" } }
+
+[[location]]
+key = "psdun_4_elixir"
+id = 2006
+name = "Mythril Mine: Elixir chest"
+region = "mythril_mine"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "psdun_4", entity = "trBox", patch = "psdun_4" } }
+
+[[location]]
+key = "junmin2_mind_source"
+id = 2007
+name = "Junon Barracks (room 1): Mind Source"
+region = "junon"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "junmin2", entity = "takara1", patch = "junmin2" } }
+
+[[location]]
+key = "junmin2_luck_source"
+id = 2008
+name = "Junon Barracks (room 1): Luck Source"
+region = "junon"
+kind = "original"
+vanilla = "luck_source"
+binding = { site = { field = "junmin2", entity = "takara2", patch = "junmin2" } }
+
+[[location]]
+key = "junmin2_soldier_1_35"
+id = 2009
+name = "Junon Barracks (room 1): 1/35 Soldier"
+region = "junon"
+kind = "original"
+vanilla = "soldier_1_35"
+binding = { site = { field = "junmin2", entity = "takara3", patch = "junmin2" } }
+
+[[location]]
+key = "junmin3_power_source"
+id = 2010
+name = "Junon Barracks (room 2): Power Source"
+region = "junon"
+kind = "original"
+vanilla = "power_source"
+binding = { site = { field = "junmin3", entity = "takara1", patch = "junmin3" } }
+
+[[location]]
+key = "junmin3_guard_source"
+id = 2011
+name = "Junon Barracks (room 2): Guard Source"
+region = "junon"
+kind = "original"
+vanilla = "guard_source"
+binding = { site = { field = "junmin3", entity = "takara2", patch = "junmin3" } }
+
+[[location]]
+key = "junmin4_speed_source"
+id = 2012
+name = "Junon Barracks (room 3): Speed Source"
+region = "junon"
+kind = "original"
+vanilla = "speed_source"
+binding = { site = { field = "junmin4", entity = "takara1", patch = "junmin4" } }
+
+[[location]]
+key = "junmin5_soldier_1_35"
+id = 2013
+name = "Junon Barracks (room 4): 1/35 Soldier"
+region = "junon"
+kind = "original"
+vanilla = "soldier_1_35"
+binding = { site = { field = "junmin5", entity = "takara1", patch = "junmin5" } }
+
+[[location]]
+key = "junpb_2_enemy_skill"
+id = 2014
+name = "Junon Beginner's Hall: Enemy Skill Materia"
+region = "junon"
+kind = "original"
+vanilla = "enemy_skill"
+binding = { site = { field = "junpb_2", entity = "mtra", patch = "junpb_2" } }
+
+[[location]]
+key = "junpb_2_potion"
+id = 2015
+name = "Junon Beginner's Hall: Potion"
+region = "junon"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "junpb_2", entity = "man1", patch = "junpb_2" } }
+
+[[location]]
+key = "ujunon1_shiva"
+id = 2033
+name = "Lower Junon: Priscilla's Shiva Materia"
+region = "junon"
+kind = "original"
+vanilla = "shiva"
+binding = { site = { field = "ujunon1", entity = "prisl", patch = "ujunon1" } }
+
+# The old man's house: the sleeping man gives two checks by the last two
+# digits of the battle count, as in the original.
+
+[[location]]
+key = "zz1_mythril"
+id = 2034
+name = "Old Man's House: Mythril"
+region = "old_mans_house"
+kind = "original"
+vanilla = "mythril"
+binding = { site = { field = "zz1", entity = "m1", patch = "zz1" } }
+
+[[location]]
+key = "zz1_bolt_ring"
+id = 2035
+name = "Old Man's House: Bolt Ring"
+region = "old_mans_house"
+kind = "original"
+vanilla = "bolt_ring"
+binding = { site = { field = "zz1", entity = "m1", reward = 1, patch = "zz1" } }
+
+# The underwater reactor and the submarine.
+
+[[location]]
+key = "semkin_6_battle_trumpet"
+id = 2036
+name = "Underwater Reactor: Battle Trumpet"
+region = "underwater_reactor"
+kind = "original"
+vanilla = "battle_trumpet"
+binding = { site = { field = "semkin_6", entity = "box", patch = "semkin_6" } }
+
+[[location]]
+key = "semkin_7_scimitar"
+id = 2037
+name = "Underwater Reactor: Scimitar"
+region = "underwater_reactor"
+kind = "original"
+vanilla = "scimitar"
+binding = { site = { field = "semkin_7", entity = "box_1", patch = "semkin_7" } }
+
+[[location]]
+key = "semkin_7_leviathan_scales"
+id = 2038
+name = "Underwater Reactor: Leviathan Scales"
+region = "underwater_reactor"
+kind = "original"
+vanilla = "leviathan_scales"
+binding = { site = { field = "semkin_7", entity = "box_2", patch = "semkin_7" } }
+
+# The fight on the submarine deck, from both sides (subin_2b.fpatch).
+[[location]]
+key = "boss_submarine_crew"
+id = 2232
+name = "Boss: Submarine Crew"
+region = "underwater_reactor"
+kind = "boss"
+vanilla = "shinra_beta"
+binding = { battle = { formation = 785, context = "subin_2b" } }
+
+# The cargo ship.
+
+[[location]]
+key = "shpin_2_all"
+id = 2040
+name = "Cargo Ship: All Materia"
+region = "cargo_ship"
+kind = "original"
+vanilla = "all"
+binding = { site = { field = "shpin_2", entity = "TAKARAA", patch = "shpin_2" } }
+
+[[location]]
+key = "shpin_2_ether"
+id = 2041
+name = "Cargo Ship: Ether"
+region = "cargo_ship"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "shpin_2", entity = "TAKARAB", patch = "shpin_2" } }
+
+[[location]]
+key = "shpin_3_wind_slash"
+id = 2042
+name = "Cargo Ship Engine Room: Wind Slash"
+region = "cargo_ship"
+kind = "original"
+vanilla = "wind_slash"
+binding = { site = { field = "shpin_3", entity = "TAKARA", patch = "shpin_3" } }
+
+[[location]]
+key = "shpin_3_ifrit"
+id = 2043
+name = "Cargo Ship Engine Room: Ifrit"
+region = "cargo_ship"
+kind = "original"
+vanilla = "ifrit"
+binding = { site = { field = "shpin_3", entity = "MATE", patch = "shpin_3" } }
+
+# Costa del Sol: the villa cellar and the villa sale.
+
+[[location]]
+key = "delmin12_motor_drive"
+id = 2044
+name = "Costa del Sol Villa Cellar: Motor Drive"
+region = "costa_del_sol"
+kind = "original"
+vanilla = "motor_drive"
+binding = { site = { field = "delmin12", entity = "takara1", patch = "delmin12" } }
+
+[[location]]
+key = "delmin12_fire_ring"
+id = 2045
+name = "Costa del Sol Villa Cellar: Fire Ring"
+region = "costa_del_sol"
+kind = "original"
+vanilla = "fire_ring"
+binding = { site = { field = "delmin12", entity = "takara2", patch = "delmin12" } }
+
+[[location]]
+key = "delmin12_power_source"
+id = 2046
+name = "Costa del Sol Villa Cellar: Power Source"
+region = "costa_del_sol"
+kind = "original"
+vanilla = "power_source"
+binding = { site = { field = "delmin12", entity = "takara3", patch = "delmin12" } }
+
+# The realtor sells the check for 300,000 gil, as the original sells the villa.
+[[location]]
+key = "delmin1_villa"
+id = 2047
+name = "Costa del Sol Villa: Sale"
+region = "costa_del_sol"
+kind = "original"
+vanilla = "villa"
+binding = { site = { field = "delmin1", entity = "man1", patch = "delmin1" } }
+
+# Mt. Corel. The rail checks of mtcrl_5 come from the fall through the
+# rails of mtcrl_4. The train event needs Cid and two more characters
+# (query 40).
+
+[[location]]
+key = "mtcrl_4_w_machine_gun"
+id = 2049
+name = "Mt. Corel Rails: W Machine Gun"
+region = "mt_corel_front"
+kind = "original"
+vanilla = "w_machine_gun"
+binding = { site = { field = "mtcrl_4", entity = "takara1", patch = "mtcrl_4" } }
+
+[[location]]
+key = "mtcrl_4_transform"
+id = 2050
+name = "Mt. Corel Rails: Transform"
+region = "mt_corel_front"
+kind = "original"
+vanilla = "transform"
+binding = { site = { field = "mtcrl_4", entity = "takara2", patch = "mtcrl_4" } }
+
+[[location]]
+key = "mtcrl_4_turbo_ether"
+id = 2051
+name = "Mt. Corel Rails: Turbo Ether"
+region = "mt_corel_front"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "mtcrl_4", entity = "takara3", patch = "mtcrl_4" } }
+
+[[location]]
+key = "mtcrl_5_star_pendant"
+id = 2052
+name = "Mt. Corel Under the Rails: Star Pendant"
+region = "mt_corel_front"
+kind = "original"
+vanilla = "star_pendant"
+binding = { site = { field = "mtcrl_5", entity = "takara1", patch = "mtcrl_5" } }
+
+[[location]]
+key = "mtcrl_5_wizard_staff"
+id = 2053
+name = "Mt. Corel Under the Rails: Wizard Staff"
+region = "mt_corel_front"
+kind = "original"
+vanilla = "wizard_staff"
+binding = { site = { field = "mtcrl_5", entity = "takara2", patch = "mtcrl_5" } }
+
+[[location]]
+key = "mtcrl_8_phoenix_down"
+id = 2054
+name = "Mt. Corel Bird's Nest: Phoenix Down"
+region = "mt_corel_front"
+kind = "original"
+vanilla = "phoenix_down"
+binding = { site = { field = "mtcrl_8", entity = "cloud", patch = "mtcrl_8" } }
+
+[[location]]
+key = "mtcrl_7_mind_source"
+id = 2055
+name = "Mt. Corel Cave: Mind Source"
+region = "mt_corel_back"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "mtcrl_7", entity = "takara1", patch = "mtcrl_7" } }
+
+[[location]]
+key = "mtcrl_7_power_source"
+id = 2056
+name = "Mt. Corel Cave: Power Source"
+region = "mt_corel_back"
+kind = "original"
+vanilla = "power_source"
+binding = { site = { field = "mtcrl_7", entity = "takara2", patch = "mtcrl_7" } }
+
+[[location]]
+key = "mtcrl_7_tent"
+id = 2057
+name = "Mt. Corel Cave: Tent"
+region = "mt_corel_back"
+kind = "original"
+vanilla = "tent"
+binding = { site = { field = "mtcrl_7", entity = "takara3", patch = "mtcrl_7" } }
+
+[[location]]
+key = "zcoal_3_huge_materia"
+id = 2048
+name = "Corel Train: Huge Materia"
+region = "mt_corel_front"
+kind = "original"
+vanilla = "huge_materia"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { site = { field = "zcoal_3", entity = "cid", patch = "zcoal_3" } }
+
+# North Corel. The Ultima and Catastrophe givers wait for the Corel train.
+
+[[location]]
+key = "ncoin1_ether"
+id = 2060
+name = "North Corel House: Ether"
+region = "north_corel"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "ncoin1", entity = "tubo", patch = "ncoin1" } }
+
+[[location]]
+key = "ncoin2_ultima"
+id = 2058
+name = "North Corel House: Ultima"
+region = "north_corel"
+kind = "original"
+vanilla = "ultima"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { site = { field = "ncoin2", entity = "boy1", patch = "ncoin2" } }
+
+[[location]]
+key = "ncoin3_catastrophe"
+id = 2059
+name = "North Corel House: Catastrophe"
+region = "north_corel"
+kind = "original"
+vanilla = "catastrophe"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { site = { field = "ncoin3", entity = "wman2", patch = "ncoin3" } }
+
+# Kalm.
+
+[[location]]
+key = "elmin1_1_ether"
+id = 2016
+name = "Kalm House 1: Ether"
+region = "kalm"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "elmin1_1", entity = "atel", patch = "elmin1_1" } }
+
+[[location]]
+key = "elmin2_2_ether"
+id = 2017
+name = "Kalm House 2: Ether"
+region = "kalm"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "elmin2_2", entity = "cloud", variants = ["tifa", "cid"], patch = "elmin2_2" } }
+
+[[location]]
+key = "elmin3_2_guard_source"
+id = 2018
+name = "Kalm House 3: Guard Source"
+region = "kalm"
+kind = "original"
+vanilla = "guard_source"
+binding = { site = { field = "elmin3_2", entity = "cloud", variants = ["tifa", "cid"], patch = "elmin3_2" } }
+
+[[location]]
+key = "elmtow_peacemaker"
+id = 2019
+name = "Kalm Rear Tower: Peacemaker"
+region = "kalm"
+kind = "original"
+vanilla = "peacemaker"
+binding = { site = { field = "elmtow", entity = "trbox", patch = "elmtow" } }
+
+[[location]]
+key = "elmin4_1_ether"
+id = 2020
+name = "Kalm House 4: Ether"
+region = "kalm"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "elmin4_1", entity = "atel", patch = "elmin4_1" } }
+
+[[location]]
+key = "elminn_2_megalixir"
+id = 2021
+name = "Kalm Inn: Megalixir"
+region = "kalm"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "elminn_2", entity = "chest", patch = "elminn_2" } }
+
+[[location]]
+key = "elmin4_2_master_command"
+id = 2022
+name = "Kalm Traveler: Master Command Materia"
+region = "kalm"
+kind = "original"
+vanilla = "master_command"
+requires = "earth_harp"
+binding = { site = { field = "elmin4_2", entity = "coman", patch = "elmin4_2" } }
+
+[[location]]
+key = "elmin4_2_master_magic"
+id = 2023
+name = "Kalm Traveler: Master Magic Materia"
+region = "kalm"
+kind = "original"
+vanilla = "master_magic"
+requires = "earth_harp"
+binding = { site = { field = "elmin4_2", entity = "magic", patch = "elmin4_2" } }
+
+[[location]]
+key = "elmin4_2_master_summon"
+id = 2024
+name = "Kalm Traveler: Master Summon Materia"
+region = "kalm"
+kind = "original"
+vanilla = "master_summon"
+requires = "earth_harp"
+binding = { site = { field = "elmin4_2", entity = "sumon", patch = "elmin4_2" } }
+
+# The Guide Book is the Morph result of the Ghost Ship (enemy 246). Without
+# the enemy shuffle only the Underwater Reactor tunnel encounters (spipe_1,
+# spipe_2) contain it; the event follows its formation. Master Command also
+# has the Morph command.
+[[location]]
+key = "elmin4_2_underwater"
+id = 2061
+name = "Kalm Traveler: Underwater Materia"
+region = "kalm"
+kind = "original"
+vanilla = "underwater"
+requires = "(morph | master_command) & event.enemy_246"
+binding = { site = { field = "elmin4_2", entity = "under", patch = "elmin4_2" } }
+
+[[location]]
+key = "elmin4_2_desert_rose"
+id = 2025
+name = "Kalm Traveler: Desert Rose Trade"
+region = "kalm"
+kind = "original"
+requires = "desert_rose"
+binding = { site = { field = "elmin4_2", entity = "oman", patch = "elmin4_2" } }
+
+# Chocobo Farm.
+
+[[location]]
+key = "farm_chocobo_lure"
+id = 2026
+name = "Chocobo Farm: Chocobo Lure Materia"
+region = "chocobo_farm"
+kind = "original"
+vanilla = "chocobo_lure"
+binding = { site = { field = "farm", entity = "mat", patch = "farm" } }
+
+# The chocobo dancing in the farm gives the Choco/Mog Materia after the
+# whisper to Choco Billy's chocobo (choko1, choko2); its one-time flag is
+# Bank1U8[48] bit 4.
+[[location]]
+key = "farm_choco_mog"
+id = 2078
+name = "Chocobo Farm: Choco/Mog Materia"
+region = "chocobo_farm"
+kind = "original"
+vanilla = "choco_mog"
+binding = { site = { field = "farm", entity = "dancer", patch = "farm" } }
+
+# The farm boy's shop in frcyo; from game moment 1008 he opens shop 15.
+
+[[location]]
+key = "shop_chocobo_farm_15_0"
+id = 2418
+name = "Chocobo Farm Shop: Check 1"
+region = "chocobo_farm"
+kind = "shop"
+binding = { shop = { shop = 15, slot = 0 } }
+
+[[location]]
+key = "shop_chocobo_farm_15_1"
+id = 2419
+name = "Chocobo Farm Shop: Check 2"
+region = "chocobo_farm"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 15, slot = 1 } }
+
+[[location]]
+key = "shop_chocobo_farm_15_2"
+id = 2420
+name = "Chocobo Farm Shop: Check 3"
+region = "chocobo_farm"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 15, slot = 2 } }
+
+# Fort Condor. A won minigame gives the four checks of `itemget` in
+# patch order.
+
+[[location]]
+key = "convil_2_magic_comb"
+id = 2027
+name = "Fort Condor: Minigame Win 1"
+region = "fort_condor"
+kind = "original"
+vanilla = "magic_comb"
+binding = { site = { field = "convil_2", entity = "itemget", patch = "convil_2" } }
+
+[[location]]
+key = "convil_2_peace_ring"
+id = 2028
+name = "Fort Condor: Minigame Win 2"
+region = "fort_condor"
+kind = "original"
+vanilla = "peace_ring"
+binding = { site = { field = "convil_2", entity = "itemget", reward = 1, patch = "convil_2" } }
+
+[[location]]
+key = "convil_2_megalixir"
+id = 2029
+name = "Fort Condor: Minigame Win 3"
+region = "fort_condor"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "convil_2", entity = "itemget", reward = 2, patch = "convil_2" } }
+
+[[location]]
+key = "convil_2_superball"
+id = 2030
+name = "Fort Condor: Minigame Win 4"
+region = "fort_condor"
+kind = "original"
+vanilla = "superball"
+binding = { site = { field = "convil_2", entity = "itemget", reward = 3, patch = "convil_2" } }
+
+[[location]]
+key = "convil_4_phoenix"
+id = 2031
+name = "Fort Condor: Phoenix Materia"
+region = "fort_condor"
+kind = "original"
+vanilla = "phoenix"
+binding = { site = { field = "convil_4", entity = "ph_mat", patch = "convil_4" } }
+
+[[location]]
+key = "convil_1_huge_materia"
+id = 2032
+name = "Fort Condor: Huge Materia"
+region = "fort_condor"
+kind = "original"
+vanilla = "huge_materia"
+binding = { site = { field = "convil_1", entity = "event", patch = "convil_1" } }
+
+# Boss checks. Ids 2201 to 2299.
+
+[[location]]
+key = "boss_bottomswell"
+id = 2201
+name = "Boss: Bottomswell"
+region = "junon"
+kind = "boss"
+vanilla = "power_wrist"
+binding = { battle = { formation = 480, context = "ujunon2" } }
+
+[[location]]
+key = "boss_jenova_birth"
+id = 2206
+name = "Boss: Jenova-BIRTH"
+region = "cargo_ship"
+kind = "boss"
+group = "jenova"
+vanilla = "white_cape"
+binding = { battle = { formation = 488, context = "shpin_3" } }
+
+[[location]]
+key = "boss_corel_guards"
+id = 2207
+name = "Boss: Corel Reactor Attack Squad"
+region = "mt_corel_front"
+kind = "boss"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { battle = { formation = 813, context = "mtcrl_2" } }
+
+[[location]]
+key = "boss_corel_train_1"
+id = 2208
+name = "Boss: Corel Train Gas Ducter 1"
+region = "mt_corel_front"
+kind = "boss"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { battle = { formation = 808, context = "zcoal_2" } }
+
+[[location]]
+key = "boss_corel_train_2"
+id = 2209
+name = "Boss: Corel Train Gas Ducter 2"
+region = "mt_corel_front"
+kind = "boss"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { battle = { formation = 809, context = "zcoal_2" } }
+
+[[location]]
+key = "boss_corel_train_3"
+id = 2210
+name = "Boss: Corel Train Wolfmeister"
+region = "mt_corel_front"
+kind = "boss"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { battle = { formation = 810, context = "zcoal_2" } }
+
+[[location]]
+key = "boss_corel_train_4"
+id = 2211
+name = "Boss: Corel Train Eagle Gun"
+region = "mt_corel_front"
+kind = "boss"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { battle = { formation = 811, context = "zcoal_2" } }
+
+[[location]]
+key = "boss_corel_train_5"
+id = 2212
+name = "Boss: Corel Train Attack Squad"
+region = "mt_corel_front"
+kind = "boss"
+requires = "event.corel_train_party"
+pool = "option.character_cid"
+binding = { battle = { formation = 812, context = "zcoal_3" } }
+
+# Ultimate WEAPON flies over the world map once Diamond WEAPON is won
+# (diamond.rs); the Highwind reaches it. Its fights before the last end when
+# it flies away and carry no check; the last fight (formation 287) starts
+# once its HP is 20000 or less.
+[[location]]
+key = "boss_ultimate_weapon"
+id = 2213
+name = "Boss: Ultimate WEAPON"
+region = "world_highwind"
+kind = "boss"
+requires = "highwind & event.diamond_weapon"
+vanilla = "ultima_weapon"
+# The boss shuffle keeps it here, after the flight over the world map.
+binding = { battle = { formation = 287, context = "world", fixed = true } }
+
+# The sunken red submarine of the won chase lies on the underwater map
+# while the gray submarine is owned; touching it enters its cockpit
+# (subin_1b), whose scene gives the Huge Materia. The Key to the Ancients
+# marker enters the same cockpit. Both scenes are cut to their check
+# (subin_1b.fpatch).
+[[location]]
+key = "subin_1b_huge_materia"
+id = 2039
+name = "Sunken Submarine: Huge Materia"
+region = "world_submarine"
+kind = "original"
+vanilla = "huge_materia"
+binding = { site = { field = "subin_1b", entity = "cloud", reward = 1, patch = "subin_1b" } }
+
+[[location]]
+key = "subin_1b_key_to_the_ancients"
+id = 2062
+name = "Underwater: Key to the Ancients"
+region = "world_submarine"
+kind = "original"
+vanilla = "key_to_the_ancients"
+binding = { site = { field = "subin_1b", entity = "cloud", patch = "subin_1b" } }
+
+# The house of the Chocobo Sage: the Enemy Skill materia that the chocobo in
+# the house shows (zz3.fpatch) and the shop.
+[[location]]
+key = "zz3_enemy_skill"
+id = 2073
+name = "Chocobo Sage: Enemy Skill Materia"
+region = "chocobo_sage"
+kind = "original"
+vanilla = "enemy_skill"
+binding = { site = { field = "zz3", entity = "mat", patch = "zz3" } }
+
+[[location]]
+key = "shop_chocobo_sage_53_0"
+id = 2403
+name = "Chocobo Sage Shop: Check 1"
+region = "chocobo_sage"
+kind = "shop"
+binding = { shop = { shop = 53, slot = 0 } }
+
+[[location]]
+key = "shop_chocobo_sage_53_1"
+id = 2404
+name = "Chocobo Sage Shop: Check 2"
+region = "chocobo_sage"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 53, slot = 1 } }
+
+[[location]]
+key = "shop_chocobo_sage_53_2"
+id = 2405
+name = "Chocobo Sage Shop: Check 3"
+region = "chocobo_sage"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 53, slot = 2 } }
+
+# Mideel before the Lifestream eruption (world destination 11, itown1a and
+# its houses): the old key in the grass (itown1a.fpatch), the painted door
+# of the weapon store (itown_w.fpatch), the Contain materia of the chocobos
+# in the stores (itown_w, itown_i and itown_m), the Elixir (itmin2) and the
+# shops.
+[[location]]
+key = "itown1a_old_key"
+id = 2074
+name = "Mideel: Beat-up Old Key"
+region = "mideel"
+kind = "original"
+vanilla = "old_key"
+binding = { site = { field = "itown1a", entity = "entity17", patch = "itown1a" } }
+
+[[location]]
+key = "itown_w_painted_door"
+id = 2075
+name = "Mideel: Painted Door"
+region = "mideel"
+kind = "original"
+vanilla = "curse_ring"
+requires = "old_key"
+binding = { site = { field = "itown_w", entity = "line02", patch = "itown_w" } }
+
+[[location]]
+key = "itmin2_elixir"
+id = 2076
+name = "Mideel: Elixir"
+region = "mideel"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "itmin2", entity = "elics", patch = "itmin2" } }
+
+# The chocobos of the three stores share the check; a Mimett Green from the
+# Chocobo Farm shop pays for each try.
+[[location]]
+key = "mideel_contain"
+id = 2077
+name = "Mideel: Contain Materia"
+region = "mideel"
+kind = "original"
+vanilla = "contain"
+requires = "event.mimett_greens"
+binding = { site = { field = "itown_w", entity = "chokob", fields = ["itown_i", "itown_m"], patch = "itown_w" } }
+
+[[location]]
+key = "shop_mideel_47_0"
+id = 2406
+name = "Mideel Weapon Shop: Check 1"
+region = "mideel"
+kind = "shop"
+binding = { shop = { shop = 47, slot = 0 } }
+
+[[location]]
+key = "shop_mideel_47_1"
+id = 2407
+name = "Mideel Weapon Shop: Check 2"
+region = "mideel"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 47, slot = 1 } }
+
+[[location]]
+key = "shop_mideel_47_2"
+id = 2408
+name = "Mideel Weapon Shop: Check 3"
+region = "mideel"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 47, slot = 2 } }
+
+[[location]]
+key = "shop_mideel_48_0"
+id = 2409
+name = "Mideel Accessory Shop: Check 1"
+region = "mideel"
+kind = "shop"
+binding = { shop = { shop = 48, slot = 0 } }
+
+[[location]]
+key = "shop_mideel_48_1"
+id = 2410
+name = "Mideel Accessory Shop: Check 2"
+region = "mideel"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 48, slot = 1 } }
+
+[[location]]
+key = "shop_mideel_48_2"
+id = 2411
+name = "Mideel Accessory Shop: Check 3"
+region = "mideel"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 48, slot = 2 } }
+
+[[location]]
+key = "shop_mideel_49_0"
+id = 2412
+name = "Mideel Item Shop: Check 1"
+region = "mideel"
+kind = "shop"
+binding = { shop = { shop = 49, slot = 0 } }
+
+[[location]]
+key = "shop_mideel_49_1"
+id = 2413
+name = "Mideel Item Shop: Check 2"
+region = "mideel"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 49, slot = 1 } }
+
+[[location]]
+key = "shop_mideel_49_2"
+id = 2414
+name = "Mideel Item Shop: Check 3"
+region = "mideel"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 49, slot = 2 } }
+
+[[location]]
+key = "shop_mideel_50_0"
+id = 2415
+name = "Mideel Materia Shop: Check 1"
+region = "mideel"
+kind = "shop"
+binding = { shop = { shop = 50, slot = 0 } }
+
+[[location]]
+key = "shop_mideel_50_1"
+id = 2416
+name = "Mideel Materia Shop: Check 2"
+region = "mideel"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 50, slot = 1 } }
+
+[[location]]
+key = "shop_mideel_50_2"
+id = 2417
+name = "Mideel Materia Shop: Check 3"
+region = "mideel"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 50, slot = 2 } }
+
+# The sunken Gelnika on the underwater map (world destination 31, qa to
+# qd): pickups with their original flags and the Turks fight in qb
+# (qb.fpatch).
+
+[[location]]
+key = "qa_heavens_cloud"
+id = 2063
+name = "Gelnika: Heaven's Cloud"
+region = "gelnika"
+kind = "original"
+vanilla = "heavens_cloud"
+binding = { site = { field = "qa", entity = "tre1", patch = "qa" } }
+
+[[location]]
+key = "qc_double_cut"
+id = 2064
+name = "Gelnika: Double Cut Materia"
+region = "gelnika"
+kind = "original"
+vanilla = "double_cut"
+binding = { site = { field = "qc", entity = "mate", patch = "qc" } }
+
+[[location]]
+key = "qc_escort_guard"
+id = 2065
+name = "Gelnika: Escort Guard"
+region = "gelnika"
+kind = "original"
+vanilla = "escort_guard"
+binding = { site = { field = "qc", entity = "tre1", patch = "qc" } }
+
+[[location]]
+key = "qc_megalixir"
+id = 2066
+name = "Gelnika: Megalixir (Research Room)"
+region = "gelnika"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "qc", entity = "tre2", patch = "qc" } }
+
+[[location]]
+key = "qc_conformer"
+id = 2067
+name = "Gelnika: Conformer"
+region = "gelnika"
+kind = "original"
+vanilla = "conformer"
+binding = { site = { field = "qc", entity = "tre3", patch = "qc" } }
+
+[[location]]
+key = "qd_hades"
+id = 2068
+name = "Gelnika: Hades Materia"
+region = "gelnika"
+kind = "original"
+vanilla = "hades"
+binding = { site = { field = "qd", entity = "mate", patch = "qd" } }
+
+[[location]]
+key = "qd_outsider"
+id = 2069
+name = "Gelnika: Outsider"
+region = "gelnika"
+kind = "original"
+vanilla = "outsider"
+binding = { site = { field = "qd", entity = "tre1", patch = "qd" } }
+
+[[location]]
+key = "qd_spirit_lance"
+id = 2070
+name = "Gelnika: Spirit Lance"
+region = "gelnika"
+kind = "original"
+vanilla = "spirit_lance"
+binding = { site = { field = "qd", entity = "tre2", patch = "qd" } }
+
+[[location]]
+key = "qd_megalixir"
+id = 2071
+name = "Gelnika: Megalixir (Cargo Room)"
+region = "gelnika"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "qd", entity = "tre3", patch = "qd" } }
+
+[[location]]
+key = "qd_highwind"
+id = 2072
+name = "Gelnika: Highwind (Limit)"
+region = "gelnika"
+kind = "original"
+vanilla = "highwind_limit"
+binding = { site = { field = "qd", entity = "tre4", patch = "qd" } }
+
+[[location]]
+key = "boss_turks_gelnika"
+id = 2233
+name = "Boss: Turks (Gelnika)"
+region = "gelnika"
+kind = "boss"
+vanilla = "elixir"
+binding = { battle = { formation = 807, context = "qb" } }
+
+# The WEAPON checks are off with the Weapon Hunt goal, whose aim they are.
+#
+# Emerald WEAPON swims underwater while a submarine is owned and touches the
+# submarine; the fight is formation 984 with a 20 minute countdown (986
+# without it, with the Underwater materia flag). The win sets Bank1U8[123]
+# bit 4, and it no longer spawns. The logic expects the Underwater materia,
+# which removes the countdown: a randomizer party rarely wins in 20 minutes.
+[[location]]
+key = "boss_emerald_weapon"
+id = 2222
+name = "Boss: Emerald WEAPON"
+region = "world_submarine"
+kind = "boss"
+pool = 'option.weapon_checks & option.goal != "weapon_hunt"'
+requires = "underwater"
+vanilla = "earth_harp"
+# The boss shuffle keeps the WEAPON fights at their sites.
+binding = { battle = { formation = 984, alternates = [986], context = "world", fixed = true } }
+
+# Diamond WEAPON stands in front of Midgar once the player owns every
+# placed Huge Materia (lifestream-randomizer diamond.rs); the rise and the
+# walk of the original do not play. Touching him on foot starts the fight
+# (formation 980) in fr_e, which returns to the world map right after it
+# (fr_e.fpatch). He no longer spawns after the win. The rule counts the
+# placed Huge Materia: all four, or "Huge Materia placed" while the find
+# goal of the Sephiroth goal is on. He is a boss check with the other
+# bosses; the WEAPON option covers Emerald and Ruby only.
+[[location]]
+key = "boss_diamond_weapon"
+id = 2234
+name = "Boss: Diamond WEAPON"
+region = "world_kalm"
+kind = "boss"
+requires = '''(option.find_huge_materia & option.goal == "sephiroth"
+    & huge_materia >= option.huge_materia_total)
+    | huge_materia >= 4'''
+vanilla = "rising_sun"
+binding = { battle = { formation = 980, context = "fr_e" } }
+
+# Ruby WEAPON spawns in the Gold Saucer desert after the Ultimate WEAPON death
+# scene (Bank4U8[134] bit 4, then Bank4U8[135] bit 4) and fights the Highwind
+# or a ridden chocobo (formation 982). The win sets Bank1U8[123] bit 3. The
+# logic counts the Highwind only.
+[[location]]
+key = "boss_ruby_weapon"
+id = 2223
+name = "Boss: Ruby WEAPON"
+region = "world_highwind"
+kind = "boss"
+requires = "highwind & event.ultimate_weapon"
+pool = 'option.weapon_checks & option.goal != "weapon_hunt"'
+vanilla = "desert_rose"
+# The boss shuffle keeps the WEAPON fights at their sites.
+binding = { battle = { formation = 982, context = "world", fixed = true } }
+
+# The Yuffie fight: a random encounter on forest and jungle terrain of the
+# world map (the regions of event.yuffie_fight in enemies.generated.toml).
+# The level of the party leader selects the formation pair, the jungle the
+# second formation of a pair, so any of the formations 268 to 279 gives the
+# check. In the original, Yuffie joins after the fight; a randomizer game
+# returns to the world map instead, and Yuffie joins through her item.
+[[location]]
+key = "boss_yuffie"
+id = 2215
+name = "Boss: Mystery Ninja"
+region = "world_kalm"
+kind = "boss"
+requires = "event.yuffie_fight"
+vanilla = "character_yuffie"
+# The boss shuffle keeps the Yuffie fight as it is.
+binding = { battle = { formation = 268, alternates = [269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279], context = "world", fixed = true } }
+
+[[location]]
+key = "boss_carry_armor"
+id = 2205
+name = "Boss: Carry Armor"
+region = "underwater_reactor"
+kind = "boss"
+vanilla = "gods_hand"
+binding = { battle = { formation = 780, context = "semkin_5" } }
+
+[[location]]
+key = "boss_condor_1"
+id = 2202
+name = "Boss: CMD.Grand Horn 1"
+region = "fort_condor"
+kind = "boss"
+binding = { battle = { formation = 288, context = "convil_2" } }
+
+[[location]]
+key = "boss_condor_2"
+id = 2203
+name = "Boss: CMD.Grand Horn 2"
+region = "fort_condor"
+kind = "boss"
+binding = { battle = { formation = 289, context = "convil_2" } }
+
+[[location]]
+key = "boss_condor_3"
+id = 2204
+name = "Boss: CMD.Grand Horn 3"
+region = "fort_condor"
+kind = "boss"
+binding = { battle = { formation = 290, context = "convil_2" } }
+
+# Shop checks. Ids 2301 to 2399. Slot 0 is always a check while shop
+# checks are on; the slots 1 and 2 follow `shop_slots`.
+
+[[location]]
+key = "shop_kalm_11_0"
+id = 2301
+name = "Kalm Weapon Shop: Check 1"
+region = "kalm"
+kind = "shop"
+binding = { shop = { shop = 11, slot = 0 } }
+
+[[location]]
+key = "shop_kalm_11_1"
+id = 2302
+name = "Kalm Weapon Shop: Check 2"
+region = "kalm"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 11, slot = 1 } }
+
+[[location]]
+key = "shop_kalm_11_2"
+id = 2303
+name = "Kalm Weapon Shop: Check 3"
+region = "kalm"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 11, slot = 2 } }
+
+[[location]]
+key = "shop_kalm_12_0"
+id = 2304
+name = "Kalm Item Shop: Check 1"
+region = "kalm"
+kind = "shop"
+binding = { shop = { shop = 12, slot = 0 } }
+
+[[location]]
+key = "shop_kalm_12_1"
+id = 2305
+name = "Kalm Item Shop: Check 2"
+region = "kalm"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 12, slot = 1 } }
+
+[[location]]
+key = "shop_kalm_12_2"
+id = 2306
+name = "Kalm Item Shop: Check 3"
+region = "kalm"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 12, slot = 2 } }
+
+[[location]]
+key = "shop_kalm_13_0"
+id = 2307
+name = "Kalm Materia Shop: Check 1"
+region = "kalm"
+kind = "shop"
+binding = { shop = { shop = 13, slot = 0 } }
+
+[[location]]
+key = "shop_kalm_13_1"
+id = 2308
+name = "Kalm Materia Shop: Check 2"
+region = "kalm"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 13, slot = 1 } }
+
+[[location]]
+key = "shop_kalm_13_2"
+id = 2309
+name = "Kalm Materia Shop: Check 3"
+region = "kalm"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 13, slot = 2 } }
+
+[[location]]
+key = "shop_lower_junon_18_0"
+id = 2310
+name = "Lower Junon Weapon Shop: Check 1"
+region = "junon"
+kind = "shop"
+binding = { shop = { shop = 18, slot = 0 } }
+
+[[location]]
+key = "shop_lower_junon_18_1"
+id = 2311
+name = "Lower Junon Weapon Shop: Check 2"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 18, slot = 1 } }
+
+[[location]]
+key = "shop_lower_junon_18_2"
+id = 2312
+name = "Lower Junon Weapon Shop: Check 3"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 18, slot = 2 } }
+
+[[location]]
+key = "shop_upper_junon_57_0"
+id = 2313
+name = "Upper Junon Weapon Shop: Check 1"
+region = "junon"
+kind = "shop"
+binding = { shop = { shop = 57, slot = 0 } }
+
+[[location]]
+key = "shop_upper_junon_57_1"
+id = 2314
+name = "Upper Junon Weapon Shop: Check 2"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 57, slot = 1 } }
+
+[[location]]
+key = "shop_upper_junon_57_2"
+id = 2315
+name = "Upper Junon Weapon Shop: Check 3"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 57, slot = 2 } }
+
+[[location]]
+key = "shop_upper_junon_55_0"
+id = 2316
+name = "Upper Junon Item Shop: Check 1"
+region = "junon"
+kind = "shop"
+binding = { shop = { shop = 55, slot = 0 } }
+
+[[location]]
+key = "shop_upper_junon_55_1"
+id = 2317
+name = "Upper Junon Item Shop: Check 2"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 55, slot = 1 } }
+
+[[location]]
+key = "shop_upper_junon_55_2"
+id = 2318
+name = "Upper Junon Item Shop: Check 3"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 55, slot = 2 } }
+
+[[location]]
+key = "shop_upper_junon_21_0"
+id = 2319
+name = "Upper Junon Materia Shop: Check 1"
+region = "junon"
+kind = "shop"
+binding = { shop = { shop = 21, slot = 0 } }
+
+[[location]]
+key = "shop_upper_junon_21_1"
+id = 2320
+name = "Upper Junon Materia Shop: Check 2"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 21, slot = 1 } }
+
+[[location]]
+key = "shop_upper_junon_21_2"
+id = 2321
+name = "Upper Junon Materia Shop: Check 3"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 21, slot = 2 } }
+
+[[location]]
+key = "shop_upper_junon_54_0"
+id = 2322
+name = "Upper Junon Inn Street Weapon Shop: Check 1"
+region = "junon"
+kind = "shop"
+binding = { shop = { shop = 54, slot = 0 } }
+
+[[location]]
+key = "shop_upper_junon_54_1"
+id = 2323
+name = "Upper Junon Inn Street Weapon Shop: Check 2"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 54, slot = 1 } }
+
+[[location]]
+key = "shop_upper_junon_54_2"
+id = 2324
+name = "Upper Junon Inn Street Weapon Shop: Check 3"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 54, slot = 2 } }
+
+[[location]]
+key = "shop_upper_junon_59_0"
+id = 2325
+name = "Upper Junon Inn Item Shop: Check 1"
+region = "junon"
+kind = "shop"
+binding = { shop = { shop = 59, slot = 0 } }
+
+[[location]]
+key = "shop_upper_junon_59_1"
+id = 2326
+name = "Upper Junon Inn Item Shop: Check 2"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 59, slot = 1 } }
+
+[[location]]
+key = "shop_upper_junon_59_2"
+id = 2327
+name = "Upper Junon Inn Item Shop: Check 3"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 59, slot = 2 } }
+
+[[location]]
+key = "shop_upper_junon_58_0"
+id = 2328
+name = "Upper Junon Inn Accessory Shop: Check 1"
+region = "junon"
+kind = "shop"
+binding = { shop = { shop = 58, slot = 0 } }
+
+[[location]]
+key = "shop_upper_junon_58_1"
+id = 2329
+name = "Upper Junon Inn Accessory Shop: Check 2"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 58, slot = 1 } }
+
+[[location]]
+key = "shop_upper_junon_58_2"
+id = 2330
+name = "Upper Junon Inn Accessory Shop: Check 3"
+region = "junon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 58, slot = 2 } }
+
+[[location]]
+key = "shop_fort_condor_51_0"
+id = 2331
+name = "Fort Condor Item Shop: Check 1"
+region = "fort_condor"
+kind = "shop"
+binding = { shop = { shop = 51, slot = 0 } }
+
+[[location]]
+key = "shop_fort_condor_51_1"
+id = 2332
+name = "Fort Condor Item Shop: Check 2"
+region = "fort_condor"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 51, slot = 1 } }
+
+[[location]]
+key = "shop_fort_condor_51_2"
+id = 2333
+name = "Fort Condor Item Shop: Check 3"
+region = "fort_condor"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 51, slot = 2 } }
+
+[[location]]
+key = "shop_fort_condor_52_0"
+id = 2334
+name = "Fort Condor Materia Shop: Check 1"
+region = "fort_condor"
+kind = "shop"
+binding = { shop = { shop = 52, slot = 0 } }
+
+[[location]]
+key = "shop_fort_condor_52_1"
+id = 2335
+name = "Fort Condor Materia Shop: Check 2"
+region = "fort_condor"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 52, slot = 1 } }
+
+[[location]]
+key = "shop_fort_condor_52_2"
+id = 2336
+name = "Fort Condor Materia Shop: Check 3"
+region = "fort_condor"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 52, slot = 2 } }
+
+[[location]]
+key = "shop_cargo_ship_25_0"
+id = 2337
+name = "Cargo Ship Item Shop: Check 1"
+region = "cargo_ship"
+kind = "shop"
+binding = { shop = { shop = 25, slot = 0 } }
+
+[[location]]
+key = "shop_cargo_ship_25_1"
+id = 2338
+name = "Cargo Ship Item Shop: Check 2"
+region = "cargo_ship"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 25, slot = 1 } }
+
+[[location]]
+key = "shop_cargo_ship_25_2"
+id = 2339
+name = "Cargo Ship Item Shop: Check 3"
+region = "cargo_ship"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 25, slot = 2 } }
+
+[[location]]
+key = "shop_costa_del_sol_60_0"
+id = 2340
+name = "Costa del Sol Weapon Shop: Check 1"
+region = "costa_del_sol"
+kind = "shop"
+binding = { shop = { shop = 60, slot = 0 } }
+
+[[location]]
+key = "shop_costa_del_sol_60_1"
+id = 2341
+name = "Costa del Sol Weapon Shop: Check 2"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 60, slot = 1 } }
+
+[[location]]
+key = "shop_costa_del_sol_60_2"
+id = 2342
+name = "Costa del Sol Weapon Shop: Check 3"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 60, slot = 2 } }
+
+[[location]]
+key = "shop_costa_del_sol_61_0"
+id = 2343
+name = "Costa del Sol Materia Shop: Check 1"
+region = "costa_del_sol"
+kind = "shop"
+binding = { shop = { shop = 61, slot = 0 } }
+
+[[location]]
+key = "shop_costa_del_sol_61_1"
+id = 2344
+name = "Costa del Sol Materia Shop: Check 2"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 61, slot = 1 } }
+
+[[location]]
+key = "shop_costa_del_sol_61_2"
+id = 2345
+name = "Costa del Sol Materia Shop: Check 3"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 61, slot = 2 } }
+
+# Yuffie sells materia at the counter of the Costa del Sol materia shop while
+# she is in the roster; the shopkeeper then sells shop 61 beside it
+# (del2.fpatch).
+[[location]]
+key = "shop_costa_del_sol_27_0"
+id = 2421
+name = "Costa del Sol Yuffie's Shop: Check 1"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.character_yuffie"
+requires = "character_yuffie"
+binding = { shop = { shop = 27, slot = 0 } }
+
+[[location]]
+key = "shop_costa_del_sol_27_1"
+id = 2422
+name = "Costa del Sol Yuffie's Shop: Check 2"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.character_yuffie & option.shop_slots >= 2"
+requires = "character_yuffie"
+binding = { shop = { shop = 27, slot = 1 } }
+
+[[location]]
+key = "shop_costa_del_sol_27_2"
+id = 2423
+name = "Costa del Sol Yuffie's Shop: Check 3"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.character_yuffie & option.shop_slots >= 3"
+requires = "character_yuffie"
+binding = { shop = { shop = 27, slot = 2 } }
+
+[[location]]
+key = "shop_gold_saucer_32_0"
+id = 2424
+name = "Gold Saucer Ghost Hotel Shop: Check 1"
+region = "gold_saucer"
+kind = "shop"
+binding = { shop = { shop = 32, slot = 0 } }
+
+[[location]]
+key = "shop_gold_saucer_32_1"
+id = 2425
+name = "Gold Saucer Ghost Hotel Shop: Check 2"
+region = "gold_saucer"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 32, slot = 1 } }
+
+[[location]]
+key = "shop_gold_saucer_32_2"
+id = 2426
+name = "Gold Saucer Ghost Hotel Shop: Check 3"
+region = "gold_saucer"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 32, slot = 2 } }
+
+[[location]]
+key = "shop_costa_del_sol_62_0"
+id = 2346
+name = "Costa del Sol Item Shop: Check 1"
+region = "costa_del_sol"
+kind = "shop"
+binding = { shop = { shop = 62, slot = 0 } }
+
+[[location]]
+key = "shop_costa_del_sol_62_1"
+id = 2347
+name = "Costa del Sol Item Shop: Check 2"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 62, slot = 1 } }
+
+[[location]]
+key = "shop_costa_del_sol_62_2"
+id = 2348
+name = "Costa del Sol Item Shop: Check 3"
+region = "costa_del_sol"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 62, slot = 2 } }
+
+[[location]]
+key = "shop_north_corel_29_0"
+id = 2349
+name = "North Corel Weapon Shop: Check 1"
+region = "north_corel"
+kind = "shop"
+binding = { shop = { shop = 29, slot = 0 } }
+
+[[location]]
+key = "shop_north_corel_29_1"
+id = 2350
+name = "North Corel Weapon Shop: Check 2"
+region = "north_corel"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 29, slot = 1 } }
+
+[[location]]
+key = "shop_north_corel_29_2"
+id = 2351
+name = "North Corel Weapon Shop: Check 3"
+region = "north_corel"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 29, slot = 2 } }
+
+[[location]]
+key = "shop_north_corel_30_0"
+id = 2352
+name = "North Corel Item Shop: Check 1"
+region = "north_corel"
+kind = "shop"
+binding = { shop = { shop = 30, slot = 0 } }
+
+[[location]]
+key = "shop_north_corel_30_1"
+id = 2353
+name = "North Corel Item Shop: Check 2"
+region = "north_corel"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 30, slot = 1 } }
+
+[[location]]
+key = "shop_north_corel_30_2"
+id = 2354
+name = "North Corel Item Shop: Check 3"
+region = "north_corel"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 30, slot = 2 } }
+
+[[location]]
+key = "shop_north_corel_31_0"
+id = 2355
+name = "North Corel Market: Check 1"
+region = "north_corel"
+kind = "shop"
+binding = { shop = { shop = 31, slot = 0 } }
+
+[[location]]
+key = "shop_north_corel_31_1"
+id = 2356
+name = "North Corel Market: Check 2"
+region = "north_corel"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 31, slot = 1 } }
+
+[[location]]
+key = "shop_north_corel_31_2"
+id = 2357
+name = "North Corel Market: Check 3"
+region = "north_corel"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 31, slot = 2 } }

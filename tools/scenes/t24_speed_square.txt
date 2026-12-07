@@ -1,0 +1,7 @@
+# T24: the Speed Square ride starts from jetin1, scores hits with the beam held and runs the 60 Hz fixed clock.
+# args: --field jetin1 --minigame speed-square
+# ticks: 3600
+# expect: Starting the Speed Square ride
+# expect: Scene changed to Minigame(SpeedSquare) over []
+# capture: 3000
+300 hold ok

@@ -1,0 +1,30 @@
+.language field_patch 1
+.field losinn
+.accept tre1 48cc337f9c201f41 # ./ff7 en
+.accept mate 5dabf0d3de07e102 # ./ff7 en
+
+# The house with the beds in the Forgotten Capital. The Elixir pickup and
+# the Enemy Skill materia give their checks; their original flags
+# (Bank5U8[82] bit 3 and Bank5U8[85] bit 0) mark them.
+
+.var materia_result: u8 at bank4[31]
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3165)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mate {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=44) {
+            host.signal(id=3166)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

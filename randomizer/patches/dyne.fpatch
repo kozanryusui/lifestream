@@ -1,0 +1,73 @@
+.language field_patch 1
+.field dyne
+.accept dyne 20b68eeb1b48ba3f # ./ff7 en
+.accept dic 00bb809156c32f15 # ./ff7 en
+
+# Dyne's fight at the end of the Corel Prison. Dyne stands at the far end
+# while Barret is available and the fight is not done (Bank5U8[189] bit 0).
+# Talking to him stores the party, Barret fights alone with full HP and MP
+# (formation 527, a boss check), and the party comes back. Then Dyne is gone
+# and the player has control. The scene of the original, its lines, the
+# pendant and the jump to Dyne's house are not used. A lost fight ends the
+# game.
+#
+# The field plays song 0, silence. The original also sets the music volume
+# to 0 at the field start and raises it in its scene; a field load does not
+# reset the volume, so here the volume stays at 127 and the next fields play
+# their songs.
+
+.flag dyne_done at bank5[189] bit 0
+.var party_1: u8 at temp[3]
+.var party_2: u8 at temp[4]
+.var party_3: u8 at temp[5]
+
+entity dyne {
+    entry init {
+        after place() {
+            if roster contains Barret {
+                if dyne_done {
+                    interaction.enabled(value=false)
+                    collision.enabled(value=false)
+                    model.visible(value=false)
+                }
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            party.read(into=(party_1, party_2, party_3))
+            # The menu keeps the slots of remaining members; clearing the
+            # party first restores the menu order as well.
+            party.set(members=(empty, empty, empty))
+            party.set(members=(Barret, empty, empty))
+            party.restore(form=3)
+            battle.mode(victory_music=false, victory_pose=false)
+            music.play(track=0)
+            music.volume(value=127)
+            battle.start(formation=527)
+            party.set(members=(empty, empty, empty))
+            party.set(members=(party_1, party_2, party_3))
+            set dyne_done
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity dic {
+    entry init {
+        replace music.volume(value=0, nth=1) {
+            music.volume(value=127)
+        }
+    }
+}

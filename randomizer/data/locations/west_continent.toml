@@ -1,0 +1,2822 @@
+# Locations of the western continent. Ids 3001 to 3999; the boss and shop
+# checks of the Corel Prison use the ranges of the east continent.
+
+# The Gold Saucer.
+
+[[location]]
+key = "crcin_2_ramuh"
+id = 3001
+name = "Gold Saucer Chocobo Square: Ramuh"
+region = "gold_saucer"
+kind = "original"
+vanilla = "ramuh"
+binding = { site = { field = "crcin_2", entity = "mat", patch = "crcin_2" } }
+
+[[location]]
+key = "coloss_sprint_shoes"
+id = 3002
+name = "Gold Saucer Battle Square: Sprint Shoes"
+region = "gold_saucer"
+kind = "original"
+vanilla = "sprint_shoes"
+binding = { site = { field = "coloss", entity = "h2", patch = "coloss" } }
+
+[[location]]
+key = "ghotin_2_elixir"
+id = 3003
+name = "Gold Saucer Ghost Hotel: Elixir"
+region = "gold_saucer"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "ghotin_2", entity = "reizo", patch = "ghotin_2" } }
+
+# Minigame prizes; the options make them checks.
+
+[[location]]
+key = "games_2_bike"
+id = 3010
+name = "Gold Saucer Wonder Square: G-Bike Prize"
+region = "gold_saucer"
+kind = "original"
+vanilla = "speed_source"
+pool = "option.minigame_checks & option.minigame_bike"
+binding = { site = { field = "games_2", entity = "dic", patch = "games_2" } }
+
+[[location]]
+key = "games_2_snowboard_a"
+id = 3011
+name = "Gold Saucer Wonder Square: Snowboard Course A Prize"
+region = "gold_saucer"
+kind = "original"
+vanilla = "safety_bit"
+pool = "option.minigame_checks & option.minigame_snowboard"
+binding = { site = { field = "games_2", entity = "dic", reward = 1, patch = "games_2" } }
+
+[[location]]
+key = "games_2_snowboard_b"
+id = 3012
+name = "Gold Saucer Wonder Square: Snowboard Course B Prize"
+region = "gold_saucer"
+kind = "original"
+vanilla = "all"
+pool = "option.minigame_checks & option.minigame_snowboard"
+binding = { site = { field = "games_2", entity = "dic", reward = 2, patch = "games_2" } }
+
+[[location]]
+key = "games_2_snowboard_c"
+id = 3013
+name = "Gold Saucer Wonder Square: Snowboard Course C Prize"
+region = "gold_saucer"
+kind = "original"
+vanilla = "crystal_bangle"
+pool = "option.minigame_checks & option.minigame_snowboard"
+binding = { site = { field = "games_2", entity = "dic", reward = 3, patch = "games_2" } }
+
+[[location]]
+key = "games_2_submarine_1"
+id = 3014
+name = "Gold Saucer Wonder Square: Submarine Prize 1"
+region = "gold_saucer"
+kind = "original"
+vanilla = "ink"
+pool = "option.minigame_checks & option.minigame_submarine"
+binding = { site = { field = "games_2", entity = "dic", reward = 4, patch = "games_2" } }
+
+[[location]]
+key = "games_2_submarine_2"
+id = 3015
+name = "Gold Saucer Wonder Square: Submarine Prize 2"
+region = "gold_saucer"
+kind = "original"
+vanilla = "ts_bomb"
+pool = "option.minigame_checks & option.minigame_submarine"
+binding = { site = { field = "games_2", entity = "dic", reward = 5, patch = "games_2" } }
+
+[[location]]
+key = "games_2_submarine_3"
+id = 3016
+name = "Gold Saucer Wonder Square: Submarine Prize 3"
+region = "gold_saucer"
+kind = "original"
+vanilla = "dragon_fang"
+pool = "option.minigame_checks & option.minigame_submarine"
+binding = { site = { field = "games_2", entity = "dic", reward = 6, patch = "games_2" } }
+
+[[location]]
+key = "games_2_submarine_4"
+id = 3017
+name = "Gold Saucer Wonder Square: Submarine Prize 4"
+region = "gold_saucer"
+kind = "original"
+vanilla = "dragon_scales"
+pool = "option.minigame_checks & option.minigame_submarine"
+binding = { site = { field = "games_2", entity = "dic", reward = 7, patch = "games_2" } }
+
+[[location]]
+key = "games_2_submarine_5"
+id = 3018
+name = "Gold Saucer Wonder Square: Submarine Prize 5"
+region = "gold_saucer"
+kind = "original"
+vanilla = "cauldron"
+pool = "option.minigame_checks & option.minigame_submarine"
+binding = { site = { field = "games_2", entity = "dic", reward = 8, patch = "games_2" } }
+
+[[location]]
+key = "jetin1_flayer"
+id = 3019
+name = "Gold Saucer Speed Square: Flayer"
+region = "gold_saucer"
+kind = "original"
+vanilla = "flayer"
+pool = "option.minigame_checks & option.minigame_speed_square"
+binding = { site = { field = "jetin1", entity = "dic", patch = "jetin1" } }
+
+[[location]]
+key = "jetin1_prize_1"
+id = 3021
+name = "Gold Saucer Speed Square: Prize 1"
+region = "gold_saucer"
+kind = "original"
+vanilla = "soldier_1_35"
+pool = "option.minigame_checks & option.minigame_speed_square"
+binding = { site = { field = "jetin1", entity = "dic", reward = 1, patch = "jetin1" } }
+
+[[location]]
+key = "jetin1_prize_2"
+id = 3022
+name = "Gold Saucer Speed Square: Prize 2"
+region = "gold_saucer"
+kind = "original"
+vanilla = "super_sweeper"
+pool = "option.minigame_checks & option.minigame_speed_square"
+binding = { site = { field = "jetin1", entity = "dic", reward = 2, patch = "jetin1" } }
+
+[[location]]
+key = "jetin1_prize_3"
+id = 3023
+name = "Gold Saucer Speed Square: Prize 3"
+region = "gold_saucer"
+kind = "original"
+vanilla = "masamune_blade"
+pool = "option.minigame_checks & option.minigame_speed_square"
+binding = { site = { field = "jetin1", entity = "dic", reward = 3, patch = "jetin1" } }
+
+[[location]]
+key = "games_2_mog_house"
+id = 3024
+name = "Gold Saucer Wonder Square: Mog House Prize"
+region = "gold_saucer"
+kind = "original"
+vanilla = "gp_30"
+pool = "option.minigame_checks & option.minigame_mog_house"
+binding = { site = { field = "games_2", entity = "kabe", patch = "games_2" } }
+
+[[location]]
+key = "clsin2_2_keystone"
+id = 3004
+name = "Gold Saucer Dio's Museum: Keystone"
+region = "gold_saucer"
+kind = "original"
+vanilla = "keystone"
+binding = { site = { field = "clsin2_2", entity = "dio", patch = "clsin2_2" } }
+
+[[location]]
+key = "clsin2_2_protect_vest"
+id = 3005
+name = "Gold Saucer Dio's Museum: Protect Vest"
+region = "gold_saucer"
+kind = "original"
+vanilla = "protect_vest"
+binding = { site = { field = "clsin2_2", entity = "dio", reward = 1, patch = "clsin2_2" } }
+
+[[location]]
+key = "clsin2_2_choco_feather"
+id = 3006
+name = "Gold Saucer Dio's Museum: Choco Feather"
+region = "gold_saucer"
+kind = "original"
+vanilla = "choco_feather"
+binding = { site = { field = "clsin2_2", entity = "dio", reward = 2, patch = "clsin2_2" } }
+
+# The GP exchange; its rows are always checks.
+
+[[location]]
+key = "games_1_exchange_1"
+id = 3030
+name = "Gold Saucer GP Exchange: Potion Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "games_1", entity = "s1", patch = "games_1" } }
+
+[[location]]
+key = "games_1_exchange_2"
+id = 3031
+name = "Gold Saucer GP Exchange: Ether Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "games_1", entity = "s1", reward = 1, patch = "games_1" } }
+
+[[location]]
+key = "games_1_exchange_3"
+id = 3032
+name = "Gold Saucer GP Exchange: X-Potion Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "x_potion"
+binding = { site = { field = "games_1", entity = "s1", reward = 2, patch = "games_1" } }
+
+[[location]]
+key = "games_1_exchange_4"
+id = 3033
+name = "Gold Saucer GP Exchange: Turbo Ether Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "games_1", entity = "s1", reward = 3, patch = "games_1" } }
+
+[[location]]
+key = "games_1_exchange_5"
+id = 3034
+name = "Gold Saucer GP Exchange: Gold Ticket Row"
+region = "gold_saucer"
+kind = "original"
+binding = { site = { field = "games_1", entity = "s1", reward = 4, patch = "games_1" } }
+
+[[location]]
+key = "games_1_exchange_6"
+id = 3035
+name = "Gold Saucer GP Exchange: Carob Nut Row"
+region = "gold_saucer"
+kind = "original"
+binding = { site = { field = "games_1", entity = "s1", reward = 5, patch = "games_1" } }
+
+[[location]]
+key = "games_1_exchange_7"
+id = 3036
+name = "Gold Saucer GP Exchange: Gil Plus Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "gil_plus"
+binding = { site = { field = "games_1", entity = "s1", reward = 6, patch = "games_1" } }
+
+[[location]]
+key = "games_1_exchange_8"
+id = 3037
+name = "Gold Saucer GP Exchange: EXP Plus Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "exp_plus"
+binding = { site = { field = "games_1", entity = "s1", reward = 7, patch = "games_1" } }
+
+# The BP exchange; its rows are always checks.
+
+[[location]]
+key = "coloin1_exchange_1"
+id = 3040
+name = "Gold Saucer BP Exchange: Remedy Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "remedy"
+binding = { site = { field = "coloin1", entity = "lent1", patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_2"
+id = 3041
+name = "Gold Saucer BP Exchange: Enemy Lure Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "enemy_lure"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 1, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_3"
+id = 3042
+name = "Gold Saucer BP Exchange: Right Arm Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "right_arm"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 2, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_4"
+id = 3043
+name = "Gold Saucer BP Exchange: Pre-Emptive Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "pre_emptive"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 3, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_5"
+id = 3044
+name = "Gold Saucer BP Exchange: Reagan Greens Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "reagan_greens"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 4, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_6"
+id = 3045
+name = "Gold Saucer BP Exchange: Speed Plus Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "speed_plus"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 5, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_7"
+id = 3046
+name = "Gold Saucer BP Exchange: Stardust Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "stardust"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 6, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_8"
+id = 3047
+name = "Gold Saucer BP Exchange: Champion Belt Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "champion_belt"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 7, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_9"
+id = 3048
+name = "Gold Saucer BP Exchange: Omnislash Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "omnislash"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 8, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_exchange_10"
+id = 3049
+name = "Gold Saucer BP Exchange: W-Summon Row"
+region = "gold_saucer"
+kind = "original"
+vanilla = "w_summon"
+binding = { site = { field = "coloin1", entity = "lent1", reward = 9, patch = "coloin1" } }
+
+# The Special Battle opens with Cloud's Ultima Weapon; every win gives the
+# five prizes.
+
+[[location]]
+key = "coloin1_special_1"
+id = 3050
+name = "Gold Saucer Special Battle: Final Attack"
+region = "gold_saucer"
+kind = "original"
+vanilla = "final_attack"
+requires = "ultima_weapon"
+binding = { site = { field = "coloin1", entity = "dic", patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_special_2"
+id = 3051
+name = "Gold Saucer Special Battle: Autograph"
+region = "gold_saucer"
+kind = "original"
+vanilla = "autograph"
+requires = "ultima_weapon"
+binding = { site = { field = "coloin1", entity = "dic", reward = 1, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_special_3"
+id = 3052
+name = "Gold Saucer Special Battle: Combat Diary"
+region = "gold_saucer"
+kind = "original"
+vanilla = "combat_diary"
+requires = "ultima_weapon"
+binding = { site = { field = "coloin1", entity = "dic", reward = 2, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_special_4"
+id = 3053
+name = "Gold Saucer Special Battle: Gambler"
+region = "gold_saucer"
+kind = "original"
+vanilla = "gambler"
+requires = "ultima_weapon"
+binding = { site = { field = "coloin1", entity = "dic", reward = 3, patch = "coloin1" } }
+
+[[location]]
+key = "coloin1_special_5"
+id = 3054
+name = "Gold Saucer Special Battle: Ribbon"
+region = "gold_saucer"
+kind = "original"
+vanilla = "ribbon"
+requires = "ultima_weapon"
+binding = { site = { field = "coloin1", entity = "dic", reward = 4, patch = "coloin1" } }
+
+# Corel Prison. The boss and shop checks continue the numbering of the boss
+# checks (2201 to 2299) and the shop checks (2301 to 2399) of the east
+# continent.
+
+[[location]]
+key = "boss_dyne"
+id = 2214
+name = "Boss: Dyne"
+region = "corel_prison"
+kind = "boss"
+requires = "character_barret"
+pool = "option.character_barret"
+vanilla = "silver_armlet"
+binding = { battle = { formation = 527, context = "dyne" } }
+
+[[location]]
+key = "shop_corel_prison_33_0"
+id = 2358
+name = "Corel Prison Market: Check 1"
+region = "corel_prison"
+kind = "shop"
+binding = { shop = { shop = 33, slot = 0 } }
+
+[[location]]
+key = "shop_corel_prison_33_1"
+id = 2359
+name = "Corel Prison Market: Check 2"
+region = "corel_prison"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 33, slot = 1 } }
+
+[[location]]
+key = "shop_corel_prison_33_2"
+id = 2360
+name = "Corel Prison Market: Check 3"
+region = "corel_prison"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 33, slot = 2 } }
+
+# The weapon seller's house. For the Mythril the seller opens his two boxes,
+# and each box is a check (zz2.fpatch).
+
+[[location]]
+key = "zz2_great_gospel"
+id = 3055
+name = "Weapon Seller: Great Gospel"
+region = "weapon_seller"
+kind = "original"
+vanilla = "great_gospel"
+requires = "mythril"
+binding = { site = { field = "zz2", entity = "m", patch = "zz2" } }
+
+[[location]]
+key = "zz2_gold_armlet"
+id = 3056
+name = "Weapon Seller: Gold Armlet"
+region = "weapon_seller"
+kind = "original"
+vanilla = "gold_armlet"
+requires = "mythril"
+binding = { site = { field = "zz2", entity = "m", reward = 1, patch = "zz2" } }
+
+# Gongaga: the jungle, the village and the meltdown reactor. The Turks fight
+# in the jungle is a boss check (gonjun2.fpatch); the boss and shop checks
+# continue the numbering of the east continent.
+
+[[location]]
+key = "gonjun1_deathblow"
+id = 3057
+name = "Gongaga Jungle: Deathblow Materia"
+region = "gongaga"
+kind = "original"
+vanilla = "deathblow"
+binding = { site = { field = "gonjun1", entity = "mate", patch = "gonjun1" } }
+
+[[location]]
+key = "gnmk_titan"
+id = 3058
+name = "Gongaga Reactor: Titan Materia"
+region = "gongaga"
+kind = "original"
+vanilla = "titan"
+binding = { site = { field = "gnmk", entity = "line2", patch = "gnmk" } }
+
+[[location]]
+key = "gninn_x_potion"
+id = 3059
+name = "Gongaga Inn: X-Potion"
+region = "gongaga"
+kind = "original"
+vanilla = "x_potion"
+binding = { site = { field = "gninn", entity = "tre", patch = "gninn" } }
+
+[[location]]
+key = "goson_white_m_phone"
+id = 3060
+name = "Gongaga Mayor's Home: White M-phone"
+region = "gongaga"
+kind = "original"
+vanilla = "white_m_phone"
+binding = { site = { field = "goson", entity = "tre", patch = "goson" } }
+
+[[location]]
+key = "boss_turks_gongaga"
+id = 2216
+name = "Boss: Turks (Gongaga)"
+region = "gongaga"
+kind = "boss"
+vanilla = "fairy_tale"
+binding = { battle = { formation = 539, context = "gonjun2" } }
+
+[[location]]
+key = "shop_gongaga_34_0"
+id = 2361
+name = "Gongaga Weapon Shop: Check 1"
+region = "gongaga"
+kind = "shop"
+binding = { shop = { shop = 34, slot = 0 } }
+
+[[location]]
+key = "shop_gongaga_34_1"
+id = 2362
+name = "Gongaga Weapon Shop: Check 2"
+region = "gongaga"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 34, slot = 1 } }
+
+[[location]]
+key = "shop_gongaga_34_2"
+id = 2363
+name = "Gongaga Weapon Shop: Check 3"
+region = "gongaga"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 34, slot = 2 } }
+
+[[location]]
+key = "shop_gongaga_35_0"
+id = 2364
+name = "Gongaga Item Shop: Check 1"
+region = "gongaga"
+kind = "shop"
+binding = { shop = { shop = 35, slot = 0 } }
+
+[[location]]
+key = "shop_gongaga_35_1"
+id = 2365
+name = "Gongaga Item Shop: Check 2"
+region = "gongaga"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 35, slot = 1 } }
+
+[[location]]
+key = "shop_gongaga_35_2"
+id = 2366
+name = "Gongaga Item Shop: Check 3"
+region = "gongaga"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 35, slot = 2 } }
+
+[[location]]
+key = "shop_gongaga_36_0"
+id = 2367
+name = "Gongaga Accessory Shop: Check 1"
+region = "gongaga"
+kind = "shop"
+binding = { shop = { shop = 36, slot = 0 } }
+
+[[location]]
+key = "shop_gongaga_36_1"
+id = 2368
+name = "Gongaga Accessory Shop: Check 2"
+region = "gongaga"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 36, slot = 1 } }
+
+[[location]]
+key = "shop_gongaga_36_2"
+id = 2369
+name = "Gongaga Accessory Shop: Check 3"
+region = "gongaga"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 36, slot = 2 } }
+
+# Cosmo Canyon, the observatory and the Cave of the Gi. The Huge Materia
+# room shows its materia by the Huge Materia items owned, or all four
+# without Huge Materia items; the master merges are checks while
+# huge_materia_merges is on, Bahamut ZERO always (bugin1b.fpatch). Red XIII
+# opens the Gate of Naught to the Cave of the Gi (cosin2.fpatch) and gets
+# the Limited Moon from Bugenhagen (bugin2.fpatch). The boss and shop checks
+# continue the numbering of the east continent.
+
+[[location]]
+key = "cosmin6_elixir"
+id = 3067
+name = "Cosmo Canyon Shildra Inn: Elixir"
+region = "cosmo_canyon"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "cosmin6", entity = "TAKARA", patch = "cosmin6" } }
+
+[[location]]
+key = "cosmin7_elixir"
+id = 3068
+name = "Cosmo Canyon General Store: Elixir"
+region = "cosmo_canyon"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "cosmin7", entity = "TAKARA", patch = "cosmin7" } }
+
+[[location]]
+key = "cosmin7_magic_source"
+id = 3069
+name = "Cosmo Canyon General Store: Magic Source"
+region = "cosmo_canyon"
+kind = "original"
+vanilla = "magic_source"
+binding = { site = { field = "cosmin7", entity = "TAKARA", reward = 1, patch = "cosmin7" } }
+
+[[location]]
+key = "cosmin7_full_cure"
+id = 3070
+name = "Cosmo Canyon General Store: Full Cure Materia"
+region = "cosmo_canyon"
+kind = "original"
+vanilla = "full_cure"
+binding = { site = { field = "cosmin7", entity = "TAKARAA", patch = "cosmin7" } }
+
+[[location]]
+key = "bugin2_limited_moon"
+id = 3065
+name = "Bugenhagen: Limited Moon"
+region = "cosmo_canyon"
+kind = "original"
+requires = "character_red_xiii"
+pool = "option.character_red_xiii"
+vanilla = "limited_moon"
+binding = { site = { field = "bugin2", entity = "BULINE", patch = "bugin2" } }
+
+[[location]]
+key = "bugin1b_master_magic"
+id = 3062
+name = "Huge Materia: Master Magic"
+region = "huge_materia_room"
+kind = "original"
+pool = "option.huge_materia_merges"
+vanilla = "master_magic"
+binding = { site = { field = "bugin1b", entity = "HUGEB", patch = "bugin1b" } }
+
+[[location]]
+key = "bugin1b_master_command"
+id = 3061
+name = "Huge Materia: Master Command"
+region = "huge_materia_room"
+kind = "original"
+requires = 'huge_materia >= 2 | !option.find_huge_materia | option.goal != "sephiroth"'
+pool = 'option.huge_materia_merges & (!option.find_huge_materia | option.goal != "sephiroth" | option.huge_materia_total >= 2)'
+vanilla = "master_command"
+binding = { site = { field = "bugin1b", entity = "HUGEA", patch = "bugin1b" } }
+
+[[location]]
+key = "bugin1b_master_summon"
+id = 3063
+name = "Huge Materia: Master Summon"
+region = "huge_materia_room"
+kind = "original"
+requires = 'huge_materia >= 3 | !option.find_huge_materia | option.goal != "sephiroth"'
+pool = 'option.huge_materia_merges & (!option.find_huge_materia | option.goal != "sephiroth" | option.huge_materia_total >= 3)'
+vanilla = "master_summon"
+binding = { site = { field = "bugin1b", entity = "HUGEC", patch = "bugin1b" } }
+
+[[location]]
+key = "bugin1b_bahamut_zero"
+id = 3064
+name = "Huge Materia: Bahamut ZERO"
+region = "huge_materia_room"
+kind = "original"
+requires = 'bahamut & neo_bahamut & (huge_materia >= 4 | !option.find_huge_materia | option.goal != "sephiroth")'
+pool = '!option.find_huge_materia | option.goal != "sephiroth" | option.huge_materia_total >= 4'
+vanilla = "bahamut_zero"
+binding = { site = { field = "bugin1b", entity = "HUGED", patch = "bugin1b" } }
+
+[[location]]
+key = "gidun_1_added_effect"
+id = 3071
+name = "Cave of the Gi: Added Effect Materia"
+region = "cave_of_the_gi"
+kind = "original"
+pool = "option.character_red_xiii"
+vanilla = "added_effect"
+binding = { site = { field = "gidun_1", entity = "TAKARAA", patch = "gidun_1" } }
+
+[[location]]
+key = "gidun_2_black_m_phone"
+id = 3072
+name = "Cave of the Gi: Black M-phone"
+region = "cave_of_the_gi"
+kind = "original"
+pool = "option.character_red_xiii"
+vanilla = "black_m_phone"
+binding = { site = { field = "gidun_2", entity = "TAKARAA", patch = "gidun_2" } }
+
+[[location]]
+key = "gidun_2_ether"
+id = 3073
+name = "Cave of the Gi: Ether"
+region = "cave_of_the_gi"
+kind = "original"
+pool = "option.character_red_xiii"
+vanilla = "ether"
+binding = { site = { field = "gidun_2", entity = "TAKARAB", patch = "gidun_2" } }
+
+[[location]]
+key = "gidun_4_fairy_ring"
+id = 3074
+name = "Cave of the Gi: Fairy Ring"
+region = "cave_of_the_gi"
+kind = "original"
+pool = "option.character_red_xiii"
+vanilla = "fairy_ring"
+binding = { site = { field = "gidun_4", entity = "TAKARAA", patch = "gidun_4" } }
+
+[[location]]
+key = "gidun_4_x_potion"
+id = 3075
+name = "Cave of the Gi: X-Potion"
+region = "cave_of_the_gi"
+kind = "original"
+pool = "option.character_red_xiii"
+vanilla = "x_potion"
+binding = { site = { field = "gidun_4", entity = "TAKARAB", patch = "gidun_4" } }
+
+[[location]]
+key = "gidun_4_turbo_ether"
+id = 3076
+name = "Cave of the Gi: Turbo Ether"
+region = "cave_of_the_gi"
+kind = "original"
+pool = "option.character_red_xiii"
+vanilla = "turbo_ether"
+binding = { site = { field = "gidun_4", entity = "TAKARAC", patch = "gidun_4" } }
+
+[[location]]
+key = "gidun_3_gravity"
+id = 3066
+name = "Cave of the Gi: Gravity Materia"
+region = "cave_of_the_gi"
+kind = "original"
+pool = "option.character_red_xiii"
+vanilla = "gravity"
+binding = { site = { field = "gidun_3", entity = "MATE", patch = "gidun_3" } }
+
+[[location]]
+key = "gidun_3_seraph_comb"
+id = 3077
+name = "Cave of the Gi: Seraph Comb"
+region = "cave_of_the_gi"
+kind = "original"
+requires = "character_red_xiii"
+pool = "option.character_red_xiii"
+vanilla = "seraph_comb"
+binding = { site = { field = "gidun_3", entity = "LINEE", patch = "gidun_3" } }
+
+[[location]]
+key = "boss_gi_nattak"
+id = 2217
+name = "Boss: Gi Nattak"
+region = "cave_of_the_gi"
+kind = "boss"
+pool = "option.character_red_xiii"
+vanilla = "wizer_staff"
+binding = { battle = { formation = 555, context = "gidun_3" } }
+
+[[location]]
+key = "shop_cosmo_canyon_37_0"
+id = 2370
+name = "Cosmo Canyon Weapon Shop: Check 1"
+region = "cosmo_canyon"
+kind = "shop"
+binding = { shop = { shop = 37, slot = 0 } }
+
+[[location]]
+key = "shop_cosmo_canyon_37_1"
+id = 2371
+name = "Cosmo Canyon Weapon Shop: Check 2"
+region = "cosmo_canyon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 37, slot = 1 } }
+
+[[location]]
+key = "shop_cosmo_canyon_37_2"
+id = 2372
+name = "Cosmo Canyon Weapon Shop: Check 3"
+region = "cosmo_canyon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 37, slot = 2 } }
+
+[[location]]
+key = "shop_cosmo_canyon_38_0"
+id = 2373
+name = "Cosmo Canyon General Store: Check 1"
+region = "cosmo_canyon"
+kind = "shop"
+binding = { shop = { shop = 38, slot = 0 } }
+
+[[location]]
+key = "shop_cosmo_canyon_38_1"
+id = 2374
+name = "Cosmo Canyon General Store: Check 2"
+region = "cosmo_canyon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 38, slot = 1 } }
+
+[[location]]
+key = "shop_cosmo_canyon_38_2"
+id = 2375
+name = "Cosmo Canyon General Store: Check 3"
+region = "cosmo_canyon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 38, slot = 2 } }
+
+[[location]]
+key = "shop_cosmo_canyon_39_0"
+id = 2376
+name = "Cosmo Canyon Materia Shop: Check 1"
+region = "cosmo_canyon"
+kind = "shop"
+binding = { shop = { shop = 39, slot = 0 } }
+
+[[location]]
+key = "shop_cosmo_canyon_39_1"
+id = 2377
+name = "Cosmo Canyon Materia Shop: Check 2"
+region = "cosmo_canyon"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 39, slot = 1 } }
+
+[[location]]
+key = "shop_cosmo_canyon_39_2"
+id = 2378
+name = "Cosmo Canyon Materia Shop: Check 3"
+region = "cosmo_canyon"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 39, slot = 2 } }
+
+# Nibelheim and the Shinra Mansion. The cloaked men stand in the town again,
+# the piano gives two checks, and the coffin gives a check instead of
+# Vincent's scenes (nivl_3, niv_w, nivinn_1, niv_ti1, niv_ti2, nvmin1_2,
+# sinin1_2, sinin2_1, sinin2_2, sininb2 and sininb42 patches).
+
+[[location]]
+key = "niv_w_elixir"
+id = 3078
+name = "Nibelheim Item Store: Elixir"
+region = "nibelheim"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "niv_w", entity = "mant", patch = "niv_w" } }
+
+[[location]]
+key = "nivinn_1_luck_source"
+id = 3079
+name = "Nibelheim Inn: Luck Source"
+region = "nibelheim"
+kind = "original"
+vanilla = "luck_source"
+binding = { site = { field = "nivinn_1", entity = "mant", patch = "nivinn_1" } }
+
+[[location]]
+key = "nivl_3_mind_source"
+id = 3080
+name = "Nibelheim: Mind Source"
+region = "nibelheim"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "nivl_3", entity = "mant2", patch = "nivl_3" } }
+
+[[location]]
+key = "niv_ti1_turbo_ether"
+id = 3081
+name = "Tifa's House: Turbo Ether"
+region = "nibelheim"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "niv_ti1", entity = "mant", patch = "niv_ti1" } }
+
+[[location]]
+key = "niv_ti2_platinum_fist"
+id = 3082
+name = "Tifa's House: Platinum Fist"
+region = "nibelheim"
+kind = "original"
+vanilla = "platinum_fist"
+binding = { site = { field = "niv_ti2", entity = "mant", patch = "niv_ti2" } }
+
+[[location]]
+key = "nvmin1_2_luck_source"
+id = 3083
+name = "Nibelheim House: Luck Source"
+region = "nibelheim"
+kind = "original"
+vanilla = "luck_source"
+binding = { site = { field = "nvmin1_2", entity = "mant", patch = "nvmin1_2" } }
+
+[[location]]
+key = "niv_ti2_elemental"
+id = 3084
+name = "Tifa's Piano: Elemental Materia"
+region = "nibelheim"
+kind = "original"
+vanilla = "elemental"
+binding = { site = { field = "niv_ti2", entity = "piano", patch = "niv_ti2" } }
+
+[[location]]
+key = "niv_ti2_final_heaven"
+id = 3085
+name = "Tifa's Piano: Final Heaven"
+region = "nibelheim"
+kind = "original"
+requires = "character_tifa"
+pool = "option.character_tifa"
+vanilla = "final_heaven"
+binding = { site = { field = "niv_ti2", entity = "piano", reward = 1, patch = "niv_ti2" } }
+
+[[location]]
+key = "sinin1_2_twin_viper"
+id = 3086
+name = "Shinra Mansion: Twin Viper"
+region = "nibelheim"
+kind = "original"
+vanilla = "twin_viper"
+binding = { site = { field = "sinin1_2", entity = "box0", patch = "sinin1_2" } }
+
+[[location]]
+key = "sinin1_2_silver_m_phone"
+id = 3087
+name = "Shinra Mansion: Silver M-phone"
+region = "nibelheim"
+kind = "original"
+vanilla = "silver_m_phone"
+binding = { site = { field = "sinin1_2", entity = "box1", patch = "sinin1_2" } }
+
+[[location]]
+key = "sinin2_1_enemy_launcher"
+id = 3088
+name = "Shinra Mansion: Enemy Launcher"
+region = "nibelheim"
+kind = "original"
+vanilla = "enemy_launcher"
+binding = { site = { field = "sinin2_1", entity = "box0", patch = "sinin2_1" } }
+
+[[location]]
+key = "sinin2_2_magic_source"
+id = 3089
+name = "Shinra Mansion: Magic Source"
+region = "nibelheim"
+kind = "original"
+vanilla = "magic_source"
+binding = { site = { field = "sinin2_2", entity = "box0", patch = "sinin2_2" } }
+
+[[location]]
+key = "sinin2_1_odin"
+id = 3090
+name = "Shinra Mansion: Odin Materia"
+region = "nibelheim"
+kind = "original"
+vanilla = "odin"
+binding = { site = { field = "sinin2_1", entity = "mtr", patch = "sinin2_1" } }
+
+[[location]]
+key = "sinin2_1_basement_key"
+id = 3091
+name = "Shinra Mansion: Key to the Basement"
+region = "nibelheim"
+kind = "original"
+vanilla = "basement_key"
+binding = { site = { field = "sinin2_1", entity = "lin1", patch = "sinin2_1" } }
+
+[[location]]
+key = "sininb42_destruct"
+id = 3092
+name = "Shinra Mansion: Destruct Materia"
+region = "nibelheim"
+kind = "original"
+vanilla = "destruct"
+binding = { site = { field = "sininb42", entity = "mtr", patch = "sininb42" } }
+
+[[location]]
+key = "sininb2_coffin"
+id = 3093
+name = "Shinra Mansion: Coffin"
+region = "nibelheim"
+kind = "original"
+requires = "basement_key"
+vanilla = "character_vincent"
+binding = { site = { field = "sininb2", entity = "lin1", patch = "sininb2" } }
+
+# The safe in sinin2_1 starts the Lost Number fight; its forms are slots of
+# formation 576. Formations 577 to 579 hold the same enemies, but no field,
+# world map or encounter table starts them.
+[[location]]
+key = "boss_lost_number"
+id = 2218
+name = "Boss: Lost Number"
+region = "nibelheim"
+kind = "boss"
+vanilla = "cosmo_memory"
+binding = { battle = { formation = 576, context = "sinin2_1" } }
+
+[[location]]
+key = "shop_nibelheim_40_0"
+id = 2379
+name = "Nibelheim General Store: Check 1"
+region = "nibelheim"
+kind = "shop"
+binding = { shop = { shop = 40, slot = 0 } }
+
+[[location]]
+key = "shop_nibelheim_40_1"
+id = 2380
+name = "Nibelheim General Store: Check 2"
+region = "nibelheim"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 40, slot = 1 } }
+
+[[location]]
+key = "shop_nibelheim_40_2"
+id = 2381
+name = "Nibelheim General Store: Check 3"
+region = "nibelheim"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 40, slot = 2 } }
+
+# Mt. Nibel. The chests and materia lie at their places; the Counter Attack
+# materia shows after the Materia Keeper fight, which the region always
+# reaches (as the Gravity materia after Gi Nattak).
+
+[[location]]
+key = "mtnvl2_rune_blade"
+id = 3094
+name = "Mt. Nibel: Rune Blade"
+region = "mt_nibel"
+kind = "original"
+vanilla = "rune_blade"
+binding = { site = { field = "mtnvl2", entity = "box0", patch = "mtnvl2" } }
+
+[[location]]
+key = "mtnvl2_plus_barrette"
+id = 3095
+name = "Mt. Nibel: Plus Barrette"
+region = "mt_nibel"
+kind = "original"
+vanilla = "plus_barrette"
+binding = { site = { field = "mtnvl2", entity = "box1", patch = "mtnvl2" } }
+
+[[location]]
+key = "nvdun1_powersoul"
+id = 3096
+name = "Mt. Nibel: Powersoul"
+region = "mt_nibel"
+kind = "original"
+vanilla = "powersoul"
+binding = { site = { field = "nvdun1", entity = "box0", patch = "nvdun1" } }
+
+[[location]]
+key = "nvdun1_all"
+id = 3097
+name = "Mt. Nibel: All Materia"
+region = "mt_nibel"
+kind = "original"
+vanilla = "all"
+binding = { site = { field = "nvdun1", entity = "box1", patch = "nvdun1" } }
+
+[[location]]
+key = "nvdun1_counter_attack"
+id = 3098
+name = "Mt. Nibel: Counter Attack Materia"
+region = "mt_nibel"
+kind = "original"
+vanilla = "counter_attack"
+binding = { site = { field = "nvdun1", entity = "mtr", patch = "nvdun1" } }
+
+[[location]]
+key = "nvdun2_elixir"
+id = 3099
+name = "Mt. Nibel: Elixir"
+region = "mt_nibel"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "nvdun2", entity = "box0", patch = "nvdun2" } }
+
+[[location]]
+key = "nvdun3_elemental"
+id = 3100
+name = "Mt. Nibel: Elemental Materia"
+region = "mt_nibel"
+kind = "original"
+vanilla = "elemental"
+binding = { site = { field = "nvdun3", entity = "mtr", patch = "nvdun3" } }
+
+[[location]]
+key = "nvdun4_sniper_cr"
+id = 3101
+name = "Mt. Nibel: Sniper CR"
+region = "mt_nibel"
+kind = "original"
+vanilla = "sniper_cr"
+binding = { site = { field = "nvdun4", entity = "box0", patch = "nvdun4" } }
+
+[[location]]
+key = "boss_materia_keeper"
+id = 2219
+name = "Boss: Materia Keeper"
+region = "mt_nibel"
+kind = "boss"
+vanilla = "jem_ring"
+binding = { battle = { formation = 595, context = "nvdun1" } }
+
+# Rocket Town before the launch (rckt) and its houses. The old man at the
+# rocket gives two checks (rckt.fpatch). Palmer stands in the backyard of
+# Cid's house (rckt32) until his fight is won.
+
+[[location]]
+key = "rckt_yoshiyuki"
+id = 3102
+name = "Rocket Town: Yoshiyuki"
+region = "rocket_town"
+kind = "original"
+vanilla = "yoshiyuki"
+binding = { site = { field = "rckt", entity = "oldman", patch = "rckt" } }
+
+[[location]]
+key = "rckt_venus_gospel"
+id = 3103
+name = "Rocket Town: Venus Gospel"
+region = "rocket_town"
+kind = "original"
+vanilla = "venus_gospel"
+binding = { site = { field = "rckt", entity = "oldman", reward = 1, patch = "rckt" } }
+
+[[location]]
+key = "rktsid_drill_arm"
+id = 3104
+name = "Cid's House: Drill Arm"
+region = "rocket_town"
+kind = "original"
+vanilla = "drill_arm"
+binding = { site = { field = "rktsid", entity = "tre", patch = "rktsid" } }
+
+[[location]]
+key = "rktmin2_power_source"
+id = 3105
+name = "Rocket Town House: Power Source"
+region = "rocket_town"
+kind = "original"
+vanilla = "power_source"
+binding = { site = { field = "rktmin2", entity = "tre", patch = "rktmin2" } }
+
+[[location]]
+key = "rkt_w_fourth_bracelet"
+id = 3106
+name = "Rocket Town Weapon Shop: Fourth Bracelet"
+region = "rocket_town"
+kind = "original"
+vanilla = "fourth_bracelet"
+binding = { site = { field = "rkt_w", entity = "tre", patch = "rkt_w" } }
+
+[[location]]
+key = "rkt_i_guard_source"
+id = 3107
+name = "Rocket Town Item Shop: Guard Source"
+region = "rocket_town"
+kind = "original"
+vanilla = "guard_source"
+binding = { site = { field = "rkt_i", entity = "tre", patch = "rkt_i" } }
+
+[[location]]
+key = "boss_palmer"
+id = 2220
+name = "Boss: Palmer"
+region = "rocket_town"
+kind = "boss"
+vanilla = "edincoat"
+binding = { battle = { formation = 600, context = "rckt32" } }
+
+[[location]]
+key = "shop_rocket_town_63_0"
+id = 2382
+name = "Rocket Town Weapon Shop: Check 1"
+region = "rocket_town"
+kind = "shop"
+binding = { shop = { shop = 63, slot = 0 } }
+
+[[location]]
+key = "shop_rocket_town_63_1"
+id = 2383
+name = "Rocket Town Weapon Shop: Check 2"
+region = "rocket_town"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 63, slot = 1 } }
+
+[[location]]
+key = "shop_rocket_town_63_2"
+id = 2384
+name = "Rocket Town Weapon Shop: Check 3"
+region = "rocket_town"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 63, slot = 2 } }
+
+[[location]]
+key = "shop_rocket_town_64_0"
+id = 2385
+name = "Rocket Town Item Shop: Check 1"
+region = "rocket_town"
+kind = "shop"
+binding = { shop = { shop = 64, slot = 0 } }
+
+[[location]]
+key = "shop_rocket_town_64_1"
+id = 2386
+name = "Rocket Town Item Shop: Check 2"
+region = "rocket_town"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 64, slot = 1 } }
+
+[[location]]
+key = "shop_rocket_town_64_2"
+id = 2387
+name = "Rocket Town Item Shop: Check 3"
+region = "rocket_town"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 64, slot = 2 } }
+
+# The rocket event: with Cid in the roster the soldiers on the launching pad
+# (formations 816, 817) open the hatch, Rude waits in front of it and the
+# leader of the soldiers in the hallway (formation 819). The Huge Materia
+# room gives its check after the passcode (rcktin4.fpatch).
+
+[[location]]
+key = "boss_rude_rocket"
+id = 2221
+name = "Boss: Rude (Rocket)"
+region = "rocket"
+kind = "boss"
+pool = "option.character_cid"
+vanilla = "ziedrich"
+binding = { battle = { formation = 818, context = "rcktbas2" } }
+
+[[location]]
+key = "rcktin4_huge_materia"
+id = 3108
+name = "Rocket: Huge Materia"
+region = "rocket"
+kind = "original"
+requires = "character_cid"
+pool = "option.character_cid"
+vanilla = "huge_materia"
+binding = { site = { field = "rcktin4", entity = "materia", patch = "rcktin4" } }
+
+# The Ancient Forest: seven chests (anfrst_1, anfrst_2, anfrst_3 and
+# anfrst_5 patches).
+
+[[location]]
+key = "anfrst_1_minerva_band"
+id = 3109
+name = "Ancient Forest: Minerva Band"
+region = "ancient_forest"
+kind = "original"
+vanilla = "minerva_band"
+binding = { site = { field = "anfrst_1", entity = "box0", patch = "anfrst_1" } }
+
+[[location]]
+key = "anfrst_1_slash_all"
+id = 3110
+name = "Ancient Forest: Slash-All Materia"
+region = "ancient_forest"
+kind = "original"
+vanilla = "slash_all"
+binding = { site = { field = "anfrst_1", entity = "box1", patch = "anfrst_1" } }
+
+[[location]]
+key = "anfrst_2_typhon"
+id = 3111
+name = "Ancient Forest: Typhon Materia"
+region = "ancient_forest"
+kind = "original"
+vanilla = "typhon"
+binding = { site = { field = "anfrst_2", entity = "box0", patch = "anfrst_2" } }
+
+[[location]]
+key = "anfrst_3_supershot_st"
+id = 3112
+name = "Ancient Forest: Supershot ST"
+region = "ancient_forest"
+kind = "original"
+vanilla = "supershot_st"
+binding = { site = { field = "anfrst_3", entity = "box0", patch = "anfrst_3" } }
+
+[[location]]
+key = "anfrst_3_spring_gun_clip"
+id = 3113
+name = "Ancient Forest: Spring Gun Clip"
+region = "ancient_forest"
+kind = "original"
+vanilla = "spring_gun_clip"
+binding = { site = { field = "anfrst_3", entity = "box1", patch = "anfrst_3" } }
+
+[[location]]
+key = "anfrst_5_apocalypse"
+id = 3114
+name = "Ancient Forest: Apocalypse"
+region = "ancient_forest"
+kind = "original"
+vanilla = "apocalypse"
+binding = { site = { field = "anfrst_5", entity = "box0", patch = "anfrst_5" } }
+
+[[location]]
+key = "anfrst_5_elixir"
+id = 3115
+name = "Ancient Forest: Elixir"
+region = "ancient_forest"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "anfrst_5", entity = "box1", patch = "anfrst_5" } }
+
+# Lucrecia's Cave: with Vincent in the roster the crystal gives Death
+# Penalty and Chaos (zz4.fpatch).
+
+[[location]]
+key = "zz4_death_penalty"
+id = 3116
+name = "Lucrecia's Cave: Death Penalty"
+region = "lucrecias_cave"
+kind = "original"
+requires = "character_vincent"
+pool = "option.character_vincent"
+vanilla = "death_penalty"
+binding = { site = { field = "zz4", entity = "buki", patch = "zz4" } }
+
+[[location]]
+key = "zz4_chaos"
+id = 3117
+name = "Lucrecia's Cave: Chaos"
+region = "lucrecias_cave"
+kind = "original"
+requires = "character_vincent"
+pool = "option.character_vincent"
+vanilla = "chaos"
+binding = { site = { field = "zz4", entity = "buki", reward = 1, patch = "zz4" } }
+
+# The four materia caves; each crystal gives its materia once (Bank1U8[49]).
+
+[[location]]
+key = "zz5_mime"
+id = 3118
+name = "Materia Cave (Wutai): Mime Materia"
+region = "materia_cave_wutai"
+kind = "original"
+vanilla = "mime"
+binding = { site = { field = "zz5", entity = "l1", variants = ["l2", "l3", "l4"], patch = "zz5" } }
+
+[[location]]
+key = "zz6_hp_mp"
+id = 3119
+name = "Materia Cave (Corel): HP<->MP Materia"
+region = "materia_cave_corel"
+kind = "original"
+vanilla = "hp_mp"
+binding = { site = { field = "zz6", entity = "mat", patch = "zz6" } }
+
+[[location]]
+key = "zz7_quadra_magic"
+id = 3120
+name = "Materia Cave (East): Quadra Magic Materia"
+region = "materia_cave_east"
+kind = "original"
+vanilla = "quadra_magic"
+binding = { site = { field = "zz7", entity = "l1", variants = ["l2", "l3", "l4"], patch = "zz7" } }
+
+[[location]]
+key = "zz8_knights_of_round"
+id = 3121
+name = "Materia Cave (North): Knights of the Round Materia"
+region = "materia_cave_north"
+kind = "original"
+vanilla = "knights_of_round"
+binding = { site = { field = "zz8", entity = "l1", variants = ["l2", "l3", "l4"], patch = "zz8" } }
+
+# Wutai and the Da-chao statue. The pagoda fights need Yuffie in the roster
+# (tower5.fpatch); Corneo waits with Rapps in the statue (datiao_6.fpatch);
+# the fires on the statue go out with the Leviathan Scales (datiao_8.fpatch).
+
+[[location]]
+key = "boss_godo"
+id = 2224
+name = "Boss: Godo"
+region = "wutai"
+kind = "boss"
+requires = "character_yuffie"
+pool = "option.character_yuffie"
+vanilla = "all_creation"
+binding = { battle = { formation = 628, context = "tower5" } }
+
+[[location]]
+key = "tower5_leviathan"
+id = 3122
+name = "Godo's Pagoda: Leviathan Materia"
+region = "wutai"
+kind = "original"
+requires = "character_yuffie"
+pool = "option.character_yuffie"
+vanilla = "leviathan"
+binding = { site = { field = "tower5", entity = "godoh", patch = "tower5" } }
+
+[[location]]
+key = "boss_rapps"
+id = 2225
+name = "Boss: Rapps"
+region = "wutai"
+kind = "boss"
+vanilla = "peace_ring"
+binding = { battle = { formation = 619, context = "datiao_6" } }
+
+[[location]]
+key = "datiao_8_oritsuru"
+id = 3123
+name = "Da-chao Statue: Oritsuru"
+region = "wutai"
+kind = "original"
+requires = "leviathan_scales"
+vanilla = "oritsuru"
+binding = { site = { field = "datiao_8", entity = "box_1", patch = "datiao_8" } }
+
+[[location]]
+key = "datiao_8_steal_as_well"
+id = 3124
+name = "Da-chao Statue: Steal as Well Materia"
+region = "wutai"
+kind = "original"
+requires = "leviathan_scales"
+vanilla = "steal_as_well"
+binding = { site = { field = "datiao_8", entity = "materia", patch = "datiao_8" } }
+
+[[location]]
+key = "datiao_8_dragoon_lance"
+id = 3125
+name = "Da-chao Statue: Dragoon Lance"
+region = "wutai"
+kind = "original"
+vanilla = "dragoon_lance"
+binding = { site = { field = "datiao_8", entity = "box_2", patch = "datiao_8" } }
+
+[[location]]
+key = "hideway1_magic_shuriken"
+id = 3126
+name = "Wutai Hidden Passage: Magic Shuriken"
+region = "wutai"
+kind = "original"
+vanilla = "magic_shuriken"
+binding = { site = { field = "hideway1", entity = "TAKARA", patch = "hideway1" } }
+
+[[location]]
+key = "hideway2_hairpin"
+id = 3127
+name = "Wutai Hidden Passage: Hairpin"
+region = "wutai"
+kind = "original"
+vanilla = "hairpin"
+binding = { site = { field = "hideway2", entity = "TAKARA", patch = "hideway2" } }
+
+[[location]]
+key = "hideway3_hp_absorb"
+id = 3128
+name = "Wutai Hidden Passage: HP Absorb Materia"
+region = "wutai"
+kind = "original"
+vanilla = "hp_absorb"
+binding = { site = { field = "hideway3", entity = "TAKARA", patch = "hideway3" } }
+
+[[location]]
+key = "uttmpin4_swift_bolt"
+id = 3129
+name = "Wutai Hidden Room: Swift Bolt"
+region = "wutai"
+kind = "original"
+vanilla = "swift_bolt"
+binding = { site = { field = "uttmpin4", entity = "TAKARAA", patch = "uttmpin4" } }
+
+[[location]]
+key = "uttmpin4_elixir"
+id = 3130
+name = "Wutai Hidden Room: Elixir"
+region = "wutai"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "uttmpin4", entity = "TAKARAB", patch = "uttmpin4" } }
+
+[[location]]
+key = "uta_im_mp_absorb"
+id = 3131
+name = "Wutai Item Shop: MP Absorb Materia"
+region = "wutai"
+kind = "original"
+vanilla = "mp_absorb"
+binding = { site = { field = "uta_im", entity = "TAKARA", patch = "uta_im" } }
+
+[[location]]
+key = "shop_wutai_43_0"
+id = 2388
+name = "Wutai Weapon Shop: Check 1"
+region = "wutai"
+kind = "shop"
+binding = { shop = { shop = 43, slot = 0 } }
+
+[[location]]
+key = "shop_wutai_43_1"
+id = 2389
+name = "Wutai Weapon Shop: Check 2"
+region = "wutai"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 43, slot = 1 } }
+
+[[location]]
+key = "shop_wutai_43_2"
+id = 2390
+name = "Wutai Weapon Shop: Check 3"
+region = "wutai"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 43, slot = 2 } }
+
+[[location]]
+key = "shop_wutai_44_0"
+id = 2391
+name = "Wutai Item Shop: Check 1"
+region = "wutai"
+kind = "shop"
+binding = { shop = { shop = 44, slot = 0 } }
+
+[[location]]
+key = "shop_wutai_44_1"
+id = 2392
+name = "Wutai Item Shop: Check 2"
+region = "wutai"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 44, slot = 1 } }
+
+[[location]]
+key = "shop_wutai_44_2"
+id = 2393
+name = "Wutai Item Shop: Check 3"
+region = "wutai"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 44, slot = 2 } }
+
+# The Temple of the Ancients. The altar in jtmpin1 takes the Keystone
+# (jtmpin1.fpatch); everything behind it is in the inner region. Sephiroth
+# The miniature temple in the mural room (kuro_82) starts the Red Dragon
+# fight, and the Bahamut materia lies there after it (kuro_82.fpatch); the
+# Demon Wall room door gives the
+# Black Materia check (kuro_12.fpatch).
+
+[[location]]
+key = "kuro_1_trident"
+id = 3132
+name = "Temple of the Ancients: Trident"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "trident"
+binding = { site = { field = "kuro_1", entity = "box1", patch = "kuro_1" } }
+
+[[location]]
+key = "kuro_1_luck_plus"
+id = 3133
+name = "Temple of the Ancients: Luck Plus Materia"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "luck_plus"
+binding = { site = { field = "kuro_1", entity = "box2", patch = "kuro_1" } }
+
+[[location]]
+key = "kuro_1_turbo_ether"
+id = 3134
+name = "Temple of the Ancients: Turbo Ether"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "kuro_1", entity = "takara1", patch = "kuro_1" } }
+
+[[location]]
+key = "kuro_1_mind_source"
+id = 3135
+name = "Temple of the Ancients: Mind Source"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "kuro_1", entity = "takara2", patch = "kuro_1" } }
+
+[[location]]
+key = "kuro_1_rocket_punch"
+id = 3136
+name = "Temple of the Ancients: Rocket Punch"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "rocket_punch"
+binding = { site = { field = "kuro_1", entity = "box3", patch = "kuro_1" } }
+
+[[location]]
+key = "kuro_1_ribbon"
+id = 3137
+name = "Temple of the Ancients: Ribbon"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "ribbon"
+binding = { site = { field = "kuro_1", entity = "box4", patch = "kuro_1" } }
+
+[[location]]
+key = "kuro_2_silver_rifle"
+id = 3138
+name = "Temple of the Ancients: Silver Rifle"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "silver_rifle"
+binding = { site = { field = "kuro_2", entity = "box2", patch = "kuro_2" } }
+
+[[location]]
+key = "kuro_3_morph"
+id = 3139
+name = "Temple of the Ancients: Morph Materia"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "morph"
+binding = { site = { field = "kuro_3", entity = "mtra1", patch = "kuro_3" } }
+
+[[location]]
+key = "kuro_5_nail_bat"
+id = 3140
+name = "Temple of the Ancients: Nail Bat"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "nail_bat"
+binding = { site = { field = "kuro_5", entity = "box1", patch = "kuro_5" } }
+
+[[location]]
+key = "kuro_6_princess_guard"
+id = 3141
+name = "Temple of the Ancients: Princess Guard"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "princess_guard"
+binding = { site = { field = "kuro_6", entity = "box", patch = "kuro_6" } }
+
+[[location]]
+key = "kuro_6_trumpet_shell"
+id = 3142
+name = "Temple of the Ancients: Trumpet Shell"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "trumpet_shell"
+binding = { site = { field = "kuro_6", entity = "box", reward = 1, patch = "kuro_6" } }
+
+[[location]]
+key = "kuro_6_megalixir"
+id = 3143
+name = "Temple of the Ancients: Megalixir"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "kuro_6", entity = "box", reward = 2, patch = "kuro_6" } }
+
+[[location]]
+key = "kuro_6_fight_645"
+id = 3246
+name = "Temple of the Ancients: Clock Fight Chest 1"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+binding = { site = { field = "kuro_6", entity = "box", reward = 3, patch = "kuro_6" } }
+
+[[location]]
+key = "kuro_6_fight_649"
+id = 3247
+name = "Temple of the Ancients: Clock Fight Chest 2"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+binding = { site = { field = "kuro_6", entity = "box", reward = 4, patch = "kuro_6" } }
+
+[[location]]
+key = "kuro_7_work_glove"
+id = 3144
+name = "Temple of the Ancients: Work Glove"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "work_glove"
+binding = { site = { field = "kuro_7", entity = "box1", patch = "kuro_7" } }
+
+[[location]]
+key = "boss_red_dragon"
+id = 2226
+name = "Boss: Red Dragon"
+region = "temple_of_the_ancients_inside"
+kind = "boss"
+vanilla = "dragon_armlet"
+binding = { battle = { formation = 652, context = "kuro_82" } }
+
+[[location]]
+key = "kuro_82_bahamut"
+id = 3145
+name = "Temple of the Ancients: Bahamut Materia"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "bahamut"
+binding = { site = { field = "kuro_82", entity = "mtra", patch = "kuro_82" } }
+
+[[location]]
+key = "boss_demon_wall"
+id = 2227
+name = "Boss: Demon Wall"
+region = "temple_of_the_ancients_inside"
+kind = "boss"
+vanilla = "gigas_armlet"
+binding = { battle = { formation = 644, context = "kuro_12" } }
+
+[[location]]
+key = "kuro_12_black_materia"
+id = 3146
+name = "Temple of the Ancients: Black Materia"
+region = "temple_of_the_ancients_inside"
+kind = "original"
+vanilla = "black_materia"
+binding = { site = { field = "kuro_12", entity = "border1", patch = "kuro_12" } }
+
+[[location]]
+key = "shop_temple_45_0"
+id = 2394
+name = "Temple of the Ancients Item Shop: Check 1"
+region = "temple_of_the_ancients_inside"
+kind = "shop"
+binding = { shop = { shop = 45, slot = 0 } }
+
+[[location]]
+key = "shop_temple_45_1"
+id = 2395
+name = "Temple of the Ancients Item Shop: Check 2"
+region = "temple_of_the_ancients_inside"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 45, slot = 1 } }
+
+[[location]]
+key = "shop_temple_45_2"
+id = 2396
+name = "Temple of the Ancients Item Shop: Check 3"
+region = "temple_of_the_ancients_inside"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 45, slot = 2 } }
+
+# Bone Village. A dig gives the checks of the dug spot (bonevil.fpatch): the
+# Lunar Harp spot its check, a good treasure spot the three good treasure
+# checks and a normal treasure spot the three normal treasure checks, each
+# kind once.
+
+[[location]]
+key = "bonevil_lunar_harp"
+id = 3147
+name = "Bone Village: Lunar Harp Dig"
+region = "bone_village"
+kind = "original"
+vanilla = "lunar_harp"
+binding = { site = { field = "bonevil", entity = "box1", patch = "bonevil" } }
+
+[[location]]
+key = "bonevil_buntline"
+id = 3148
+name = "Bone Village: Buntline Dig"
+region = "bone_village"
+kind = "original"
+vanilla = "buntline"
+binding = { site = { field = "bonevil", entity = "box1", reward = 1, patch = "bonevil" } }
+
+[[location]]
+key = "bonevil_megalixir"
+id = 3149
+name = "Bone Village: Megalixir Dig"
+region = "bone_village"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "bonevil", entity = "box1", reward = 2, patch = "bonevil" } }
+
+[[location]]
+key = "bonevil_mop"
+id = 3150
+name = "Bone Village: Mop Dig"
+region = "bone_village"
+kind = "original"
+vanilla = "mop"
+binding = { site = { field = "bonevil", entity = "box1", reward = 3, patch = "bonevil" } }
+
+[[location]]
+key = "bonevil_key_to_sector_5"
+id = 3151
+name = "Bone Village: Key to Sector 5 Dig"
+region = "bone_village"
+kind = "original"
+vanilla = "key_to_sector_5"
+binding = { site = { field = "bonevil", entity = "box1", reward = 4, patch = "bonevil" } }
+
+[[location]]
+key = "bonevil_elixir"
+id = 3152
+name = "Bone Village: Elixir Dig"
+region = "bone_village"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "bonevil", entity = "box1", reward = 5, patch = "bonevil" } }
+
+[[location]]
+key = "bonevil_turbo_ether"
+id = 3153
+name = "Bone Village: Turbo Ether Dig"
+region = "bone_village"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "bonevil", entity = "box1", reward = 6, patch = "bonevil" } }
+
+# The Kujata materia wanders through the Sleeping Forest (slfrst_2.fpatch).
+[[location]]
+key = "slfrst_2_kujata"
+id = 3154
+name = "Sleeping Forest: Kujata Materia"
+region = "sleeping_forest"
+kind = "original"
+vanilla = "kujata"
+binding = { site = { field = "slfrst_2", entity = "mtr", patch = "slfrst_2" } }
+
+[[location]]
+key = "shop_bone_village_65_0"
+id = 2397
+name = "Bone Village Shop: Check 1"
+region = "bone_village"
+kind = "shop"
+binding = { shop = { shop = 65, slot = 0 } }
+
+[[location]]
+key = "shop_bone_village_65_1"
+id = 2398
+name = "Bone Village Shop: Check 2"
+region = "bone_village"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 65, slot = 1 } }
+
+[[location]]
+key = "shop_bone_village_65_2"
+id = 2399
+name = "Bone Village Shop: Check 3"
+region = "bone_village"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 65, slot = 2 } }
+
+# Corel Valley, the Corel Valley Cave and the Forgotten Capital: pickups with
+# their original flags. The altar room (ancnt4) holds the Jenova·LIFE fight
+# (ancnt4.fpatch); the way down opens with Aerith (losin1.fpatch).
+
+[[location]]
+key = "sango1_water_ring"
+id = 3155
+name = "Corel Valley: Water Ring"
+region = "corel_valley"
+kind = "original"
+vanilla = "water_ring"
+binding = { site = { field = "sango1", entity = "box0", patch = "sango1" } }
+
+[[location]]
+key = "sango3_viper_halberd"
+id = 3156
+name = "Corel Valley Cave: Viper Halberd"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "viper_halberd"
+binding = { site = { field = "sango3", entity = "box0", patch = "sango3" } }
+
+[[location]]
+key = "sandun_1_bolt_armlet"
+id = 3157
+name = "Corel Valley Cave: Bolt Armlet"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "bolt_armlet"
+binding = { site = { field = "sandun_1", entity = "box0", patch = "sandun_1" } }
+
+[[location]]
+key = "sandun_1_hypnocrown"
+id = 3158
+name = "Corel Valley Cave: HypnoCrown"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "hypnocrown"
+binding = { site = { field = "sandun_1", entity = "box1", patch = "sandun_1" } }
+
+[[location]]
+key = "sandun_1_magic_plus"
+id = 3159
+name = "Corel Valley Cave: Magic Plus Materia"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "magic_plus"
+binding = { site = { field = "sandun_1", entity = "mtr", patch = "sandun_1" } }
+
+[[location]]
+key = "sandun_1_megalixir"
+id = 3160
+name = "Corel Valley Cave: Megalixir"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "sandun_1", entity = "box2", patch = "sandun_1" } }
+
+[[location]]
+key = "sandun_2_power_source"
+id = 3161
+name = "Corel Valley Cave: Power Source"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "power_source"
+binding = { site = { field = "sandun_2", entity = "box0", patch = "sandun_2" } }
+
+[[location]]
+key = "losin1_comet"
+id = 3162
+name = "Forgotten Capital: Comet Materia"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "comet"
+binding = { site = { field = "losin1", entity = "mate", patch = "losin1" } }
+
+[[location]]
+key = "losin2_guard_source"
+id = 3163
+name = "Forgotten Capital: Guard Source"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "guard_source"
+binding = { site = { field = "losin2", entity = "tre1", patch = "losin2" } }
+
+[[location]]
+key = "losin3_magic_source"
+id = 3164
+name = "Forgotten Capital: Magic Source"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "magic_source"
+binding = { site = { field = "losin3", entity = "tre1", patch = "losin3" } }
+
+[[location]]
+key = "losinn_elixir"
+id = 3165
+name = "Forgotten Capital: Elixir"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "losinn", entity = "tre1", patch = "losinn" } }
+
+[[location]]
+key = "losinn_enemy_skill"
+id = 3166
+name = "Forgotten Capital: Enemy Skill Materia"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "enemy_skill"
+binding = { site = { field = "losinn", entity = "mate", patch = "losinn" } }
+
+[[location]]
+key = "loslake1_aurora_armlet"
+id = 3167
+name = "Forgotten Capital: Aurora Armlet"
+region = "forgotten_capital"
+kind = "original"
+vanilla = "aurora_armlet"
+binding = { site = { field = "loslake1", entity = "box0", patch = "loslake1" } }
+
+[[location]]
+key = "boss_jenova_life"
+id = 2228
+name = "Boss: Jenova-LIFE"
+region = "forgotten_capital_altar"
+kind = "boss"
+group = "jenova"
+pool = "option.character_aerith"
+vanilla = "wizard_bracelet"
+binding = { battle = { formation = 671, context = "ancnt4" } }
+
+# Icicle Inn: pickups with their original flags, the Snowboard and the
+# Glacier Map (their key items only through the checks; snmin1.fpatch,
+# snmin2.fpatch) and the shop.
+
+[[location]]
+key = "sninn_2_x_potion"
+id = 3168
+name = "Icicle Inn: X-Potion"
+region = "icicle_inn"
+kind = "original"
+vanilla = "x_potion"
+binding = { site = { field = "sninn_2", entity = "poex", patch = "sninn_2" } }
+
+[[location]]
+key = "snmin2_hero_drink"
+id = 3169
+name = "Icicle Inn: Hero Drink"
+region = "icicle_inn"
+kind = "original"
+vanilla = "hero_drink"
+binding = { site = { field = "snmin2", entity = "pohero", patch = "snmin2" } }
+
+[[location]]
+key = "snmin2_vaccine"
+id = 3170
+name = "Icicle Inn: Vaccine"
+region = "icicle_inn"
+kind = "original"
+vanilla = "vaccine"
+binding = { site = { field = "snmin2", entity = "powaku", patch = "snmin2" } }
+
+[[location]]
+key = "snmayor_turbo_ether"
+id = 3171
+name = "Icicle Inn: Turbo Ether"
+region = "icicle_inn"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "snmayor", entity = "eturbo", patch = "snmayor" } }
+
+[[location]]
+key = "snmin1_snowboard"
+id = 3172
+name = "Icicle Inn: Snowboard"
+region = "icicle_inn"
+kind = "original"
+vanilla = "snowboard"
+binding = { site = { field = "snmin1", entity = "board", patch = "snmin1" } }
+
+[[location]]
+key = "snmin2_glacier_map"
+id = 3173
+name = "Icicle Inn: Glacier Map"
+region = "icicle_inn"
+kind = "original"
+vanilla = "glacier_map"
+binding = { site = { field = "snmin2", entity = "dscvmap", patch = "snmin2" } }
+
+[[location]]
+key = "shop_icicle_inn_46_0"
+id = 2400
+name = "Icicle Inn Shop: Check 1"
+region = "icicle_inn"
+kind = "shop"
+binding = { shop = { shop = 46, slot = 0 } }
+
+[[location]]
+key = "shop_icicle_inn_46_1"
+id = 2401
+name = "Icicle Inn Shop: Check 2"
+region = "icicle_inn"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 46, slot = 1 } }
+
+[[location]]
+key = "shop_icicle_inn_46_2"
+id = 2402
+name = "Icicle Inn Shop: Check 3"
+region = "icicle_inn"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 46, slot = 2 } }
+
+# The Great Glacier: pickups with their original flags, the Snow fight in
+# hyou13_2 after the hot spring bath of hyou10, and the Alexander materia
+# that she leaves (hyou13_2.fpatch).
+
+[[location]]
+key = "hyou2_mind_source"
+id = 3174
+name = "Great Glacier: Mind Source"
+region = "great_glacier"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "hyou2", entity = "trbox", patch = "hyou2" } }
+
+[[location]]
+key = "hyou5_1_potion"
+id = 3175
+name = "Great Glacier: Potion"
+region = "great_glacier"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "hyou5_1", entity = "tr00", patch = "hyou5_1" } }
+
+[[location]]
+key = "hyou5_3_safety_bit"
+id = 3176
+name = "Great Glacier: Safety Bit"
+region = "great_glacier"
+kind = "original"
+vanilla = "safety_bit"
+binding = { site = { field = "hyou5_3", entity = "trbox", patch = "hyou5_3" } }
+
+[[location]]
+key = "hyou8_2_elixir"
+id = 3177
+name = "Great Glacier: Elixir"
+region = "great_glacier"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "hyou8_2", entity = "tr00", patch = "hyou8_2" } }
+
+[[location]]
+key = "move_d_added_cut"
+id = 3178
+name = "Great Glacier: Added Cut Materia"
+region = "great_glacier"
+kind = "original"
+vanilla = "added_cut"
+binding = { site = { field = "move_d", entity = "mt", patch = "move_d" } }
+
+[[location]]
+key = "hyou12_all"
+id = 3179
+name = "Great Glacier: All Materia"
+region = "great_glacier"
+kind = "original"
+vanilla = "all"
+binding = { site = { field = "hyou12", entity = "mt", patch = "hyou12" } }
+
+[[location]]
+key = "hyou13_2_alexander"
+id = 3180
+name = "Great Glacier: Alexander Materia"
+region = "great_glacier"
+kind = "original"
+vanilla = "alexander"
+binding = { site = { field = "hyou13_2", entity = "mt", patch = "hyou13_2" } }
+
+[[location]]
+key = "boss_snow"
+id = 2229
+name = "Boss: Snow"
+region = "great_glacier"
+kind = "boss"
+vanilla = "circlet"
+binding = { battle = { formation = 679, context = "hyou13_2" } }
+
+# Gaea's Cliff: chests with their original flags and the Schizo fight in
+# gaiin_6.
+
+[[location]]
+key = "gaiin_1_javelin"
+id = 3181
+name = "Gaea's Cliff: Javelin"
+region = "gaeas_cliff"
+kind = "original"
+vanilla = "javelin"
+binding = { site = { field = "gaiin_1", entity = "tbox1", patch = "gaiin_1" } }
+
+[[location]]
+key = "gaiin_1_ribbon"
+id = 3182
+name = "Gaea's Cliff: Ribbon"
+region = "gaeas_cliff"
+kind = "original"
+vanilla = "ribbon"
+binding = { site = { field = "gaiin_1", entity = "tbox2", patch = "gaiin_1" } }
+
+[[location]]
+key = "gaiin_3_speed_source"
+id = 3183
+name = "Gaea's Cliff: Speed Source"
+region = "gaeas_cliff"
+kind = "original"
+vanilla = "speed_source"
+binding = { site = { field = "gaiin_3", entity = "tbox1", patch = "gaiin_3" } }
+
+[[location]]
+key = "gaiin_3_elixir"
+id = 3184
+name = "Gaea's Cliff: Elixir"
+region = "gaeas_cliff"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "gaiin_3", entity = "tbox2", patch = "gaiin_3" } }
+
+[[location]]
+key = "gaiin_4_enhance_sword"
+id = 3185
+name = "Gaea's Cliff: Enhance Sword"
+region = "gaeas_cliff"
+kind = "original"
+vanilla = "enhance_sword"
+binding = { site = { field = "gaiin_4", entity = "tbox1", patch = "gaiin_4" } }
+
+[[location]]
+key = "gaiin_5_megalixir"
+id = 3186
+name = "Gaea's Cliff: Megalixir"
+region = "gaeas_cliff"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "gaiin_5", entity = "tbox1", patch = "gaiin_5" } }
+
+[[location]]
+key = "gaiin_5_fire_armlet"
+id = 3187
+name = "Gaea's Cliff: Fire Armlet"
+region = "gaeas_cliff"
+kind = "original"
+vanilla = "fire_armlet"
+binding = { site = { field = "gaiin_5", entity = "tbox2", patch = "gaiin_5" } }
+
+[[location]]
+key = "boss_schizo"
+id = 2230
+name = "Boss: Schizo"
+region = "gaeas_cliff"
+kind = "boss"
+vanilla = "protect_ring"
+binding = { battle = { formation = 740, context = "gaiin_6" } }
+
+# The Whirlwind Maze: pickups, the gifts of the two cloaked men in woa_1
+# (woa_1.fpatch) and Jenova·DEATH at a new Jenova arm (trnad_4.fpatch).
+
+[[location]]
+key = "trnad_2_neo_bahamut"
+id = 3188
+name = "Whirlwind Maze: Neo Bahamut Materia"
+region = "whirlwind_maze"
+kind = "original"
+vanilla = "neo_bahamut"
+binding = { site = { field = "trnad_2", entity = "newbaha", patch = "trnad_2" } }
+
+[[location]]
+key = "trnad_3_kaiser_knuckle"
+id = 3189
+name = "Whirlwind Maze: Kaiser Knuckle"
+region = "whirlwind_maze"
+kind = "original"
+vanilla = "kaiser_knuckle"
+binding = { site = { field = "trnad_3", entity = "tbox1", patch = "trnad_3" } }
+
+[[location]]
+key = "woa_1_ether"
+id = 3190
+name = "Whirlwind Maze: Cloaked Man's Ether"
+region = "whirlwind_maze"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "woa_1", entity = "kusuri1", patch = "woa_1" } }
+
+[[location]]
+key = "woa_1_hi_potion"
+id = 3191
+name = "Whirlwind Maze: Cloaked Man's Hi-Potion"
+region = "whirlwind_maze"
+kind = "original"
+vanilla = "hi_potion"
+binding = { site = { field = "woa_1", entity = "kusuri2", patch = "woa_1" } }
+
+[[location]]
+key = "trnad_4_poison_ring"
+id = 3192
+name = "Whirlwind Maze: Poison Ring"
+region = "whirlwind_maze"
+kind = "original"
+vanilla = "poison_ring"
+binding = { site = { field = "trnad_4", entity = "tbox1", patch = "trnad_4" } }
+
+[[location]]
+key = "trnad_4_mp_turbo"
+id = 3193
+name = "Whirlwind Maze: MP Turbo Materia"
+region = "whirlwind_maze"
+kind = "original"
+vanilla = "mp_turbo"
+binding = { site = { field = "trnad_4", entity = "cdmtra", patch = "trnad_4" } }
+
+[[location]]
+key = "boss_jenova_death"
+id = 2231
+name = "Boss: Jenova-DEATH"
+region = "whirlwind_maze"
+kind = "boss"
+group = "jenova"
+vanilla = "reflect_ring"
+binding = { battle = { formation = 743, context = "trnad_4" } }
+
+# Turtle's Paradise in Wutai: the owner gives seven prizes in one talk once
+# the party has read all seven flyers (utapb.fpatch): Sector 5 (min51_2),
+# the Shinra Building lobby (blin1), the Gold Saucer hotel (ghotin_1 or
+# ghotin_4), Cosmo Canyon (cosin1, cosin3), Yuffie's house (yufy2) and Wutai
+# (uutai1).
+[[location]]
+key = "utapb_power_source"
+id = 3194
+name = "Turtle's Paradise: Power Source"
+region = "wutai"
+kind = "original"
+vanilla = "power_source"
+requires = "region.sector5 & region.shinra_building & region.gold_saucer & region.cosmo_canyon"
+binding = { site = { field = "utapb", entity = "OYAJI", patch = "utapb" } }
+[[location]]
+key = "utapb_guard_source"
+id = 3195
+name = "Turtle's Paradise: Guard Source"
+region = "wutai"
+kind = "original"
+vanilla = "guard_source"
+requires = "region.sector5 & region.shinra_building & region.gold_saucer & region.cosmo_canyon"
+binding = { site = { field = "utapb", entity = "OYAJI", reward = 1, patch = "utapb" } }
+[[location]]
+key = "utapb_magic_source"
+id = 3196
+name = "Turtle's Paradise: Magic Source"
+region = "wutai"
+kind = "original"
+vanilla = "magic_source"
+requires = "region.sector5 & region.shinra_building & region.gold_saucer & region.cosmo_canyon"
+binding = { site = { field = "utapb", entity = "OYAJI", reward = 2, patch = "utapb" } }
+[[location]]
+key = "utapb_mind_source"
+id = 3197
+name = "Turtle's Paradise: Mind Source"
+region = "wutai"
+kind = "original"
+vanilla = "mind_source"
+requires = "region.sector5 & region.shinra_building & region.gold_saucer & region.cosmo_canyon"
+binding = { site = { field = "utapb", entity = "OYAJI", reward = 3, patch = "utapb" } }
+[[location]]
+key = "utapb_speed_source"
+id = 3198
+name = "Turtle's Paradise: Speed Source"
+region = "wutai"
+kind = "original"
+vanilla = "speed_source"
+requires = "region.sector5 & region.shinra_building & region.gold_saucer & region.cosmo_canyon"
+binding = { site = { field = "utapb", entity = "OYAJI", reward = 4, patch = "utapb" } }
+[[location]]
+key = "utapb_luck_source"
+id = 3199
+name = "Turtle's Paradise: Luck Source"
+region = "wutai"
+kind = "original"
+vanilla = "luck_source"
+requires = "region.sector5 & region.shinra_building & region.gold_saucer & region.cosmo_canyon"
+binding = { site = { field = "utapb", entity = "OYAJI", reward = 5, patch = "utapb" } }
+[[location]]
+key = "utapb_megalixir"
+id = 3200
+name = "Turtle's Paradise: Megalixir"
+region = "wutai"
+kind = "original"
+vanilla = "megalixir"
+requires = "region.sector5 & region.shinra_building & region.gold_saucer & region.cosmo_canyon"
+binding = { site = { field = "utapb", entity = "OYAJI", reward = 6, patch = "utapb" } }
+
+[[location]]
+key = "las0_4_tre1"
+id = 3201
+name = "Northern Cave: Save Crystal"
+region = "northern_cave"
+kind = "original"
+vanilla = "save_crystal"
+binding = { site = { field = "las0_4", entity = "tre1", patch = "las0_4" } }
+
+[[location]]
+key = "las0_4_tre2"
+id = 3202
+name = "Northern Cave: Guard Source"
+region = "northern_cave"
+kind = "original"
+vanilla = "guard_source"
+binding = { site = { field = "las0_4", entity = "tre2", patch = "las0_4" } }
+
+[[location]]
+key = "las0_5_tre1"
+id = 3203
+name = "Northern Cave: Mind Source"
+region = "northern_cave"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "las0_5", entity = "tre1", patch = "las0_5" } }
+
+[[location]]
+key = "las0_5_tre2"
+id = 3204
+name = "Northern Cave: Power Source"
+region = "northern_cave"
+kind = "original"
+vanilla = "power_source"
+binding = { site = { field = "las0_5", entity = "tre2", patch = "las0_5" } }
+
+[[location]]
+key = "las0_5_tre3"
+id = 3205
+name = "Northern Cave: Elixir"
+region = "northern_cave"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "las0_5", entity = "tre3", patch = "las0_5" } }
+
+[[location]]
+key = "las0_5_tre4"
+id = 3206
+name = "Northern Cave: Magic Source"
+region = "northern_cave"
+kind = "original"
+vanilla = "magic_source"
+binding = { site = { field = "las0_5", entity = "tre4", patch = "las0_5" } }
+
+[[location]]
+key = "las0_5_tre5"
+id = 3207
+name = "Northern Cave: Guard Source 2"
+region = "northern_cave"
+kind = "original"
+vanilla = "guard_source"
+binding = { site = { field = "las0_5", entity = "tre5", patch = "las0_5" } }
+
+[[location]]
+key = "las0_5_mate"
+id = 3208
+name = "Northern Cave: HP Absorb Materia"
+region = "northern_cave"
+kind = "original"
+vanilla = "hp_absorb"
+binding = { site = { field = "las0_5", entity = "mate", patch = "las0_5" } }
+
+[[location]]
+key = "las0_6_box_1"
+id = 3209
+name = "Northern Cave: Mind Source 2"
+region = "northern_cave"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "las0_6", entity = "box_1", patch = "las0_6" } }
+
+[[location]]
+key = "las0_6_box_2"
+id = 3210
+name = "Northern Cave: Hero Drink"
+region = "northern_cave"
+kind = "original"
+vanilla = "hero_drink"
+binding = { site = { field = "las0_6", entity = "box_2", patch = "las0_6" } }
+
+[[location]]
+key = "las0_7_box_1"
+id = 3211
+name = "Northern Cave: Megalixir"
+region = "northern_cave"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "las0_7", entity = "box_1", patch = "las0_7" } }
+
+[[location]]
+key = "las0_7_box_2"
+id = 3212
+name = "Northern Cave: Power Source 2"
+region = "northern_cave"
+kind = "original"
+vanilla = "power_source"
+binding = { site = { field = "las0_7", entity = "box_2", patch = "las0_7" } }
+
+[[location]]
+key = "las0_7_box_3"
+id = 3213
+name = "Northern Cave: Guard Source 3"
+region = "northern_cave"
+kind = "original"
+vanilla = "guard_source"
+binding = { site = { field = "las0_7", entity = "box_3", patch = "las0_7" } }
+
+[[location]]
+key = "las1_2_item"
+id = 3214
+name = "Northern Cave (Left Path): Elixir"
+region = "northern_cave"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "las1_2", entity = "item", patch = "las1_2" } }
+
+[[location]]
+key = "las1_2_tre1"
+id = 3215
+name = "Northern Cave (Left Path): Mystile"
+region = "northern_cave"
+kind = "original"
+vanilla = "mystile"
+binding = { site = { field = "las1_2", entity = "tre1", patch = "las1_2" } }
+
+[[location]]
+key = "las1_2_tre2"
+id = 3216
+name = "Northern Cave (Left Path): Speed Source"
+region = "northern_cave"
+kind = "original"
+vanilla = "speed_source"
+binding = { site = { field = "las1_2", entity = "tre2", fields = ["las1_3"], patch = "las1_2" } }
+
+[[location]]
+key = "las1_3_tre1"
+id = 3217
+name = "Northern Cave (Left Path): Tetra Elemental"
+region = "northern_cave"
+kind = "original"
+vanilla = "tetra_elemental"
+binding = { site = { field = "las1_3", entity = "tre1", patch = "las1_3" } }
+
+[[location]]
+key = "las1_3_tre3"
+id = 3218
+name = "Northern Cave (Left Path): Megalixir"
+region = "northern_cave"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "las1_3", entity = "tre3", patch = "las1_3" } }
+
+[[location]]
+key = "las1_3_tre4"
+id = 3219
+name = "Northern Cave (Left Path): Megalixir 2"
+region = "northern_cave"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "las1_3", entity = "tre4", patch = "las1_3" } }
+
+[[location]]
+key = "las2_2_box_1"
+id = 3220
+name = "Northern Cave (Middle Path): Magic Source"
+region = "northern_cave"
+kind = "original"
+vanilla = "magic_source"
+binding = { site = { field = "las2_2", entity = "box_1", patch = "las2_2" } }
+
+[[location]]
+key = "las2_2_box_2"
+id = 3221
+name = "Northern Cave (Middle Path): Remedy"
+region = "northern_cave"
+kind = "original"
+vanilla = "remedy"
+binding = { site = { field = "las2_2", entity = "box_2", patch = "las2_2" } }
+
+[[location]]
+key = "las2_3_entity20"
+id = 3222
+name = "Northern Cave (Middle Path): Hero Drink"
+region = "northern_cave"
+kind = "original"
+vanilla = "hero_drink"
+binding = { site = { field = "las2_3", entity = "entity20", patch = "las2_3" } }
+
+[[location]]
+key = "las2_3_box_2"
+id = 3223
+name = "Northern Cave (Middle Path): Vaccine"
+region = "northern_cave"
+kind = "original"
+vanilla = "vaccine"
+binding = { site = { field = "las2_3", entity = "box_2", patch = "las2_3" } }
+
+[[location]]
+key = "las2_3_box_3"
+id = 3224
+name = "Northern Cave (Middle Path): Imperial Guard"
+region = "northern_cave"
+kind = "original"
+vanilla = "imperial_guard"
+binding = { site = { field = "las2_3", entity = "box_3", patch = "las2_3" } }
+
+[[location]]
+key = "las2_3_materia"
+id = 3225
+name = "Northern Cave (Middle Path): Shield Materia"
+region = "northern_cave"
+kind = "original"
+vanilla = "shield"
+binding = { site = { field = "las2_3", entity = "materia", patch = "las2_3" } }
+
+[[location]]
+key = "las2_4_mtr_1"
+id = 3226
+name = "Northern Cave (Middle Path): Counter Materia"
+region = "northern_cave"
+kind = "original"
+vanilla = "counter"
+binding = { site = { field = "las2_4", entity = "mtr_1", patch = "las2_4" } }
+
+[[location]]
+key = "las2_4_mtr_2"
+id = 3227
+name = "Northern Cave (Middle Path): W-Magic Materia"
+region = "northern_cave"
+kind = "original"
+vanilla = "w_magic"
+binding = { site = { field = "las2_4", entity = "mtr_2", patch = "las2_4" } }
+
+[[location]]
+key = "las3_1_hako1"
+id = 3228
+name = "Northern Cave (Right Path): Elixir"
+region = "northern_cave"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "las3_1", entity = "hako1", patch = "las3_1" } }
+
+[[location]]
+key = "las3_1_hako2"
+id = 3229
+name = "Northern Cave (Right Path): X-Potion"
+region = "northern_cave"
+kind = "original"
+vanilla = "x_potion"
+binding = { site = { field = "las3_1", entity = "hako2", patch = "las3_1" } }
+
+[[location]]
+key = "las3_1_hako3"
+id = 3230
+name = "Northern Cave (Right Path): Remedy"
+region = "northern_cave"
+kind = "original"
+vanilla = "remedy"
+binding = { site = { field = "las3_1", entity = "hako3", patch = "las3_1" } }
+
+[[location]]
+key = "las3_2_hako1"
+id = 3231
+name = "Northern Cave (Right Path): Turbo Ether"
+region = "northern_cave"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "las3_2", entity = "hako1", patch = "las3_2" } }
+
+[[location]]
+key = "las3_2_hako2"
+id = 3232
+name = "Northern Cave (Right Path): Vaccine"
+region = "northern_cave"
+kind = "original"
+vanilla = "vaccine"
+binding = { site = { field = "las3_2", entity = "hako2", patch = "las3_2" } }
+
+[[location]]
+key = "las3_2_mat"
+id = 3233
+name = "Northern Cave (Right Path): Magic Counter Materia"
+region = "northern_cave"
+kind = "original"
+vanilla = "magic_counter"
+binding = { site = { field = "las3_2", entity = "mat", patch = "las3_2" } }
+
+[[location]]
+key = "las3_3_hako1"
+id = 3234
+name = "Northern Cave (Right Path): Speed Source"
+region = "northern_cave"
+kind = "original"
+vanilla = "speed_source"
+binding = { site = { field = "las3_3", entity = "hako1", patch = "las3_3" } }
+
+[[location]]
+key = "las3_3_hako2"
+id = 3235
+name = "Northern Cave (Right Path): Turbo Ether 2"
+region = "northern_cave"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "las3_3", entity = "hako2", patch = "las3_3" } }
+
+[[location]]
+key = "las3_3_hako3"
+id = 3236
+name = "Northern Cave (Right Path): X-Potion 2"
+region = "northern_cave"
+kind = "original"
+vanilla = "x_potion"
+binding = { site = { field = "las3_3", entity = "hako3", patch = "las3_3" } }
+
+[[location]]
+key = "las3_3_mat"
+id = 3237
+name = "Northern Cave (Right Path): Mega All Materia"
+region = "northern_cave"
+kind = "original"
+vanilla = "mega_all"
+binding = { site = { field = "las3_3", entity = "mat", patch = "las3_3" } }
+
+[[location]]
+key = "las4_1_hako1"
+id = 3238
+name = "Northern Cave (Bottom): Luck Source"
+region = "northern_cave"
+kind = "original"
+vanilla = "luck_source"
+binding = { site = { field = "las4_1", entity = "hako1", patch = "las4_1" } }
+
+[[location]]
+key = "las4_0_gift_barret"
+id = 3239
+name = "Northern Cave (Bottom): Barret's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "guard_source"
+requires = "character_barret"
+pool = "option.character_barret"
+binding = { site = { field = "las4_0", entity = "ballet", patch = "las4_0" } }
+
+[[location]]
+key = "las4_0_gift_tifa"
+id = 3240
+name = "Northern Cave (Bottom): Tifa's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "mystile"
+requires = "character_tifa"
+pool = "option.character_tifa"
+binding = { site = { field = "las4_0", entity = "tifa", patch = "las4_0" } }
+
+[[location]]
+key = "las4_0_gift_red_xiii"
+id = 3241
+name = "Northern Cave (Bottom): Red XIII's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "shield"
+requires = "character_red_xiii"
+pool = "option.character_red_xiii"
+binding = { site = { field = "las4_0", entity = "red", patch = "las4_0" } }
+
+[[location]]
+key = "las4_0_gift_cid"
+id = 3242
+name = "Northern Cave (Bottom): Cid's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "imperial_guard"
+requires = "character_cid"
+pool = "option.character_cid"
+binding = { site = { field = "las4_0", entity = "cid", patch = "las4_0" } }
+
+[[location]]
+key = "las4_0_gift_cait_sith"
+id = 3243
+name = "Northern Cave (Bottom): Cait Sith's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "elixir"
+requires = "character_cait_sith"
+pool = "option.character_cait_sith"
+binding = { site = { field = "las4_0", entity = "cait", patch = "las4_0" } }
+
+[[location]]
+key = "las4_0_gift_yuffie"
+id = 3244
+name = "Northern Cave (Bottom): Yuffie's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "w_magic"
+requires = "character_yuffie"
+pool = "option.character_yuffie"
+binding = { site = { field = "las4_0", entity = "yufi", patch = "las4_0" } }
+
+[[location]]
+key = "las4_0_gift_vincent"
+id = 3245
+name = "Northern Cave (Bottom): Vincent's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "mega_all"
+requires = "character_vincent"
+pool = "option.character_vincent"
+binding = { site = { field = "las4_0", entity = "vincent", patch = "las4_0" } }

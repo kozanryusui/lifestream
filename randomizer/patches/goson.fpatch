@@ -1,0 +1,15 @@
+.language field_patch 1
+.field goson
+.accept tre ac416e3609df51bb # ./ff7 en
+
+# The chest in the Gongaga mayor's home gives its check; its original flag
+# (Bank5U8[84] bit 0) marks it.
+
+entity tre {
+    entry talk {
+        replace inventory.add(item=234) {
+            host.signal(id=3060)
+        }
+        reward dialog.show(nth=1)
+    }
+}

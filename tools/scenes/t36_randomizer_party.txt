@@ -1,0 +1,23 @@
+# T36: party options: a start roster of three with Tifa fixed and a drawn third member, progressive limits, random equipment and up to four starting materia with random AP and five Enemy Skills.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Find Huge Materia is off, so the six character items and four vehicles fit the ten locations.
+# Received from outside: Cloud's first progressive limit, Aerith (a character item, or the drawn roster member that ignores it) and Long Range materia.
+# args: --skip-intro --randomizer-start psdun_4:-170:-222:17 --randomizer-seed 0 --randomizer-option roster_size=3 --randomizer-option roster_slot_2=tifa --randomizer-option limits=progressive --randomizer-option random_equipment=1 --randomizer-option starting_materia=4 --randomizer-option materia_ap=1 --randomizer-option enemy_skills=5 --randomizer-option find_huge_materia=0 --randomizer-receive progressive_limit_cloud --randomizer-receive character_aerith --randomizer-receive long_range
+# ticks: 520
+# capture: 470
+# expect: Main-screen option selected: Extension(1)
+# expect: Randomizer start roster joined: [Tifa,
+# expect: Randomizer Tifa joins with
+# expect: Randomizer teaches Cloud the limit First First
+# expect: Randomizer receives Long Range Materia from Test
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+420 press menu

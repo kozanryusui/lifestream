@@ -1,0 +1,93 @@
+.language field_patch 1
+.field rcktbas2
+.accept door 2da7fd28157efcde # ./ff7 en
+.accept lude 344a0e93e2fa1851 # ./ff7 en
+.accept line 5daf99429f631103 # ./ff7 en
+
+# The top of the Rocket Launching Pad. The hatch into the rocket stays shut
+# and its walkmesh triangles 22 and 26 stay locked until the soldiers of the
+# launching pad are beaten (Bank2U8[133] bit 1) with Cid in the roster, as
+# the original closes it between game moments 1000 and 1298. After the
+# soldiers, the line in front of the hatch starts the Rude fight (formation
+# 818, a boss check) as in the original, without Rude's lines. Once the
+# capsule of the Huge Materia is open (Bank2U8[134] bit 6), the line no
+# longer starts the fight; Rude still stands at the hatch, and talking to
+# him starts it.
+
+.flag squad_done at bank2[133] bit 1
+.flag rude_done at bank2[133] bit 2
+.flag capsule_open at bank2[134] bit 6
+
+entity door {
+    entry init {
+        after background.show(state=1, bit=0) {
+            if roster contains Cid {
+                if not squad_done {
+                    triangle.lock(triangle=22, value=true)
+                    triangle.lock(triangle=26, value=true)
+                }
+            } else {
+                triangle.lock(triangle=22, value=true)
+                triangle.lock(triangle=26, value=true)
+            }
+        }
+    }
+    entry talk {
+        replace background.hide(state=1, bit=0) {
+            if roster contains Cid {
+                if squad_done {
+                    background.hide(state=1, bit=0)
+                }
+            }
+        }
+    }
+}
+
+entity line {
+    entry slot4 {
+        start {
+            if capsule_open {
+                return
+            }
+        }
+    }
+}
+
+# Rude's talk cannot wait for Rude's own fight script, so a new entity runs
+# the fight after the talk ends.
+entity rude_fight new {
+    entry slot3 {
+        start {
+            call(lude.slot3, priority=6)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity lude {
+    entry talk {
+        start {
+            if capsule_open {
+                if squad_done {
+                    if not rude_done {
+                        player.enabled(value=false)
+                        menu.enabled(value=false)
+                        set rude_done
+                        request(rude_fight.slot3, priority=6)
+                        return
+                    }
+                }
+            }
+        }
+    }
+    entry slot3 {
+        replace dialog.show(text=75) {
+        }
+        replace dialog.show(text=76) {
+        }
+        replace dialog.show(text=77) {
+        }
+    }
+}

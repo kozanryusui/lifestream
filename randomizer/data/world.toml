@@ -1,0 +1,995 @@
+# Inputs of the world map graph. `tools randomizer world` floods the surface
+# terrain with them and writes world.generated.toml, which the randomizer
+# definition loads next to regions.toml. `tools randomizer build` fails while
+# the generated file is out of date.
+#
+# The rules of an entrance (`requires`, such as the area key) sit on the
+# entrance here; the generator puts them on every exit from the world map
+# into the logic region of the entrance. Rules inside a town stay in
+# regions.toml.
+#
+# Positions are a mesh (x, z) and a mesh-local (x, z) in world units. Entrance
+# triggers are the mesh event triangles (`event` 0 to 4, triangle special
+# value event + 3) from debug/test2/sym_base/world/surface/events/meshes.wmasm,
+# or a model contact. `riders` lists the models that the entrance script
+# accepts: foot (models 0 to 2), buggy (6), ridden_chocobo (19) and
+# gold_chocobo (the rider entrances of a randomizer game). Arrivals are the
+# `model.position` of the arrival in system.wmasm.
+
+# Game moment 1999 selects terrain stage 3 (system.wmasm init: moment >= 1199).
+# Stage 4 follows after the Ultimate WEAPON end.
+stage = 3
+
+# Surface blocks that keep their base geometry, column and row of the 9 by 7
+# grid of 4 by 4 meshes. Block (6, 6) holds Mideel and block (5, 5) the
+# Temple of the Ancients, which randomizer games show intact
+# (lifestream-randomizer entrances.rs).
+base_blocks = [[6, 6], [5, 5]]
+
+# Arrival 3, where a rider leaves the farm stables (frcyo "Riding Chocobos").
+farm_exit = { mesh = [29, 16], local = [1810, 7459] }
+
+# A wild chocobo appears on the chocobo triangles of a land region in a
+# battle with the Chocobo Lure, and the rider leaves it for good on dismount.
+wild_chocobo = "chocobo_lure"
+
+# The two-member formation of a world table rolls only with at least two
+# party members: Cloud and one other character.
+multiple_party = "characters >= 1"
+
+# The game starts in Kalm. Its area is never locked: the start key is owned
+# from the start.
+[start]
+region = "kalm"
+key = "key_kalm"
+
+# Each Progressive Chocobo puts the next colour into a stable, which frcyo
+# "Riding Chocobos" rides out (bank1[126] bit 2): green, blue, black, gold.
+# The player chooses the stable chocobo, so every colour owned stays
+# available.
+[[chocobo]]
+mode = "green"
+key = "green"
+name = "Green Chocobo"
+requires = "progressive_chocobo >= 1"
+
+[[chocobo]]
+mode = "blue"
+key = "blue"
+name = "Blue Chocobo"
+requires = "progressive_chocobo >= 2"
+
+[[chocobo]]
+mode = "black"
+key = "black"
+name = "Black Chocobo"
+requires = "progressive_chocobo >= 3"
+
+[[chocobo]]
+mode = "gold"
+key = "gold"
+name = "Gold Chocobo"
+requires = "progressive_chocobo >= 4"
+
+# Land region names. A land region takes the key of the entry whose seed
+# entrance (field destination, reached on foot) lies in it. The key changes
+# only when the seed entrance moves to another land region; the generator
+# fails for a land region without an entry and for two entries in the same
+# land region. Wild chocobo networks take the key of their first source land
+# region in key order, such as world_wild_chocobo_kalm.
+
+[[land]]
+key = "world_ancient_forest"
+name = "Ancient Forest Area"
+entrance = 55
+
+[[land]]
+key = "world_bone_village"
+name = "Bone Village Area"
+entrance = 25
+
+[[land]]
+key = "world_chocobo_sage"
+name = "Chocobo Sage Area"
+entrance = 28
+
+[[land]]
+key = "world_corel_valley_cave"
+name = "Corel Valley Cave Area"
+entrance = 26
+
+[[land]]
+key = "world_cosmo_canyon"
+name = "Cosmo Canyon Area"
+entrance = 18
+
+[[land]]
+key = "world_costa_del_sol"
+name = "Costa del Sol Area"
+entrance = 13
+
+[[land]]
+key = "world_forgotten_capital"
+name = "Forgotten Capital Area"
+entrance = 58
+
+[[land]]
+key = "world_icicle_inn_back"
+name = "Icicle Inn Back Area"
+entrance = 47
+
+[[land]]
+key = "world_junon"
+name = "Junon Area"
+entrance = 7
+
+[[land]]
+key = "world_kalm"
+name = "Kalm Area"
+entrance = 2
+
+[[land]]
+key = "world_lucrecias_cave"
+name = "Lucrecia's Cave Area"
+entrance = 21
+
+[[land]]
+key = "world_materia_cave_corel"
+name = "Materia Cave Corel Area"
+entrance = 22
+
+[[land]]
+key = "world_materia_cave_east"
+name = "Materia Cave East Area"
+entrance = 12
+
+[[land]]
+key = "world_materia_cave_north"
+name = "Materia Cave North Area"
+entrance = 29
+
+[[land]]
+key = "world_materia_cave_wutai"
+name = "Materia Cave Wutai Area"
+entrance = 24
+
+[[land]]
+key = "world_mideel"
+name = "Mideel Area"
+entrance = 11
+
+[[land]]
+key = "world_mythril_mine"
+name = "Mythril Mine Area"
+entrance = 4
+
+[[land]]
+key = "world_mythril_mine_condor_side"
+name = "Mythril Mine Condor Side Area"
+entrance = 5
+
+[[land]]
+key = "world_nibelheim"
+name = "Nibelheim Area"
+entrance = 19
+
+[[land]]
+key = "world_nibelheim_back"
+name = "Nibelheim Back Area"
+entrance = 44
+
+[[land]]
+key = "world_north_corel"
+name = "North Corel Area"
+entrance = 15
+
+[[land]]
+key = "world_old_mans_house"
+name = "Old Man's House Area"
+entrance = 9
+
+[[land]]
+key = "world_rocket_town"
+name = "Rocket Town Area"
+entrance = 20
+
+[[land]]
+key = "world_temple_of_the_ancients"
+name = "Temple of the Ancients Area"
+entrance = 8
+
+[[land]]
+key = "world_weapon_seller"
+name = "Weapon Seller Area"
+entrance = 10
+
+[[land]]
+key = "world_wutai"
+name = "Wutai Area"
+entrance = 23
+
+# Vehicle placements of crates/lifestream-randomizer/src/session.rs.
+
+# 800 units south of the Kalm exit.
+[[vehicle]]
+vehicle = "highwind"
+name = "Highwind"
+requires = "highwind"
+position = { mesh = [24, 13], local = [5078, 7232] }
+
+# River crossing triangle 90 behind Kalm.
+[[vehicle]]
+vehicle = "tiny_bronco"
+name = "Tiny Bronco"
+requires = "tiny_bronco"
+position = { mesh = [24, 13], local = [5902, 3328] }
+
+# Grass triangle 39 next to the North Corel arrival.
+[[vehicle]]
+vehicle = "buggy"
+name = "Buggy"
+requires = "buggy"
+position = { mesh = [13, 15], local = [2797, 3735] }
+
+# The spot in the Junon sub pen where the first surfacing of the original
+# submarine ends, about 400 units from the foot terrain to the north, so the
+# party on foot touches it. The submarine
+# travels on sea, underwater tunnel, sub pen and second sea terrain, also
+# underwater, and the party leaves it only on a sub pen, 800 units ahead on
+# foot terrain.
+[[vehicle]]
+vehicle = "submarine"
+name = "Submarine"
+requires = "submarine"
+position = { mesh = [20, 18], local = [6059, 2256] }
+
+# Entrances. Destinations 32 (sichi) and 34 (yougan) are left out: a start
+# flag closes sichi, and yougan needs a moment below 1602.
+
+[[entrance]]
+destination = 1
+name = "Midgar"
+region = "sector5_outskirts"
+requires = "key_midgar"
+trigger = { mesh = [22, 14], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [22, 15], local = [5412, 445] }
+
+[[entrance]]
+destination = 2
+name = "Kalm"
+region = "kalm"
+requires = "key_kalm"
+trigger = { mesh = [24, 13], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [24, 13], local = [5078, 6432] }
+
+[[entrance]]
+destination = 3
+name = "Chocobo Farm"
+region = "chocobo_farm"
+trigger = { mesh = [29, 16], event = 4 }
+riders = ["foot", "ridden_chocobo"]
+arrival = { mesh = [29, 16], local = [1810, 7459] }
+
+[[entrance]]
+destination = 4
+name = "Mythril Mine"
+region = "mythril_mine"
+requires = "key_mythril_mine"
+trigger = { mesh = [26, 18], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [26, 18], local = [1853, 5562] }
+
+[[entrance]]
+destination = 5
+name = "Mythril Mine Condor Side"
+region = "mythril_mine"
+requires = "key_mythril_mine"
+trigger = { mesh = [25, 19], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [25, 19], local = [4061, 2396] }
+
+[[entrance]]
+destination = 6
+name = "Fort Condor"
+region = "fort_condor"
+requires = "key_fort_condor"
+trigger = { mesh = [24, 20], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [24, 20], local = [6685, 6655] }
+
+[[entrance]]
+destination = 7
+name = "Junon"
+region = "junon"
+requires = "key_junon"
+trigger = { mesh = [20, 17], event = 4 }
+riders = ["foot", "buggy"]
+arrival = { mesh = [20, 17], local = [5981, 7694] }
+
+[[entrance]]
+destination = 8
+name = "Temple of the Ancients"
+region = "temple_of_the_ancients"
+requires = "key_temple_of_the_ancients"
+trigger = { mesh = [20, 22], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [20, 22], local = [6164, 3405] }
+
+[[entrance]]
+destination = 9
+name = "Old Man's House"
+region = "old_mans_house"
+trigger = { mesh = [24, 16], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [24, 16], local = [2699, 2513] }
+
+[[entrance]]
+destination = 10
+name = "Weapon Seller"
+region = "weapon_seller"
+trigger = { mesh = [15, 21], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [15, 21], local = [6408, 2033] }
+
+# Arrival 11 after moment 1197; it lies on the intact terrain as well.
+[[entrance]]
+destination = 11
+name = "Mideel"
+region = "mideel"
+requires = "key_mideel"
+trigger = { mesh = [26, 24], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [26, 24], local = [6693, 6360] }
+
+[[entrance]]
+destination = 12
+name = "Materia Cave East"
+region = "materia_cave_east"
+trigger = { mesh = [33, 17], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [33, 17], local = [3940, 1512] }
+
+[[entrance]]
+destination = 13
+name = "Costa del Sol"
+region = "costa_del_sol"
+requires = "key_costa_del_sol"
+trigger = { mesh = [17, 15], event = 4 }
+riders = ["foot", "buggy"]
+arrival = { mesh = [17, 15], local = [1543, 3250] }
+
+[[entrance]]
+destination = 14
+name = "Mt. Corel"
+region = "mt_corel_front"
+requires = "key_mt_corel"
+trigger = { mesh = [13, 14], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [13, 14], local = [7965, 6821] }
+
+[[entrance]]
+destination = 15
+name = "North Corel"
+region = "north_corel"
+requires = "key_north_corel"
+trigger = { mesh = [13, 15], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [13, 15], local = [2712, 3219] }
+
+# The desert entrance leads to the left edge of the jail2 yard in a
+# randomizer game. Its arrival lies on Gold Saucer desert terrain, where no
+# party on foot stands; the manual exits below give the return.
+[[entrance]]
+destination = 16
+name = "Corel Desert"
+region = "corel_prison"
+requires = "key_corel_prison"
+trigger = { mesh = [14, 18], event = 4 }
+riders = ["buggy", "gold_chocobo"]
+arrival = { mesh = [14, 18], local = [5653, 7790] }
+
+[[entrance]]
+destination = 17
+name = "Gongaga"
+region = "gongaga"
+requires = "key_gongaga"
+trigger = { mesh = [13, 22], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [13, 22], local = [6364, 4474] }
+
+[[entrance]]
+destination = 18
+name = "Cosmo Canyon"
+region = "cosmo_canyon"
+requires = "key_cosmo_canyon"
+trigger = { mesh = [10, 20], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [10, 20], local = [5337, 7200] }
+
+[[entrance]]
+destination = 19
+name = "Nibelheim"
+region = "nibelheim"
+requires = "key_nibelheim"
+trigger = { mesh = [11, 16], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [11, 16], local = [2545, 6128] }
+
+[[entrance]]
+destination = 20
+name = "Rocket Town"
+region = "rocket_town"
+requires = "key_rocket_town"
+trigger = { mesh = [10, 14], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [10, 14], local = [1857, 6792] }
+
+# Lucrecia's Cave (zz4), behind the waterfall.
+[[entrance]]
+destination = 21
+name = "Lucrecia's Cave"
+region = "lucrecias_cave"
+requires = "key_lucrecias_cave"
+trigger = { mesh = [12, 17], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [12, 17], local = [3677, 2378] }
+
+[[entrance]]
+destination = 22
+name = "Materia Cave Corel"
+region = "materia_cave_corel"
+trigger = { mesh = [14, 13], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [14, 13], local = [1564, 3296] }
+
+[[entrance]]
+destination = 23
+name = "Wutai"
+region = "wutai"
+requires = "key_wutai"
+trigger = { mesh = [4, 10], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [4, 10], local = [5147, 7231] }
+
+[[entrance]]
+destination = 24
+name = "Materia Cave Wutai"
+region = "materia_cave_wutai"
+trigger = { mesh = [6, 15], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [6, 15], local = [3999, 5353] }
+
+[[entrance]]
+destination = 25
+name = "Bone Village"
+region = "bone_village"
+requires = "key_bone_village"
+trigger = { mesh = [19, 10], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [19, 10], local = [960, 8050] }
+
+[[entrance]]
+destination = 26
+name = "Corel Valley Cave"
+region = "forgotten_capital"
+requires = "key_forgotten_capital"
+trigger = { mesh = [19, 8], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [19, 8], local = [1824, 5915] }
+
+[[entrance]]
+destination = 27
+name = "Icicle Inn"
+region = "icicle_inn"
+requires = "key_icicle_inn"
+trigger = { mesh = [15, 8], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [15, 8], local = [6167, 7435] }
+
+[[entrance]]
+destination = 28
+name = "Chocobo Sage"
+region = "chocobo_sage"
+requires = "key_chocobo_sage"
+trigger = { mesh = [17, 8], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [17, 8], local = [7412, 4265] }
+
+[[entrance]]
+destination = 29
+name = "Materia Cave North"
+region = "materia_cave_north"
+trigger = { mesh = [32, 1], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [32, 1], local = [1143, 5805] }
+
+[[entrance]]
+destination = 43
+name = "Nibelheim Back"
+region = "nibelheim"
+requires = "key_nibelheim"
+trigger = { mesh = [11, 16], event = 3 }
+riders = ["foot"]
+arrival = { mesh = [11, 16], local = [2394, 4212] }
+
+[[entrance]]
+destination = 44
+name = "Mt. Nibel"
+region = "mt_nibel"
+requires = "key_mt_nibel"
+trigger = { mesh = [11, 15], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [11, 15], local = [3952, 3736] }
+
+[[entrance]]
+destination = 46
+name = "Mt. Nibel Far Side"
+region = "mt_nibel"
+requires = "key_mt_nibel"
+trigger = { mesh = [10, 16], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [10, 16], local = [5895, 2019] }
+
+# Only Cloud enters; Tifa or Cid get system event 31, which walks back.
+[[entrance]]
+destination = 47
+name = "Icicle Inn Back"
+region = "icicle_inn"
+requires = "key_icicle_inn"
+trigger = { mesh = [15, 8], event = 3 }
+riders = ["foot"]
+arrival = { mesh = [15, 8], local = [6187, 5663] }
+
+# Only Cloud enters.
+[[entrance]]
+destination = 48
+name = "Great Glacier"
+region = "great_glacier"
+requires = "key_great_glacier"
+trigger = { mesh = [16, 6], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [16, 6], local = [5081, 5152] }
+
+# Contact with the model `rock`, on foot. The contact distance is not
+# traced; 400 units cover the rock and a footprint beside it.
+[[entrance]]
+destination = 55
+name = "Ancient Forest"
+region = "ancient_forest"
+requires = "key_ancient_forest"
+trigger = { contact = { mesh = [11, 21], local = [2848, 7699] }, distance = 400 }
+riders = ["foot"]
+arrival = { mesh = [11, 22], local = [2896, 583] }
+
+[[entrance]]
+destination = 57
+name = "Forgotten Capital"
+region = "corel_valley"
+requires = "key_forgotten_capital"
+trigger = { mesh = [19, 10], event = 3 }
+riders = ["foot"]
+arrival = { mesh = [19, 10], local = [7443, 3852] }
+
+[[entrance]]
+destination = 58
+name = "Forgotten Capital North"
+region = "forgotten_capital"
+requires = "key_forgotten_capital"
+trigger = { mesh = [19, 9], event = 4 }
+riders = ["foot"]
+arrival = { mesh = [19, 10], local = [6642, 249] }
+
+# Manual cases.
+
+# The Midgar Zolom catches a party on foot in the marsh in front of the
+# Mythril Mine (contact: formation 469). The logic needs a ride there. The
+# meshes are all meshes with swamp terrain (type 7) at stage 3.
+[[blocked]]
+reason = "Midgar Zolom marsh, swamp terrain on foot"
+modes = ["foot"]
+terrain = 7
+meshes = [[26, 16], [27, 16], [26, 17], [27, 17], [28, 17], [26, 18], [27, 18], [28, 18], [29, 18], [26, 19], [27, 19]]
+
+# The mesh event 0 triangles around the Corel desert request event 15 of
+# the player model, which turns Tifa, Cid, the wild chocobo and every ridden
+# chocobo but the gold one back. The Buggy has no event 15.
+[[blocked]]
+reason = "Corel desert push-back, mesh event 0 for all but the Buggy and the gold chocobo"
+modes = ["foot", "chocobo", "green", "blue", "black"]
+event = 0
+meshes = [[13, 18], [13, 19], [14, 17], [14, 18], [14, 19], [15, 17], [15, 18], [15, 19]]
+
+# The jail2 line l1 leads to arrival 16, which boards the Buggy when the
+# Buggy is owned; otherwise a party that rode in on the gold chocobo remounts
+# it there.
+# The Gelnika model on the underwater map enters qa (destination 31) when
+# the submarine comes near it; the ladder of qa leads back to the sea.
+[[exit]]
+reason = "Gelnika entrance from the submarine"
+from = "world_submarine"
+to = "gelnika"
+
+[[exit]]
+reason = "Gelnika ladder back to the sea"
+from = "gelnika"
+to = "world_submarine"
+
+[[exit]]
+reason = "Corel Prison exit in the Buggy"
+from = "corel_prison"
+to = "world_buggy"
+requires = "buggy"
+
+[[exit]]
+reason = "Corel Prison exit on the gold chocobo"
+from = "corel_prison"
+to = "world_chocobo_gold"
+# The chocobo comes from the farm stables.
+requires = "progressive_chocobo >= 4 & region.chocobo_farm"
+
+# Ultimate WEAPON sinks at the Ancient Forest rock (mesh (11, 21)) after its
+# last fight. The world script then selects terrain stage 4 (system.wmasm
+# init: Bank1U8[123] bit 0, Bank4[135] bit 0 and Bank4[134] bit 4), whose
+# replacement blocks (2, 5) and (3, 5) join the Ancient Forest area to the
+# Cosmo Canyon area on foot. The regions come from stage 3, so the crater
+# path is an exit.
+[[exit]]
+reason = "Ultimate WEAPON crater from the Cosmo Canyon area to the Ancient Forest area"
+from = "world_cosmo_canyon"
+to = "world_ancient_forest"
+requires = "event.ultimate_weapon"
+
+[[exit]]
+reason = "Ultimate WEAPON crater from the Ancient Forest area to the Cosmo Canyon area"
+from = "world_ancient_forest"
+to = "world_cosmo_canyon"
+requires = "event.ultimate_weapon"
+
+# System event 9: a Highwind dismount on terrain 27 enters the Northern Cave
+# (destination 59, at las0_4 in a randomizer game). The Huge Materia gate
+# the crater barrier for the Sephiroth goal only.
+[[exit]]
+reason = "Northern Cave descent"
+from = "world_highwind"
+to = "northern_cave"
+requires = '''highwind & (option.goal == "holy" | !option.find_huge_materia
+    | huge_materia >= option.huge_materia_needed)'''
+
+# Destination 52: the Highwind within 256 of zone 9 (Midgar) enters the
+# Highwind deck fship_12, where the jump into md8_b1 starts the Midgar Raid
+# (lifestream-randomizer entrances.rs). The md8_b1 ladder and the Hojo fight
+# in canon_2 lead back to the Highwind.
+[[exit]]
+reason = "Midgar Raid jump from the Highwind"
+from = "world_highwind"
+to = "midgar_raid"
+requires = "highwind & key_midgar"
+
+[[exit]]
+reason = "Midgar Raid return to the Highwind"
+from = "midgar_raid"
+to = "world_highwind"
+
+# The doorman of Don Corneo's mansion (colne_1) lets Cloud in a dress, a
+# wig and a tiara pass.
+[[exit]]
+reason = "Honey Bee Inn door with the Member's Card"
+from = "sector5"
+to = "honey_bee_inn"
+requires = "honey_bee_member_card"
+
+[[exit]]
+reason = "Corneo Mansion entrance with the costume"
+from = "sector5"
+to = "corneo_mansion"
+requires = """(cotton_dress | satin_dress | silk_dress) & (wig | dyed_wig | blonde_wig)
+    & (glass_tiara | ruby_tiara | diamond_tiara)"""
+
+[[exit]]
+reason = "Corneo Mansion exit"
+from = "corneo_mansion"
+to = "sector5"
+
+# The trapdoor in Don Corneo's bedroom (colne_6) drops into the sewer
+# (colne_b1), which leads on to Sector 7. The guards on the south exit of the
+# pillar square (mds7plr1) are gone, so Sector 7 leads to the Sector 6 park
+# (mds6_2).
+[[exit]]
+reason = "Trapdoor in Corneo's bedroom"
+from = "corneo_mansion"
+to = "sector7"
+
+[[exit]]
+reason = "Sector 7 south exit to the Sector 6 park"
+from = "sector7"
+to = "sector5"
+
+# The conductor at the Sector 7 station (mds7st3) sends the player to the
+# bombing mission; after it, the cornering scene on the Sector 8 bridge
+# (md8brdg) returns the player to the station.
+[[exit]]
+reason = "Train from the Sector 7 station to the bombing mission"
+from = "sector7"
+to = "reactor1"
+
+[[exit]]
+reason = "Return from the Sector 8 bridge to the Sector 7 station"
+from = "reactor1"
+to = "sector7"
+
+# The gate between the outskirts (mds5_5) and the slums opens with the Key
+# to Sector 5 from both sides (mds5_5.fpatch).
+[[exit]]
+reason = "Gate of mds5_5 into the Sector 5 slums"
+from = "sector5_outskirts"
+to = "sector5"
+requires = "key_to_sector_5"
+
+[[exit]]
+reason = "Gate of mds5_5 out to the outskirts"
+from = "sector5"
+to = "sector5_outskirts"
+requires = "key_to_sector_5"
+
+# Barret, with him in the roster, throws Cloud up the crane hook in mds5_5,
+# which leads into the Sector 5 mission at the door of tunnel_3. The door and
+# the hole in the bridge of the Air Buster fight (southmk2) lead back.
+[[exit]]
+reason = "Crane hook in mds5_5 up to the Sector 5 mission"
+from = "sector5_outskirts"
+to = "reactor5"
+requires = "character_barret"
+
+[[exit]]
+reason = "Door of tunnel_3 and the bridge hole of southmk2 back to mds5_5"
+from = "reactor5"
+to = "sector5_outskirts"
+
+# The wire climb from Wall Market (mrkt4, at game moment 300) up to Sector 0
+# (md0) runs its machines with the Batteries (wcrimb_1, wcrimb_2). The
+# batteries are placed only on the way up, and the line down in md0 offers
+# the climb only with both placed (md0.fpatch). The way down therefore needs
+# a climb up from Sector 5 first and is no exit of the logic.
+[[exit]]
+reason = "Wire climb from Wall Market to Sector 0"
+from = "sector5"
+to = "sector0"
+requires = "batteries"
+
+# The tunnels of the raid lead up to Sector 0 (tunnel_4 to md0). The line
+# down in md0 offers the tunnels only with the Highwind, their way out
+# (md0.fpatch).
+[[exit]]
+reason = "Tunnels of the raid up to Sector 0"
+from = "midgar_raid"
+to = "sector0"
+
+[[exit]]
+reason = "Sector 0 down into the tunnels of the raid"
+from = "sector0"
+to = "midgar_raid"
+requires = "highwind"
+
+# Sector 0 (md0) leads into the Shinra Building lobby (sinbil_1, blin1) and
+# to its stairs (sinbil_2, blinst_1).
+[[exit]]
+reason = "Shinra Building from Sector 0"
+from = "sector0"
+to = "shinra_building"
+
+[[exit]]
+reason = "Shinra Building back to Sector 0"
+from = "shinra_building"
+to = "sector0"
+
+# The way up from las0_4 returns to the world map on the vehicle the party
+# came with (las0_4.fpatch): arrival 59 boards the Highwind at mesh (16, 4),
+# and a party that came on a black or gold chocobo remounts it where it
+# entered.
+[[exit]]
+reason = "Northern Cave return to the Highwind"
+from = "northern_cave"
+to = "world_highwind"
+requires = "highwind"
+
+[[exit]]
+reason = "Northern Cave return on the black chocobo"
+from = "northern_cave"
+to = "world_chocobo_black"
+# The chocobo comes from the farm stables.
+requires = "progressive_chocobo >= 3 & region.chocobo_farm"
+
+[[exit]]
+reason = "Northern Cave return on the gold chocobo"
+from = "northern_cave"
+to = "world_chocobo_gold"
+# The chocobo comes from the farm stables.
+requires = "progressive_chocobo >= 4 & region.chocobo_farm"
+
+# The Cosmo Canyon Buggy breakdown (mesh (10, 20) event 0) does not apply:
+# a found Buggy sets bank2[207] bits 1 and 2. The Highwind push-back within
+# 100 units of the Gold Saucer model needs no rule: the Gold Saucer desert
+# has no grass to land on.
+
+# Enemies. `tools randomizer world` also writes enemies.generated.toml from
+# the world tables of the regions with random encounters and from the field
+# tables of the fields that regions.toml lists per region. Randomizer fields
+# run at game moment 1999 with the story events off. A field loads with
+# table 0; a region field whose scripts select a table with BTLTB needs an
+# entry here. Every field with an encounter table that no region lists needs
+# an excluded list.
+
+# An enemy counts as a source only when it can die in the fight: a formation
+# slot that starts visible and targetable, or one that the scene AI reveals
+# (see tools/src/randomizer/world/reveal.rs). The entries below decide the
+# hidden or untargetable enemies of the source formations that the AI data
+# leaves open; they override the AI rule. Enemy checks credit only enemies
+# that die or turn to stone.
+
+# Collection 186: the death script of the Roulette Cannon (group 0, kind 3)
+# clears the visible, targetable and AI flags of the Pedestal; no script sets
+# them, so the Pedestal leaves the fight without dying.
+[[hidden_enemy]]
+enemy = 236
+counts = false
+reason = "Pedestal: untargetable, removed by the Roulette Cannon death script"
+
+# Collection 194: the death script of the Guardian (group 0, kind 3) clears
+# the flags of both arms; no script sets their targetable flag.
+[[hidden_enemy]]
+enemy = 255
+counts = false
+reason = "Guardian (Right): untargetable, removed by the Guardian death script"
+
+[[hidden_enemy]]
+enemy = 256
+counts = false
+reason = "Guardian (Left): untargetable, removed by the Guardian death script"
+
+# Enemies of the random encounters that the player cannot defeat get no enemy
+# check (randomizer/data/locations/enemies.generated.toml).
+[[unbeatable_enemy]]
+name = "Chocobo"
+reason = "the chocobo battles end with a capture or an escape; the player cannot defeat the Chocobo"
+
+# junair entity 0 script 0: BTLTB 1 only while moment < 1022 (0x0072).
+[[field_table]]
+field = "junair"
+table = 0
+reason = "BTLTB 1 only while game moment < 1022"
+
+# junin2 entity 0 script 0: BTLTB 1 only while moment < 1022 (0x0042).
+[[field_table]]
+field = "junin2"
+table = 0
+reason = "BTLTB 1 only while game moment < 1022"
+
+# Mt. Nibel: the init of entity 0 selects table 1 only while moment < 385.
+[[field_table]]
+field = "mtnvl2"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "mtnvl3"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "mtnvl4"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "mtnvl5"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "mtnvl6"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "mtnvl6b"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "nvdun1"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "nvdun2"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "nvdun3"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "nvdun4"
+table = 0
+reason = "BTLTB 1 only while game moment < 385"
+
+[[field_table]]
+field = "nmkin_2"
+table = 0
+reason = "BTLTB 1 only while game moment > 27; the field runs at 14"
+
+[[field_table]]
+field = "nmkin_3"
+table = 0
+reason = "BTLTB 1 only while game moment > 27; the field runs at 14"
+
+[[field_table]]
+field = "nmkin_4"
+table = 0
+reason = "BTLTB 1 only while game moment > 27; the field runs at 14"
+
+[[field_table]]
+field = "nmkin_5"
+table = 0
+reason = "BTLTB 1 only while game moment > 27; the field runs at 14"
+
+[[field_table]]
+field = "mds7st2"
+table = 0
+reason = "BTLTB 1 only while game moment < 212"
+
+[[field_table]]
+field = "blin68_1"
+table = 1
+reason = "Table 1 from game moment 302 in the original; at the randomizer moment 285 blin68_1.fpatch selects it"
+
+[[field_table]]
+field = "blin68_2"
+table = 0
+reason = "BTLTB 1 only from game moment 302; the randomizer runs the field at 285"
+
+[[excluded_fields]]
+reason = "Midgar, no logic region"
+fields = ["chrin_2", "chrin_3a", "chrin_3b", "blin67_1", "blin67_3"]
+
+# junone2 is entered from junin2 at moment 1015 and from junone3 at moment
+# 1014 only.
+[[excluded_fields]]
+reason = "Junon, reached only at game moments 1014 and 1015"
+fields = ["junone2"]
+
+# junsbd1 is the Submarine Dock of the submarine capture, whose failed
+# minigame returns the party there; the randomizer gives the submarine as an
+# item.
+[[excluded_fields]]
+reason = "Junon Submarine Dock, part of the submarine capture"
+fields = ["junsbd1"]
+
+# kuro_7 leads to kuro_82 from game moment 627 on, so kuro_8 is not reached.
+[[excluded_fields]]
+reason = "Temple of the Ancients, not reached"
+fields = ["kuro_8"]
+
+[[excluded_fields]]
+reason = "The end of the Whirlwind Maze, reached only in its scene"
+fields = ["trnad_51"]
+
+# A ridden chocobo enters the Northern Cave within zone distance 150 of the
+# crater centre (zone 14), in the forest ring of the crater floor
+# (destination 35, lifestream-randomizer entrances.rs); the mountain rim lets
+# only the black and gold chocobos in. The return exits are manual (above).
+# The entrance stays after the farm entrance, which the generator takes as
+# the first ridden chocobo entrance.
+[[entrance]]
+destination = 35
+name = "Northern Crater"
+region = "northern_cave"
+requires = '''option.goal == "holy" | !option.find_huge_materia
+    | huge_materia >= option.huge_materia_needed'''
+trigger = { contact = { mesh = [16, 4], local = [1, 3999] }, distance = 4800 }
+riders = ["ridden_chocobo"]
+arrival = { mesh = [16, 4], local = [3478, 3662] }

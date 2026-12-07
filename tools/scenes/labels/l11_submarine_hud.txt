@@ -1,0 +1,4 @@
+# Submarine: the gauge labels and the banner of the language at the start of the chase.
+# args: --field subin_1b --minigame submarine
+# ticks: 260
+# capture: 240

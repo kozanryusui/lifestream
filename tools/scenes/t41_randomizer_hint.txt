@@ -1,0 +1,20 @@
+# T41: the woman in Kalm tells a hint: with joke hints at 0 percent she names a progression item and its location, and the hint signal reports it.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts below the woman of elm; Up turns him to her and OK talks.
+# args: --skip-intro --randomizer-start elm:215:160:47 --randomizer-seed 0 --randomizer-option joke_hints=0
+# ticks: 480
+# capture: 440
+# expect: Randomizer hint 1 shows
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+360 hold up
+363 release up
+380 press ok

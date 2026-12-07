@@ -1,0 +1,46 @@
+.language field_patch 1
+.field convil_1
+.accept event a899313d8bd0b351 # ./ff7 en
+.accept materia f5223596f014df04 # ./ff7 en
+
+# The old man hands out the Huge Materia after the hatching. The handout
+# gives its check, and the scene ends with the received message: the party
+# scene after it and the Huge Materia key item of the original are left out.
+
+.flag huge_materia at bank1[66] bit 4
+
+entity event {
+    entry slot18 {
+        before sound.play(sound=490) {
+            host.signal(id=2032)
+        }
+        reward dialog.show(nth=2)
+        before party.split() {
+            clear huge_materia
+            return
+        }
+    }
+}
+
+# The materia shopkeeper stands on the upper floor, above the ladder from
+# the beds. The talk check compares the distance in X and Y only, so on
+# the bed level the confirm button at the ladder reached him, and his talk
+# blocked the ladder (TempU8[28]). His talk does nothing while the leader
+# is below the upper floor: the leader stands at about Z 20 at the ladder
+# and the shopkeeper at Z 1125.
+
+.var leader_x: u16 at temp[200]
+.var leader_y: u16 at temp[202]
+.var leader_z: u16 at temp[204]
+.var leader_triangle: u16 at temp[206]
+
+entity materia {
+    entry talk {
+        start {
+            position.read(party_slot=0, x=leader_x, y=leader_y, z=leader_z, triangle=leader_triangle)
+            if leader_z < 600 {
+                return
+            }
+        }
+    }
+}

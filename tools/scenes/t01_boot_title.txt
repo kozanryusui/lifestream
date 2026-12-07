@@ -1,0 +1,6 @@
+# T1: boot shows the title screen.
+# args: --skip-intro
+# ticks: 200
+# expect: Title screen shown
+# expect: Scene changed to Title over []
+# capture: 150

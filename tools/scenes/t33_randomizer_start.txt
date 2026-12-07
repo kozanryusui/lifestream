@@ -1,0 +1,29 @@
+# T33: the RANDOMIZER variant of NEW GAME opens the options window; Start on its seed page generates seed 0 and starts the game; the patched Elixir chest of psdun_4 gives its placed item and the exit leads to psdun_1.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts right of the chest, turns left to face it, opens it, closes the message and walks down to the exit.
+# The placement follows from seed 0 and the default options; `tools randomizer generate --option-sets 0 --verbose` prints it.
+# args: --skip-intro --randomizer-start psdun_4:-170:-222:17 --randomizer-seed 0
+# ticks: 830
+# capture: 150,190
+# expect: Main-screen option selected: Extension(1)
+# expect: Randomizer seed 0 with
+# expect: Randomizer session with 0 checked locations and 0 owned randomizer items
+# expect: Field loaded: psdun_4
+# expect: Randomizer location 2006 gives
+# expect: Field loaded: psdun_1
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+360 hold left
+364 release left
+380 press ok
+470 press ok
+500 hold down
+770 release down

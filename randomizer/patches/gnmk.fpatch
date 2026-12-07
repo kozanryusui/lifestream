@@ -1,0 +1,19 @@
+.language field_patch 1
+.field gnmk
+.accept line2 28fbaa809fc99abb # ./ff7 en
+
+# The Titan materia in the Gongaga reactor gives its check; its original
+# flag (Bank5U8[80] bit 7) marks it. At the randomizer game moment taking it
+# only hides the shine; the Scarlet scene runs only below moment 604.
+
+.var materia_result: u8 at bank4[31]
+
+entity line2 {
+    entry slot5 {
+        replace materia.add(materia=78) {
+            host.signal(id=3058)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

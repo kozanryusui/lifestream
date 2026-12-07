@@ -1,0 +1,15 @@
+.language field_patch 1
+.field losin3
+.accept tre1 069f4d87fe016de5 # ./ff7 en
+
+# A house of the Forgotten Capital. The Magic Source pickup gives its check;
+# its original flag (Bank5U8[82] bit 5) marks it.
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=73) {
+            host.signal(id=3164)
+        }
+        reward dialog.show(nth=1)
+    }
+}

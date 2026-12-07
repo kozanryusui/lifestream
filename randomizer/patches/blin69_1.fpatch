@@ -1,0 +1,15 @@
+.language field_patch 1
+.field blin69_1
+.accept dir d1fe5d07639a9000 # ./ff7 en
+
+# The 69th floor of the Shinra Building. The original turns the random
+# encounters off below game moment 302, where the randomizer runs the
+# floor (285). They stay on here; the locks of the floor keep their test of
+# the access level.
+
+entity dir {
+    entry main {
+        replace battle.encounters(value=1) {
+        }
+    }
+}

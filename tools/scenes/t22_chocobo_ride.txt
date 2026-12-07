@@ -1,0 +1,9 @@
+# T22: the Corel Prison chocobo race starts from crcin_2, the player rides and the race returns to the field.
+# args: --field crcin_2 --minigame chocobo-ride
+# ticks: 5000
+# expect: Starting the chocobo race on the Short course
+# expect: Scene changed to Minigame(ChocoboRace) over []
+# expect: Chocobo race ended: player rank
+# capture: 2000
+200 hold ok
+400 release ok

@@ -1,0 +1,3165 @@
+# Items of the randomizer pools. Ids are stable Archipelago ids; see the id
+# blocks in crates/lifestream-randomizer-logic/src/definition.rs.
+
+[[item]]
+key = "desert_rose"
+id = 1102
+name = "Desert Rose"
+categories = ["progression"]
+effect = { item = 102 }
+
+[[item]]
+key = "earth_harp"
+id = 1103
+name = "Earth Harp"
+categories = ["progression"]
+effect = { item = 103 }
+
+[[item]]
+key = "potion"
+id = 1000
+name = "Potion"
+categories = ["filler", "shop", "unique"]
+# Six come from the Junon parade reward, which randomizer games skip.
+count = 11
+effect = { item = 0 }
+
+[[item]]
+key = "hi_potion"
+id = 1001
+name = "Hi-Potion"
+categories = ["filler", "shop"]
+count = 2
+effect = { item = 1 }
+
+[[item]]
+key = "ether"
+id = 1003
+name = "Ether"
+categories = ["filler", "shop", "unique"]
+# Six come from the Junon parade reward, which randomizer games skip; one
+# from a Cave of the Gi chest.
+count = 13
+effect = { item = 3 }
+
+[[item]]
+key = "grenade"
+id = 1020
+name = "Grenade"
+categories = ["unique"]
+effect = { item = 20 }
+
+[[item]]
+key = "elixir"
+id = 1005
+name = "Elixir"
+categories = ["filler"]
+effect = { item = 5 }
+
+[[item]]
+key = "megalixir"
+id = 1006
+name = "Megalixir"
+categories = ["unique"]
+# Kalm, the Fort Condor minigame, a Temple of the Ancients number room and
+# a Bone Village dig.
+count = 11
+effect = { item = 6 }
+
+[[item]]
+key = "tent"
+id = 1070
+name = "Tent"
+categories = ["filler", "shop"]
+effect = { item = 70 }
+
+[[item]]
+key = "power_source"
+id = 1071
+name = "Power Source"
+categories = ["unique"]
+# Junon, the Costa del Sol villa cellar, the Mt. Corel cave and Rocket
+# Town.
+count = 7
+effect = { item = 71 }
+
+[[item]]
+key = "guard_source"
+id = 1072
+name = "Guard Source"
+categories = ["unique"]
+# Junon, Kalm and Rocket Town.
+count = 6
+effect = { item = 72 }
+
+[[item]]
+key = "magic_source"
+id = 1073
+name = "Magic Source"
+categories = ["unique"]
+# The Cosmo Canyon item store chest and the Shinra Mansion chest.
+count = 5
+effect = { item = 73 }
+
+[[item]]
+key = "mind_source"
+id = 1074
+name = "Mind Source"
+categories = ["unique"]
+# Three in the east, one from a Nibelheim cloaked man and one in the Temple
+# of the Ancients.
+count = 9
+effect = { item = 74 }
+
+[[item]]
+key = "speed_source"
+id = 1075
+name = "Speed Source"
+categories = ["unique"]
+# One in the east, one from the G-Bike.
+count = 5
+effect = { item = 75 }
+
+[[item]]
+key = "luck_source"
+id = 1076
+name = "Luck Source"
+categories = ["unique"]
+# One in the east and two from the Nibelheim cloaked men.
+count = 4
+effect = { item = 76 }
+
+[[item]]
+key = "soldier_1_35"
+id = 1095
+name = "1/35 Soldier"
+categories = ["unique"]
+# Two in the east, one from the Speed Square.
+count = 3
+effect = { item = 95 }
+
+[[item]]
+key = "force_stealer"
+id = 1135
+name = "Force Stealer"
+categories = ["unique"]
+effect = { item = 135 }
+
+# The drop of Ultimate WEAPON's last fight. The ultimate weapon of each
+# character is in the game once.
+[[item]]
+key = "ultima_weapon"
+id = 1143
+name = "Ultima Weapon"
+categories = ["progression"]
+effect = { item = 143 }
+
+[[item]]
+key = "gods_hand"
+id = 1158
+name = "God's Hand"
+categories = ["unique"]
+effect = { item = 158 }
+
+[[item]]
+key = "scimitar"
+id = 1211
+name = "Scimitar"
+categories = ["unique"]
+effect = { item = 211 }
+
+[[item]]
+key = "battle_trumpet"
+id = 1239
+name = "Battle Trumpet"
+categories = ["unique"]
+effect = { item = 239 }
+
+[[item]]
+key = "magic_comb"
+id = 1182
+name = "Magic Comb"
+categories = ["unique"]
+effect = { item = 182 }
+
+[[item]]
+key = "superball"
+id = 1224
+name = "Superball"
+categories = ["unique"]
+effect = { item = 224 }
+
+[[item]]
+key = "peacemaker"
+id = 1247
+name = "Peacemaker"
+categories = ["unique"]
+effect = { item = 247 }
+
+[[item]]
+key = "peace_ring"
+id = 1305
+name = "Peace Ring"
+categories = ["unique"]
+# One from the Fort Condor minigame, one from the Rapps drop.
+count = 2
+effect = { item = 305 }
+
+[[item]]
+key = "silver_glasses"
+id = 1299
+name = "Silver Glasses"
+categories = ["unique"]
+effect = { item = 299 }
+
+[[item]]
+key = "bolt_ring"
+id = 1309
+name = "Bolt Ring"
+categories = ["unique"]
+effect = { item = 309 }
+
+[[item]]
+key = "chocobo_lure"
+id = 2009
+name = "Chocobo Lure Materia"
+categories = ["progression"]
+effect = { materia = 9 }
+
+[[item]]
+key = "mythril"
+id = 3049
+name = "Mythril"
+# The weapon seller trades his boxes for it, so rules name it.
+categories = ["progression"]
+effect = { key_item = 49 }
+
+[[item]]
+key = "leviathan_scales"
+id = 3043
+name = "Leviathan Scales"
+categories = ["progression"]
+# Puts out the fires on the Da-chao statue (datiao_8.fpatch).
+effect = { key_item = 43 }
+
+[[item]]
+key = "hp_plus"
+id = 2001
+name = "HP Plus Materia"
+categories = ["unique"]
+effect = { materia = 1 }
+
+[[item]]
+key = "long_range"
+id = 2011
+name = "Long Range Materia"
+categories = ["unique"]
+effect = { materia = 11 }
+
+[[item]]
+key = "enemy_skill"
+id = 2044
+name = "Enemy Skill Materia"
+categories = ["unique"]
+count = 4
+effect = { materia = 44 }
+
+[[item]]
+key = "master_command"
+id = 2048
+name = "Master Command Materia"
+categories = ["progression"]
+# The Kalm traveller and the Huge Materia merge in the observatory give it in
+# the original; the pool holds as many as its count option. It has
+# the Morph command, for the Guide Book of the Ghost Ship.
+count = 1
+count_option = "master_command_count"
+effect = { materia = 48 }
+
+[[item]]
+key = "master_magic"
+id = 2073
+name = "Master Magic Materia"
+categories = ["unique"]
+# The Kalm traveller and the Huge Materia merge in the observatory give it in
+# the original; the pool holds as many as its count option.
+count = 1
+count_option = "master_magic_count"
+effect = { materia = 73 }
+
+[[item]]
+key = "choco_mog"
+id = 2074
+name = "Choco/Mog Materia"
+categories = ["unique"]
+effect = { materia = 74 }
+
+[[item]]
+key = "phoenix"
+id = 2084
+name = "Phoenix Materia"
+categories = ["unique"]
+effect = { materia = 84 }
+
+[[item]]
+key = "shiva"
+id = 2075
+name = "Shiva Materia"
+categories = ["unique"]
+effect = { materia = 75 }
+
+[[item]]
+key = "ifrit"
+id = 2076
+name = "Ifrit Materia"
+categories = ["unique"]
+effect = { materia = 76 }
+
+[[item]]
+key = "all"
+id = 2023
+name = "All Materia"
+categories = ["unique"]
+# The cargo ship, the Gold Saucer snowboard and Mt. Nibel.
+count = 5
+effect = { materia = 23 }
+
+[[item]]
+key = "wind_slash"
+id = 1221
+name = "Wind Slash"
+categories = ["unique"]
+effect = { item = 221 }
+
+[[item]]
+key = "motor_drive"
+id = 1152
+name = "Motor Drive"
+categories = ["unique"]
+effect = { item = 152 }
+
+[[item]]
+key = "fire_ring"
+id = 1307
+name = "Fire Ring"
+categories = ["unique"]
+effect = { item = 307 }
+
+# The villa in Costa del Sol: its bed then rests the party, and the map
+# names the house after Cloud. The original reward text is "Villa {Cloud}".
+[[item]]
+key = "villa"
+id = 11001
+name = "Costa del Sol Villa"
+categories = ["unique"]
+effect = { flag = { bank = 5, address = 114, bit = 3, description = "Owns the Costa del Sol villa; its bed rests the party." } }
+
+[[item]]
+key = "w_machine_gun"
+id = 1168
+name = "W Machine Gun"
+categories = ["unique"]
+# One on the Mt. Corel rails, one from the Death Machine steal.
+count = 2
+effect = { item = 168 }
+
+[[item]]
+key = "wizard_staff"
+id = 1196
+name = "Wizard Staff"
+categories = ["unique"]
+effect = { item = 196 }
+
+[[item]]
+key = "star_pendant"
+id = 1298
+name = "Star Pendant"
+categories = ["unique"]
+# One under the Mt. Corel rails, one from the Motor Ball drop.
+count = 4
+effect = { item = 298 }
+
+[[item]]
+key = "turbo_ether"
+id = 1004
+name = "Turbo Ether"
+categories = ["unique"]
+# Mt. Corel, the Gold Saucer GP exchange, the Cave of the Gi, a Nibelheim
+# cloaked man, the Temple of the Ancients and a Bone Village dig.
+count = 8
+effect = { item = 4 }
+
+[[item]]
+key = "phoenix_down"
+id = 1007
+name = "Phoenix Down"
+categories = ["filler", "shop", "unique"]
+# The bird's nest of Mt. Corel gives ten; its location holds one.
+count = 13
+effect = { item = 7 }
+
+[[item]]
+key = "transform"
+id = 2058
+name = "Transform Materia"
+categories = ["unique"]
+effect = { materia = 58 }
+
+[[item]]
+key = "ultima"
+id = 2072
+name = "Ultima Materia"
+categories = ["unique"]
+effect = { materia = 72 }
+
+# Barret's limit manual; with limits as items the limit item teaches it.
+[[item]]
+key = "catastrophe"
+id = 1088
+name = "Catastrophe"
+categories = ["unique"]
+pool = 'option.limits != "items"'
+effect = { item = 88 }
+
+# Aerith's limit manual; with limits as items the limit item teaches it.
+[[item]]
+key = "great_gospel"
+id = 1090
+name = "Great Gospel"
+categories = ["unique"]
+pool = 'option.limits != "items"'
+effect = { item = 90 }
+
+[[item]]
+key = "white_cape"
+id = 1303
+name = "White Cape"
+categories = ["unique"]
+effect = { item = 303 }
+
+[[item]]
+key = "gil_5000"
+id = 10001
+name = "5000 Gil"
+categories = ["unique"]
+# The top reward of the Junon parade, which randomizer games skip.
+effect = { gil = 5000 }
+
+[[item]]
+key = "master_summon"
+id = 2090
+name = "Master Summon Materia"
+categories = ["unique"]
+# The Kalm traveller and the Huge Materia merge in the observatory give it in
+# the original; the pool holds as many as its count option.
+count = 1
+count_option = "master_summon_count"
+effect = { materia = 90 }
+
+[[item]]
+key = "highwind"
+id = 5001
+name = "Highwind"
+categories = ["progression"]
+effect = { vehicle = "highwind" }
+
+[[item]]
+key = "buggy"
+id = 5002
+name = "Buggy"
+categories = ["progression"]
+effect = { vehicle = "buggy" }
+
+[[item]]
+key = "tiny_bronco"
+id = 5003
+name = "Tiny Bronco"
+categories = ["progression"]
+effect = { vehicle = "tiny_bronco" }
+
+[[item]]
+key = "submarine"
+id = 5004
+name = "Submarine"
+categories = ["progression"]
+# Owned from the start with the Weapon Hunt goal, for Emerald WEAPON.
+start = 'option.goal == "weapon_hunt"'
+effect = { vehicle = "submarine" }
+
+# Progressive chocobos: each copy puts the next chocobo into a free stable
+# on the next visit to the Chocobo Farm stables: green, blue, black, gold.
+
+[[item]]
+key = "progressive_chocobo"
+id = 5101
+name = "Progressive Chocobo"
+categories = ["progression"]
+count = 4
+effect = "progressive_chocobo"
+
+[[item]]
+key = "key_kalm"
+id = 6003
+name = "Kalm Key"
+categories = ["progression"]
+# Destination 2. The start region owns it from the start.
+effect = { key = { area = "Kalm", group = "town", entrances = [2] } }
+
+[[item]]
+key = "key_mythril_mine"
+id = 6001
+name = "Mythril Mine Key"
+categories = ["progression"]
+# Destinations 4 (swamp side) and 5 (Fort Condor side).
+effect = { key = { area = "Mythril Mine", group = "dungeon", entrances = [4, 5] } }
+
+[[item]]
+key = "key_junon"
+id = 6002
+name = "Junon Key"
+categories = ["progression"]
+# Destination 7, the lower Junon entrance.
+effect = { key = { area = "Junon", group = "town", entrances = [7] } }
+
+[[item]]
+key = "key_costa_del_sol"
+id = 6004
+name = "Costa del Sol Key"
+categories = ["progression"]
+# Destination 13, the town entrance (del2).
+effect = { key = { area = "Costa del Sol", group = "town", entrances = [13] } }
+
+[[item]]
+key = "key_north_corel"
+id = 6005
+name = "North Corel Key"
+categories = ["progression"]
+# Destination 15, the town entrance (ncorel). The way from Mt. Corel into
+# North Corel (mtcrl_9, line border1) asks for it through query 39.
+effect = { key = { area = "North Corel", group = "town", entrances = [15] } }
+
+[[item]]
+key = "key_mt_corel"
+id = 6006
+name = "Mt. Corel Key"
+categories = ["progression"]
+# Destination 14 (mtcrl_0) and the exits of the three North Corel fields to
+# Mt. Corel (mtcrl_9).
+effect = { key = { area = "Mt. Corel", group = "dungeon", entrances = [14], gateways = [
+    { field = "ncorel", exit = 0 },
+    { field = "ncorel2", exit = 0 },
+    { field = "ncorel3", exit = 0 },
+] } }
+
+[[item]]
+key = "key_corel_prison"
+id = 6007
+name = "Corel Prison Key"
+categories = ["progression"]
+# Destination 16, the desert entrance, which leads into the prison yard
+# (jail2) in randomizer games.
+effect = { key = { area = "Corel Prison", group = "dungeon", entrances = [16] } }
+
+[[item]]
+key = "key_gongaga"
+id = 6008
+name = "Gongaga Key"
+categories = ["progression"]
+# Destination 17, the jungle entrance.
+effect = { key = { area = "Gongaga", group = "town", entrances = [17] } }
+
+[[item]]
+key = "key_cosmo_canyon"
+id = 6009
+name = "Cosmo Canyon Key"
+categories = ["progression"]
+# Destination 18, the canyon entrance.
+effect = { key = { area = "Cosmo Canyon", group = "town", entrances = [18] } }
+
+[[item]]
+key = "key_nibelheim"
+id = 6010
+name = "Nibelheim Key"
+categories = ["progression"]
+# Destinations 19 and 43, the town entrance and the back entrance.
+effect = { key = { area = "Nibelheim", group = "town", entrances = [19, 43] } }
+
+[[item]]
+key = "key_mt_nibel"
+id = 6011
+name = "Mt. Nibel Key"
+categories = ["progression"]
+# Destinations 44 and 46, the Nibelheim side (mtnvl2) and the far side
+# (mtnvl4).
+effect = { key = { area = "Mt. Nibel", group = "dungeon", entrances = [44, 46] } }
+
+[[item]]
+key = "key_fort_condor"
+id = 6012
+name = "Fort Condor Key"
+categories = ["progression"]
+# Destination 6, the only world map entrance of Fort Condor.
+effect = { key = { area = "Fort Condor", group = "town", entrances = [6] } }
+
+[[item]]
+key = "key_rocket_town"
+id = 6013
+name = "Rocket Town Key"
+categories = ["progression"]
+# Destination 20, the only world map entrance of Rocket Town.
+effect = { key = { area = "Rocket Town", group = "town", entrances = [20] } }
+
+[[item]]
+key = "key_ancient_forest"
+id = 6014
+name = "Ancient Forest Key"
+categories = ["progression"]
+# Destination 55, the rock below the Temple of the Ancients plateau.
+effect = { key = { area = "Ancient Forest", group = "dungeon", entrances = [55] } }
+
+[[item]]
+key = "key_lucrecias_cave"
+id = 6015
+name = "Lucrecia's Cave Key"
+categories = ["progression"]
+# Destination 21, the cave behind the waterfall (zz4).
+effect = { key = { area = "Lucrecia's Cave", group = "dungeon", entrances = [21] } }
+
+[[item]]
+key = "power_wrist"
+id = 1288
+name = "Power Wrist"
+categories = ["unique"]
+effect = { item = 288 }
+
+[[item]]
+key = "huge_materia"
+id = 7001
+name = "Huge Materia"
+categories = ["progression"]
+# Always in the pool: the Huge Materia spawn Diamond WEAPON and fill the
+# observatory room. All four, or as many as "Huge Materia placed" while the
+# find goal of the Sephiroth goal is on.
+count = 4
+count_option = "huge_materia_total"
+count_when = 'option.find_huge_materia & option.goal == "sephiroth"'
+effect = { goal = "huge_materia" }
+
+[[item]]
+key = "holy_fragment"
+id = 7002
+name = "Holy Materia Fragment"
+categories = ["progression"]
+count_option = "holy_total"
+pool = 'option.holy_hunt | option.goal == "holy"'
+effect = { goal = "holy_fragment" }
+
+# Characters; a character outside the start roster is an item.
+
+[[item]]
+key = "character_barret"
+id = 4001
+name = "Barret"
+categories = ["progression"]
+pool = "option.character_barret"
+effect = { character = "barret" }
+
+[[item]]
+key = "character_tifa"
+id = 4002
+name = "Tifa"
+categories = ["progression"]
+pool = "option.character_tifa"
+effect = { character = "tifa" }
+
+[[item]]
+key = "character_aerith"
+id = 4003
+name = "Aerith"
+categories = ["progression"]
+pool = "option.character_aerith"
+effect = { character = "aerith" }
+
+[[item]]
+key = "character_red_xiii"
+id = 4004
+name = "Red XIII"
+categories = ["progression"]
+pool = "option.character_red_xiii"
+effect = { character = "red_xiii" }
+
+[[item]]
+key = "character_yuffie"
+id = 4005
+name = "Yuffie"
+categories = ["progression"]
+pool = "option.character_yuffie"
+effect = { character = "yuffie" }
+
+[[item]]
+key = "character_cait_sith"
+id = 4006
+name = "Cait Sith"
+categories = ["progression"]
+pool = "option.character_cait_sith"
+effect = { character = "cait_sith" }
+
+[[item]]
+key = "character_vincent"
+id = 4007
+name = "Vincent"
+categories = ["progression"]
+pool = "option.character_vincent"
+effect = { character = "vincent" }
+
+[[item]]
+key = "character_cid"
+id = 4008
+name = "Cid"
+categories = ["progression"]
+pool = "option.character_cid"
+effect = { character = "cid" }
+
+[[item]]
+key = "character_sephiroth"
+id = 4009
+name = "Sephiroth"
+categories = ["progression"]
+pool = "option.character_sephiroth"
+effect = { character = "sephiroth" }
+
+# Limit items: a specific limit, or the next limit of a character.
+
+[[item]]
+key = "limit_cloud_1_1"
+id = 8001
+name = "Braver (Cloud)"
+categories = ["unique"]
+pool = 'option.limits == "items"'
+effect = { limit = { character = "cloud", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_cloud_1_2"
+id = 8002
+name = "Cross-Slash (Cloud)"
+categories = ["unique"]
+pool = 'option.limits == "items"'
+effect = { limit = { character = "cloud", level = 1, slot = 2 } }
+
+[[item]]
+key = "limit_cloud_2_1"
+id = 8003
+name = "Blade Beam (Cloud)"
+categories = ["unique"]
+pool = 'option.limits == "items"'
+effect = { limit = { character = "cloud", level = 2, slot = 1 } }
+
+[[item]]
+key = "limit_cloud_2_2"
+id = 8004
+name = "Climhazzard (Cloud)"
+categories = ["unique"]
+pool = 'option.limits == "items"'
+effect = { limit = { character = "cloud", level = 2, slot = 2 } }
+
+[[item]]
+key = "limit_cloud_3_1"
+id = 8005
+name = "Meteorain (Cloud)"
+categories = ["unique"]
+pool = 'option.limits == "items"'
+effect = { limit = { character = "cloud", level = 3, slot = 1 } }
+
+[[item]]
+key = "limit_cloud_3_2"
+id = 8006
+name = "Finishing Touch (Cloud)"
+categories = ["unique"]
+pool = 'option.limits == "items"'
+effect = { limit = { character = "cloud", level = 3, slot = 2 } }
+
+[[item]]
+key = "limit_cloud_4_1"
+id = 8007
+name = "Omnislash (Cloud)"
+categories = ["unique"]
+pool = 'option.limits == "items"'
+effect = { limit = { character = "cloud", level = 4, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_cloud"
+id = 8009
+name = "Progressive Limit (Cloud)"
+categories = ["unique"]
+count = 7
+pool = 'option.limits == "progressive"'
+effect = { progressive_limit = "cloud" }
+
+[[item]]
+key = "limit_barret_1_1"
+id = 8011
+name = "Big Shot (Barret)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_barret'
+effect = { limit = { character = "barret", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_barret_1_2"
+id = 8012
+name = "Mindblow (Barret)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_barret'
+effect = { limit = { character = "barret", level = 1, slot = 2 } }
+
+[[item]]
+key = "limit_barret_2_1"
+id = 8013
+name = "Grenade Bomb (Barret)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_barret'
+effect = { limit = { character = "barret", level = 2, slot = 1 } }
+
+[[item]]
+key = "limit_barret_2_2"
+id = 8014
+name = "Hammerblow (Barret)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_barret'
+effect = { limit = { character = "barret", level = 2, slot = 2 } }
+
+[[item]]
+key = "limit_barret_3_1"
+id = 8015
+name = "Satellite Beam (Barret)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_barret'
+effect = { limit = { character = "barret", level = 3, slot = 1 } }
+
+[[item]]
+key = "limit_barret_3_2"
+id = 8016
+name = "Angermax (Barret)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_barret'
+effect = { limit = { character = "barret", level = 3, slot = 2 } }
+
+[[item]]
+key = "limit_barret_4_1"
+id = 8017
+name = "Catastrophe (Barret)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_barret'
+effect = { limit = { character = "barret", level = 4, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_barret"
+id = 8019
+name = "Progressive Limit (Barret)"
+categories = ["unique"]
+count = 7
+pool = 'option.limits == "progressive" & option.character_barret'
+effect = { progressive_limit = "barret" }
+
+[[item]]
+key = "limit_tifa_1_1"
+id = 8021
+name = "Beat Rush (Tifa)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_tifa'
+effect = { limit = { character = "tifa", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_tifa_1_2"
+id = 8022
+name = "Somersault (Tifa)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_tifa'
+effect = { limit = { character = "tifa", level = 1, slot = 2 } }
+
+[[item]]
+key = "limit_tifa_2_1"
+id = 8023
+name = "Waterkick (Tifa)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_tifa'
+effect = { limit = { character = "tifa", level = 2, slot = 1 } }
+
+[[item]]
+key = "limit_tifa_2_2"
+id = 8024
+name = "Meteodrive (Tifa)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_tifa'
+effect = { limit = { character = "tifa", level = 2, slot = 2 } }
+
+[[item]]
+key = "limit_tifa_3_1"
+id = 8025
+name = "Dolphin Blow (Tifa)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_tifa'
+effect = { limit = { character = "tifa", level = 3, slot = 1 } }
+
+[[item]]
+key = "limit_tifa_3_2"
+id = 8026
+name = "Meteor Strike (Tifa)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_tifa'
+effect = { limit = { character = "tifa", level = 3, slot = 2 } }
+
+[[item]]
+key = "limit_tifa_4_1"
+id = 8027
+name = "Final Heaven (Tifa)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_tifa'
+effect = { limit = { character = "tifa", level = 4, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_tifa"
+id = 8029
+name = "Progressive Limit (Tifa)"
+categories = ["unique"]
+count = 7
+pool = 'option.limits == "progressive" & option.character_tifa'
+effect = { progressive_limit = "tifa" }
+
+[[item]]
+key = "limit_aerith_1_1"
+id = 8031
+name = "Healing Wind (Aerith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_aerith'
+effect = { limit = { character = "aerith", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_aerith_1_2"
+id = 8032
+name = "Seal Evil (Aerith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_aerith'
+effect = { limit = { character = "aerith", level = 1, slot = 2 } }
+
+[[item]]
+key = "limit_aerith_2_1"
+id = 8033
+name = "Breath of the Earth (Aerith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_aerith'
+effect = { limit = { character = "aerith", level = 2, slot = 1 } }
+
+[[item]]
+key = "limit_aerith_2_2"
+id = 8034
+name = "Fury Brand (Aerith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_aerith'
+effect = { limit = { character = "aerith", level = 2, slot = 2 } }
+
+[[item]]
+key = "limit_aerith_3_1"
+id = 8035
+name = "Planet Protector (Aerith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_aerith'
+effect = { limit = { character = "aerith", level = 3, slot = 1 } }
+
+[[item]]
+key = "limit_aerith_3_2"
+id = 8036
+name = "Pulse of Life (Aerith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_aerith'
+effect = { limit = { character = "aerith", level = 3, slot = 2 } }
+
+[[item]]
+key = "limit_aerith_4_1"
+id = 8037
+name = "Great Gospel (Aerith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_aerith'
+effect = { limit = { character = "aerith", level = 4, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_aerith"
+id = 8039
+name = "Progressive Limit (Aerith)"
+categories = ["unique"]
+count = 7
+pool = 'option.limits == "progressive" & option.character_aerith'
+effect = { progressive_limit = "aerith" }
+
+[[item]]
+key = "limit_red_xiii_1_1"
+id = 8041
+name = "Sled Fang (Red XIII)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_red_xiii'
+effect = { limit = { character = "red_xiii", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_red_xiii_1_2"
+id = 8042
+name = "Lunatic High (Red XIII)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_red_xiii'
+effect = { limit = { character = "red_xiii", level = 1, slot = 2 } }
+
+[[item]]
+key = "limit_red_xiii_2_1"
+id = 8043
+name = "Blood Fang (Red XIII)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_red_xiii'
+effect = { limit = { character = "red_xiii", level = 2, slot = 1 } }
+
+[[item]]
+key = "limit_red_xiii_2_2"
+id = 8044
+name = "Stardust Ray (Red XIII)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_red_xiii'
+effect = { limit = { character = "red_xiii", level = 2, slot = 2 } }
+
+[[item]]
+key = "limit_red_xiii_3_1"
+id = 8045
+name = "Howling Moon (Red XIII)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_red_xiii'
+effect = { limit = { character = "red_xiii", level = 3, slot = 1 } }
+
+[[item]]
+key = "limit_red_xiii_3_2"
+id = 8046
+name = "Earth Rave (Red XIII)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_red_xiii'
+effect = { limit = { character = "red_xiii", level = 3, slot = 2 } }
+
+[[item]]
+key = "limit_red_xiii_4_1"
+id = 8047
+name = "Cosmo Memory (Red XIII)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_red_xiii'
+effect = { limit = { character = "red_xiii", level = 4, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_red_xiii"
+id = 8049
+name = "Progressive Limit (Red XIII)"
+categories = ["unique"]
+count = 7
+pool = 'option.limits == "progressive" & option.character_red_xiii'
+effect = { progressive_limit = "red_xiii" }
+
+[[item]]
+key = "limit_yuffie_1_1"
+id = 8051
+name = "Greased Lightning (Yuffie)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_yuffie'
+effect = { limit = { character = "yuffie", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_yuffie_1_2"
+id = 8052
+name = "Clear Tranquil (Yuffie)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_yuffie'
+effect = { limit = { character = "yuffie", level = 1, slot = 2 } }
+
+[[item]]
+key = "limit_yuffie_2_1"
+id = 8053
+name = "Landscaper (Yuffie)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_yuffie'
+effect = { limit = { character = "yuffie", level = 2, slot = 1 } }
+
+[[item]]
+key = "limit_yuffie_2_2"
+id = 8054
+name = "Bloodfest (Yuffie)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_yuffie'
+effect = { limit = { character = "yuffie", level = 2, slot = 2 } }
+
+[[item]]
+key = "limit_yuffie_3_1"
+id = 8055
+name = "Gauntlet (Yuffie)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_yuffie'
+effect = { limit = { character = "yuffie", level = 3, slot = 1 } }
+
+[[item]]
+key = "limit_yuffie_3_2"
+id = 8056
+name = "Doom of the Living (Yuffie)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_yuffie'
+effect = { limit = { character = "yuffie", level = 3, slot = 2 } }
+
+[[item]]
+key = "limit_yuffie_4_1"
+id = 8057
+name = "All Creation (Yuffie)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_yuffie'
+effect = { limit = { character = "yuffie", level = 4, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_yuffie"
+id = 8059
+name = "Progressive Limit (Yuffie)"
+categories = ["unique"]
+count = 7
+pool = 'option.limits == "progressive" & option.character_yuffie'
+effect = { progressive_limit = "yuffie" }
+
+[[item]]
+key = "limit_cait_sith_1_1"
+id = 8061
+name = "Dice (Cait Sith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cait_sith'
+effect = { limit = { character = "cait_sith", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_cait_sith_2_1"
+id = 8062
+name = "Slots (Cait Sith)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cait_sith'
+effect = { limit = { character = "cait_sith", level = 2, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_cait_sith"
+id = 8069
+name = "Progressive Limit (Cait Sith)"
+categories = ["unique"]
+count = 2
+pool = 'option.limits == "progressive" & option.character_cait_sith'
+effect = { progressive_limit = "cait_sith" }
+
+[[item]]
+key = "limit_vincent_1_1"
+id = 8071
+name = "Galian Beast (Vincent)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_vincent'
+effect = { limit = { character = "vincent", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_vincent_2_1"
+id = 8072
+name = "Death Gigas (Vincent)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_vincent'
+effect = { limit = { character = "vincent", level = 2, slot = 1 } }
+
+[[item]]
+key = "limit_vincent_3_1"
+id = 8073
+name = "Hellmasker (Vincent)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_vincent'
+effect = { limit = { character = "vincent", level = 3, slot = 1 } }
+
+[[item]]
+key = "limit_vincent_4_1"
+id = 8074
+name = "Chaos (Vincent)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_vincent'
+effect = { limit = { character = "vincent", level = 4, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_vincent"
+id = 8079
+name = "Progressive Limit (Vincent)"
+categories = ["unique"]
+count = 4
+pool = 'option.limits == "progressive" & option.character_vincent'
+effect = { progressive_limit = "vincent" }
+
+[[item]]
+key = "limit_cid_1_1"
+id = 8081
+name = "Boost Jump (Cid)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cid'
+effect = { limit = { character = "cid", level = 1, slot = 1 } }
+
+[[item]]
+key = "limit_cid_1_2"
+id = 8082
+name = "Dynamite (Cid)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cid'
+effect = { limit = { character = "cid", level = 1, slot = 2 } }
+
+[[item]]
+key = "limit_cid_2_1"
+id = 8083
+name = "Hyper Jump (Cid)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cid'
+effect = { limit = { character = "cid", level = 2, slot = 1 } }
+
+[[item]]
+key = "limit_cid_2_2"
+id = 8084
+name = "Dragon (Cid)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cid'
+effect = { limit = { character = "cid", level = 2, slot = 2 } }
+
+[[item]]
+key = "limit_cid_3_1"
+id = 8085
+name = "Dragon Dive (Cid)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cid'
+effect = { limit = { character = "cid", level = 3, slot = 1 } }
+
+[[item]]
+key = "limit_cid_3_2"
+id = 8086
+name = "Big Brawl (Cid)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cid'
+effect = { limit = { character = "cid", level = 3, slot = 2 } }
+
+[[item]]
+key = "limit_cid_4_1"
+id = 8087
+name = "Highwind (Cid)"
+categories = ["unique"]
+pool = 'option.limits == "items" & option.character_cid'
+effect = { limit = { character = "cid", level = 4, slot = 1 } }
+
+[[item]]
+key = "progressive_limit_cid"
+id = 8089
+name = "Progressive Limit (Cid)"
+categories = ["unique"]
+count = 7
+pool = 'option.limits == "progressive" & option.character_cid'
+effect = { progressive_limit = "cid" }
+
+# Traps; `trap_percent` of the filler becomes traps, by the trap weights.
+
+[[item]]
+key = "trap_sound"
+id = 9001
+name = "Sound Trap"
+categories = ["trap"]
+effect = { trap = "sound" }
+
+[[item]]
+key = "trap_depression"
+id = 9002
+name = "Depression Trap"
+categories = ["trap"]
+effect = { trap = "depression" }
+
+[[item]]
+key = "trap_aggression"
+id = 9003
+name = "Aggression Trap"
+categories = ["trap"]
+effect = { trap = "aggression" }
+
+[[item]]
+key = "trap_damage"
+id = 9004
+name = "Damage Trap"
+categories = ["trap"]
+effect = { trap = "damage" }
+
+[[item]]
+key = "trap_limit_reset"
+id = 9005
+name = "Limit Reset Trap"
+categories = ["trap"]
+effect = { trap = "limit_reset" }
+
+# The Gold Saucer. The Gold Ticket opens the entrance gate (key item 41).
+[[item]]
+key = "gold_ticket"
+id = 3041
+name = "Gold Ticket"
+categories = ["progression"]
+effect = { key_item = 41 }
+
+[[item]]
+key = "ramuh"
+id = 2077
+name = "Ramuh Materia"
+categories = ["unique"]
+effect = { materia = 77 }
+
+# The Battle Square man and a chocobo race prize.
+[[item]]
+key = "sprint_shoes"
+id = 1304
+name = "Sprint Shoes"
+categories = ["unique"]
+count = 2
+effect = { item = 304 }
+
+# Chocobo race prizes; the races are closed, so they have no location.
+[[item]]
+key = "precious_watch"
+id = 1286
+name = "Precious Watch"
+categories = ["unique"]
+effect = { item = 286 }
+
+[[item]]
+key = "cats_bell"
+id = 1315
+name = "Cat's Bell"
+categories = ["unique"]
+effect = { item = 315 }
+
+[[item]]
+key = "chocobracelet"
+id = 1287
+name = "Chocobracelet"
+categories = ["unique"]
+effect = { item = 287 }
+
+[[item]]
+key = "safety_bit"
+id = 1311
+name = "Safety Bit"
+categories = ["unique"]
+count = 2
+effect = { item = 311 }
+
+[[item]]
+key = "crystal_bangle"
+id = 1264
+name = "Crystal Bangle"
+categories = ["unique"]
+effect = { item = 264 }
+
+[[item]]
+key = "ink"
+id = 1058
+name = "Ink"
+categories = ["unique"]
+effect = { item = 58 }
+
+[[item]]
+key = "ts_bomb"
+id = 1057
+name = "T/S Bomb"
+categories = ["unique"]
+effect = { item = 57 }
+
+[[item]]
+key = "dragon_fang"
+id = 1060
+name = "Dragon Fang"
+categories = ["unique"]
+effect = { item = 60 }
+
+[[item]]
+key = "dragon_scales"
+id = 1049
+name = "Dragon Scales"
+categories = ["unique"]
+effect = { item = 49 }
+
+[[item]]
+key = "cauldron"
+id = 1061
+name = "Cauldron"
+categories = ["unique"]
+effect = { item = 61 }
+
+[[item]]
+key = "flayer"
+id = 1212
+name = "Flayer"
+categories = ["unique"]
+effect = { item = 212 }
+
+# The 5000-point Speed Square prize before game moment 1008; no location.
+[[item]]
+key = "umbrella"
+id = 1199
+name = "Umbrella"
+categories = ["unique"]
+effect = { item = 199 }
+
+[[item]]
+key = "super_sweeper"
+id = 1096
+name = "Super Sweeper"
+categories = ["unique"]
+effect = { item = 96 }
+
+[[item]]
+key = "masamune_blade"
+id = 1097
+name = "Masamune Blade"
+categories = ["unique"]
+effect = { item = 97 }
+
+# The Mog House prize.
+[[item]]
+key = "gp_30"
+id = 10101
+name = "30 GP"
+categories = ["unique"]
+effect = { gp = 30 }
+
+# Dio's rewards. The Keystone opens the Temple of the Ancients (key item 42).
+[[item]]
+key = "keystone"
+id = 3042
+name = "Keystone"
+categories = ["progression"]
+effect = { key_item = 42 }
+
+[[item]]
+key = "protect_vest"
+id = 1289
+name = "Protect Vest"
+categories = ["unique"]
+# One from Dio, one from the Rufus drop.
+count = 2
+effect = { item = 289 }
+
+[[item]]
+key = "choco_feather"
+id = 1292
+name = "Choco Feather"
+categories = ["unique"]
+effect = { item = 292 }
+
+# Gold Saucer GP and BP exchanges and Special Battle prizes.
+
+[[item]]
+key = "x_potion"
+id = 1002
+name = "X-Potion"
+categories = ["unique"]
+# The GP exchange row, the Gongaga inn chest and the Cave of the Gi.
+count = 4
+effect = { item = 2 }
+
+[[item]]
+key = "remedy"
+id = 1015
+name = "Remedy"
+categories = ["unique"]
+effect = { item = 15 }
+
+[[item]]
+key = "enemy_lure"
+id = 2008
+name = "Enemy Lure Materia"
+categories = ["unique"]
+effect = { materia = 8 }
+
+[[item]]
+key = "right_arm"
+id = 1022
+name = "Right Arm"
+categories = ["unique"]
+effect = { item = 22 }
+
+[[item]]
+key = "pre_emptive"
+id = 2010
+name = "Pre-Emptive Materia"
+categories = ["unique"]
+effect = { materia = 10 }
+
+[[item]]
+key = "reagan_greens"
+id = 1063
+name = "Reagan Greens"
+categories = ["unique"]
+effect = { item = 63 }
+
+[[item]]
+key = "speed_plus"
+id = 2002
+name = "Speed Plus Materia"
+categories = ["unique"]
+effect = { materia = 2 }
+
+[[item]]
+key = "stardust"
+id = 1040
+name = "Stardust"
+categories = ["unique"]
+effect = { item = 40 }
+
+[[item]]
+key = "champion_belt"
+id = 1294
+name = "Champion Belt"
+categories = ["unique"]
+effect = { item = 294 }
+
+[[item]]
+key = "omnislash"
+id = 1087
+name = "Omnislash"
+categories = ["unique"]
+effect = { item = 87 }
+
+[[item]]
+key = "w_summon"
+id = 2020
+name = "W-Summon Materia"
+categories = ["unique"]
+effect = { materia = 20 }
+
+[[item]]
+key = "gil_plus"
+id = 2006
+name = "Gil Plus Materia"
+categories = ["unique"]
+effect = { materia = 6 }
+
+[[item]]
+key = "exp_plus"
+id = 2005
+name = "EXP Plus Materia"
+categories = ["unique"]
+effect = { materia = 5 }
+
+[[item]]
+key = "final_attack"
+id = 2032
+name = "Final Attack Materia"
+categories = ["unique"]
+effect = { materia = 32 }
+
+[[item]]
+key = "autograph"
+id = 1100
+name = "Autograph"
+categories = ["unique"]
+effect = { item = 100 }
+
+[[item]]
+key = "combat_diary"
+id = 1099
+name = "Combat Diary"
+categories = ["unique"]
+effect = { item = 99 }
+
+[[item]]
+key = "gambler"
+id = 1101
+name = "Gambler"
+categories = ["unique"]
+effect = { item = 101 }
+
+[[item]]
+key = "ribbon"
+id = 1306
+name = "Ribbon"
+categories = ["unique"]
+# One from the Special Battle, one from the Ho-chu and Master Tonberry Morph,
+# one in the Temple of the Ancients.
+count = 4
+effect = { item = 306 }
+
+# Equipment that enemies give in the original as drops, steals or Morph
+# items. Randomizer enemies give no equipment, so each item is in the pool
+# once, also when several enemies give it. Enemy equipment above that also
+# has a location has one copy for the location and one for the enemies.
+[[item]]
+key = "hardedge"
+id = 1130
+name = "Hardedge"
+categories = ["unique"]
+effect = { item = 130 }
+
+[[item]]
+key = "ragnarok"
+id = 1142
+name = "Ragnarok"
+categories = ["unique"]
+effect = { item = 142 }
+
+[[item]]
+key = "grand_glove"
+id = 1147
+name = "Grand Glove"
+categories = ["unique"]
+effect = { item = 147 }
+
+[[item]]
+key = "assault_gun"
+id = 1161
+name = "Assault Gun"
+categories = ["unique"]
+effect = { item = 161 }
+
+[[item]]
+key = "atomic_scissors"
+id = 1163
+name = "Atomic Scissors"
+categories = ["unique"]
+effect = { item = 163 }
+
+[[item]]
+key = "diamond_pin"
+id = 1177
+name = "Diamond Pin"
+categories = ["unique"]
+effect = { item = 177 }
+
+[[item]]
+key = "striking_staff"
+id = 1193
+name = "Striking Staff"
+categories = ["unique"]
+effect = { item = 193 }
+
+[[item]]
+key = "wizer_staff"
+id = 1197
+name = "Wizer Staff"
+categories = ["unique"]
+effect = { item = 197 }
+
+[[item]]
+key = "fairy_tale"
+id = 1198
+name = "Fairy Tale"
+categories = ["unique"]
+effect = { item = 198 }
+
+[[item]]
+key = "boomerang"
+id = 1216
+name = "Boomerang"
+categories = ["unique"]
+effect = { item = 216 }
+
+[[item]]
+key = "rising_sun"
+id = 1226
+name = "Rising Sun"
+categories = ["unique"]
+effect = { item = 226 }
+
+[[item]]
+key = "titan_bangle"
+id = 1258
+name = "Titan Bangle"
+categories = ["unique"]
+effect = { item = 258 }
+
+[[item]]
+key = "mythril_armlet"
+id = 1259
+name = "Mythril Armlet"
+categories = ["unique"]
+effect = { item = 259 }
+
+[[item]]
+key = "carbon_bangle"
+id = 1260
+name = "Carbon Bangle"
+categories = ["unique"]
+effect = { item = 260 }
+
+[[item]]
+key = "silver_armlet"
+id = 1261
+name = "Silver Armlet"
+categories = ["unique"]
+effect = { item = 261 }
+
+[[item]]
+key = "gold_armlet"
+id = 1262
+name = "Gold Armlet"
+categories = ["unique"]
+effect = { item = 262 }
+
+[[item]]
+key = "platinum_bangle"
+id = 1265
+name = "Platinum Bangle"
+categories = ["unique"]
+effect = { item = 265 }
+
+[[item]]
+key = "edincoat"
+id = 1267
+name = "Edincoat"
+categories = ["unique"]
+effect = { item = 267 }
+
+[[item]]
+key = "wizard_bracelet"
+id = 1268
+name = "Wizard Bracelet"
+categories = ["unique"]
+effect = { item = 268 }
+
+[[item]]
+key = "adaman_bangle"
+id = 1269
+name = "Adaman Bangle"
+categories = ["unique"]
+effect = { item = 269 }
+
+[[item]]
+key = "gigas_armlet"
+id = 1270
+name = "Gigas Armlet"
+categories = ["unique"]
+effect = { item = 270 }
+
+[[item]]
+key = "imperial_guard"
+id = 1271
+name = "Imperial Guard"
+categories = ["unique"]
+effect = { item = 271 }
+
+[[item]]
+key = "warrior_bangle"
+id = 1274
+name = "Warrior Bangle"
+categories = ["unique"]
+effect = { item = 274 }
+
+[[item]]
+key = "shinra_beta"
+id = 1275
+name = "Shinra Beta"
+categories = ["unique"]
+effect = { item = 275 }
+
+[[item]]
+key = "shinra_alpha"
+id = 1276
+name = "Shinra Alpha"
+categories = ["unique"]
+effect = { item = 276 }
+
+[[item]]
+key = "fire_armlet"
+id = 1278
+name = "Fire Armlet"
+categories = ["unique"]
+effect = { item = 278 }
+
+[[item]]
+key = "aurora_armlet"
+id = 1279
+name = "Aurora Armlet"
+categories = ["unique"]
+effect = { item = 279 }
+
+[[item]]
+key = "bolt_armlet"
+id = 1280
+name = "Bolt Armlet"
+categories = ["unique"]
+effect = { item = 280 }
+
+[[item]]
+key = "dragon_armlet"
+id = 1281
+name = "Dragon Armlet"
+categories = ["unique"]
+effect = { item = 281 }
+
+[[item]]
+key = "minerva_band"
+id = 1282
+name = "Minerva Band"
+categories = ["unique"]
+effect = { item = 282 }
+
+[[item]]
+key = "escort_guard"
+id = 1283
+name = "Escort Guard"
+categories = ["unique"]
+count = 2
+effect = { item = 283 }
+
+[[item]]
+key = "ziedrich"
+id = 1285
+name = "Ziedrich"
+categories = ["unique"]
+effect = { item = 285 }
+
+[[item]]
+key = "talisman"
+id = 1291
+name = "Talisman"
+categories = ["unique"]
+effect = { item = 291 }
+
+[[item]]
+key = "tough_ring"
+id = 1296
+name = "Tough Ring"
+categories = ["unique"]
+effect = { item = 296 }
+
+[[item]]
+key = "circlet"
+id = 1297
+name = "Circlet"
+categories = ["unique"]
+effect = { item = 297 }
+
+[[item]]
+key = "jem_ring"
+id = 1302
+name = "Jem Ring"
+categories = ["unique"]
+effect = { item = 302 }
+
+[[item]]
+key = "ice_ring"
+id = 1308
+name = "Ice Ring"
+categories = ["unique"]
+effect = { item = 308 }
+
+[[item]]
+key = "tetra_elemental"
+id = 1310
+name = "Tetra Elemental"
+categories = ["unique"]
+effect = { item = 310 }
+
+[[item]]
+key = "curse_ring"
+id = 1313
+name = "Curse Ring"
+categories = ["unique"]
+effect = { item = 313 }
+
+[[item]]
+key = "protect_ring"
+id = 1314
+name = "Protect Ring"
+categories = ["unique"]
+effect = { item = 314 }
+
+[[item]]
+key = "reflect_ring"
+id = 1316
+name = "Reflect Ring"
+categories = ["unique"]
+effect = { item = 316 }
+
+[[item]]
+key = "water_ring"
+id = 1317
+name = "Water Ring"
+categories = ["unique"]
+effect = { item = 317 }
+
+# Gongaga.
+
+[[item]]
+key = "deathblow"
+id = 2041
+name = "Deathblow Materia"
+categories = ["unique"]
+effect = { materia = 41 }
+
+[[item]]
+key = "titan"
+id = 2078
+name = "Titan Materia"
+categories = ["unique"]
+effect = { materia = 78 }
+
+[[item]]
+key = "white_m_phone"
+id = 1234
+name = "White M-phone"
+categories = ["unique"]
+effect = { item = 234 }
+
+# Cosmo Canyon and the Cave of the Gi.
+
+[[item]]
+key = "full_cure"
+id = 2070
+name = "Full Cure Materia"
+categories = ["unique"]
+effect = { materia = 70 }
+
+[[item]]
+key = "added_effect"
+id = 2030
+name = "Added Effect Materia"
+categories = ["unique"]
+effect = { materia = 30 }
+
+[[item]]
+key = "black_m_phone"
+id = 1235
+name = "Black M-phone"
+categories = ["unique"]
+effect = { item = 235 }
+
+[[item]]
+key = "fairy_ring"
+id = 1301
+name = "Fairy Ring"
+categories = ["unique"]
+effect = { item = 301 }
+
+[[item]]
+key = "gravity"
+id = 2061
+name = "Gravity Materia"
+categories = ["unique"]
+effect = { materia = 61 }
+
+[[item]]
+key = "seraph_comb"
+id = 1186
+name = "Seraph Comb"
+categories = ["unique"]
+effect = { item = 186 }
+
+[[item]]
+key = "limited_moon"
+id = 1189
+name = "Limited Moon"
+categories = ["unique"]
+effect = { item = 189 }
+
+[[item]]
+key = "bahamut_zero"
+id = 2088
+name = "Bahamut ZERO Materia"
+categories = ["unique"]
+effect = { materia = 88 }
+
+# Bahamut and Neo Bahamut open the Bahamut ZERO check in the observatory.
+# The location of Neo Bahamut (Whirlwind Maze) is not in the logic yet.
+
+[[item]]
+key = "bahamut"
+id = 2081
+name = "Bahamut Materia"
+categories = ["progression"]
+effect = { materia = 81 }
+
+[[item]]
+key = "neo_bahamut"
+id = 2085
+name = "Neo Bahamut Materia"
+categories = ["progression"]
+effect = { materia = 85 }
+
+# Nibelheim and the Shinra Mansion.
+
+[[item]]
+key = "platinum_fist"
+id = 1153
+name = "Platinum Fist"
+categories = ["unique"]
+effect = { item = 153 }
+
+# Tifa's limit manual; with limits as items the limit item teaches it.
+[[item]]
+key = "final_heaven"
+id = 1089
+name = "Final Heaven"
+categories = ["unique"]
+pool = 'option.limits != "items"'
+effect = { item = 89 }
+
+[[item]]
+key = "elemental"
+id = 2029
+name = "Elemental Materia"
+categories = ["unique"]
+# Tifa's piano and Mt. Nibel.
+count = 3
+effect = { materia = 29 }
+
+[[item]]
+key = "twin_viper"
+id = 1222
+name = "Twin Viper"
+categories = ["unique"]
+effect = { item = 222 }
+
+[[item]]
+key = "silver_m_phone"
+id = 1236
+name = "Silver M-phone"
+categories = ["unique"]
+effect = { item = 236 }
+
+[[item]]
+key = "enemy_launcher"
+id = 1172
+name = "Enemy Launcher"
+categories = ["unique"]
+effect = { item = 172 }
+
+[[item]]
+key = "odin"
+id = 2079
+name = "Odin Materia"
+categories = ["unique"]
+effect = { materia = 79 }
+
+[[item]]
+key = "destruct"
+id = 2068
+name = "Destruct Materia"
+categories = ["unique"]
+effect = { materia = 68 }
+
+# Vincent's limit manual from the Lost Number drop; with limits as items the
+# limit item teaches it.
+[[item]]
+key = "cosmo_memory"
+id = 1091
+name = "Cosmo Memory"
+categories = ["unique"]
+pool = 'option.limits != "items"'
+effect = { item = 91 }
+
+# The Key to the Basement opens the door to the coffin room (key item 28).
+[[item]]
+key = "basement_key"
+id = 3028
+name = "Key to the Basement"
+categories = ["progression"]
+effect = { key_item = 28 }
+
+[[item]]
+key = "rune_blade"
+id = 1136
+name = "Rune Blade"
+categories = ["unique"]
+effect = { item = 136 }
+
+[[item]]
+key = "plus_barrette"
+id = 1183
+name = "Plus Barrette"
+categories = ["unique"]
+effect = { item = 183 }
+
+[[item]]
+key = "powersoul"
+id = 1156
+name = "Powersoul"
+categories = ["unique"]
+effect = { item = 156 }
+
+[[item]]
+key = "counter_attack"
+id = 2013
+name = "Counter Attack Materia"
+categories = ["unique"]
+effect = { materia = 13 }
+
+[[item]]
+key = "sniper_cr"
+id = 1251
+name = "Sniper CR"
+categories = ["unique"]
+effect = { item = 251 }
+
+[[item]]
+key = "yoshiyuki"
+id = 1139
+name = "Yoshiyuki"
+categories = ["unique"]
+effect = { item = 139 }
+
+# Cid's limit manual; with limits as items the limit item teaches it.
+[[item]]
+key = "venus_gospel"
+id = 1214
+name = "Venus Gospel"
+categories = ["unique"]
+pool = 'option.limits != "items"'
+effect = { item = 214 }
+
+[[item]]
+key = "drill_arm"
+id = 1169
+name = "Drill Arm"
+categories = ["unique"]
+effect = { item = 169 }
+
+[[item]]
+key = "fourth_bracelet"
+id = 1273
+name = "Fourth Bracelet"
+categories = ["unique"]
+effect = { item = 273 }
+
+[[item]]
+key = "slash_all"
+id = 2014
+name = "Slash-All Materia"
+categories = ["unique"]
+effect = { materia = 14 }
+
+[[item]]
+key = "typhon"
+id = 2087
+name = "Typhon Materia"
+categories = ["unique"]
+effect = { materia = 87 }
+
+[[item]]
+key = "supershot_st"
+id = 1252
+name = "Supershot ST"
+categories = ["unique"]
+effect = { item = 252 }
+
+[[item]]
+key = "spring_gun_clip"
+id = 1188
+name = "Spring Gun Clip"
+categories = ["unique"]
+effect = { item = 188 }
+
+[[item]]
+key = "apocalypse"
+id = 1140
+name = "Apocalypse"
+categories = ["unique"]
+effect = { item = 140 }
+
+[[item]]
+key = "death_penalty"
+id = 1254
+name = "Death Penalty"
+categories = ["unique"]
+effect = { item = 254 }
+
+# Vincent's limit manual; with limits as items the limit item teaches it.
+[[item]]
+key = "chaos"
+id = 1093
+name = "Chaos"
+categories = ["unique"]
+pool = 'option.limits != "items"'
+effect = { item = 93 }
+
+# The materia caves.
+
+[[item]]
+key = "mime"
+id = 2043
+name = "Mime Materia"
+categories = ["unique"]
+effect = { materia = 43 }
+
+[[item]]
+key = "hp_mp"
+id = 2018
+name = "HP<->MP Materia"
+categories = ["unique"]
+effect = { materia = 18 }
+
+[[item]]
+key = "quadra_magic"
+id = 2035
+name = "Quadra Magic Materia"
+categories = ["unique"]
+effect = { materia = 35 }
+
+[[item]]
+key = "knights_of_round"
+id = 2089
+name = "Knights of the Round Materia"
+categories = ["unique"]
+effect = { materia = 89 }
+
+# Wutai and the Da-chao statue.
+
+# Yuffie's limit manual from the Godo drop; with limits as items the limit
+# item teaches it.
+[[item]]
+key = "all_creation"
+id = 1092
+name = "All Creation"
+categories = ["unique"]
+pool = 'option.limits != "items"'
+effect = { item = 92 }
+
+[[item]]
+key = "leviathan"
+id = 2080
+name = "Leviathan Materia"
+categories = ["unique"]
+effect = { materia = 80 }
+
+[[item]]
+key = "steal_as_well"
+id = 2034
+name = "Steal as Well Materia"
+categories = ["unique"]
+effect = { materia = 34 }
+
+[[item]]
+key = "hp_absorb"
+id = 2028
+name = "HP Absorb Materia"
+categories = ["unique"]
+effect = { materia = 28 }
+
+[[item]]
+key = "mp_absorb"
+id = 2027
+name = "MP Absorb Materia"
+categories = ["unique"]
+effect = { materia = 27 }
+
+[[item]]
+key = "oritsuru"
+id = 1227
+name = "Oritsuru"
+categories = ["unique"]
+effect = { item = 227 }
+
+[[item]]
+key = "dragoon_lance"
+id = 1210
+name = "Dragoon Lance"
+categories = ["unique"]
+effect = { item = 210 }
+
+[[item]]
+key = "magic_shuriken"
+id = 1225
+name = "Magic Shuriken"
+categories = ["unique"]
+effect = { item = 225 }
+
+[[item]]
+key = "hairpin"
+id = 1185
+name = "Hairpin"
+categories = ["unique"]
+effect = { item = 185 }
+
+[[item]]
+key = "swift_bolt"
+id = 1035
+name = "Swift Bolt"
+categories = ["unique"]
+effect = { item = 35 }
+
+[[item]]
+key = "key_wutai"
+id = 6016
+name = "Wutai Key"
+categories = ["progression"]
+# Destination 23, the town entrance (uutai1).
+effect = { key = { area = "Wutai", group = "town", entrances = [23] } }
+
+# The Temple of the Ancients.
+
+[[item]]
+key = "trident"
+id = 1203
+name = "Trident"
+categories = ["unique"]
+effect = { item = 203 }
+
+[[item]]
+key = "luck_plus"
+id = 2004
+name = "Luck Plus Materia"
+categories = ["unique"]
+effect = { materia = 4 }
+
+[[item]]
+key = "rocket_punch"
+id = 1171
+name = "Rocket Punch"
+categories = ["unique"]
+effect = { item = 171 }
+
+[[item]]
+key = "silver_rifle"
+id = 1250
+name = "Silver Rifle"
+categories = ["unique"]
+effect = { item = 250 }
+
+[[item]]
+key = "morph"
+id = 2040
+name = "Morph Materia"
+# Morphing the Ghost Ship gives the Guide Book of the Kalm traveller trade.
+categories = ["progression"]
+effect = { materia = 40 }
+
+[[item]]
+key = "nail_bat"
+id = 1138
+name = "Nail Bat"
+categories = ["unique"]
+effect = { item = 138 }
+
+[[item]]
+key = "princess_guard"
+id = 1200
+name = "Princess Guard"
+categories = ["unique"]
+effect = { item = 200 }
+
+[[item]]
+key = "trumpet_shell"
+id = 1237
+name = "Trumpet Shell"
+categories = ["unique"]
+effect = { item = 237 }
+
+[[item]]
+key = "work_glove"
+id = 1155
+name = "Work Glove"
+categories = ["unique"]
+effect = { item = 155 }
+
+# The Demon Wall door gives it as a check without an original key item
+# write (kuro_12.fpatch). No field script reads the key item. With
+# Sephiroth as a character, the Black Materia is his accessory instead.
+[[item]]
+key = "black_materia"
+id = 3048
+name = "Black Materia (Key Item)"
+categories = ["unique"]
+pool = "!option.character_sephiroth"
+effect = { key_item = 48 }
+
+# Extended equipment: equipment that the game data does not have, from
+# crates/lifestream-state/data/equipment.toml.
+
+[[item]]
+key = "black_materia_accessory"
+id = 12001
+name = "Black Materia"
+categories = ["unique"]
+pool = "option.character_sephiroth"
+effect = { equipment = "black_materia" }
+
+[[item]]
+key = "wind"
+id = 2066
+name = "Wind Materia"
+categories = ["unique"]
+# Lifestream materia: teaches Aero, a copy of the enemy attack Aero3.
+pool = "option.extended_items"
+effect = { materia = 66 }
+
+[[item]]
+key = "four_slots_neo"
+id = 12002
+name = "Four Slots Neo"
+categories = ["unique"]
+pool = "option.extended_items"
+effect = { equipment = "four_slots_neo" }
+
+[[item]]
+key = "key_temple_of_the_ancients"
+id = 6017
+name = "Temple of the Ancients Key"
+categories = ["progression"]
+# Destination 8, the temple entrance (jtempl).
+effect = { key = { area = "Temple of the Ancients", group = "dungeon", entrances = [8] } }
+
+# The Kalm traveller gives it for the Guide Book.
+[[item]]
+key = "underwater"
+id = 2017
+name = "Underwater Materia"
+# The logic expects it for Emerald WEAPON.
+categories = ["progression"]
+effect = { materia = 17 }
+
+# The Bone Village digs.
+[[item]]
+key = "lunar_harp"
+id = 3027
+name = "Lunar Harp"
+categories = ["progression"]
+effect = { key_item = 27 }
+# The way from Corel Valley (sango1) into the Sleeping Forest; without the
+# harp the forest's north line sends the party back (slfrst_2.fpatch).
+gateways = [{ field = "sango1", exit = 0 }]
+
+[[item]]
+key = "key_to_sector_5"
+id = 3029
+name = "Key to Sector 5"
+categories = ["progression"]
+# Opens the gate of the Sector 5 slums in mds5_5 (mds5_5.fpatch).
+effect = { key_item = 29 }
+
+[[item]]
+key = "buntline"
+id = 1248
+name = "Buntline"
+categories = ["unique"]
+effect = { item = 248 }
+
+[[item]]
+key = "mop"
+id = 1209
+name = "Mop"
+categories = ["unique"]
+effect = { item = 209 }
+
+[[item]]
+key = "key_bone_village"
+id = 6018
+name = "Bone Village Key"
+categories = ["progression"]
+# Destination 25, the village entrance, and the exits of the Sleeping
+# Forest to Bone Village (slfrst_1).
+effect = { key = { area = "Bone Village", group = "town", entrances = [25], gateways = [
+    { field = "slfrst_1", exit = 0 },
+    { field = "slfrst_1", exit = 1 },
+    { field = "slfrst_1", exit = 2 },
+] } }
+
+[[item]]
+key = "key_forgotten_capital"
+id = 6019
+name = "Forgotten Capital Key"
+categories = ["progression"]
+# Destinations 57 (Corel Valley, sango2), 58 (the north of the Forgotten
+# Capital, lost1) and 26 (the Corel Valley Cave, sandun_2), and the exits of
+# the Forgotten Capital and the cave to the world map. The north line of the
+# Sleeping Forest asks for it through query 48.
+effect = { key = { area = "Forgotten Capital", group = "dungeon", entrances = [57, 58, 26], gateways = [
+    { field = "lost1", exit = 0 },
+    { field = "sandun_2", exit = 1 },
+] } }
+
+[[item]]
+key = "kujata"
+id = 2082
+name = "Kujata Materia"
+categories = ["unique"]
+effect = { materia = 82 }
+
+# Corel Valley, its cave and the Forgotten Capital.
+[[item]]
+key = "viper_halberd"
+id = 1206
+name = "Viper Halberd"
+categories = ["unique"]
+effect = { item = 206 }
+
+[[item]]
+key = "hypnocrown"
+id = 1319
+name = "HypnoCrown"
+categories = ["unique"]
+effect = { item = 319 }
+
+[[item]]
+key = "magic_plus"
+id = 2003
+name = "Magic Plus Materia"
+categories = ["unique"]
+effect = { materia = 3 }
+
+[[item]]
+key = "comet"
+id = 2064
+name = "Comet Materia"
+categories = ["unique"]
+effect = { materia = 64 }
+
+# Icicle Inn. The Snowboard rides to the Great Glacier (snow.fpatch).
+[[item]]
+key = "snowboard"
+id = 3050
+name = "Snowboard"
+categories = ["progression"]
+effect = { key_item = 50 }
+
+[[item]]
+key = "glacier_map"
+id = 3044
+name = "Glacier Map"
+categories = ["unique"]
+effect = { key_item = 44 }
+
+[[item]]
+key = "hero_drink"
+id = 1018
+name = "Hero Drink"
+categories = ["unique"]
+effect = { item = 18 }
+
+[[item]]
+key = "vaccine"
+id = 1019
+name = "Vaccine"
+categories = ["unique"]
+effect = { item = 19 }
+
+[[item]]
+key = "key_icicle_inn"
+id = 6020
+name = "Icicle Inn Key"
+categories = ["progression"]
+# Destinations 27 (the town entrance) and 47 (the cliff behind the town),
+# and the exits of the town to the world map in front of it.
+effect = { key = { area = "Icicle Inn", group = "town", entrances = [27, 47], gateways = [
+    { field = "snow", exit = 0 },
+    { field = "snow", exit = 1 },
+] } }
+
+[[item]]
+key = "key_great_glacier"
+id = 6021
+name = "Great Glacier Key"
+categories = ["progression"]
+# Destination 48 (hyou1). The snowboard ride of Icicle Inn asks for it
+# through query 49.
+effect = { key = { area = "Great Glacier", group = "dungeon", entrances = [48] } }
+
+# The Great Glacier.
+[[item]]
+key = "added_cut"
+id = 2033
+name = "Added Cut Materia"
+categories = ["unique"]
+effect = { materia = 33 }
+
+[[item]]
+key = "alexander"
+id = 2083
+name = "Alexander Materia"
+categories = ["unique"]
+effect = { materia = 83 }
+
+# Gaea's Cliff.
+[[item]]
+key = "javelin"
+id = 1207
+name = "Javelin"
+categories = ["unique"]
+effect = { item = 207 }
+
+[[item]]
+key = "enhance_sword"
+id = 1132
+name = "Enhance Sword"
+categories = ["unique"]
+effect = { item = 132 }
+
+[[item]]
+key = "key_gaeas_cliff"
+id = 6022
+name = "Gaea's Cliff Key"
+categories = ["progression"]
+# The climb from the foot of the cliff (gaiafoot) asks for it through query
+# 50; the cliff has no world map entrance.
+effect = { key = { area = "Gaea's Cliff", group = "dungeon" } }
+
+# The Whirlwind Maze.
+[[item]]
+key = "kaiser_knuckle"
+id = 1154
+name = "Kaiser Knuckle"
+categories = ["unique"]
+effect = { item = 154 }
+
+[[item]]
+key = "poison_ring"
+id = 1295
+name = "Poison Ring"
+categories = ["unique"]
+effect = { item = 295 }
+
+[[item]]
+key = "mp_turbo"
+id = 2026
+name = "MP Turbo Materia"
+categories = ["unique"]
+effect = { materia = 26 }
+
+[[item]]
+key = "key_whirlwind_maze"
+id = 6023
+name = "Whirlwind Maze Key"
+categories = ["progression"]
+# The lines at the top of Gaea's Cliff (gaia_32) ask for it through query
+# 51; the maze has no world map entrance.
+effect = { key = { area = "Whirlwind Maze", group = "dungeon" } }
+
+# The Key to the Ancients marker on the underwater map (subin_1b.fpatch).
+[[item]]
+key = "key_to_the_ancients"
+id = 3024
+name = "Key to the Ancients"
+categories = ["unique"]
+effect = { key_item = 24 }
+
+# The sunken Gelnika.
+[[item]]
+key = "heavens_cloud"
+id = 1141
+name = "Heaven's Cloud"
+categories = ["unique"]
+effect = { item = 141 }
+
+[[item]]
+key = "double_cut"
+id = 2015
+name = "Double Cut Materia"
+categories = ["unique"]
+effect = { materia = 15 }
+
+[[item]]
+key = "spirit_lance"
+id = 1213
+name = "Spirit Lance"
+categories = ["unique"]
+effect = { item = 213 }
+
+[[item]]
+key = "hades"
+id = 2086
+name = "Hades Materia"
+categories = ["unique"]
+effect = { materia = 86 }
+
+[[item]]
+key = "outsider"
+id = 1253
+name = "Outsider"
+categories = ["unique"]
+effect = { item = 253 }
+
+[[item]]
+key = "conformer"
+id = 1228
+name = "Conformer"
+categories = ["unique"]
+effect = { item = 228 }
+
+# Cid's limit manual; with limits as items the limit item teaches it. The
+# name tells it from the Highwind airship.
+[[item]]
+key = "highwind_limit"
+id = 1094
+name = "Highwind (Limit)"
+categories = ["unique"]
+pool = 'option.limits != "items"'
+effect = { item = 94 }
+
+[[item]]
+key = "key_chocobo_sage"
+id = 6024
+name = "Chocobo Sage Key"
+categories = ["progression"]
+# Destination 28, the house of the Chocobo Sage (zz3).
+effect = { key = { area = "Chocobo Sage", group = "town", entrances = [28] } }
+
+[[item]]
+key = "key_mideel"
+id = 6025
+name = "Mideel Key"
+categories = ["progression"]
+# Destination 11, Mideel before the Lifestream eruption (itown1a).
+effect = { key = { area = "Mideel", group = "town", entrances = [11] } }
+
+[[item]]
+key = "old_key"
+id = 11002
+name = "Beat-up Old Key"
+categories = ["progression"]
+effect = { flag = { bank = 5, address = 177, bit = 6, description = "Owns the Beat-up Old Key; the painted door in the Mideel weapon store takes it." } }
+
+[[item]]
+key = "contain"
+id = 2069
+name = "Contain Materia"
+categories = ["unique"]
+effect = { materia = 69 }
+
+[[item]]
+key = "key_midgar"
+id = 6026
+name = "Midgar Key"
+categories = ["progression"]
+# Destination 1, Sector 5 on foot (mds5_5), and destination 52, the Highwind
+# over Midgar that starts the Midgar Raid (fship_12).
+effect = { key = { area = "Midgar", group = "midgar", entrances = [1, 52] } }
+
+[[item]]
+key = "aegis_armlet"
+id = 1272
+name = "Aegis Armlet"
+categories = ["unique"]
+effect = { item = 272 }
+
+[[item]]
+key = "max_ray"
+id = 1174
+name = "Max Ray"
+categories = ["unique"]
+effect = { item = 174 }
+
+[[item]]
+key = "starlight_phone"
+id = 1240
+name = "Starlight Phone"
+categories = ["unique"]
+effect = { item = 240 }
+
+[[item]]
+key = "w_item"
+id = 2021
+name = "W-Item Materia"
+categories = ["unique"]
+effect = { materia = 21 }
+
+[[item]]
+key = "mystile"
+id = 1284
+name = "Mystile"
+categories = ["unique"]
+effect = { item = 284 }
+
+[[item]]
+key = "missing_score"
+id = 1175
+name = "Missing Score"
+categories = ["unique"]
+effect = { item = 175 }
+
+[[item]]
+key = "shinra_keycard"
+id = 3030
+name = "Shinra Keycard"
+categories = ["progression"]
+count = 5
+# Each copy gives the next key card, Keycard 60 to Keycard 68, and opens the
+# next floors of the Shinra Building (lifestream-randomizer shinra.rs).
+effect = { counted = "Gives the next key card of the Shinra Building." }
+
+[[item]]
+key = "behemoth_horn"
+id = 1187
+name = "Behemoth Horn"
+categories = ["unique"]
+effect = { item = 187 }
+
+[[item]]
+key = "pile_banger"
+id = 1173
+name = "Pile Banger"
+categories = ["unique"]
+effect = { item = 173 }
+
+[[item]]
+key = "master_fist"
+id = 1157
+name = "Master Fist"
+categories = ["unique"]
+effect = { item = 157 }
+
+[[item]]
+key = "hp_shout"
+id = 1241
+name = "HP Shout"
+categories = ["unique"]
+effect = { item = 241 }
+
+[[item]]
+key = "poison"
+id = 2060
+name = "Poison Materia"
+categories = ["unique"]
+effect = { materia = 60 }
+
+[[item]]
+key = "coupon_a"
+id = 3045
+name = "A Coupon"
+categories = ["progression"]
+effect = { key_item = 45 }
+
+[[item]]
+key = "coupon_b"
+id = 3046
+name = "B Coupon"
+categories = ["progression"]
+effect = { key_item = 46 }
+
+[[item]]
+key = "coupon_c"
+id = 3047
+name = "C Coupon"
+categories = ["progression"]
+effect = { key_item = 47 }
+
+[[item]]
+key = "hourglass"
+id = 1023
+name = "Hourglass"
+categories = ["unique"]
+effect = { item = 23 }
+
+[[item]]
+key = "grow_lance"
+id = 1208
+name = "Grow Lance"
+categories = ["unique"]
+effect = { item = 208 }
+
+[[item]]
+key = "four_slots"
+id = 1277
+name = "Four Slots"
+categories = ["unique"]
+effect = { item = 277 }
+
+[[item]]
+key = "cover"
+id = 2016
+name = "Cover Materia"
+categories = ["unique"]
+effect = { materia = 16 }
+
+[[item]]
+key = "save_crystal"
+id = 1098
+name = "Save Crystal"
+categories = ["unique"]
+effect = { item = 98 }
+
+[[item]]
+key = "mega_all"
+id = 2012
+name = "Mega All Materia"
+categories = ["unique"]
+effect = { materia = 12 }
+
+[[item]]
+key = "w_magic"
+id = 2019
+name = "W-Magic Materia"
+categories = ["unique"]
+effect = { materia = 19 }
+
+[[item]]
+key = "counter"
+id = 2024
+name = "Counter Materia"
+categories = ["unique"]
+effect = { materia = 24 }
+
+[[item]]
+key = "magic_counter"
+id = 2025
+name = "Magic Counter Materia"
+categories = ["unique"]
+effect = { materia = 25 }
+
+[[item]]
+key = "shield"
+id = 2071
+name = "Shield Materia"
+categories = ["unique"]
+effect = { materia = 71 }
+
+# Materia that the original game only sells, so that every materia is in
+# the pool at least once.
+
+[[item]]
+key = "mp_plus"
+id = 2000
+name = "MP Plus Materia"
+categories = ["unique"]
+effect = { materia = 0 }
+
+[[item]]
+key = "enemy_away"
+id = 2007
+name = "Enemy Away Materia"
+categories = ["unique"]
+effect = { materia = 7 }
+
+[[item]]
+key = "sneak_attack"
+id = 2031
+name = "Sneak Attack Materia"
+categories = ["unique"]
+effect = { materia = 31 }
+
+[[item]]
+key = "throw"
+id = 2039
+name = "Throw Materia"
+categories = ["unique"]
+effect = { materia = 39 }
+
+[[item]]
+key = "manipulate"
+id = 2042
+name = "Manipulate Materia"
+categories = ["unique"]
+effect = { materia = 42 }
+
+[[item]]
+key = "fire"
+id = 2049
+name = "Fire Materia"
+categories = ["unique"]
+effect = { materia = 49 }
+
+[[item]]
+key = "ice"
+id = 2050
+name = "Ice Materia"
+categories = ["unique"]
+effect = { materia = 50 }
+
+[[item]]
+key = "earth"
+id = 2051
+name = "Earth Materia"
+categories = ["unique"]
+effect = { materia = 51 }
+
+[[item]]
+key = "lightning"
+id = 2052
+name = "Lightning Materia"
+categories = ["unique"]
+effect = { materia = 52 }
+
+[[item]]
+key = "heal"
+id = 2054
+name = "Heal Materia"
+categories = ["unique"]
+effect = { materia = 54 }
+
+[[item]]
+key = "revive"
+id = 2055
+name = "Revive Materia"
+categories = ["unique"]
+effect = { materia = 55 }
+
+[[item]]
+key = "seal"
+id = 2056
+name = "Seal Materia"
+categories = ["unique"]
+effect = { materia = 56 }
+
+[[item]]
+key = "mystify"
+id = 2057
+name = "Mystify Materia"
+categories = ["unique"]
+effect = { materia = 57 }
+
+[[item]]
+key = "exit"
+id = 2059
+name = "Exit Materia"
+categories = ["unique"]
+effect = { materia = 59 }
+
+[[item]]
+key = "barrier"
+id = 2062
+name = "Barrier Materia"
+categories = ["unique"]
+effect = { materia = 62 }
+
+[[item]]
+key = "time"
+id = 2065
+name = "Time Materia"
+categories = ["unique"]
+effect = { materia = 65 }
+
+[[item]]
+key = "restore"
+id = 2053
+name = "Restore Materia"
+categories = ["unique"]
+effect = { materia = 53 }
+
+[[item]]
+key = "steal"
+id = 2036
+name = "Steal Materia"
+categories = ["unique"]
+effect = { materia = 36 }
+
+[[item]]
+key = "echo_screen"
+id = 1012
+name = "Echo Screen"
+categories = ["unique"]
+effect = { item = 12 }
+
+[[item]]
+key = "sense"
+id = 2037
+name = "Sense Materia"
+categories = ["unique"]
+effect = { materia = 37 }
+
+[[item]]
+key = "premium_heart"
+id = 1159
+name = "Premium Heart"
+categories = ["unique"]
+effect = { item = 159 }
+
+[[item]]
+key = "sneak_glove"
+id = 1318
+name = "Sneak Glove"
+categories = ["unique"]
+effect = { item = 318 }
+
+[[item]]
+key = "batteries"
+id = 1085
+name = "Batteries"
+categories = ["progression"]
+# The pack of three that the Wall Market weapon store sells on disc 1: they
+# run the machines of the wire climb from Wall Market up to Sector 0
+# (wcrimb_1, wcrimb_2).
+effect = { item_pack = { item = 85, amount = 3 } }
+
+# The costume of the Wall Market dress-up: a dress, a wig and a tiara of
+# any quality open Don Corneo's mansion (colne_1.fpatch).
+
+[[item]]
+key = "cotton_dress"
+id = 3000
+name = "Cotton Dress"
+categories = ["progression"]
+effect = { key_item = 0 }
+
+[[item]]
+key = "satin_dress"
+id = 3001
+name = "Satin Dress"
+categories = ["progression"]
+effect = { key_item = 1 }
+
+[[item]]
+key = "silk_dress"
+id = 3002
+name = "Silk Dress"
+categories = ["progression"]
+effect = { key_item = 2 }
+
+[[item]]
+key = "wig"
+id = 3003
+name = "Wig"
+categories = ["progression"]
+effect = { key_item = 3 }
+
+[[item]]
+key = "dyed_wig"
+id = 3004
+name = "Dyed Wig"
+categories = ["progression"]
+effect = { key_item = 4 }
+
+[[item]]
+key = "blonde_wig"
+id = 3005
+name = "Blonde Wig"
+categories = ["progression"]
+effect = { key_item = 5 }
+
+[[item]]
+key = "glass_tiara"
+id = 3006
+name = "Glass Tiara"
+categories = ["progression"]
+effect = { key_item = 6 }
+
+[[item]]
+key = "ruby_tiara"
+id = 3007
+name = "Ruby Tiara"
+categories = ["progression"]
+effect = { key_item = 7 }
+
+[[item]]
+key = "diamond_tiara"
+id = 3008
+name = "Diamond Tiara"
+categories = ["progression"]
+effect = { key_item = 8 }
+
+[[item]]
+key = "honey_bee_member_card"
+id = 3012
+name = "Member's Card"
+categories = ["progression"]
+effect = { key_item = 12 }
+# The door of the Honey Bee Inn in mrkt3 leads into the lobby (onna_4) only
+# with the card.
+gateways = [{ field = "mrkt3", exit = 1 }]
+
+[[item]]
+key = "lingerie"
+id = 3009
+name = "Lingerie"
+categories = ["unique"]
+effect = { key_item = 13 }
+
+[[item]]
+key = "bikini_briefs"
+id = 3010
+name = "Bikini briefs"
+categories = ["unique"]
+effect = { key_item = 15 }
+
+[[item]]
+key = "hyper"
+id = 1013
+name = "Hyper"
+categories = ["unique"]
+effect = { item = 13 }

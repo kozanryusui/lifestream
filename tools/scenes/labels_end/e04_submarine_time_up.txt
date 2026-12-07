@@ -1,0 +1,4 @@
+# Submarine: the time up and failure texts when the 10 minute timer ends.
+# args: --field subin_1b --minigame submarine
+# ticks: 18400
+# capture: 18150,18300

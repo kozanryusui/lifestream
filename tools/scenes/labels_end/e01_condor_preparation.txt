@@ -1,0 +1,4 @@
+# Fort Condor: the preparation message of the language.
+# args: --field convil_2 --minigame condor
+# ticks: 140
+# capture: 120

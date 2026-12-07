@@ -1,0 +1,88 @@
+.language field_patch 1
+.field elmin4_2
+.accept oman eaa51f6ad1c8c31e # ./ff7 en
+.accept choko 16b06d2fda0b04eb # ./ff7 en
+.accept coman 98e608b7157e9e80 # ./ff7 en
+.accept magic f69b6eb5b8de322e # ./ff7 en
+.accept sumon ff2accb810db2d5e # ./ff7 en
+.accept under 32bfdb8e80dd336b # ./ff7 en
+.var bank4_31: u8 at bank4[31]
+
+# The traveller trades. The Earth Harp trade shows the three master materia
+# in the room, and the Guide Book trade the Underwater materia; each pickup
+# gives its check. The Desert Rose trade gives
+# its check instead of the Gold Chocobo, which never appears.
+
+entity oman {
+    entry talk {
+        after inventory.remove(item=102) {
+            host.signal(id=2025)
+        }
+        # "It's a Chocobo. Take it, it's yours!"
+        reward dialog.show(nth=13)
+    }
+}
+
+entity choko {
+    entry init {
+        after model.bind(model=4) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+    # The walk-in after the trade shows the chocobo; it stays hidden.
+    entry slot3 {
+        replace model.visible(value=1) {
+            model.visible(value=false)
+        }
+        replace interaction.enabled(value=0) {
+            interaction.enabled(value=false)
+        }
+        replace collision.enabled(value=0) {
+            collision.enabled(value=false)
+        }
+    }
+}
+
+# The materia pickups show the received message when the materia result
+# byte is 0.
+entity coman {
+    entry talk {
+        replace materia.add(materia=48) {
+            host.signal(id=2022)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity magic {
+    entry talk {
+        replace materia.add(materia=73) {
+            host.signal(id=2023)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity under {
+    entry talk {
+        replace materia.add(materia=17) {
+            host.signal(id=2061)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity sumon {
+    entry talk {
+        replace materia.add(materia=90) {
+            host.signal(id=2024)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

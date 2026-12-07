@@ -1,0 +1,18 @@
+.language field_patch 1
+.field ncorel
+.accept ballet 3e8953f1b246000c # ./ff7 en, Steam en
+
+# North Corel. At the randomizer game moment Barret stands at the way from
+# Mt. Corel while he is not in the party and his scene with the line "You
+# heard 'em" is not done (Bank1U8[128] bit 2). Talking to him starts that
+# scene. Here the bit is set when the field loads, so Barret does not show.
+
+.flag barret_scene_done at bank1[128] bit 2
+
+entity ballet {
+    entry init {
+        start {
+            set barret_scene_done
+        }
+    }
+}

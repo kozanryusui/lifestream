@@ -1,0 +1,53 @@
+[package]
+name = "lifestream"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+# release-lifestream.sh builds with --no-default-features to leave the
+# default features out.
+# Debug builds keep readable Bevy system and component names.
+default = ["bevy_debug", "dev-tools"]
+bevy_debug = ["bevy/debug"]
+# Automation, traces, frame statistics, the battle viewer and the field debug
+# overlays; release-lifestream.sh leaves them out.
+dev-tools = ["lifestream-battle/dev-tools", "lifestream-field/dev-tools"]
+
+[dependencies]
+lifestream-types = { path = "../crates/lifestream-types" }
+lifestream-menu = { path = "../crates/lifestream-menu" }
+lifestream-randomizer = { path = "../crates/lifestream-randomizer" }
+lifestream-randomizer-logic = { path = "../crates/lifestream-randomizer-logic" }
+lifestream-minigame-bike = { path = "../crates/lifestream-minigame-bike" }
+lifestream-minigame-chocobo = { path = "../crates/lifestream-minigame-chocobo" }
+lifestream-minigame-coaster = { path = "../crates/lifestream-minigame-coaster" }
+lifestream-minigame-snowboard = { path = "../crates/lifestream-minigame-snowboard" }
+lifestream-minigame-submarine = { path = "../crates/lifestream-minigame-submarine" }
+lifestream-minigame-condor = { path = "../crates/lifestream-minigame-condor" }
+lifestream-credits = { path = "../crates/lifestream-credits" }
+lifestream-worldmap = { path = "../crates/lifestream-worldmap" }
+lifestream-field = { path = "../crates/lifestream-field" }
+lifestream-battle = { path = "../crates/lifestream-battle" }
+lifestream-battle-visuals = { path = "../crates/lifestream-battle-visuals" }
+lifestream-media = { path = "../crates/lifestream-media" }
+lifestream-render = { path = "../crates/lifestream-render" }
+lifestream-ui = { path = "../crates/lifestream-ui" }
+lifestream-app = { path = "../crates/lifestream-app" }
+lifestream-localization = { path = "../crates/lifestream-localization" }
+anyhow = {workspace = true}
+bevy = {workspace = true}
+ciborium = { workspace = true }
+clap = {workspace = true}
+env_logger = {workspace = true}
+log = {workspace = true}
+rand = { workspace = true }
+lifestream-formats = {path = "../crates/lifestream-formats"}
+lifestream-lang = {path = "../crates/lifestream-lang"}
+lifestream-vm-field = {path = "../crates/lifestream-vm-field"}
+lifestream-state = { path = "../crates/lifestream-state" }
+
+[lints]
+workspace = true

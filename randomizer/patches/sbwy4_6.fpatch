@@ -1,0 +1,15 @@
+.language field_patch 1
+.field sbwy4_6
+.accept item1 3d00c38555233ff5 # ./ff7 en
+
+# The Sector 4 plate before Reactor 5. The Tent (item1) is check 1082 with
+# the flag of the original (Bank5U8[80] bit 0).
+
+entity item1 {
+    entry talk {
+        replace inventory.add(item=70) {
+            host.signal(id=1082)
+        }
+        reward dialog.show(nth=1)
+    }
+}

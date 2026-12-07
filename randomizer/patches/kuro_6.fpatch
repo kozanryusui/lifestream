@@ -1,0 +1,61 @@
+.language field_patch 1
+.field kuro_6
+.accept box 3647ba3ee6e1a493 # ./ff7 en
+
+# The rooms behind the clock numbers of the Temple of the Ancients share the
+# box entity; the clock hand (Bank2U8[230]) selects the room. The three
+# item rooms give their checks; their original flags (Bank5U8[112] bits 6
+# and 7, Bank5U8[113] bit 0) mark them. The boxes of the rooms with the
+# fights 645 and 649 are empty in the original; here a won fight gives a
+# check (3246, 3247) with the original flags (Bank5U8[112] bits 4 and 5).
+# After an escape the box stays closed for another fight.
+
+.dialog fight_645_reward "Received"
+.dialog fight_649_reward "Received"
+.var outcome: u16 at temp[200]
+
+entity box {
+    entry talk {
+        replace battle.start(formation=645) {
+            battle.start(formation=645)
+            battle.result(into=outcome)
+            if outcome & 1 {
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+            host.signal(id=3246)
+            sound.play(sound=360)
+            window.layout(window=0, x=59, y=10, width=185, height=25)
+            dialog.show(window=0, text=fight_645_reward)
+        }
+        replace battle.start(formation=649) {
+            battle.start(formation=649)
+            battle.result(into=outcome)
+            if outcome & 1 {
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+            host.signal(id=3247)
+            sound.play(sound=360)
+            window.layout(window=0, x=59, y=10, width=185, height=25)
+            dialog.show(window=0, text=fight_649_reward)
+        }
+        replace inventory.add(item=200) {
+            host.signal(id=3141)
+        }
+        reward dialog.show(nth=3)
+        replace inventory.add(item=237) {
+            host.signal(id=3142)
+        }
+        reward dialog.show(nth=4)
+        replace inventory.add(item=6) {
+            host.signal(id=3143)
+        }
+        reward dialog.show(nth=5)
+        # The messages of the fights come first in the entry.
+        reward dialog.show(nth=1)
+        reward dialog.show(nth=2)
+    }
+}

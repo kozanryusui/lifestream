@@ -1,0 +1,31 @@
+.language field_patch 1
+.field nrthmk
+.accept av_w 8928d6516570ed08 # ./ff7 en
+
+# The bridge in front of Mako Reactor 1, at game moment 14 (start.rs), where
+# the explosion of the reactor shows at the lower left. Wedge is hidden, and
+# a new line across the bridge where he stands leads to Sector 8 (md8_1) at
+# the landing spot of the original escape.
+
+entity av_w {
+    entry init {
+        after model.bind(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity escape new {
+    entry init {
+        start {
+            line.set(x1=-930, y1=-2903, z1=491, x2=-930, y2=-3136, z2=491)
+        }
+    }
+    entry contact {
+        start {
+            field.enter(field=133, x=1404, y=-5357, triangle=11, facing=270)
+        }
+    }
+}

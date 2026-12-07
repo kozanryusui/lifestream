@@ -1,0 +1,53 @@
+.language field_patch 1
+.field holu_2
+.accept holuzof c6aee54b4dcf05a4 # ./ff7 en
+.dialog guide_full "“Where do you want me to guide you?”\n\tWhirlwind Maze\n\tGreat Glacier Entrance\n\tNever mind"
+.dialog guide_short "“Where do you want me to guide you?”\n\tGreat Glacier Entrance\n\tNever mind"
+
+# Holzoff's room in his hut. After his line and the rest offer of the late
+# game moment, Holzoff offers to guide the party:
+#
+# - Whirlwind Maze: the top of Gaea's Cliff (gaia_32) where the way back
+#   from the maze arrives; offered once the party met Holzoff there
+#   (Bank5U8[191] bit 4, gaia_32.fpatch).
+# - Great Glacier Entrance: hyou1 where the world map entrance 48 places the
+#   party (wm/field.tbl), next to the line out to the world map.
+#
+# The offer needs no Glacier Map.
+
+.flag holzoff_met at bank5[191] bit 4
+.var choice: u8 at temp[30]
+
+entity holuzof {
+    entry talk {
+        # His turn back (270 degrees, raw 192) after the rest offer of the
+        # late game moment.
+        before face(angle=192, nth=2) {
+            if holzoff_met {
+                window.layout(window=0, x=16, y=8, width=260, height=73)
+                dialog.choice(window=0, text=guide_full, first=1, last=3, into=choice)
+                if choice == 1 {
+                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                    fade.wait()
+                    field.enter(field=695, x=717, y=-27972, triangle=11, facing_steps=0)
+                    return
+                }
+                if choice == 2 {
+                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                    fade.wait()
+                    field.enter(field=658, x=60, y=549, triangle=8, facing_steps=128)
+                    return
+                }
+            } else {
+                window.layout(window=0, x=16, y=8, width=260, height=57)
+                dialog.choice(window=0, text=guide_short, first=1, last=2, into=choice)
+                if choice == 1 {
+                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                    fade.wait()
+                    field.enter(field=658, x=60, y=549, triangle=8, facing_steps=128)
+                    return
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+# T60: the pool item "Costa del Sol Villa" sets the villa ownership flag of a randomizer game: stepping into the bedroom offers the rest of the villa owner.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# The game receives the villa at the start; Cloud starts east of the bedroom line and walks onto it; the capture shows the rest question.
+# args: --skip-intro --randomizer-start delmin1:-10:150:65 --randomizer-seed 0 --randomizer-receive villa
+# ticks: 500
+# capture: 320, 420
+# expect: Randomizer receives Costa del Sol Villa
+# expect: Field loaded: delmin1
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+330 hold left
+360 release left

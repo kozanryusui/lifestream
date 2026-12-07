@@ -1,0 +1,32 @@
+# T17: talking to the Sector 7 weapon shopkeeper opens the shop; cancel closes it.
+# Walkmesh triangle 41 borders the shopkeeper's triangle 40. Direction taps face the
+# shopkeeper; the extra confirm presses reach the buy dialog.
+# args: --field mds7_w1 --walkmesh 41
+# ticks: 1000
+# expect: Field loaded: mds7_w1
+# expect: Started game-menu transition
+# expect: Completed game-menu transition
+# expect: Scene changed to Menu over [Field]
+# capture: 480
+150 press up
+165 press ok
+190 press ok
+230 press down
+245 press ok
+270 press ok
+310 press left
+325 press ok
+350 press ok
+390 press right
+405 press ok
+430 press ok
+520 press cancel
+560 press cancel
+600 press cancel
+640 press cancel
+680 press cancel
+720 press cancel
+760 press cancel
+800 press cancel
+840 press cancel
+880 press cancel

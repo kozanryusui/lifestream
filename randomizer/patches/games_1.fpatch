@@ -1,0 +1,184 @@
+.language field_patch 1
+.field games_1
+.accept s1 a84ff6256cdf2856 # ./ff7 en
+.accept s1 d126cb3a5bc08af8 # Steam en
+.dialog potion_text "Received “Potion”!!"
+
+# The Wonder Square GP exchange. Its eight rows are always checks
+# (locations 3030 to 3037). The menu names the item of each row; a bought row
+# names a Potion and gives a Potion at the same price. Each row is bought
+# once (Bank5U8[187] bits 0 to 7). The full table always shows: the talk
+# clears the flags of the Gil Plus and EXP Plus purchases, which pick the
+# shorter tables of the original. The anchors name the last copy of each
+# instruction, which belongs to the full table. The Gold Ticket row, which
+# the original refuses while the ticket is held, sells its check like the
+# others.
+
+.var gp: u16 at bank2[74]
+.var potion_row: u8 at temp[250]
+.var materia_result: u8 at bank4[31]
+.flag gil_plus_bought at bank2[77] bit 0
+.flag exp_plus_bought at bank2[77] bit 1
+.flag row_0_bought at bank5[187] bit 0
+.flag row_1_bought at bank5[187] bit 1
+.flag row_2_bought at bank5[187] bit 2
+.flag row_3_bought at bank5[187] bit 3
+.flag row_4_bought at bank5[187] bit 4
+.flag row_5_bought at bank5[187] bit 5
+.flag row_6_bought at bank5[187] bit 6
+.flag row_7_bought at bank5[187] bit 7
+
+entity s1 {
+    entry talk {
+        start {
+            clear gil_plus_bought
+            clear exp_plus_bought
+        }
+        menu dialog.choice(text=33) "\t{check:3030} = 1 GP\n\t{check:3031} = 20 GP\n\t{check:3032} = 80 GP\n\t{check:3033} = 100 GP\n\t{check:3034} = 300 GP\n\t{check:3035} = 500 GP\n\t{check:3036} = 1000 GP\n\t{check:3037} = 2000 GP\n\tDon't want to exchange"
+        replace inventory.add(item=0, nth=5) {
+            potion_row = 0
+            if row_0_bought {
+                potion_row = 1
+                inventory.add(item=0, count=1)
+            } else {
+                set row_0_bought
+                host.signal(id=3030)
+            }
+        }
+        replace dialog.show(text=12, nth=5) {
+            if potion_row == 1 {
+                dialog.show(window=2, text=potion_text)
+            } else {
+                dialog.show(window=2, text=12)
+            }
+        }
+        replace inventory.add(item=3, nth=5) {
+            potion_row = 0
+            if row_1_bought {
+                potion_row = 1
+                inventory.add(item=0, count=1)
+            } else {
+                set row_1_bought
+                host.signal(id=3031)
+            }
+        }
+        replace dialog.show(text=39, nth=5) {
+            if potion_row == 1 {
+                dialog.show(window=2, text=potion_text)
+            } else {
+                dialog.show(window=2, text=39)
+            }
+        }
+        replace inventory.add(item=2, nth=5) {
+            potion_row = 0
+            if row_2_bought {
+                potion_row = 1
+                inventory.add(item=0, count=1)
+            } else {
+                set row_2_bought
+                host.signal(id=3032)
+            }
+        }
+        replace dialog.show(text=40, nth=5) {
+            if potion_row == 1 {
+                dialog.show(window=2, text=potion_text)
+            } else {
+                dialog.show(window=2, text=40)
+            }
+        }
+        replace inventory.add(item=4, nth=5) {
+            potion_row = 0
+            if row_3_bought {
+                potion_row = 1
+                inventory.add(item=0, count=1)
+            } else {
+                set row_3_bought
+                host.signal(id=3033)
+            }
+        }
+        replace dialog.show(text=45, nth=5) {
+            if potion_row == 1 {
+                dialog.show(window=2, text=potion_text)
+            } else {
+                dialog.show(window=2, text=45)
+            }
+        }
+        replace inventory.add(item=78, nth=5) {
+            potion_row = 0
+            if row_5_bought {
+                potion_row = 1
+                inventory.add(item=0, count=1)
+            } else {
+                set row_5_bought
+                host.signal(id=3035)
+            }
+        }
+        replace dialog.show(text=43, nth=5) {
+            if potion_row == 1 {
+                dialog.show(window=2, text=potion_text)
+            } else {
+                dialog.show(window=2, text=43)
+            }
+        }
+        replace materia.add(materia=6, nth=2) {
+            potion_row = 0
+            if row_6_bought {
+                potion_row = 1
+                inventory.add(item=0, count=1)
+            } else {
+                set row_6_bought
+                host.signal(id=3036)
+            }
+            materia_result = 0
+        }
+        replace dialog.show(text=42, nth=2) {
+            if potion_row == 1 {
+                dialog.show(window=2, text=potion_text)
+            } else {
+                dialog.show(window=2, text=42)
+            }
+        }
+        replace materia.add(materia=5, nth=2) {
+            potion_row = 0
+            if row_7_bought {
+                potion_row = 1
+                inventory.add(item=0, count=1)
+            } else {
+                set row_7_bought
+                host.signal(id=3037)
+            }
+            materia_result = 0
+        }
+        replace dialog.show(text=44, nth=2) {
+            if potion_row == 1 {
+                dialog.show(window=2, text=potion_text)
+            } else {
+                dialog.show(window=2, text=44)
+            }
+        }
+        replace dialog.show(text=46, nth=5) {
+            gp -= 300 wrap
+            sound.play(sound=360)
+            window.layout(window=2, x=40, y=20, width=240, height=25)
+            if row_4_bought {
+                inventory.add(item=0, count=1)
+                dialog.show(window=2, text=potion_text)
+            } else {
+                set row_4_bought
+                host.signal(id=3034)
+                dialog.show(window=2, text=41)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(text=12, nth=5)
+        reward dialog.show(text=39, nth=5)
+        reward dialog.show(text=40, nth=5)
+        reward dialog.show(text=45, nth=5)
+        reward dialog.show(text=41, nth=5)
+        reward dialog.show(text=43, nth=5)
+        reward dialog.show(text=42, nth=2)
+        reward dialog.show(text=44, nth=2)
+    }
+}

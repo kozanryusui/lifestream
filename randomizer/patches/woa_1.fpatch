@@ -1,0 +1,66 @@
+.language field_patch 1
+.field woa_1
+.accept black1 647a696a36a534fd # ./ff7 en
+.accept black2 52c1c900d2412438 # ./ff7 en
+.accept kusuri1 145617ac548951b5 # ./ff7 en
+.accept kusuri2 5af2dfc3d730d6a2 # ./ff7 en
+
+# The first wind field of the Whirlwind Maze. Two cloaked men give an item
+# when the party talks to them: the man vanishes and the item (kusuri1, an
+# Ether; kusuri2, a Hi-Potion) shows on the floor. The original shows the
+# men only on the first visit (Bank1U8[133] bit 5) and keeps the gift only
+# in a temp byte, so a gift left on the floor is lost. Here each man stands
+# at his start until his item is taken (Bank5U8[191] bits 1 and 2, bits
+# that no field script uses), and each item gives its check.
+
+.flag ether_taken at bank5[191] bit 1
+.flag hi_potion_taken at bank5[191] bit 2
+
+entity black1 {
+    entry init {
+        # After the hide of a later visit.
+        after model.visible(value=0) {
+            if not ether_taken {
+                place(x=255, y=858, z=-546, triangle=49)
+                face(angle=180)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+}
+
+entity black2 {
+    entry init {
+        after model.visible(value=0) {
+            if not hi_potion_taken {
+                place(x=466, y=859, z=-545, triangle=221)
+                face(angle=180)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+}
+
+entity kusuri1 {
+    entry talk {
+        replace inventory.add(item=3) {
+            set ether_taken
+            host.signal(id=3190)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity kusuri2 {
+    entry talk {
+        replace inventory.add(item=1) {
+            set hi_potion_taken
+            host.signal(id=3191)
+        }
+        reward dialog.show(nth=1)
+    }
+}

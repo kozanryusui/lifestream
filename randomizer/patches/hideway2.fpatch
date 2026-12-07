@@ -1,0 +1,15 @@
+.language field_patch 1
+.field hideway2
+.accept TAKARA 53eb46c42f729a5b # ./ff7 en
+
+# The chest in the second hidden passage gives its check; its original flag
+# (Bank1U8[58] bit 7) marks it.
+
+entity TAKARA {
+    entry near {
+        replace inventory.add(item=185) {
+            host.signal(id=3127)
+        }
+        reward dialog.show(nth=1)
+    }
+}

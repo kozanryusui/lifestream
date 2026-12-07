@@ -1,0 +1,119 @@
+.language field_patch 1
+.field subin_2b
+.accept produce 7537a2eecf1d5f3a # ./ff7 en
+.accept hei1 f0143ffad1210e57 # ./ff7 en
+.accept hei2 a74c9e0f49df51ff # ./ff7 en
+.accept hei3 122431b9bfa398f2 # ./ff7 en
+.accept ballet 81c7d36a5d2f5772 # ./ff7 en
+
+# The submarine fight from both sides (formation 785, a boss check) runs
+# once, on the first arrival from the reactor. The scene after it does not
+# set the party to Cloud and Barret. After the jump from the reactor
+# (semkin_7, field 427) the field keeps the escape song and its battle song,
+# as below game moment 1283; otherwise it plays the sea song of later visits.
+# The soldiers of the fight (hei1, hei2, hei3) show on that arrival while
+# the fight is not won, at their places below game moment 1280; from game
+# moment 1280 the original hides them.
+
+.flag submarine_fight_won at bank5[133] bit 3
+.var outcome: u16 at temp[30]
+.var last_field: u16 at temp[32]
+
+entity produce {
+    entry init {
+        replace music.play(track=0) {
+            field.previous(into=last_field)
+            if last_field == 427 {
+                music.play(track=1)
+                music.battle(track=2)
+            } else {
+                music.play(track=0)
+            }
+        }
+    }
+    entry main {
+        before camera.height(offset=0) {
+            if submarine_fight_won {
+                return
+            }
+        }
+        replace battle.start(formation=785) {
+            battle.start(formation=785)
+            battle.result(into=outcome)
+            if outcome & 1 {
+            } else {
+                set submarine_fight_won
+            }
+        }
+        replace party.set() {
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+}
+
+entity hei1 {
+    entry slot3 {
+        replace dialog.show(nth=1) {
+        }
+    }
+    entry init {
+        after model.visible(value=0) {
+            field.previous(into=last_field)
+            if last_field == 427 {
+                if not submarine_fight_won {
+                    place(x=82, y=-253, z=0, triangle=39)
+                    face(angle=180)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity hei2 {
+    entry init {
+        after model.visible(value=0) {
+            field.previous(into=last_field)
+            if last_field == 427 {
+                if not submarine_fight_won {
+                    place(x=-49, y=455, z=0, triangle=7)
+                    face(angle=180)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity hei3 {
+    entry init {
+        after model.visible(value=0) {
+            field.previous(into=last_field)
+            if last_field == 427 {
+                if not submarine_fight_won {
+                    place(x=73, y=473, z=0, triangle=6)
+                    face(angle=180)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity ballet {
+    entry slot3 {
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+}

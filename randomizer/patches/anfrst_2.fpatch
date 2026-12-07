@@ -1,0 +1,18 @@
+.language field_patch 1
+.field anfrst_2
+.accept box0 76468aa01be3f0fb # ./ff7 en
+
+# The chest gives its check; its original flag (Bank5U8[37] bit 2) marks
+# it.
+
+.var materia_result: u8 at bank4[31]
+
+entity box0 {
+    entry talk {
+        replace materia.add(materia=87) {
+            host.signal(id=3111)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

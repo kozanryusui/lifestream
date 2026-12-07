@@ -1,0 +1,28 @@
+.language field_patch 1
+.field anfrst_1
+.accept box0 f2a5b5a5f59225fd # ./ff7 en
+.accept box1 e740df0867678339 # ./ff7 en
+
+# The two chests of the Ancient Forest entrance give their checks; their
+# original flags (Bank5U8[37] bits 5 and 4) mark them.
+
+.var materia_result: u8 at bank4[31]
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=282) {
+            host.signal(id=3109)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box1 {
+    entry talk {
+        replace materia.add(materia=14) {
+            host.signal(id=3110)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

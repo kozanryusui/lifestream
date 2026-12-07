@@ -1,0 +1,34 @@
+.language field_patch 1
+.field elmin3_2
+.accept cloud affd3e323234351d # ./ff7 en
+.accept tifa ecb380d9827b1534 # ./ff7 en
+.accept cid 4a62def92a197b23 # ./ff7 en
+
+# The search runs in the entity of the party leader; all three give
+# the same check. The second message is the empty search.
+entity cloud {
+    entry slot3 {
+        replace inventory.add(item=72) {
+            host.signal(id=2018)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tifa {
+    entry slot3 {
+        replace inventory.add(item=72) {
+            host.signal(id=2018)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity cid {
+    entry slot3 {
+        replace inventory.add(item=72) {
+            host.signal(id=2018)
+        }
+        reward dialog.show(nth=1)
+    }
+}

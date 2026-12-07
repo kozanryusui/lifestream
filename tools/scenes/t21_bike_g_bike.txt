@@ -1,0 +1,9 @@
+# T21: the G-Bike course starts from games_2 and shows the score HUD.
+# args: --field games_2 --minigame g-bike
+# ticks: 700
+# expect: Starting bike minigame on the G-Bike course
+# expect: Scene changed to Minigame(Bike) over []
+# capture: 600
+300 hold right
+360 release right
+400 press switch

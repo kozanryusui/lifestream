@@ -1,0 +1,82 @@
+.language field_patch 1
+.field semkin_7
+.accept box_1 d61e72a3aee050a4 # ./ff7 en
+.accept box_2 7227ddd7b55e0196 # ./ff7 en
+.accept vs_ssol cfc5c7321193d280 # ./ff7 en
+.accept init 13f9043cf55f93d0 # ./ff7 en
+.accept sol_2 93b4616cc58ccbcc # ./ff7 en
+
+# The two chests give their checks. The Leviathan Scales are a key item
+# flag that a patch cannot anchor: the patch keeps the player's flag and
+# restores it after the gift, then signals, so placed scales stay.
+#
+# The guard fight in front of the submarine runs once; on a later pass its
+# line takes the player into the submarine without the fight. Its two
+# entries (vs_ssol and sol_2) keep the battle without escape but play the
+# victory music and pose, which the original turns off there.
+
+.flag leviathan_scales at bank1[69] bit 3
+.flag submarine_entered at bank5[133] bit 5
+.var kept_scales: u8 at temp[240]
+
+.song battle_song 7
+
+# The battles play the normal battle song (song 7) instead of the escape
+# song of the reactor.
+entity init {
+    entry init {
+        replace music.battle(track=0) {
+            music.battle(track=battle_song)
+        }
+    }
+}
+
+entity box_1 {
+    entry talk {
+        replace inventory.add(item=211) {
+            host.signal(id=2037)
+        }
+        reward dialog.show()
+    }
+}
+
+entity box_2 {
+    entry talk {
+        before dialog.show() {
+            kept_scales = 0
+            if leviathan_scales {
+                kept_scales = 1
+            }
+        }
+        reward dialog.show()
+        # Raw 0 enables the player after the key item flag is set.
+        after player.enabled(value=0) {
+            if kept_scales == 0 {
+                clear leviathan_scales
+            }
+            host.signal(id=2038)
+        }
+    }
+}
+
+entity vs_ssol {
+    entry slot2 {
+        start {
+            if submarine_entered {
+                field.enter(field=408, x=122, y=-139, triangle=45, facing=270)
+                return
+            }
+        }
+        replace battle.mode(nth=1) {
+            battle.mode(escape=false)
+        }
+    }
+}
+
+entity sol_2 {
+    entry talk {
+        replace battle.mode(nth=1) {
+            battle.mode(escape=false)
+        }
+    }
+}

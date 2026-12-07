@@ -1,0 +1,15 @@
+.language field_patch 1
+.field sbwy4_3
+.accept item2 5713be4b8becb1e1 # ./ff7 en
+
+# The Sector 4 plate. The Potion (item2) is check 1081 with the flag of the
+# original (Bank5U8[80] bit 1).
+
+entity item2 {
+    entry talk {
+        replace inventory.add(item=0) {
+            host.signal(id=1081)
+        }
+        reward dialog.show(nth=1)
+    }
+}

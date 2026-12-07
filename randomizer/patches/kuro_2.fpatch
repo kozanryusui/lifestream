@@ -1,0 +1,17 @@
+.language field_patch 1
+.field kuro_2
+.accept box2 f30bbe1f0dd80aa6 # ./ff7 en
+
+# The vendor room of the Temple of the Ancients. The box gives its check;
+# its original flag (Bank5U8[113] bit 6) marks it. The vendor sells from
+# shop 45 without his first scene: the randomizer start sets Bank2U8[234]
+# bit 7 (start.toml).
+
+entity box2 {
+    entry talk {
+        replace inventory.add(item=250) {
+            host.signal(id=3138)
+        }
+        reward dialog.show(nth=1)
+    }
+}

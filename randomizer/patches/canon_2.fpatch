@@ -1,0 +1,51 @@
+.language field_patch 1
+.field canon_2
+.accept hojyo 014e55ae9671132c # ./ff7 en
+
+# The top of the Sister Ray. Talking to Hojo starts his fight (formation
+# 856, boss check 1203) at once, without the scene before and after it. The
+# win marks him defeated (Bank5U8[128] bit 4, which hides him) and the party
+# returns to the bridge of the Highwind (fship_25), where the pilot takes it
+# back to the world map. The Highwind song (47) starts before the jump.
+# The original scene stops the rain of the raid (Bank5U8[131] bit 7) before
+# the fight, so the talk clears it too.
+
+.song airship 47
+
+.flag hojo_defeated at bank5[128] bit 4
+.flag raid_entered at bank5[194] bit 0
+.flag rain at bank5[131] bit 7
+
+entity hojyo {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            # The original scene turns the music volume up before the fight.
+            music.volume(value=127)
+            music.play(track=1)
+            music.after_battle(track=3)
+            battle.mode(escape=false)
+            battle.start(formation=856)
+            set hojo_defeated
+            clear rain
+            # The flag hides Hojo at the next field start; the original also
+            # hides him at once after the fight.
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+            fade.wait()
+            # The bridge plays no song of its own on entry; the Highwind song
+            # continues from here, as it does from the world map.
+            music.play(track=airship)
+            # The field start loops the machine sound on channel 1; sound 0
+            # stops it, as the original does before the jump.
+            sound.play(sound=0, channel=1)
+            # Back on the Highwind; see fship_12.fpatch.
+            clear raid_entered
+            field.enter(field=72, x=-369, y=-3911, triangle=14, facing_steps=64)
+            return
+        }
+    }
+}

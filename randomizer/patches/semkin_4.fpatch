@@ -1,0 +1,15 @@
+.language field_patch 1
+.field semkin_4
+.accept init 4f5d0ef71e0397e5 # ./ff7 en
+
+# The underwater reactor. Its battles play the normal battle song (track 2,
+# song 7) instead of the escape song, which the original plays until the
+# alarm scene of semkin_4 sets Bank5U8[132] bit 2.
+
+entity init {
+    entry init {
+        replace music.battle(track=0) {
+            music.battle(track=2)
+        }
+    }
+}

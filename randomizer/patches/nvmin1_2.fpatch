@@ -1,0 +1,43 @@
+.language field_patch 1
+.field nvmin1_2
+.accept mant 1daf3cdc9f0523f2 # ./ff7 en
+.accept mant3 6ebce9dfa9b9be54 # ./ff7 en
+
+# The upper floor of the Nibelheim house. The two cloaked men stand at their
+# places as from game moment 385; the original hides them from game moment
+# 678 on. The first man (mant) gives his check once; his original flag
+# (Bank2U8[25] bit 5) marks it. The other man (mant3) only speaks.
+
+entity mant {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=-31, y=117, z=0, triangle=11)
+            turn(angle=45, easing=linear, frames=1, direction=closest)
+            animation.loop(clip=1)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+        }
+    }
+    entry talk {
+        replace inventory.add(item=76) {
+            host.signal(id=3083)
+        }
+        reward dialog.show(nth=3)
+    }
+}
+
+entity mant3 {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=53, y=81, z=0, triangle=12)
+            turn(angle=270, easing=linear, frames=1, direction=closest)
+            animation.loop(clip=1)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+        }
+    }
+}

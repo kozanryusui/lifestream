@@ -1,0 +1,13 @@
+# T28: the first Gold Saucer submarine mission starts from games_2, quits through the pause menu and returns to the field.
+# args: --field games_2 --minigame submarine-gs
+# ticks: 600
+# expect: Starting the submarine mission 1
+# expect: Scene changed to Minigame(Submarine) over []
+# expect: Submarine mission ended: Quit
+# capture: 335
+100 hold menu
+140 release menu
+300 press start
+320 press assist
+340 press left
+360 press ok

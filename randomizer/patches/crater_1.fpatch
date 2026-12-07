@@ -1,0 +1,40 @@
+.language field_patch 1
+.field crater_1
+
+# The crater at the top of Gaea's Cliff, the entrance of the Whirlwind Maze.
+# In the Steam release, the field start of drctr stores the party
+# (Bank5U8[96..98]), sets Cloud alone and adds the stored second and third
+# members again with one test per character. The tests leave out Aerith
+# (character 3), who is dead at that point in the original, so she leaves
+# the party here. A new entity runs its field start after drctr and adds her
+# again when a stored member was Aerith and she is no longer in the party.
+# The 1998 release does not reform the party, so she stays and the new code
+# does nothing.
+
+# Entering the crater also opens Holzoff's shortcut to it, like talking to
+# Holzoff at the top of the cliff (gaia_32).
+
+.flag holzoff_met at bank5[191] bit 4
+.var stored_second: u8 at bank5[97]
+.var stored_third: u8 at bank5[98]
+
+entity aerith_back new {
+    entry init {
+        start {
+            if party contains Aerith {
+            } else if stored_second == 3 {
+                party.add(character=Aerith)
+            } else if stored_third == 3 {
+                party.add(character=Aerith)
+            }
+        }
+    }
+}
+
+entity holzoff_shortcut new {
+    entry init {
+        start {
+            set holzoff_met
+        }
+    }
+}

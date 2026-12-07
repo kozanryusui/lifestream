@@ -1,0 +1,106 @@
+.language field_patch 1
+.field tunnel_6
+.accept irena c6c4a3fdd71a741c # ./ff7 en
+.accept lad_u a40d2b0cdcf29751 # ./ff7 en
+
+# The Turks block section 4 of the Winding Tunnel in the Midgar Raid. After
+# the Rapps fight (Bank5U8[136] bit 7) the original lets Elena ask whether to
+# fight; the answer "No, let's not" ends the scene without the fight. Here
+# the question takes the answer "Okay, let's end this", so the fight
+# (formation 840, boss check 1201) always runs. The Turks walk up without
+# their lines before the fight. The original battle mode of that branch
+# also skips the victory music and pose; here the fight only forbids
+# escape, as the other branch of the original does.
+#
+# The ladder up to the first section of the raid (lad_u, then sbwy4_22 and
+# md8_b1) asks where to go while the player owns the Highwind (Bank1U8[127]
+# bit 4): the bridge of md8_b2 lets the party pass one way only, so the
+# Highwind is the second way out. "Return to the Highwind" boards it as the
+# ladder of md8_b1 does (world arrival 45). Without the Highwind the ladder
+# climbs at once.
+
+.var answer: u8 at temp[10]
+.var choice: u8 at temp[40]
+.flag highwind_owned at bank1[127] bit 4
+.flag highwind_boarded at bank1[127] bit 5
+.flag raid_entered at bank5[194] bit 0
+# The rain of the raid (md8brdg2) stops with the Hojo scene in the
+# original; a way out of the raid stops it too.
+.flag rain at bank5[131] bit 7
+.dialog ladder_menu "Where to?\n\tClimb up the ladder\n\tReturn to the Highwind\n\tStay here"
+
+entity irena {
+    entry main {
+        replace dialog.choice(nth=1) {
+            answer = 2
+        }
+        replace battle.mode(nth=2) {
+            battle.mode(escape=false)
+        }
+        # The talk before the fight: Elena, Reno and Rude walk up and the
+        # fight starts without their lines. Each replacement removes the
+        # first remaining match.
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace wait(frames=60, nth=1) {
+        }
+        replace wait(frames=60, nth=1) {
+        }
+        replace wait(frames=60, nth=1) {
+        }
+    }
+}
+
+entity lad_u {
+    entry slot2 {
+        start {
+            if highwind_owned {
+                if key (confirm, alternate) pressed {
+                    player.enabled(value=false)
+                    menu.enabled(value=false)
+                    choice = 3
+                    window.layout(window=0, x=16, y=16, width=200, height=73)
+                    dialog.choice(window=0, text=ladder_menu, first=1, last=3, into=choice)
+                    if choice == 2 {
+                        fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                        fade.wait()
+                        # Arrival 45 boards the Highwind only with this bit.
+                        set highwind_boarded
+                        clear raid_entered
+                        clear rain
+                        world.enter(arrival=45)
+                        return
+                    }
+                    player.enabled(value=true)
+                    menu.enabled(value=true)
+                    if choice == 1 {
+                        request(cloud.slot5, priority=6)
+                    }
+                }
+                return
+            }
+        }
+    }
+}

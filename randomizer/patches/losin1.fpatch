@@ -1,0 +1,115 @@
+.language field_patch 1
+.field losin1
+.accept mate 6bb3db35ca231126 # ./ff7 en
+.accept init 41b4bbd92c5c904e # ./ff7 en
+.model aerith from ancnt1 8
+.dialog aerith_task "{Character_3}\n“There is something I must do here.”"
+
+# The spiral house of the Forgotten Capital. The Comet materia (mate) gives
+# its check; its original flag (Bank5U8[81] bit 1) marks it.
+#
+# The original locks the stairs down to the crystal stairs (walkmesh
+# triangles 59 to 61) and shows the closed background until the night scene
+# of losinn, which the randomizer game moment does not run. Here Aerith
+# opens the stairs for good (Bank5U8[38] bit 6, a bit that no field script
+# uses):
+#
+# - While Aerith is in the roster and the stairs are shut, a new Aerith
+#   entity stands on the foot of the stairs (triangle 58, off the ramp to
+#   the Comet) with a small collision radius and faces the floor in front
+#   of it, away from the spot below the Comet. Her model is the Aerith
+#   model of ancnt1, and she is the party entity of Aerith in this field.
+# - Talking to her shows her line and the screen fades to white. While it is
+#   white the stairs open as after the night scene (F_AN slot 2 and the
+#   three triangles unlocked) and she leaves, because she stands on the
+#   only way onto the stairs; then the screen fades back. The init does not
+#   show her once the stairs are open.
+#
+# With the stairs open, the field starts with the open stairs: the plain
+# background of the init (state 1 bit 1) replaces the closed one (state 2
+# bit 1) that the main sets first, in the same frame, so the closed
+# background does not show.
+
+.flag stairs_open at bank5[38] bit 6
+# Facing from triangle 58 toward the floor triangle 20 in raw steps of 256:
+# (atan2(-21, -40) - 3π/2) * 256 / 2π, modulo 256, is 212.
+.const toward_floor = 212
+.var materia_result: u8 at bank4[31]
+
+entity mate {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=64) {
+            host.signal(id=3162)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity init {
+    entry main {
+        after triangle.lock(triangle=61, value=1) {
+            if stairs_open {
+                call(F_AN.slot2, priority=2)
+                background.hide(state=2, bit=1)
+                background.show(state=1, bit=1)
+                triangle.lock(triangle=59, value=false)
+                triangle.lock(triangle=60, value=false)
+                triangle.lock(triangle=61, value=false)
+            }
+        }
+    }
+}
+
+entity aerith new {
+    entry init {
+        start {
+            model.bind(model=aerith)
+            character.bind(character=3)
+            # A small radius keeps the floor in front of the stairs free for
+            # the ramp to the Comet.
+            collision.radius(value=16)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            if roster contains Aerith {
+                if not stairs_open {
+                    place(x=-188, y=-74, z=69, triangle=58)
+                    face(angle=toward_floor)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+    entry talk {
+        start {
+            if stairs_open {
+                return
+            }
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=1, x=16, y=10, width=230, height=41)
+            dialog.show(window=1, text=aerith_task)
+            fade(color=rgb8(255, 255, 255), mode=cover_add, step=8)
+            fade.wait()
+            set stairs_open
+            # She stands on the only way onto the stairs.
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            call(F_AN.slot2, priority=2)
+            triangle.lock(triangle=59, value=false)
+            triangle.lock(triangle=60, value=false)
+            triangle.lock(triangle=61, value=false)
+            wait(frames=30)
+            fade(color=rgb8(255, 255, 255), mode=reveal_add, step=8, progress=255)
+            fade.wait()
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

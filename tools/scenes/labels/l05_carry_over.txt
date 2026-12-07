@@ -1,0 +1,10 @@
+# NEW GAME+: the carry-over window. Needs the saves of the --save-dir argument.
+# args: --skip-intro --save-dir debug/ngplus_check/saves
+# requires: debug/ngplus_check/saves/save00.ff7
+# ticks: 330
+# capture: 320
+90 press up
+110 press right
+130 press ok
+200 press ok
+270 press ok

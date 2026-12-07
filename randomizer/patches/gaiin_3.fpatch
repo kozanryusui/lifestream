@@ -1,0 +1,27 @@
+.language field_patch 1
+.field gaiin_3
+.accept tbox1 c9109ea731e49aed # ./ff7 en
+.accept tbox2 d83a68b0bf07fa39 # ./ff7 en
+
+# A cave of Gaea's Cliff with the ice floes. The Speed Source chest and the
+# Elixir chest give their checks; their original flags (Bank5U8[0] bit 4 and
+# Bank5U8[0] bit 3) mark them. The Speed Source chest opens only after the
+# fourth Icicle fight of gaiin_5, as in the original.
+
+entity tbox1 {
+    entry talk {
+        replace inventory.add(item=75) {
+            host.signal(id=3183)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tbox2 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3184)
+        }
+        reward dialog.show(nth=1)
+    }
+}

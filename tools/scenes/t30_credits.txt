@@ -1,0 +1,6 @@
+# T30: the ending credits start at boot with the ending2.avi movie.
+# args: --credits
+# ticks: 400
+# expect: Starting the ending credits
+# expect: Scene changed to Credits over []
+# capture: 350

@@ -1,0 +1,30 @@
+# T35: Assist on the party menu of a randomizer game opens the tracker; its pages show the goal, the areas, the reachable checks and the enemy checks; the key item menu lists the received Highwind after the vanilla key items.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start; seed 0 uses the default options.
+# The Highwind arrives from outside the game once the field runs; the party menu opens on the Item command.
+# The Item menu opens in its item list; Cancel returns to the tabs, Right twice selects the key item tab and OK moves the hand into the list.
+# args: --skip-intro --randomizer-start psdun_4:-170:-222:17 --randomizer-seed 0 --randomizer-receive highwind
+# ticks: 790
+# capture: 470,500,530,560,750
+# expect: Main-screen option selected: Extension(1)
+# expect: Randomizer receives Highwind from Test
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+400 press menu
+460 press assist
+490 press page_next
+520 press page_next
+550 press page_next
+580 press cancel
+620 press ok
+680 press cancel
+690 press right
+700 press right
+710 press ok

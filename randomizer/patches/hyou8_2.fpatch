@@ -1,0 +1,25 @@
+.language field_patch 1
+.field hyou8_2
+.accept tr00 38d522fbf795feaa # ./ff7 en
+
+# A field of the Great Glacier. The Elixir chest gives its check; its
+# original flag (Bank1U8[37] bit 0) marks it.
+
+entity tr00 {
+    entry talk {
+        # The original lets the player walk while the message shows; a field
+        # change before the taken flag gave the item again.
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+        }
+        after model.visible(value=0) {
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+        replace inventory.add(item=5) {
+            host.signal(id=3177)
+        }
+        reward dialog.show(nth=1)
+    }
+}

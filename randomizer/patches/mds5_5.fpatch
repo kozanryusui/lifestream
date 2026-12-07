@@ -1,0 +1,152 @@
+.language field_patch 1
+.field mds5_5
+.accept dir 8f39f0c6b67c9c01 # ./ff7 en
+.accept Wire 9a7f39cf99fcc919 # ./ff7 en
+.accept ba 14f9d2dbf64cf8a4 # ./ff7 en
+.accept cl a0f726aa394db28d # ./ff7 en
+
+# The outskirts of the Sector 5 slums, where the world map enters Midgar.
+# The gate to the slums (walkmesh triangle 4) opens with the Key to Sector 5
+# (key item 29, Bank1U8[67] bit 5); the original opens it with a flag that
+# only the dig of the key in Bone Village sets (Bank5U8[38] bit 3), which the
+# randomizer uses for the dig check itself. The world map entrance needs the
+# Midgar Key as well.
+#
+# The crane hook of the end of disc 1 (background state 8 bit 0) shows. With
+# Barret in the roster he stands under the hook; talking to him asks "Going
+# up?". Sure! lets Barret throw Cloud up (his clip 5 at double speed): Cloud
+# jumps onto the crane (walkmesh triangle 82) and climbs the ladder to the
+# hook (triangle 83, out of sight), which enters the Sector 5 mission at the
+# door of tunnel_3. The door of tunnel_3 leads back onto the hook: the player
+# climbs the ladder down, and Cloud jumps to the ground (triangle 15). The fall through the broken bridge of the Air
+# Buster fight (southmk2) also arrives on the hook, with a long jump to the
+# ground.
+
+.dialog going_up "{Character_1}\n“Going up?”\n\tSure!\n\tNah."
+.var answer: u8 at temp[20]
+.var previous: u16 at temp[30]
+
+.flag sector_5_key at bank1[67] bit 5
+
+entity dir {
+    entry main {
+        replace triangle.lock(triangle=4) {
+        }
+        start {
+            if not sector_5_key {
+                triangle.lock(triangle=4, value=true)
+            }
+        }
+    }
+}
+
+entity Wire {
+    entry init {
+        after background.clear(nth=1) {
+            background.show(state=state8, bit=0)
+        }
+    }
+}
+
+entity ba {
+    entry init {
+        after character.bind(character=1) {
+            if roster contains Barret {
+                place(x=1000, y=-2600, z=0, triangle=15)
+                face(angle=270)
+                animation.loop(clip=0)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry talk own {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cl, frames=10, direction=closest)
+            window.layout(window=0, x=8, y=8, width=104, height=73)
+            answer = 3
+            dialog.choice(window=0, text=going_up, first=2, last=3, into=answer)
+            if answer == 2 {
+                animation.base_rate(per_16_frames=32)
+                animation.play(clip=5, wait=false)
+                start(cl.slot4, priority=6)
+                animation.wait()
+                animation.base_rate(per_16_frames=16)
+                animation.loop(clip=0)
+                return
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity cl {
+    entry init {
+        after character.bind(character=0) {
+            field.previous(into=previous)
+            # 163 is tunnel_3, the door of the mission; 127 is southmk2, the
+            # bridge of the Air Buster fight.
+            if previous == 163 {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                start(cl.slot5, priority=6)
+            }
+            if previous == 127 {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                start(cl.slot6, priority=6)
+            }
+        }
+    }
+    entry slot4 own {
+        start {
+            turn(steps=120, easing=linear, frames=8, direction=closest)
+            animation.play(clip=4, first=15, last=69, completion=hold)
+            sound.play(sound=62)
+            jump(x=1028, y=-2593, triangle=82, frames=20)
+            sound.play(sound=56)
+            animation.loop(clip=3)
+            ladder(x=980, y=-2540, z=640, triangle=83, clip=3, facing_steps=120, advance=up)
+            fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+            fade.wait()
+            field.enter(field=163, x=-200, y=160, triangle=1, facing=90)
+            return
+        }
+    }
+    entry slot5 own {
+        start {
+            place(x=980, y=-2540, z=640, triangle=83)
+            face(steps=120)
+            wait(frames=20)
+            animation.loop(clip=3)
+            ladder(x=1028, y=-2593, z=312, triangle=82, clip=3, facing_steps=120, advance=down)
+            animation.play(clip=4, first=15, last=69, completion=hold)
+            sound.play(sound=62)
+            jump(x=883, y=-2622, triangle=15, frames=17)
+            sound.play(sound=56)
+            animation.loop(clip=0)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+    entry slot6 own {
+        start {
+            place(x=980, y=-2540, z=640, triangle=83)
+            face(steps=120)
+            wait(frames=20)
+            animation.play(clip=4, first=15, last=69, completion=hold, wait=false)
+            jump(x=1090, y=-2640, triangle=15, frames=70)
+            sound.play(sound=56)
+            animation.loop(clip=0)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

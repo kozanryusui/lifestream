@@ -1,0 +1,15 @@
+.language field_patch 1
+.field md8_2
+.accept earith 556f8ba3bd582876 # ./ff7 en
+
+# The Sector 8 street with the flower girl. Aerith is hidden.
+
+entity earith {
+    entry init {
+        after model.bind(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}

@@ -1,0 +1,20 @@
+[package]
+name = "lifestream-battle-visuals"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+lifestream-types = { path = "../lifestream-types" }
+lifestream-battle = { path = "../lifestream-battle" }
+lifestream-render = { path = "../lifestream-render" }
+anyhow = { workspace = true }
+bevy = { workspace = true }
+rand = { workspace = true }
+lifestream-fixed = { path = "../lifestream-fixed" }
+lifestream-formats = { path = "../lifestream-formats" }
+
+[lints]
+workspace = true

@@ -1,0 +1,15 @@
+.language field_patch 1
+.field rktmin1
+.accept line1 c1adc246875e21be # ./ff7 en
+
+# The house next to the inn. The exit leads to the town before the launch
+# (rckt) at every game moment; the original leads to the town after the
+# launch (rckt2) from game moment 1308.
+
+entity line1 {
+    entry near {
+        replace field.enter(field=551) {
+            field.enter(field=557, x=-863, y=112, triangle=16, facing_steps=0)
+        }
+    }
+}

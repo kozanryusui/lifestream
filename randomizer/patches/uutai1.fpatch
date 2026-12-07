@@ -1,0 +1,16 @@
+.language field_patch 1
+.field uutai1
+.accept AD eba1a392cdc38172 # ./ff7 en
+
+# Wutai. The door of Yuffie's house (walkmesh triangle 170) stays open: the
+# original locks it and answers "This is MY house!" until the Yuffie quest
+# sets Bank2U8[189] bit 2, which would also start the quest scenes. The
+# scenes inside the house do not play (start.toml).
+
+entity AD {
+    entry init {
+        replace triangle.lock(triangle=170) {
+            return
+        }
+    }
+}

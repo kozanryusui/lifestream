@@ -1,0 +1,43 @@
+.language field_patch 1
+.field gaiafoot
+.accept ladd1 730a07a64127a292 # ./ff7 en
+.dialog no_gaea_key "Locked. The Gaea's Cliff Key opens it."
+
+# The foot of Gaea's Cliff outside Holzoff's hut. The line at the cliff
+# (ladd1) starts the climb into gaia_1; the original allows it only before
+# game moment 999. Here it needs the Gaea's Cliff Key while the area is locked
+# (query 50). Without the key the line shows the lock text, and the init
+# locks the walkmesh triangles behind the line (78, 82, 93, the only
+# triangles behind it next to the yard), so that the party cannot walk past
+# it.
+
+.var cliff_open: u8 at temp[30]
+
+entity ladd1 {
+    entry init {
+        start {
+            host.query(query=50, into=cliff_open)
+            if cliff_open == 0 {
+                triangle.lock(triangle=78, value=true)
+                triangle.lock(triangle=82, value=true)
+                triangle.lock(triangle=93, value=true)
+            }
+        }
+    }
+    entry contact {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            host.query(query=50, into=cliff_open)
+            if cliff_open == 0 {
+                window.layout(window=0, x=16, y=16, width=288, height=25)
+                dialog.show(window=0, text=no_gaea_key)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+            field.enter(field=689, x=-90, y=-1299, triangle=12, facing=180)
+            return
+        }
+    }
+}

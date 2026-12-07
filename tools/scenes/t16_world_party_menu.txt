@@ -1,0 +1,10 @@
+# T16: the party menu opens from the world map and returns to it.
+# requires: saves/save00.ff7
+# args: --load-native saves/save00.ff7:1
+# ticks: 600
+# expect: World scene running
+# expect: Started world party-menu fade-out
+# expect: Completed world party-menu transition
+# expect: Scene changed to Menu over [World]
+300 press menu
+400 press cancel

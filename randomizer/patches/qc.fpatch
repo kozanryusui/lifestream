@@ -1,0 +1,51 @@
+.language field_patch 1
+.field qc
+.accept mate 10cbc2c96ecd3672 # ./ff7 en
+.accept tre1 d572df14d2ded799 # ./ff7 en
+.accept tre2 335de5f98e3a3e2a # ./ff7 en
+.accept tre3 f23c00d9782cc366 # ./ff7 en
+
+# The research room of the sunken Gelnika. The Double Cut materia, the
+# Escort Guard, Megalixir and Conformer chests give their checks; their
+# original flags (Bank5U8[86] bit 1, Bank5U8[81] bit 5, Bank5U8[82] bit 1
+# and Bank5U8[81] bit 6) mark them.
+
+.var materia_result: u8 at bank4[31]
+
+entity mate {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=15) {
+            host.signal(id=2064)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=283) {
+            host.signal(id=2065)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre2 {
+    entry talk {
+        replace inventory.add(item=6) {
+            host.signal(id=2066)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre3 {
+    entry talk {
+        replace inventory.add(item=228) {
+            host.signal(id=2067)
+        }
+        reward dialog.show(nth=1)
+    }
+}

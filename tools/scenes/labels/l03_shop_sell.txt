@@ -1,0 +1,14 @@
+# Shop: the sell categories and the selector of the Sector 7 weapon shop.
+# languages: en de es ja
+# args: --field mds7_w1 --walkmesh 41
+# ticks: 1180
+# capture: 1140
+150 press up
+165 press ok
+190 press ok
+230 press down
+245 press ok
+270 press ok
+800 press ok
+1000 press right
+1040 press ok

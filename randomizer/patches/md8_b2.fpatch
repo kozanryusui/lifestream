@@ -1,0 +1,25 @@
+.language field_patch 1
+.field md8_b2
+.accept box_1 7cee8a97b321d02d # ./ff7 en
+.accept box_2 7779d57ab01f90b7 # ./ff7 en
+
+# The underground bridges of Sector 8 in the Midgar Raid. The boxes are checks
+# 1005 and 1006 with the flags of the original (Bank5U8[142] bits 5 and 4).
+
+entity box_1 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=1005)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_2 {
+    entry talk {
+        replace inventory.add(item=240) {
+            host.signal(id=1006)
+        }
+        reward dialog.show(nth=1)
+    }
+}

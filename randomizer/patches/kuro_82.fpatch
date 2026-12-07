@@ -1,0 +1,75 @@
+.language field_patch 1
+.field kuro_82
+.accept border2 7ae29724e35aa2c5 # ./ff7 en
+.accept mtra f4aa392b93ae4146 # ./ff7 en
+
+# The mural room of the Temple of the Ancients, where the original Red
+# Dragon fight runs; it loads with game moment 627 (start.rs), so its
+# cutscene does not play: the line in front of the exit is off and the
+# miniature temple stands in the room. Talking to the miniature temple (its
+# line border2) starts the Red Dragon fight (formation 652, a boss check)
+# with the boss song of the room (track 5) while the fight is not done
+# (Bank5U8[190] bit 4), and the field battle song (track 3) after it, as
+# the original scene does; the walk to the temple model and the jump to the
+# scene room (kuro_9) are not used. A lost fight ends the game, as in the
+# original. After a won fight the Bahamut materia (mtra) lies on the floor
+# until it is taken; its original flag (Bank5U8[113] bit 1) marks it, and
+# it gives its check instead of the materia.
+
+.flag red_dragon_done at bank5[190] bit 4
+.flag bahamut_taken at bank5[113] bit 1
+.var materia_result: u8 at bank4[31]
+
+entity border2 {
+    entry near {
+        start {
+            if key confirm pressed {
+                if not red_dragon_done {
+                    player.enabled(value=false)
+                    menu.enabled(value=false)
+                    music.battle(track=5)
+                    battle.mode(escape=false)
+                    battle.start(formation=652)
+                    # Random battles of the field allow escape again.
+                    battle.mode()
+                    music.battle(track=3)
+                    set red_dragon_done
+                    request(mtra.slot3, priority=6)
+                    player.enabled(value=true)
+                    menu.enabled(value=true)
+                }
+            }
+            return
+        }
+    }
+}
+
+entity mtra {
+    entry init {
+        # After the hide of the init; the original main shows the materia
+        # only at game moment 624.
+        after model.visible(value=0) {
+            if red_dragon_done {
+                if not bahamut_taken {
+                    request(mtra.slot3, priority=6)
+                }
+            }
+        }
+    }
+    entry talk {
+        # The original talk does not stop the player during the pickup.
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+        }
+        replace materia.add(materia=81) {
+            host.signal(id=3145)
+            materia_result = 0
+        }
+        after dialog.show(nth=2) {
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+        reward dialog.show(nth=2)
+    }
+}

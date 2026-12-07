@@ -1,0 +1,84 @@
+# Logic events. `victory` is the goal of a game; the generator requires it.
+# The Item Collection goal and the item condition of the Sephiroth goal count
+# checks, which the rules cannot; every location is reachable with every
+# item, so the rules leave them out.
+
+# The goal of the game. The credits of the Holy, Weapon Hunt and Item
+# Collection goals start anywhere in the field or on the world map, so the
+# event lives in the start region; the Sephiroth goal needs the last battle.
+[[event]]
+key = "victory"
+name = "Victory"
+region = "kalm"
+requires = """
+(option.goal == "sephiroth" & event.sephiroth_defeated)
+| (option.goal == "holy" & holy_fragment >= option.holy_needed)
+| (option.goal == "weapon_hunt"
+    & (option.weapon_hunt_target == "ruby" | event.emerald_weapon)
+    & (option.weapon_hunt_target == "emerald" | event.ruby_weapon))
+| option.goal == "item_collection"
+"""
+
+# The last battle at the bottom of the Northern Cave, behind the final
+# descent, which the conditions of the Sephiroth goal open.
+[[event]]
+key = "sephiroth_defeated"
+name = "Sephiroth Defeated"
+region = "northern_cave"
+requires = """
+(!option.jenova_hunt | jenova_defeated >= option.jenova_count)
+& (!option.boss_hunt | boss_defeated >= option.boss_hunt_count)
+& (!option.holy_hunt | holy_fragment >= option.holy_needed)
+& (!option.friends | characters >= option.friends_count)
+"""
+
+# Emerald WEAPON defeated (Bank1U8[123] bit 4), the aim of the Weapon Hunt
+# goal; the rule of his boss location.
+[[event]]
+key = "emerald_weapon"
+name = "Emerald WEAPON Defeated"
+region = "world_submarine"
+requires = "underwater"
+
+# Ruby WEAPON defeated (Bank1U8[123] bit 3), the aim of the Weapon Hunt goal;
+# the rule of his boss location.
+[[event]]
+key = "ruby_weapon"
+name = "Ruby WEAPON Defeated"
+region = "world_highwind"
+requires = "highwind & event.ultimate_weapon"
+
+# The Corel train party: Cid in front and two more characters (query 40 in
+# the game). Cloud is always in the roster, so one more character than Cid
+# completes it.
+[[event]]
+key = "corel_train_party"
+name = "Corel Train Party"
+region = "mt_corel_front"
+requires = "character_cid & characters >= 2"
+
+# Diamond WEAPON defeated: he stands in front of Midgar once the player owns
+# every placed Huge Materia (the rule of his boss location).
+[[event]]
+key = "diamond_weapon"
+name = "Diamond WEAPON Defeated"
+region = "world_kalm"
+requires = '''(option.find_huge_materia & option.goal == "sephiroth"
+    & huge_materia >= option.huge_materia_total)
+    | huge_materia >= 4'''
+
+# Ultimate WEAPON defeated (Bank1U8[123] bit 0), which opens the Special
+# Battle of the Battle Square. Ultimate WEAPON flies over the world map once
+# Diamond WEAPON is won (diamond.rs), and the Highwind reaches it.
+[[event]]
+key = "ultimate_weapon"
+name = "Ultimate WEAPON Defeated"
+region = "world_highwind"
+requires = "highwind & event.diamond_weapon"
+
+# The Chocobo Farm shop always sells Mimett Greens (shops.rs), which the
+# chocobos in Mideel take for the Contain materia.
+[[event]]
+key = "mimett_greens"
+name = "Mimett Greens"
+region = "chocobo_farm"

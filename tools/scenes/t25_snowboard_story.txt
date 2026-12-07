@@ -1,0 +1,9 @@
+# T25: the Icicle Inn snowboard descent starts from snow, skips the intro, pushes off and rides the 60 Hz fixed clock.
+# args: --field snow --minigame snowboard
+# ticks: 1000
+# expect: Starting the snowboard run (story: true)
+# expect: Scene changed to Minigame(SnowboardIcicle) over []
+# capture: 900
+200 press start
+260 hold up
+420 release up

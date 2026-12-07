@@ -1,0 +1,28 @@
+[package]
+name = "lifestream-menu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+lifestream-types = { path = "../lifestream-types" }
+lifestream-app = { path = "../lifestream-app" }
+lifestream-localization = { path = "../lifestream-localization" }
+lifestream-randomizer-logic = { path = "../lifestream-randomizer-logic" }
+lifestream-media = { path = "../lifestream-media" }
+lifestream-render = { path = "../lifestream-render" }
+lifestream-ui = { path = "../lifestream-ui" }
+anyhow = { workspace = true }
+bevy = { workspace = true }
+log = { workspace = true }
+rand = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+lifestream-formats = { path = "../lifestream-formats" }
+lifestream-state = { path = "../lifestream-state" }
+lifestream-vfs = { path = "../lifestream-vfs" }
+
+[lints]
+workspace = true

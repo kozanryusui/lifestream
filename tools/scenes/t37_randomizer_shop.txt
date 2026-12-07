@@ -1,0 +1,35 @@
+# T37: the Kalm item shop of a randomizer game sells its check offers after the shuffled regular stock; buying the first check offer checks location 2304, shows the offer as sold and delivers the placed item after the shop closes.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start; seed 0 uses the default options (shuffled stock, two check offers per shop).
+# Cloud starts in front of the counter of elm_i, Up turns him to the shopkeeper, OK talks and OK closes the greeting, which opens shop 12.
+# In the shop OK opens Buy; the seven regular offers come first, so seven Down presses reach the first check offer, and OK buys it without a quantity window.
+# args: --skip-intro --randomizer-start elm_i:140:96:15 --randomizer-seed 0
+# ticks: 900
+# capture: 560,700
+# expect: Randomizer shop stock drawn for
+# expect: Randomizer shop location 2304 is checked
+# expect: Randomizer delivers
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+360 hold up
+363 release up
+380 press ok
+440 press ok
+520 press ok
+540 press down
+548 press down
+556 press down
+564 press down
+572 press down
+580 press down
+588 press down
+620 press ok
+720 press cancel
+740 press cancel

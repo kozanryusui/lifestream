@@ -1,0 +1,23 @@
+# T64: with keys on and without the Mt. Corel Key, the North Corel exit to Mt. Corel (ncorel, exit 0) shows the lock text instead of the map jump.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Keys are on; seed 0 owns only the Kalm Key. Cloud starts in front of the exit and walks into it; OK closes the text and Cloud walks back.
+# args: --skip-intro --randomizer-start ncorel:900:1840:340 --randomizer-seed 0 --randomizer-option keys=1
+# ticks: 600
+# capture: 450, 495, 590
+# expect: Field loaded: ncorel
+# expect: Field exit 0 is locked
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+320 hold up
+420 release up
+470 press ok
+500 hold down
+580 release down

@@ -1,0 +1,46 @@
+.language field_patch 1
+.field tunnel_2
+.accept cloud 71ec51aa2487d51d # ./ff7 en
+
+# The train tunnel with the security sensors. The duct down to the Sector 4
+# plate (sbwy4_1) is a choice of Cloud alone, without the talk with Barret
+# and Tifa of the original; going down is one way, as in the original.
+
+.dialog duct "{Character_0}\n“If I go down this duct,\n  I won't be able to come back.”\n\tGo down\n\tDon't go"
+.var answer: u8 at temp[40]
+
+entity cloud {
+    entry slot4 own {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=48, y=28, width=250, height=73)
+            answer = 4
+            # Lines 3 and 4 are the choices; line 0 is the name.
+            dialog.choice(window=0, text=duct, first=3, last=4, into=answer)
+            if answer == 3 {
+                move.speed(per_256_frames=896)
+                move(x=-86, y=528)
+                face(angle=225)
+                collision.enabled(value=false)
+                request(cover.talk, priority=6)
+                collision.radius(value=1)
+                animation.play(clip=6, completion=hold, wait=false)
+                wait(frames=4)
+                move(x=-130, y=561)
+                animation.loop(clip=0)
+                request(jump.slot3, priority=6)
+                wait(frames=16)
+                animation.base_rate(per_16_frames=4)
+                animation.loop(clip=7)
+                ladder(x=-369, y=556, z=-377, triangle=53, clip=7, facing_steps=188, advance=down)
+                return
+            }
+            move.speed(per_256_frames=768)
+            move(x=-44, y=444)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

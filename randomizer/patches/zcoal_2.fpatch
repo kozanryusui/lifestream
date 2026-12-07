@@ -1,0 +1,17 @@
+.language field_patch 1
+.field zcoal_2
+.accept tm_out 2d4dff8c64e165df # ./ff7 en
+.accept tm_out 3ea9018e694bae62 # Steam en
+
+# The cars of the Corel train event; their four fights (formations 808 to
+# 811) are boss checks. When the timer runs out, the game is over instead of
+# the failed story path to North Corel.
+
+entity tm_out {
+    entry main {
+        replace dialog.show(nth=1) {
+            game.over()
+            return
+        }
+    }
+}

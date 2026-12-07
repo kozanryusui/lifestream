@@ -1,0 +1,57 @@
+.language field_patch 1
+.field gonjun2
+.accept reno c9964c1f9f1ded33 # ./ff7 en
+.accept lude 35c23284ea42a905 # ./ff7 en
+
+# The Gongaga jungle. Reno and Rude stand at their places of the original
+# scene while the fight is not done (Bank5U8[189] bit 1); the original shows
+# them only below game moment 598. Talking to either starts the fight
+# (formation 539, a boss check) without the scene and its lines. After a won
+# fight both are gone. Elena stays hidden. A lost fight ends the game.
+
+.flag turks_done at bank5[189] bit 1
+
+entity reno {
+    entry init {
+        # The second hide is the branch of the game moment from 598 on.
+        after model.visible(value=0, nth=2) {
+            if not turks_done {
+                interaction.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            battle.start(formation=539)
+            set turks_done
+            request(lude.slot10, priority=6)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity lude {
+    entry init {
+        # The second hide is the branch of the game moment from 598 on.
+        after model.visible(value=0, nth=2) {
+            if not turks_done {
+                interaction.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry talk {
+        start {
+            call(reno.talk, priority=6)
+            return
+        }
+    }
+}

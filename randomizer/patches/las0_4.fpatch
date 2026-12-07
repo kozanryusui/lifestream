@@ -1,0 +1,95 @@
+.language field_patch 1
+.field las0_4
+.accept tre1 5d7b2cf4c2e9e1b4 # ./ff7 en
+.accept tre2 6c42b10cddb4c76c # ./ff7 en
+.accept cloud 5910fa52331837cf # ./ff7 en
+
+# Northern Cave. The pickups are checks with the flags of the original.
+#
+# The world map enters here, at the end of the slide from las0_3, with the
+# drop of the original (Bank4U8[96] bit 2): the Highwind landing arrives at
+# x = 353 and the chocobo entrance at x = 354 (entrances.rs). Cloud's main
+# marks the chocobo arrival (Bank5U8[193] bit 6) before the drop moves him.
+# The way up to las0_3 leads back to the world map instead, on the vehicle
+# the party came with: the chocobo returns to the place where it entered
+# (world arrival 53, where the randomizer puts the party back on it); the
+# Highwind boards at the crater (arrival 59). A chocobo that the Highwind
+# carries (Bank4U8[133] bit 7) boards with it: arrival 45 boards the
+# chocobo and the Highwind, and the crater flag (Bank4U8[133] bit 6) puts
+# them at the crater landing of arrival 59.
+#
+# The field start allows the Save Crystal (Bank4U8[96] bit 1); the original
+# clears the flag in las0_3 and las0_1 on the way out. The way out skips
+# those fields, so it clears the flag before it leaves.
+
+.flag drop_in at bank4[96] bit 2
+.flag crystal_allowed at bank4[96] bit 1
+.flag came_on_chocobo at bank5[193] bit 6
+.flag carried_chocobo at bank4[133] bit 7
+.flag return_to_crater at bank4[133] bit 6
+.var arrival_x: u16 at temp[40]
+.var arrival_y: u16 at temp[42]
+.var arrival_z: u16 at temp[44]
+.var arrival_triangle: u16 at temp[46]
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=98) {
+            host.signal(id=3201)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre2 {
+    entry talk {
+        replace inventory.add(item=72) {
+            host.signal(id=3202)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity cloud {
+    entry main {
+        before collision.radius(value=34) {
+            position.read(entity=cloud, x=arrival_x, y=arrival_y, z=arrival_z, triangle=arrival_triangle)
+            if arrival_x == 353 {
+                clear came_on_chocobo
+                set drop_in
+            }
+            if arrival_x == 354 {
+                set came_on_chocobo
+                set drop_in
+            }
+        }
+    }
+}
+
+entity way_out new {
+    entry init {
+        start {
+            line.set(x1=-313, y1=1143, z1=3785, x2=-183, y2=1221, z2=3785)
+        }
+    }
+    entry contact {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+            fade.wait()
+            clear crystal_allowed
+            if came_on_chocobo {
+                world.enter(arrival=53)
+                return
+            }
+            if carried_chocobo {
+                set return_to_crater
+                world.enter(arrival=45)
+                return
+            }
+            world.enter(arrival=59)
+            return
+        }
+    }
+}

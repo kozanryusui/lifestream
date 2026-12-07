@@ -1,0 +1,91 @@
+.language field_patch 1
+.field sininb2
+.accept dir 5fea7d7e7b41849c # ./ff7 en
+.accept vin 35ff2c49d0abaaac # ./ff7 en
+.accept lin1 691e4a92bc87219f # ./ff7 en
+.dialog coffin_text "Received “Vincent”!"
+
+# The mansion basement with the coffin room.
+#
+# - The door to the coffin room (walkmesh triangle 34) stays locked without
+#   the Key to the Basement item (key item 28, Bank1U8[67] bit 4). The
+#   original tests the key event flag of the safe (Bank1U8[232] bit 1).
+# - Vincent does not lie in his coffin: his init does nothing, as in the
+#   original after he joins (Bank4U8[80] bit 2). His entity is the party
+#   entity of the field, so the init does not move or show him.
+# - The coffin (lin1) gives its check once (Bank5U8[190] bit 1): the lid
+#   opens, the check is given and the lid closes. The scenes with Vincent do
+#   not play, so the flags of his recruitment in sininb1 (Bank1U8[231] bits
+#   5 to 7) stay clear. Bank4U8[80] bit 2 must be clear while the check is
+#   open, because the init of the lid hides it while the bit is set; the
+#   field start clears it, which lastmap sets for the scenes of the last
+#   dungeon.
+
+.flag basement_key at bank1[67] bit 4
+.flag coffin_opened at bank5[190] bit 1
+.flag vincent_recruited at bank4[80] bit 2
+
+entity dir {
+    entry init {
+        replace triangle.lock(triangle=34) {
+        }
+        before field.name(nth=1) {
+            if not coffin_opened {
+                clear vincent_recruited
+            }
+            if not basement_key {
+                triangle.lock(triangle=34, value=true)
+            }
+        }
+    }
+}
+
+entity vin {
+    entry init {
+        replace place() {
+        }
+        replace offset() {
+        }
+        replace face() {
+        }
+        replace interaction.enabled(value=0) {
+        }
+        replace collision.enabled(value=0) {
+        }
+        replace model.visible(value=1) {
+        }
+        # The coffin pose of the main script.
+        replace animation.play() {
+        }
+    }
+}
+
+entity lin1 {
+    entry near {
+        start {
+            if coffin_opened {
+                return
+            }
+            if key (confirm, alternate) pressed {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                # The original scene hides background state 3 while the lid
+                # moves and shows it again at its end.
+                call(COFFIN.slot1, priority=2)
+                request(entity11.slot3, priority=6)
+                wait(frames=30)
+                host.signal(id=3093)
+                window.layout(window=0, x=70, y=10, width=180, height=25)
+                dialog.show(window=0, text=coffin_text)
+                set coffin_opened
+                request(entity11.slot4, priority=6)
+                wait(frames=75)
+                call(COFFIN.slot2, priority=2)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}

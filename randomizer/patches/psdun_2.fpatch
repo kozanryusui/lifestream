@@ -1,0 +1,12 @@
+.language field_patch 1
+.field psdun_2
+.accept tre1 211f802a8e01cba6 # ./ff7 en
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=74) {
+            host.signal(id=2001)
+        }
+        reward dialog.show()
+    }
+}

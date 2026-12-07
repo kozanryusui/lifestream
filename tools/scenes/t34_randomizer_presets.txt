@@ -1,0 +1,33 @@
+# T34: the randomizer options window types the preset name "a" in the text entry, saves the preset, loads it and deletes it again.
+# Page previous wraps from the goals page to the seed page, whose rows are Seed, Preset, Load, Delete, Preset name, Save and Start.
+# In the text entry the A key types a and Enter ends the entry; the keys that type text do not act as game buttons there.
+# The run writes and deletes a.toml in the preset folder of the configuration directory.
+# args: --skip-intro
+# ticks: 480
+# capture: 280,330,420
+# expect: Main-screen option selected: Extension(1)
+# expect: Randomizer options: Saved preset a.
+# expect: Randomizer options: Loaded preset a.
+# expect: Randomizer options: Deleted preset a.
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press down
+185 press down
+195 press down
+205 press down
+220 press ok
+250 press key:KeyA
+265 press key:Enter
+300 press down
+315 press ok
+340 press up
+350 press up
+360 press up
+375 press ok
+395 press down
+410 press ok

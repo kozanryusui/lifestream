@@ -1,0 +1,83 @@
+.language field_patch 1
+.field rktsid
+.accept init 0422d4d6d3594ac1 # ./ff7 en
+.accept jump cf915128135b1bc0 # ./ff7 en
+.accept line3 c1958db76e70e664 # ./ff7 en
+.accept door4 50207aecde61bd8a # ./ff7 en
+.accept lock 68401f3aa51eaaad # ./ff7 en
+.accept tre 555fba16bb38c660 # ./ff7 en
+
+# Cid's house. The exit to the town leads to the town before the launch
+# (rckt) at every game moment; the original leads to the town after the
+# launch (rckt2) from game moment 1308. The way to the backyard stays open:
+# the original locks walkmesh triangles 70 and 71 above game moment 563, opens
+# the backyard door only below moment 566, says "Locked" at the door from
+# moment 567 on and leads to the backyard only below moment 563. Here the
+# door opens when the player walks up to it, the lock line is silent, and
+# the backyard is the Palmer variant (rckt32). The chest gives its check; its
+# original flag (Bank5U8[84] bit 2) marks it.
+
+.var door_opened: u8 at temp[16]
+.var leader_facing: u8 at temp[6]
+
+entity init {
+    entry main {
+        replace triangle.lock(triangle=71, value=1) {
+        }
+        replace triangle.lock(triangle=70, value=1) {
+        }
+    }
+}
+
+entity jump {
+    entry talk {
+        start {
+            field.enter(field=774, x=-220, y=644, triangle=95, facing_steps=192)
+            return
+        }
+    }
+}
+
+entity line3 {
+    entry near {
+        replace field.enter(field=551) {
+            field.enter(field=557, x=300, y=1194, triangle=42, facing_steps=0)
+        }
+    }
+}
+
+entity door4 {
+    entry talk {
+        # The door opens once per visit, when the leader walks toward the
+        # backyard (facing between 104 and 168 of 256 steps).
+        start {
+            if door_opened == 0 {
+                facing.read(party_slot=0, into=leader_facing)
+                if leader_facing > 104 {
+                    if leader_facing < 168 {
+                        door_opened = 1
+                        request(DOOR4.talk, priority=2)
+                        sound.play(sound=122, pan=72)
+                    }
+                }
+            }
+            return
+        }
+    }
+}
+
+entity lock {
+    entry cross {
+        replace dialog.show(text=50) {
+        }
+    }
+}
+
+entity tre {
+    entry talk {
+        replace inventory.add(item=169) {
+            host.signal(id=3104)
+        }
+        reward dialog.show(nth=1)
+    }
+}

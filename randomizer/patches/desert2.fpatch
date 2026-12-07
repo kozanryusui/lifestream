@@ -1,0 +1,20 @@
+.language field_patch 1
+.field desert2
+.accept jl1 806c80b20ee69b2f # ./ff7 en
+
+# The desert in front of the Corel Prison. Its far line (jl1) leads into the
+# desert loop (desert1), or back into the prison (jail4) after the loop, as
+# before game moment 463; the world map is not reachable from the desert.
+# The way out of the prison is the line at the left edge of the prison yard
+# (jail2).
+
+entity jl1 {
+    entry enter {
+        replace world.enter(arrival=16, nth=1) {
+            field.enter(field=479, x=-364, y=-566, triangle=28, facing=90)
+        }
+        replace world.enter(arrival=16, nth=1) {
+            field.enter(field=481, x=2322, y=-584, triangle=1, facing=90)
+        }
+    }
+}

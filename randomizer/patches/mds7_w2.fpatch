@@ -1,0 +1,74 @@
+.language field_patch 1
+.field mds7_w2
+.accept mtra 763ea63c5211073a # ./ff7 en
+.accept takara 04dd14de0a3831e0 # ./ff7 en
+.accept man1 2bfd118a346c0e0d # ./ff7 en
+.accept man1 789169860e99da50 # Steam en
+.accept produce f34526223d97f998 # ./ff7 en
+
+# The Beginner's Hall of Sector 7. The All Materia (mtra), the Ether in the
+# chest (takara) and the instructor's Potion (man1) are checks 1072 to 1074.
+# The chest shows once the All Materia is taken, as in the original. Talking
+# to the instructor gives his check once, without his lessons, the
+# tutorials and the party change of the original; afterwards he has no more
+# Potions. His check has its own flag (Bank5U8[193] bit 2), as the original
+# flag (Bank2U8[215] bit 3) is also the flag of the Junon Beginner's Hall
+# Potion. The field plays the song of the market (song 36), like the other
+# Sector 7 fields, instead of Barret's theme.
+
+.song market 36
+.var bank4_31: u8 at bank4[31]
+.flag potion_given at bank5[193] bit 2
+
+entity produce {
+    entry init {
+        replace music.play(track=0) {
+            music.play(track=market)
+        }
+    }
+}
+
+entity mtra {
+    entry talk {
+        replace materia.add(materia=23) {
+            host.signal(id=1072)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity takara {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=1073)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity man1 {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=10, direction=closest)
+            if not potion_given {
+                window.resize(window=1, x=10, y=10, width=218, height=41)
+                host.signal(id=1074)
+                sound.play(sound=360)
+                dialog.show(window=1, text=15)
+                window.reset(window=1)
+                set potion_given
+            } else {
+                window.resize(window=1, x=10, y=10, width=247, height=41)
+                dialog.show(window=1, text=16)
+                window.reset(window=1)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}

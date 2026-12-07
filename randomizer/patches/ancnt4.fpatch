@@ -1,0 +1,56 @@
+.language field_patch 1
+.field ancnt4
+.model jenova_arm from shpin_3 12
+.song jenova 52
+
+# The altar of the Forgotten Capital. The original Jenova·LIFE fight runs in
+# the scene field ancnt3, which the randomizer game moment does not reach;
+# at that moment this room is quiet. Here a new entity with the Jenova arm
+# model of the cargo ship (shpin_3) lies at the altar, where the original
+# lays down Aerith, while the fight is not won (Bank5U8[38] bit 7, a bit
+# that no field script uses). Touching it starts formation 671 (a boss
+# check) with the Jenova song of the cargo ship fight (song 52, a new entry
+# of this field), without escape; a lost fight ends the game. After the win
+# the arm is gone and the room song (track 0) plays again.
+
+.flag jenova_life_defeated at bank5[38] bit 7
+.var outcome: u8 at temp[30]
+
+entity jenova new {
+    entry init {
+        start {
+            model.bind(model=jenova_arm)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            if not jenova_life_defeated {
+                place(x=-53, y=-781, z=175, triangle=10)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry contact {
+        start {
+            if not jenova_life_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                music.battle(track=jenova)
+                music.after_battle(track=0)
+                battle.mode(escape=false)
+                battle.start(formation=671)
+                battle.result(into=outcome)
+                # Random battles of the field allow escape again.
+                battle.mode()
+                if outcome & 1 {
+                } else {
+                    set jenova_life_defeated
+                    collision.enabled(value=false)
+                    model.visible(value=false)
+                }
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+        }
+    }
+}

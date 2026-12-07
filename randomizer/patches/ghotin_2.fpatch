@@ -1,0 +1,50 @@
+.language field_patch 1
+.field ghotin_2
+.accept cloud 69830cc7486aa1e4 # ./ff7 en
+.accept l ee82697140890b53 # ./ff7 en
+.accept reizo f948a3627285da1e # ./ff7 en
+.accept dic 1716e04ae8b46257 # ./ff7 en
+
+# The Ghost Hotel room. Its door is always open and leads back to the foot of
+# the stairs in the lobby (ghotin_1); the original opens it at game moment
+# 601 only. Cloud keeps the spot by the door where the lobby puts him. The
+# Elixir in the fridge gives its check; its original flag (Bank1U8[51] bit 5)
+# marks it. The room keeps the lobby music: its init no longer stops the
+# music (its only music entry is ID 0).
+
+entity dic {
+    entry init {
+        replace music.play(track=0) {
+        }
+    }
+}
+
+entity cloud {
+    entry init {
+        replace place(x=421, y=4) {
+        }
+    }
+}
+
+entity l {
+    entry init {
+        after line.enabled(value=0) {
+            line.enabled(value=true)
+        }
+    }
+    entry slot4 {
+        start {
+            field.enter(field=492, x=230, y=330, triangle=133, facing_steps=128)
+            return
+        }
+    }
+}
+
+entity reizo {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3003)
+        }
+        reward dialog.show()
+    }
+}

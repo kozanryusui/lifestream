@@ -1,0 +1,17 @@
+# T6, T7: farm's exit 2 leads to the world map; walking back onto the farm loads it again.
+# Walkmesh triangle 127 lies next to the world exit. A world tutorial window opens on
+# arrival and blocks movement until confirmed.
+# args: --field farm --walkmesh 127
+# ticks: 1150
+# expect: Field loaded: farm
+# expect: Field handed over to the world map
+# expect: World scene running
+# expect: Scene changed to Field over []
+# expect: Scene changed to World over []
+# capture: 650
+150 hold up
+420 release up
+660 press ok
+700 press ok
+740 hold up
+900 release up

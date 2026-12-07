@@ -1,0 +1,111 @@
+.language field_patch 1
+.field delmin1
+.accept man1 bd6c3d35f6f37cf8 # ./ff7 en
+.dialog villa_offer "“For 300,000 gil you get\n  “{item}”.”"
+.dialog villa_ask "“I probably shouldn't even ask, but\n  are you really going to buy it?”\n\tYep, 300,000 gil\n\tI changed my mind"
+.dialog villa_bought "Bought “{item}”!"
+.dialog villa_later "“Well, please come by again\n  if you should strike it rich.”"
+
+# The realtor of the Costa del Sol villa sells the check of the villa for
+# the 300,000 gil of the original; his offer names the placed item. The
+# villa itself is the pool item "Costa del Sol Villa", which sets the original
+# ownership flag (Bank5U8[114] bit 3): the bed then rests the party and the
+# map name changes.
+#
+# A new flag marks the sale. The realtor stays until the sale, also when the
+# player owns the villa from the pool: where the original hides him for the
+# ownership flag, the patch places him as the other branch does (lying on
+# the bed). After the sale he jumps off the bed to the floor, where the
+# original's first talk puts him (walkmesh triangle 77), because the run
+# starts on the floor; then he runs out of the villa as in the original, and
+# the field start hides him.
+
+.flag villa_sold at bank5[180] bit 3
+.var choice: u8 at temp[14]
+.var gil: u32 at (temp[21], temp[23])
+.var gil_low: u16 at temp[21]
+.var gil_high: u16 at temp[23]
+
+entity man1 {
+    entry init {
+        after place(x=242, y=329) {
+            if villa_sold {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+        # The first match is the hiding branch of the original; the second
+        # is the new code above.
+        after model.visible(value=0, nth=1) {
+            if not villa_sold {
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+                place(x=242, y=329, z=58, triangle=81)
+                face(angle=0)
+                animation.loop(clip=3)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=8, y=8, width=230, height=57)
+            dialog.show(window=0, text=villa_offer)
+            gil.read(into=gil)
+            # 300,000 gil = 4 * 65,536 + 37,856.
+            choice = 0
+            if gil_high > 4 {
+                choice = 1
+            }
+            if gil_high == 4 {
+                if gil_low >= 37856 {
+                    choice = 1
+                }
+            }
+            if choice == 0 {
+                window.layout(window=0, x=8, y=8, width=210, height=41)
+                dialog.show(window=0, text=villa_later)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+            window.layout(window=0, x=8, y=8, width=227, height=73)
+            dialog.choice(window=0, text=villa_ask, first=2, last=3, into=choice)
+            if choice == 2 {
+                gil.remove(amount=300000)
+                host.signal(id=2047)
+                set villa_sold
+                music.play(track=2)
+                window.layout(window=2, x=34, y=10, width=236, height=25)
+                dialog.show(window=2, text=villa_bought)
+                music.play(track=1)
+                # The bed triangle does not lead to the floor, so the run
+                # starts after the original's jump off the bed.
+                jump(x=142, y=241, triangle=77, frames=8)
+                animation.loop(clip=0)
+                # The run out of the villa of the original.
+                call(party[0].slot4, priority=6)
+                window.layout(window=0, x=8, y=8, width=169, height=41)
+                dialog.show(window=0, text=19)
+                move.speed(per_256_frames=4096)
+                collision.enabled(value=false)
+                collision.radius(value=0)
+                move(x=-48, y=144)
+                move(x=-130, y=154)
+                move(x=-112, y=277)
+                move(x=-438, y=266)
+                call(party[0].slot5, priority=6)
+                interaction.enabled(value=false)
+                model.visible(value=false)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=1) "“For 300,000 gil you get\n  “{item}”.”"
+        reward dialog.show(nth=3) "Bought “{item}”!"
+    }
+}

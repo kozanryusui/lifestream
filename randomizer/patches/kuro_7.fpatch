@@ -1,0 +1,21 @@
+.language field_patch 1
+.field kuro_7
+.accept box1 10cbb25f4538f92f # ./ff7 en
+
+# The room of the key guard in the Temple of the Ancients. The box gives its
+# check; its original flag (Bank2U8[239] bit 3) marks it. The door to the
+# mural room always leads to kuro_8, where Sephiroth waits with the Red
+# Dragon fight (kuro_8.fpatch); the original leads to kuro_82, the mural
+# room after the Red Dragon, from game moment 627 on. The randomizer start
+# sets Bank2U8[233] bits 2 and 3 (start.toml), so the door is open and the
+# chase of the key guard does not run.
+
+
+entity box1 {
+    entry talk {
+        replace inventory.add(item=155) {
+            host.signal(id=3144)
+        }
+        reward dialog.show(nth=1)
+    }
+}

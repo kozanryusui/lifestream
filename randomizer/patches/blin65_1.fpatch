@@ -1,0 +1,31 @@
+.language field_patch 1
+.field blin65_1
+.accept TAKARA 6c0f950d123bbdf4 # ./ff7 en
+
+# The 65th floor of the Shinra Building with the Midgar model room
+# (blin65_2). The Midgar Parts and the model work as in the original. The
+# Keycard 66 chest (TAKARA), which opens once all five parts fill the model,
+# is check 1031; the key card byte (Bank1U8[68]) and the access level
+# (Bank1U8[224]) keep their values, as the Shinra Keycard item gives both.
+
+.var access: u8 at bank1[224]
+.var cards: u8 at bank1[68]
+.var saved_access: u8 at temp[40]
+.var saved_cards: u8 at temp[41]
+
+entity TAKARA {
+    entry talk {
+        start {
+            saved_access = access
+            saved_cards = cards
+        }
+        after dialog.show(nth=1) {
+            host.signal(id=1031)
+        }
+        before player.enabled(value=0) {
+            access = saved_access
+            cards = saved_cards
+        }
+        reward dialog.show(nth=1)
+    }
+}

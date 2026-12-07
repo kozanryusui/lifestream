@@ -1,0 +1,11 @@
+# T23: a watched chocobo race starts from crcin_1 with the ticket screen, runs and returns through the result screen.
+# args: --field crcin_1 --minigame chocobo
+# ticks: 6000
+# expect: Starting the chocobo race on the Short course
+# expect: Scene changed to Minigame(ChocoboRace) over []
+# expect: Chocobo race ended: player rank
+# capture: 2000
+200 press ok
+260 press start
+5000 press ok
+5300 press ok

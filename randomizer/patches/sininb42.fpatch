@@ -1,0 +1,20 @@
+.language field_patch 1
+.field sininb42
+.accept mtr 114308c57636a602 # ./ff7 en
+
+# The basement laboratory. The Sephiroth scene does not play (Bank1U8[231]
+# bit 1, start.toml), so the Destruct materia lies where the scene drops it
+# (Bank5U8[34] bit 0, start.toml). It gives its check; its original flag
+# (Bank5U8[34] bit 1) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity mtr {
+    entry talk {
+        replace materia.add(materia=68) {
+            host.signal(id=3092)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

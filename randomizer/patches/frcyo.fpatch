@@ -1,0 +1,269 @@
+.language field_patch 1
+.field frcyo
+.accept dic 1cc1c73c5f54b9ff # ./ff7 en
+.accept ray 9b7fef40d77a95e2 # ./ff7 en
+.accept gaki fb6dd3df8bd088c0 # ./ff7 en
+.accept gaki 5c18fa325ee8dff5 # Steam en
+.dialog ranch_menu "\tBuy\n\tGet some information\n\tMoving Chocobos\n\tFeeding Chocobos\n\tRiding Chocobos\n\tDo nothing"
+.dialog no_breeding "Choco Billy\n“We don't breed Chocobos here.”"
+
+# Progressive chocobos of randomizer games.
+#
+# The stables director places the chocobos that wait for a stable. Queries
+# 31 to 34 answer for the green, blue, black and gold chocobo: the color
+# (1 green, 2 blue, 3 black, 4 gold) while it waits, else 0. The original stat routine
+# (keisan, with pen 4 as its input rating, 1 Wonderful) fills the next
+# stable; the patch sets the color, the sex (male), the color as the name,
+# shows and tints the chocobo and signals 59001. The stable scripts run as
+# calls: a request is lost while the stable entity runs its tint. The pen keeps its chocobo. The player
+# chooses the stable chocobo to ride, as in the original.
+#
+# Chole does not breed: the mating choice shows a line and closes the
+# windows, so no chocobo leaves the stables.
+#
+# Choco Billy's menu leaves out mating and releasing: the stables keep the
+# Progressive Chocobos. The answers 4 and 5 (riding, nothing) continue as
+# the original answers 6 and 7.
+
+.var choice: u8 at temp[11]
+.var stable_input: u8 at temp[14]
+.var waiting: u8 at temp[240]
+.var kept_pen: u8 at temp[241]
+.var item: u8 at temp[242]
+.var new_sex: u8 at temp[243]
+.var name_0: u8 at temp[244]
+.var name_1: u8 at temp[245]
+.var name_2: u8 at temp[246]
+.var name_3: u8 at temp[247]
+.var name_4: u8 at temp[248]
+.var name_5: u8 at temp[249]
+.var stable_1_color: u8 at bank3[47]
+.var stable_2_color: u8 at bank3[63]
+.var stable_3_color: u8 at bank3[79]
+.var stable_4_color: u8 at bank3[95]
+.var stable_5_color: u8 at bank5[239]
+.var stable_6_color: u8 at bank5[255]
+.var stables_rented: u8 at bank2[88]
+.var stable_count: u8 at bank2[89]
+.var pen_4: u8 at bank1[88]
+.flag stable_1_occupied at bank2[91] bit 0
+.flag stable_2_occupied at bank2[91] bit 1
+.flag stable_3_occupied at bank2[91] bit 2
+.flag stable_4_occupied at bank2[91] bit 3
+.flag stable_5_occupied at bank2[91] bit 4
+.flag stable_6_occupied at bank2[91] bit 5
+.var stable_1_sex: u8 at bank3[46]
+.var stable_2_sex: u8 at bank3[62]
+.var stable_3_sex: u8 at bank3[78]
+.var stable_4_sex: u8 at bank3[94]
+.var stable_5_sex: u8 at bank5[238]
+.var stable_6_sex: u8 at bank5[254]
+.var stable_1_name_0: u8 at bank4[32]
+.var stable_1_name_1: u8 at bank4[33]
+.var stable_1_name_2: u8 at bank4[34]
+.var stable_1_name_3: u8 at bank4[35]
+.var stable_1_name_4: u8 at bank4[36]
+.var stable_1_name_5: u8 at bank4[37]
+.var stable_2_name_0: u8 at bank4[38]
+.var stable_2_name_1: u8 at bank4[39]
+.var stable_2_name_2: u8 at bank4[40]
+.var stable_2_name_3: u8 at bank4[41]
+.var stable_2_name_4: u8 at bank4[42]
+.var stable_2_name_5: u8 at bank4[43]
+.var stable_3_name_0: u8 at bank4[44]
+.var stable_3_name_1: u8 at bank4[45]
+.var stable_3_name_2: u8 at bank4[46]
+.var stable_3_name_3: u8 at bank4[47]
+.var stable_3_name_4: u8 at bank4[48]
+.var stable_3_name_5: u8 at bank4[49]
+.var stable_4_name_0: u8 at bank4[50]
+.var stable_4_name_1: u8 at bank4[51]
+.var stable_4_name_2: u8 at bank4[52]
+.var stable_4_name_3: u8 at bank4[53]
+.var stable_4_name_4: u8 at bank4[54]
+.var stable_4_name_5: u8 at bank4[55]
+.var stable_5_name_0: u8 at bank4[56]
+.var stable_5_name_1: u8 at bank4[57]
+.var stable_5_name_2: u8 at bank4[58]
+.var stable_5_name_3: u8 at bank4[59]
+.var stable_5_name_4: u8 at bank4[60]
+.var stable_5_name_5: u8 at bank4[61]
+.var stable_6_name_0: u8 at bank4[62]
+.var stable_6_name_1: u8 at bank4[63]
+.var stable_6_name_2: u8 at bank4[64]
+.var stable_6_name_3: u8 at bank4[65]
+.var stable_6_name_4: u8 at bank4[66]
+.var stable_6_name_5: u8 at bank4[67]
+
+entity dic {
+    entry main {
+        # Raw 0 enables the menu; the main script does it once the stable chocobos are set up.
+        after menu.enabled(value=0) {
+            item = 0
+            while item < 4 {
+                item++ wrap
+                waiting = 0
+                if item == 1 {
+                    host.query(query=31, into=waiting)
+                } else if item == 2 {
+                    host.query(query=32, into=waiting)
+                } else if item == 3 {
+                    host.query(query=33, into=waiting)
+                } else if item == 4 {
+                    host.query(query=34, into=waiting)
+                }
+                if waiting != 0 {
+                    if stable_count < stables_rented {
+                        new_sex = 0
+                        # The color as the name: "Green", "Blue", "Black", "Gold".
+                        if waiting == 1 {
+                            name_0 = 39
+                            name_1 = 82
+                            name_2 = 69
+                            name_3 = 69
+                            name_4 = 78
+                            name_5 = 255
+                        } else if waiting == 2 {
+                            name_0 = 34
+                            name_1 = 76
+                            name_2 = 85
+                            name_3 = 69
+                            name_4 = 255
+                            name_5 = 255
+                        } else if waiting == 3 {
+                            name_0 = 34
+                            name_1 = 76
+                            name_2 = 65
+                            name_3 = 67
+                            name_4 = 75
+                            name_5 = 255
+                        } else {
+                            name_0 = 39
+                            name_1 = 79
+                            name_2 = 76
+                            name_3 = 68
+                            name_4 = 255
+                            name_5 = 255
+                        }
+                        kept_pen = pen_4
+                        pen_4 = 1
+                        stable_input = 58
+                        if stable_count == 0 {
+                            set stable_1_occupied
+                        } else if stable_count == 1 {
+                            set stable_2_occupied
+                        } else if stable_count == 2 {
+                            set stable_3_occupied
+                        } else if stable_count == 3 {
+                            set stable_4_occupied
+                        } else if stable_count == 4 {
+                            set stable_5_occupied
+                        } else if stable_count == 5 {
+                            set stable_6_occupied
+                        }
+                        call(keisan.talk, priority=2)
+                        stable_count++ wrap
+                        if stable_count == 1 {
+                            stable_1_sex = new_sex
+                            stable_1_color = waiting
+                            stable_1_name_0 = name_0
+                            stable_1_name_1 = name_1
+                            stable_1_name_2 = name_2
+                            stable_1_name_3 = name_3
+                            stable_1_name_4 = name_4
+                            stable_1_name_5 = name_5
+                            call(choko1.slot3, priority=2)
+                            call(choko1.slot5, priority=2)
+                        } else if stable_count == 2 {
+                            stable_2_sex = new_sex
+                            stable_2_color = waiting
+                            stable_2_name_0 = name_0
+                            stable_2_name_1 = name_1
+                            stable_2_name_2 = name_2
+                            stable_2_name_3 = name_3
+                            stable_2_name_4 = name_4
+                            stable_2_name_5 = name_5
+                            call(choko2.slot3, priority=2)
+                            call(choko2.slot5, priority=2)
+                        } else if stable_count == 3 {
+                            stable_3_sex = new_sex
+                            stable_3_color = waiting
+                            stable_3_name_0 = name_0
+                            stable_3_name_1 = name_1
+                            stable_3_name_2 = name_2
+                            stable_3_name_3 = name_3
+                            stable_3_name_4 = name_4
+                            stable_3_name_5 = name_5
+                            call(choko3.slot3, priority=2)
+                            call(choko3.slot5, priority=2)
+                        } else if stable_count == 4 {
+                            stable_4_sex = new_sex
+                            stable_4_color = waiting
+                            stable_4_name_0 = name_0
+                            stable_4_name_1 = name_1
+                            stable_4_name_2 = name_2
+                            stable_4_name_3 = name_3
+                            stable_4_name_4 = name_4
+                            stable_4_name_5 = name_5
+                            call(choko4.slot3, priority=2)
+                            call(choko4.slot5, priority=2)
+                        } else if stable_count == 5 {
+                            stable_5_sex = new_sex
+                            stable_5_color = waiting
+                            stable_5_name_0 = name_0
+                            stable_5_name_1 = name_1
+                            stable_5_name_2 = name_2
+                            stable_5_name_3 = name_3
+                            stable_5_name_4 = name_4
+                            stable_5_name_5 = name_5
+                            call(choko5.slot3, priority=2)
+                            call(choko5.slot5, priority=2)
+                        } else if stable_count == 6 {
+                            stable_6_sex = new_sex
+                            stable_6_color = waiting
+                            stable_6_name_0 = name_0
+                            stable_6_name_1 = name_1
+                            stable_6_name_2 = name_2
+                            stable_6_name_3 = name_3
+                            stable_6_name_4 = name_4
+                            stable_6_name_5 = name_5
+                            call(choko6.slot3, priority=2)
+                            call(choko6.slot5, priority=2)
+                        }
+                        pen_4 = kept_pen
+                        host.signal(id=59001)
+                    }
+                }
+            }
+        }
+    }
+}
+
+entity ray {
+    entry talk {
+        after dialog.choice(first=2, last=4) {
+            # The quit answer closes the windows.
+            if choice == 2 {
+                window.resize(window=1, x=38, y=200, width=244, height=41)
+                dialog.show(window=1, text=no_breeding)
+                choice = 4
+            }
+        }
+    }
+}
+
+entity gaki {
+    entry talk {
+        replace window.resize(window=1, x=66, y=0, width=171, height=137) {
+            window.resize(window=1, x=66, y=0, width=171, height=105)
+        }
+        replace dialog.choice(first=0, last=7) {
+            dialog.choice(window=1, text=ranch_menu, first=0, last=5, into=choice)
+            if choice == 5 {
+                choice = 7
+            } else if choice == 4 {
+                choice = 6
+            }
+        }
+    }
+}

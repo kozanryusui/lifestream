@@ -1,0 +1,46 @@
+.language field_patch 1
+.field tunnel_5
+.accept box 664bcbbcc72e581f # ./ff7 en
+.accept box_2 fd4b11b4864065d8 # ./ff7 en
+.accept box_3 9953bafa775c2601 # ./ff7 en
+.accept box_4 fc834223ade70cb8 # ./ff7 en
+
+# The odd sections of the Winding Tunnel in the Midgar Raid. The boxes are
+# checks 1008 to 1011 with the flags of the original (Bank5U8[146] bits 0 to
+# 2, Bank5U8[142] bit 7).
+
+entity box {
+    entry talk {
+        replace inventory.add(item=72) {
+            host.signal(id=1008)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_2 {
+    entry talk {
+        replace inventory.add(item=71) {
+            host.signal(id=1009)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_3 {
+    entry talk {
+        replace inventory.add(item=73) {
+            host.signal(id=1010)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_4 {
+    entry talk {
+        replace inventory.add(item=74) {
+            host.signal(id=1011)
+        }
+        reward dialog.show(nth=1)
+    }
+}

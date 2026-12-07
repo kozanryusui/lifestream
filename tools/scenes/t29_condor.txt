@@ -1,0 +1,17 @@
+# T29: Fort Condor starts its preparation from convil_2, buys a fighter, starts the battle and speeds it up.
+# args: --field convil_2 --minigame condor
+# ticks: 1400
+# expect: Starting the Fort Condor battle 0
+# expect: Scene changed to Minigame(FortCondor) over []
+# capture: 1300
+200 hold left
+240 release left
+245 hold down
+300 release down
+320 press ok
+350 press ok
+400 press cancel
+430 press up
+460 press ok
+800 press page_next
+830 press page_next

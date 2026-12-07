@@ -1,0 +1,22 @@
+# T51: the Junon harbor of a randomizer game is the dock with the cargo ship (jundoc1a); its gangway line enters the under deck (shpin_2) at the spot of the first boarding.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts at the harbor door, walks down to the ramp and left up the ramp onto the gangway line; the capture shows the under deck.
+# args: --skip-intro --randomizer-start jundoc1a:-1302:378:31 --randomizer-seed 0
+# ticks: 1100
+# capture: 1050
+# expect: Field loaded: jundoc1a
+# expect: Field loaded: shpin_2
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+500 hold down
+700 release down
+710 hold left
+950 release left

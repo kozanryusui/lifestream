@@ -1,0 +1,12 @@
+.language field_patch 1
+.field spipe_2
+.accept lock 57388eac0be6fe7c # ./ff7 en
+
+# The underwater reactor stays open: the line of the lock, which turns the
+# player back after the reactor in the original, is not placed.
+entity lock {
+    entry init {
+        replace line.set() {
+        }
+    }
+}

@@ -1,0 +1,15 @@
+.language field_patch 1
+.field nvdun2
+.accept box0 47f70837e432be87 # ./ff7 en
+
+# The Mt. Nibel cave with the Elixir chest. The chest gives its check; its
+# original flag (Bank5U8[36] bit 4) marks it.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3099)
+        }
+        reward dialog.show(nth=1)
+    }
+}

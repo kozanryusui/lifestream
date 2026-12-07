@@ -1,0 +1,46 @@
+.language field_patch 1
+.field crcin_1
+.accept kei1 02775a1f0802ff00 # ./ff7 en
+.accept esto 03522e80ad09385d # ./ff7 en
+.accept cg1 80a6574f6d8a095a # ./ff7 en
+.dialog closed "“I'm sorry, the chocobo races\n  are closed.”"
+
+# Chocobo Square of randomizer games. The races are closed: the reception
+# says so instead of selling tickets, and Ester, who starts the races of
+# own chocobos, is not placed. The guard in front of the door to the
+# waiting room (crcin_2), which holds the Ramuh check, is not placed either,
+# so the door is open.
+
+entity kei1 {
+    entry init {
+        after face(angle=32) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity esto {
+    entry init {
+        after model.visible(value=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity cg1 {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=1, x=40, y=0, width=240, height=41)
+            dialog.show(window=1, text=closed)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

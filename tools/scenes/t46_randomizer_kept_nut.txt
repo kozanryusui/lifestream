@@ -1,0 +1,28 @@
+# T46: a placed breeding nut cannot be sold: the Sell list of the Kalm item shop shows the Saraha Nut in the color of items without a sale, and OK on it opens no quantity window.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts in front of the counter of elm_i, Up turns him to the shopkeeper, OK talks and OK closes the greeting, which opens shop 12.
+# Right selects Sell, OK opens the choice of items and materia, and OK opens the item list; the list has two columns, so Down and Right reach the nut, the fourth stack after the Potions, the Ether and the Phoenix Down. The second capture shows the list after OK.
+# args: --skip-intro --randomizer-start elm_i:140:96:15 --randomizer-seed 0 --randomizer-receive saraha_nut
+# ticks: 800
+# capture: 690,770
+# expect: Randomizer receives Saraha Nut
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+360 hold up
+363 release up
+380 press ok
+440 press ok
+540 press right
+560 press ok
+600 press ok
+640 press down
+650 press right
+720 press ok

@@ -1,0 +1,33 @@
+.language field_patch 1
+.field niv_w
+.accept mant de9bec803a585b2c # ./ff7 en
+
+# The Nibelheim item store. The cloaked man walks his round as from game
+# moment 385; the original hides him from game moment 678 on. He gives his
+# check once; his original flag (Bank2U8[25] bit 2) marks it.
+
+entity mant {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=-10, y=386, z=81, triangle=62)
+            turn(angle=180, easing=linear, frames=1, direction=closest)
+            move.speed(per_256_frames=80)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+            loop {
+                move(x=-76, y=383)
+                wait(frames=120)
+                move(x=-10, y=386)
+                wait(frames=120)
+            }
+        }
+    }
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3078)
+        }
+        reward dialog.show(nth=3)
+    }
+}

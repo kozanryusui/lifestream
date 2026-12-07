@@ -1,0 +1,60 @@
+.language field_patch 1
+.field blin59
+.accept KLINEA 7d9edaf1f82d9b58 # ./ff7 en
+.accept KLINEB 4a6d2a1ce3d6dafb # ./ff7 en
+.accept CLOUD 91c65ccfc023d76f # ./ff7 en
+
+# The 59th floor of the Shinra Building. The guards in front of the doors
+# (KLINEA, KLINEB) fight the party once (formation 422, Bank2U8[168] bit 1).
+# In the original the win gives Keycard 60 and access level 60; here it is
+# check 1019, and the key card byte (Bank1U8[67]) and the access level
+# (Bank1U8[224]) keep their values: the Shinra Keycard item gives both
+# (lifestream-randomizer shinra.rs). Cloud's received message (CLOUD) gives
+# and names the check. The fight plays the victory music: the original turns
+# it off for the scene after the fight, which does not play here.
+
+.var access: u8 at bank1[224]
+.var cards: u8 at bank1[67]
+.var saved_access: u8 at temp[40]
+.var saved_cards: u8 at temp[41]
+
+entity KLINEA {
+    entry slot5 {
+        replace battle.mode(nth=1) {
+            battle.mode(escape=false)
+        }
+        start {
+            saved_access = access
+            saved_cards = cards
+        }
+        before player.enabled(value=0) {
+            access = saved_access
+            cards = saved_cards
+        }
+    }
+}
+
+entity KLINEB {
+    entry slot5 {
+        replace battle.mode(nth=1) {
+            battle.mode(escape=false)
+        }
+        start {
+            saved_access = access
+            saved_cards = cards
+        }
+        before player.enabled(value=0) {
+            access = saved_access
+            cards = saved_cards
+        }
+    }
+}
+
+entity CLOUD {
+    entry slot11 {
+        after dialog.show(nth=2) {
+            host.signal(id=1019)
+        }
+        reward dialog.show(nth=2)
+    }
+}

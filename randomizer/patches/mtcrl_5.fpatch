@@ -1,0 +1,26 @@
+.language field_patch 1
+.field mtcrl_5
+.accept takara1 7e1787fbb5719df4 # ./ff7 en
+.accept takara2 42efc6d826cad7e3 # ./ff7 en
+
+# The fall under the rails of Mt. Corel. Landing to the right gives the
+# Star Pendant check, landing to the left the Wizard Staff check; their
+# original flags (Bank5U8[115] bits 2 and 3) mark them.
+
+entity takara1 {
+    entry slot3 {
+        replace inventory.add(item=298) {
+            host.signal(id=2052)
+        }
+        reward dialog.show()
+    }
+}
+
+entity takara2 {
+    entry slot3 {
+        replace inventory.add(item=196) {
+            host.signal(id=2053)
+        }
+        reward dialog.show()
+    }
+}

@@ -1,0 +1,26 @@
+[package]
+name = "lifestream-minigame-bike"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+lifestream-fixed = { path = "../lifestream-fixed" }
+lifestream-types = { path = "../lifestream-types" }
+lifestream-app = { path = "../lifestream-app" }
+lifestream-media = { path = "../lifestream-media" }
+lifestream-minigame-kit = { path = "../lifestream-minigame-kit" }
+lifestream-render = { path = "../lifestream-render" }
+lifestream-ui = { path = "../lifestream-ui" }
+anyhow = { workspace = true }
+bevy = { workspace = true }
+log = { workspace = true }
+rand = { workspace = true }
+lifestream-formats = { path = "../lifestream-formats" }
+lifestream-vfs = { path = "../lifestream-vfs" }
+lifestream-state = { path = "../lifestream-state" }
+
+[lints]
+workspace = true

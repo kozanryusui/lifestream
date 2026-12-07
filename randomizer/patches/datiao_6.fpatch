@@ -1,0 +1,51 @@
+.language field_patch 1
+.field datiao_6
+.accept corneo 1d662eb3c77db568 # ./ff7 en
+
+# Corneo's lair in the Da-chao statue. Corneo stands at his place while his
+# fight is not done (Bank5U8[136] bit 7, the flag that the end of the
+# original scene sets); the original shows him only during the truce with
+# the Turks (Bank4U8[80] bit 5), which randomizer games do not set. Talking
+# to him starts the Rapps fight (formation 619, a boss check) without the
+# scene; touching him does not, because his talk and contact scripts share
+# code in the original. A lost fight ends the game, as in the original. After
+# a won fight Corneo is gone and the player has control. The scene on entry,
+# the quiz, the Turks and the jump to Yuffie's house are not used. Yuffie and
+# Elena stay hidden.
+
+.flag rapps_done at bank5[136] bit 7
+
+entity corneo {
+    entry init {
+        # The hide of the branch without the truce.
+        replace model.visible(value=0, nth=1) {
+            model.visible(value=false)
+            if not rapps_done {
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+        # The main script plays the scene; it ends at once instead.
+        before player.enabled(value=1, nth=1) {
+            return
+        }
+    }
+    entry talk own {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            battle.mode(escape=false)
+            battle.start(formation=619)
+            # Random battles of the field allow escape again.
+            battle.mode()
+            set rapps_done
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

@@ -1,0 +1,22 @@
+.language field_patch 1
+.field junmin3
+.accept takara1 6b350c55fde92241 # ./ff7 en
+.accept takara2 a01899a3eb7160a4 # ./ff7 en
+
+entity takara1 {
+    entry talk {
+        replace inventory.add(item=71) {
+            host.signal(id=2010)
+        }
+        reward dialog.show()
+    }
+}
+
+entity takara2 {
+    entry talk {
+        replace inventory.add(item=72) {
+            host.signal(id=2011)
+        }
+        reward dialog.show()
+    }
+}

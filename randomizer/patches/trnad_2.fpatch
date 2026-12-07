@@ -1,0 +1,19 @@
+.language field_patch 1
+.field trnad_2
+.accept newbaha f635b3f00801a1ce # ./ff7 en
+
+# The first tornado field of the Whirlwind Maze. The Neo Bahamut materia
+# (newbaha) gives its check; its original flag (Bank5U8[2] bit 0) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity newbaha {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=85) {
+            host.signal(id=3188)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

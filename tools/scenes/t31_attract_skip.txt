@@ -1,0 +1,7 @@
+# T31: the attract loop starts at boot, a press during the Square logo skips it and the title screen opens.
+# ticks: 600
+# expect: Starting the title attract sequence
+# expect: Title attract sequence interrupted
+# expect: Scene changed to Title over []
+# capture: 560
+240 press ok

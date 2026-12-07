@@ -1,0 +1,47 @@
+.language field_patch 1
+.field las2_3
+.accept entity20 45cee6ce891c8f23 # ./ff7 en
+.accept box_2 4ccfcee25001653d # ./ff7 en
+.accept box_3 3dfdfad0a5b5bf5c # ./ff7 en
+.accept materia 4f06e3e4e0a3d8fc # ./ff7 en
+
+# Northern Cave (Middle Path). The pickups are checks with the flags of the original.
+
+.var bank4_31: u8 at bank4[31]
+
+entity entity20 {
+    entry talk {
+        replace inventory.add(item=18) {
+            host.signal(id=3222)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_2 {
+    entry talk {
+        replace inventory.add(item=19) {
+            host.signal(id=3223)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_3 {
+    entry talk {
+        replace inventory.add(item=271) {
+            host.signal(id=3224)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity materia {
+    entry talk {
+        replace materia.add(materia=71) {
+            host.signal(id=3225)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

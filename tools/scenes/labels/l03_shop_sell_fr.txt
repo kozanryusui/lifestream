@@ -1,0 +1,15 @@
+# Shop: the French variant of l03_shop_sell. French shows an extra dialog page, which the press at 560 closes.
+# languages: fr
+# args: --field mds7_w1 --walkmesh 41
+# ticks: 1180
+# capture: 1140
+150 press up
+165 press ok
+190 press ok
+230 press down
+245 press ok
+270 press ok
+560 press ok
+800 press ok
+1000 press right
+1040 press ok

@@ -1,0 +1,13 @@
+# T3: Continue loads slot 1 of saves/save00.ff7, which is on the world map.
+# args: --skip-intro
+# requires: saves/save00.ff7
+# ticks: 600
+# expect: Main-screen option selected: Continue
+# expect: World scene running
+# expect: Scene changed to Title over []
+# expect: Scene changed to World over []
+# capture: 560
+90 press ok
+130 press ok
+170 press ok
+210 press ok

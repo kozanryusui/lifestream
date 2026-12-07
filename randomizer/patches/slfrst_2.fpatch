@@ -1,0 +1,50 @@
+.language field_patch 1
+.field slfrst_2
+.accept lin0 788edb596c5285cf # ./ff7 en
+.accept mtr 06e17e71a3242843 # ./ff7 en
+.dialog no_harp "Locked. The Lunar Harp opens it."
+.dialog no_capital_key "Locked. The Forgotten Capital Key opens it."
+
+# The Sleeping Forest. The line at the north end (lin0) leads to Corel
+# Valley (sango1) only with the Lunar Harp (key item 27) and, while keys are
+# on, the Forgotten Capital Key (query 48). The original opens it from game
+# moment 652 on, which randomizer games always have. Without one of them the
+# line shows the lock text and sends the party back to the forest start,
+# where the loop of the original arrives. The wandering Kujata materia (mtr)
+# gives its check; its original flag (Bank5U8[33] bit 7) marks it.
+
+.flag lunar_harp at bank1[67] bit 3
+.var capital_open: u8 at temp[30]
+
+entity lin0 {
+    entry slot2 {
+        start {
+            host.query(query=48, into=capital_open)
+            if not lunar_harp {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=16, y=16, width=288, height=25)
+                dialog.show(window=0, text=no_harp)
+                field.enter(field=619, x=21, y=-589, triangle=15, facing_steps=0)
+                return
+            }
+            if capital_open == 0 {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=16, y=16, width=288, height=25)
+                dialog.show(window=0, text=no_capital_key)
+                field.enter(field=619, x=21, y=-589, triangle=15, facing_steps=0)
+                return
+            }
+        }
+    }
+}
+
+entity mtr {
+    entry talk {
+        replace materia.add(materia=82) {
+            host.signal(id=3154)
+        }
+        reward dialog.show(nth=1)
+    }
+}

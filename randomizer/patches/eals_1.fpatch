@@ -1,0 +1,30 @@
+.language field_patch 1
+.field eals_1
+.accept p 45065f959bcacb7a # ./ff7 en
+.accept mp f75adddc74f6c56a # ./ff7 en
+
+# The garden in front of Aerith's house. The Ether (p) and the Cover materia
+# (mp) are checks 1048 and 1049 with the flags of the original (Bank1U8[48]
+# bits 2 and 3).
+
+.var materia_result: u8 at bank4[31]
+
+entity p {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=1048)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mp {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=16) {
+            host.signal(id=1049)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

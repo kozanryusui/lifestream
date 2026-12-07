@@ -1,0 +1,256 @@
+.language field_patch 1
+.field rcktbas1
+.accept hei1 15ee288f1cf1724d # ./ff7 en
+.accept hei2 364dde94a95d0184 # ./ff7 en
+.accept hei3 a5a20cdc9bb3f343 # ./ff7 en
+.accept hei4 f80614ab373f44cb # ./ff7 en
+.accept hei5 4ec881925f3792e9 # ./ff7 en
+.accept hei6 44cf29c74a43fcf5 # ./ff7 en
+.accept leader 6a664570fc216353 # ./ff7 en
+.accept bat1 f3d526ad694efdd1 # ./ff7 en
+.accept bat2 756f9ab08febe66d # ./ff7 en
+.accept bat3 b1dc0d79c93358e9 # ./ff7 en
+.accept cloud b8e948f99c8a0337 # ./ff7 en
+.accept line1 0dbb952434220298 # ./ff7 en
+.accept line2 54cb1a1f13b3f4f7 # ./ff7 en
+.accept line3 ea85f5d9fee283d2 # ./ff7 en
+.accept line4 daebf77a92f077c6 # ./ff7 en
+.accept init d743e4fa1b79e484 # ./ff7 en
+
+# The Rocket Launching Pad. The soldiers stand at their places of the rocket
+# event while Cid is in the roster and their fights are not done
+# (Bank2U8[133] bit 1); the original places them only at game moment 1299.
+# Crossing one of the three lines in front of the rocket then starts the
+# event as in the original: the first fight (formation 816), the leader and
+# his squad, and the second fight (formation 817). The lines of the soldiers
+# and the party talk with Cid after the fights are not used, so Cid need not
+# be in the party. Without Cid in the roster the soldiers do not show and
+# the lines do nothing. The exits to the town lead to the town at every time;
+# the original pushes the player back toward the rocket after the fights.
+
+.flag squad_done at bank2[133] bit 1
+.flag capsule_open at bank2[134] bit 6
+
+entity hei1 {
+    entry init {
+        # The second hide is the branch of the other game moments.
+        after model.visible(value=0, nth=2) {
+            if roster contains Cid {
+                if not squad_done {
+                    place(x=-1418, y=5732, z=0, triangle=6)
+                    face(angle=180)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity hei2 {
+    entry init {
+        # The second hide is the branch of the other game moments.
+        after model.visible(value=0, nth=2) {
+            if roster contains Cid {
+                if not squad_done {
+                    place(x=-1590, y=5733, z=0, triangle=134)
+                    face(angle=180)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity hei3 {
+    entry init {
+        # The second hide is the branch of the other game moments.
+        after model.visible(value=0, nth=2) {
+            if roster contains Cid {
+                if not squad_done {
+                    place(x=-1171, y=4933, z=690, triangle=87)
+                    face(angle=135)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity hei4 {
+    entry init {
+        # The second hide is the branch of the other game moments.
+        after model.visible(value=0, nth=2) {
+            if roster contains Cid {
+                if not squad_done {
+                    place(x=-1143, y=5016, z=688, triangle=98)
+                    face(angle=0)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity hei5 {
+    entry init {
+        # The second hide is the branch of the other game moments.
+        after model.visible(value=0, nth=2) {
+            if roster contains Cid {
+                if not squad_done {
+                    place(x=-1491, y=4913, z=689, triangle=87)
+                    face(angle=180)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity hei6 {
+    entry init {
+        # The second hide is the branch of the other game moments.
+        after model.visible(value=0, nth=2) {
+            if roster contains Cid {
+                if not squad_done {
+                    place(x=-1405, y=4913, z=689, triangle=87)
+                    face(angle=180)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity leader {
+    entry init {
+        # The second hide is the branch of the other game moments.
+        after model.visible(value=0, nth=2) {
+            if roster contains Cid {
+                if not squad_done {
+                    place(x=-1274, y=4936, z=687, triangle=87)
+                    face(angle=90)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+}
+
+entity bat1 {
+    entry near {
+        start {
+            if roster contains Cid {
+                if not squad_done {
+                    request(cloud.slot4, priority=6)
+                }
+            }
+            return
+        }
+    }
+}
+
+entity bat2 {
+    entry near {
+        start {
+            if roster contains Cid {
+                if not squad_done {
+                    request(cloud.slot4, priority=6)
+                }
+            }
+            return
+        }
+    }
+}
+
+entity bat3 {
+    entry near {
+        start {
+            if roster contains Cid {
+                if not squad_done {
+                    request(cloud.slot4, priority=6)
+                }
+            }
+            return
+        }
+    }
+}
+
+entity cloud {
+    entry slot4 {
+        replace dialog.show(text=64) {
+        }
+        replace dialog.show(text=68) {
+        }
+        # The party talk with Cid of the original follows here; the player
+        # gets control back instead.
+        replace collision.enabled(value=1) {
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity line1 {
+    entry near {
+        start {
+            field.enter(field=557, x=-37, y=2371, triangle=50, facing_steps=0)
+            return
+        }
+    }
+}
+
+entity line2 {
+    entry near {
+        start {
+            field.enter(field=557, x=-37, y=2371, triangle=50, facing_steps=0)
+            return
+        }
+    }
+}
+
+entity line3 {
+    entry near {
+        start {
+            field.enter(field=557, x=-37, y=2371, triangle=50, facing_steps=0)
+            return
+        }
+    }
+}
+
+entity line4 {
+    entry near {
+        start {
+            field.enter(field=557, x=-37, y=2371, triangle=50, facing_steps=0)
+            return
+        }
+    }
+}
+
+# The field start plays the rocket event song after the fights; once the
+# capsule of the Huge Materia is open, it plays the song of the pad again.
+entity init {
+    entry init {
+        replace music.play(track=2) {
+            if capsule_open {
+                music.play(track=0)
+            } else {
+                music.play(track=2)
+            }
+        }
+    }
+}

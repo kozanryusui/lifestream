@@ -1,0 +1,135 @@
+.language field_patch 1
+.field fship_12
+.accept tifa b65e9eb45a704cae # ./ff7 en
+.accept red 68cdee4a9952d9d0 # ./ff7 en
+.accept yufi 5890b055c45b811c # ./ff7 en
+.accept ketcy cc20181b4e6a3f89 # ./ff7 en
+.accept vincent 1e05df3eb6913e3d # ./ff7 en
+.accept pballet ec0e4467c36441f9 # ./ff7 en
+.accept pcid e8e9c15efb4d139e # ./ff7 en
+.accept ad 0346bc7fd34964f5 # ./ff7 en
+.dialog jump_menu "Jump into Midgar?\n\tYes\n\tNo"
+
+# The deck of the Highwind, where the party jumps into Midgar.
+#
+# The Highwind over Midgar enters the deck (world destination 52,
+# lifestream-randomizer entrances.rs) at game moment 1598, when the original
+# asks for the party, lets Cloud and Cid jump and enters md8_5. All party
+# members stand on the deck then, also those the player does not have: their
+# branch of moment 1598 no longer shows them, so only Cloud stays. The
+# question of the original makes way for "Jump into Midgar?": Yes fades out
+# and lands in md8_b1 next to its ladder, in arrival mode 0 (Bank5U8[143]),
+# without the parachute movie of md8_5 and the scenes of md8_5 and md8_6; No
+# leads back to the Highwind on the world map (arrival 45).
+#
+# Each jump restores the bridge of md8_b2 that collapses under the party
+# (Bank5U8[131] bit 3), so the raid can be repeated, and marks the raid
+# (Bank5U8[194] bit 0, a bit that no field script uses). The returns to the
+# Highwind clear the mark; the climb down to Sector 6 (md0) parks the
+# Highwind at the Midgar exit while it is set.
+
+.var choice: u8 at temp[31]
+.flag highwind_boarded at bank1[127] bit 5
+.var arrival_mode: u8 at bank5[143]
+.flag bridge_broken at bank5[131] bit 3
+.flag raid_entered at bank5[194] bit 0
+
+entity tifa {
+    entry init {
+        replace interaction.enabled(value=0, nth=2) {
+        }
+        replace collision.enabled(value=0, nth=2) {
+        }
+        replace model.visible(value=1, nth=2) {
+        }
+    }
+}
+
+entity red {
+    entry init {
+        replace interaction.enabled(value=0, nth=2) {
+        }
+        replace collision.enabled(value=0, nth=2) {
+        }
+        replace model.visible(value=1, nth=2) {
+        }
+    }
+}
+
+entity yufi {
+    entry init {
+        replace interaction.enabled(value=0, nth=2) {
+        }
+        replace collision.enabled(value=0, nth=2) {
+        }
+        replace model.visible(value=1, nth=2) {
+        }
+    }
+}
+
+entity ketcy {
+    entry init {
+        replace interaction.enabled(value=0, nth=2) {
+        }
+        replace collision.enabled(value=0, nth=2) {
+        }
+        replace model.visible(value=1, nth=2) {
+        }
+    }
+}
+
+entity vincent {
+    entry init {
+        replace interaction.enabled(value=0, nth=2) {
+        }
+        replace collision.enabled(value=0, nth=2) {
+        }
+        replace model.visible(value=1, nth=2) {
+        }
+    }
+}
+
+entity pballet {
+    entry init {
+        replace interaction.enabled(value=0, nth=1) {
+        }
+        replace collision.enabled(value=0, nth=1) {
+        }
+        replace model.visible(value=1, nth=1) {
+        }
+    }
+}
+
+entity pcid {
+    entry init {
+        replace interaction.enabled(value=0, nth=1) {
+        }
+        replace collision.enabled(value=0, nth=1) {
+        }
+        replace model.visible(value=1, nth=1) {
+        }
+    }
+}
+
+entity ad {
+    entry slot4 {
+        start {
+            window.layout(window=0, x=100, y=8, width=160, height=57)
+            dialog.choice(window=0, text=jump_menu, first=1, last=2, into=choice)
+            fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+            fade.wait()
+            if choice != 1 {
+                # Arrival 45 boards the Highwind only with this bit, which the
+                # Highwind interior sets on its field init.
+                set highwind_boarded
+                world.enter(arrival=45)
+                return
+            }
+            arrival_mode = 0
+            clear bridge_broken
+            set raid_entered
+            field.enter(field=733, x=-3800, y=-424, triangle=47, facing=0)
+            return
+        }
+    }
+}

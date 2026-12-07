@@ -1,0 +1,51 @@
+.language field_patch 1
+.field sandun_1
+.accept box0 f0f5b8e1445cc3bc # ./ff7 en
+.accept box1 11b66efafb4feb31 # ./ff7 en
+.accept mtr 7d21f778bde278fb # ./ff7 en
+.accept box2 050096e14642bc8d # ./ff7 en
+
+# The Corel Valley Cave. The Bolt Armlet chest, the HypnoCrown chest, the
+# Magic Plus materia and the Megalixir chest give their checks; their
+# original flags (Bank5U8[33] bit 3, Bank5U8[33] bit 4, Bank5U8[34] bit 7
+# and Bank5U8[33] bit 5) mark them.
+
+.var materia_result: u8 at bank4[31]
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=280) {
+            host.signal(id=3157)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box1 {
+    entry talk {
+        replace inventory.add(item=319) {
+            host.signal(id=3158)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mtr {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=3) {
+            host.signal(id=3159)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box2 {
+    entry talk {
+        replace inventory.add(item=6) {
+            host.signal(id=3160)
+        }
+        reward dialog.show(nth=1)
+    }
+}

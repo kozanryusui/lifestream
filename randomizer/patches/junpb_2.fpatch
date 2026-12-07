@@ -1,0 +1,52 @@
+.language field_patch 1
+.field junpb_2
+.accept mtra 526533871e32d828 # ./ff7 en
+.accept man1 6fa2d1704089d42f # ./ff7 en
+.accept man1 1d5f5cc402d2d174 # Steam en
+
+# The Beginner's Hall of Junon. The All Materia (mtra) and the
+# instructor's Potion (man1) are checks 2014 and 2015.
+
+.var bank4_31: u8 at bank4[31]
+.flag potion_given at bank2[215] bit 3
+
+entity mtra {
+    entry talk {
+        # The script shows the received message, the second one, when the
+        # materia result byte is 0.
+        replace materia.add(materia=44) {
+            host.signal(id=2014)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity man1 {
+    entry talk {
+        # Talking to the instructor gives his check once, without his menu
+        # and the tutorials of the original; afterwards he has no more
+        # Potions. The original gift flag stays his flag.
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=10, direction=closest)
+            if not potion_given {
+                window.resize(window=1, x=10, y=10, width=243, height=41)
+                host.signal(id=2015)
+                sound.play(sound=360)
+                dialog.show(window=1, text=21)
+                window.reset(window=1)
+                set potion_given
+            } else {
+                window.resize(window=1, x=10, y=10, width=216, height=41)
+                dialog.show(window=1, text=22)
+                window.reset(window=1)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}

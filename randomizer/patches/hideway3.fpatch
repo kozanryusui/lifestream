@@ -1,0 +1,18 @@
+.language field_patch 1
+.field hideway3
+.accept TAKARA 647c550a32a5e5db # ./ff7 en
+
+# The chest in the third hidden passage gives its check; its original flag
+# (Bank1U8[58] bit 5) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity TAKARA {
+    entry near {
+        replace materia.add(materia=28) {
+            host.signal(id=3128)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

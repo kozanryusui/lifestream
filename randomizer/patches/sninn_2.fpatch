@@ -1,0 +1,15 @@
+.language field_patch 1
+.field sninn_2
+.accept poex 5116a3e0751e509e # ./ff7 en
+
+# The upper floor of the Icicle Inn inn. The X-Potion pickup gives its
+# check; its original flag (Bank5U8[1] bit 4) marks it.
+
+entity poex {
+    entry talk {
+        replace inventory.add(item=2) {
+            host.signal(id=3168)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,12 @@
+# T12: holding both page buttons escapes from formation 32 on the world map and returns to the world map.
+# args: --load-native saves/save00.ff7:1 --encounter 32
+# ticks: 1400
+# expect: Accepted battle session 1
+# expect: Returned from battle session 1 with Escape
+# expect: Scene changed to Battle over [World]
+# expect: Scene changed to World over []
+# capture: 1390
+200 hold page_previous
+200 hold page_next
+1200 release page_previous
+1200 release page_next

@@ -1,0 +1,23 @@
+.language field_patch 1
+.field ncoin1
+.accept tubo d4a1fcc916dbd178 # ./ff7 en
+
+# The pot in the North Corel house gives its check; its original flag
+# (Bank5U8[1] bit 0) marks it.
+
+entity tubo {
+    entry talk {
+        # The original lets the player walk while the message shows. The lock
+        # comes after the taken-flag test, so a taken pot leaves control free.
+        before sound.play(sound=360) {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+        }
+        replace inventory.add(item=3) {
+            host.signal(id=2060)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+        reward dialog.show(nth=1)
+    }
+}

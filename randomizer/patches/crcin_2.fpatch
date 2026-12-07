@@ -1,0 +1,27 @@
+.language field_patch 1
+.field crcin_2
+.accept dic 96bd32d8c98e13e5 # ./ff7 en
+.accept mat 1c451f828766ddc8 # ./ff7 en
+
+# The Chocobo Square waiting room keeps its exit to the ticket counter
+# (crcin_1); the original turns it off. Ramuh gives its check; its original
+# flag (Bank1U8[48] bit 6) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity dic {
+    entry init {
+        replace exit.enabled(value=1) {
+        }
+    }
+}
+
+entity mat {
+    entry talk {
+        replace materia.add(materia=77) {
+            host.signal(id=3001)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

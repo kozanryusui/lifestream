@@ -1,0 +1,24 @@
+.language field_patch 1
+.field las2_2
+.accept box_1 658d31925772ef08 # ./ff7 en
+.accept box_2 0aa3bd3882b83062 # ./ff7 en
+
+# Northern Cave (Middle Path). The pickups are checks with the flags of the original.
+
+entity box_1 {
+    entry talk {
+        replace inventory.add(item=73) {
+            host.signal(id=3220)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box_2 {
+    entry talk {
+        replace inventory.add(item=15) {
+            host.signal(id=3221)
+        }
+        reward dialog.show(nth=1)
+    }
+}

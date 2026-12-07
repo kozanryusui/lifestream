@@ -1,0 +1,33 @@
+# Hint sites and joke hints. A hint site is a townsperson whose patched
+# dialog tells a hint; its patch sends `SIGNAL` 60000 plus the hint id when
+# the hint shows.
+
+[[hint]]
+id = 1
+key = "hint_kalm_woman"
+field = "elm"
+entity = "woman"
+patch = "elm"
+
+# Joke hints, written for the randomizer.
+
+[[joke]]
+text = "I heard the Highwind is parked inside a chocobo. Or the other way round."
+
+[[joke]]
+text = "A friend buried a Huge Materia in Kalm. He forgot where."
+
+[[joke]]
+text = "They say Cid's tea is the real progression item."
+
+[[joke]]
+text = "Somebody traded a Buggy for a single Potion. True story."
+
+[[joke]]
+text = "The Mythril Mine holds more than mythril. It also holds a mine."
+
+[[joke]]
+text = "Psst. The Submarine is in the water. Probably."
+
+[[joke]]
+text = "If you see a chest, open it. That is all the wisdom I have."

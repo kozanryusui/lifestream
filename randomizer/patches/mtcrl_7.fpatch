@@ -1,0 +1,35 @@
+.language field_patch 1
+.field mtcrl_7
+.accept takara1 79d560e7a67c2aeb # ./ff7 en
+.accept takara2 5835eadf585cc6bd # ./ff7 en
+.accept takara3 226167d312433147 # ./ff7 en
+
+# The cave on the back side of Mt. Corel. The three chests give their
+# checks; their original flags (Bank5U8[117] bits 0 to 2) mark them.
+
+entity takara1 {
+    entry talk {
+        replace inventory.add(item=74) {
+            host.signal(id=2055)
+        }
+        reward dialog.show()
+    }
+}
+
+entity takara2 {
+    entry talk {
+        replace inventory.add(item=71) {
+            host.signal(id=2056)
+        }
+        reward dialog.show()
+    }
+}
+
+entity takara3 {
+    entry talk {
+        replace inventory.add(item=70) {
+            host.signal(id=2057)
+        }
+        reward dialog.show()
+    }
+}

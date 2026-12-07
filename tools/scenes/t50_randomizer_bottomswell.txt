@@ -1,0 +1,23 @@
+# T50: on the Lower Junon beach (ujunon2) of a randomizer game Priscilla stands until Bottomswell is defeated; talking to her raises Bottomswell and starts formation 480 without the lines of the original scene.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts next to Priscilla, Down and Left turn him to her and OK talks; Bottomswell rises and the battle starts. The capture shows the battle.
+# args: --skip-intro --randomizer-start ujunon2:-592:525:25 --randomizer-seed 0
+# ticks: 1300
+# capture: 600
+# expect: Field loaded: ujunon2
+# expect: Prepared encounter formation 480
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+400 hold left
+401 hold down
+404 release left
+404 release down
+420 press ok

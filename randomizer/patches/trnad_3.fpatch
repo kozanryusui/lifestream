@@ -1,0 +1,15 @@
+.language field_patch 1
+.field trnad_3
+.accept tbox1 6310875a8ad617ad # ./ff7 en
+
+# A tornado field of the Whirlwind Maze. The Kaiser Knuckle chest gives its
+# check; its original flag (Bank5U8[2] bit 2) marks it.
+
+entity tbox1 {
+    entry talk {
+        replace inventory.add(item=154) {
+            host.signal(id=3189)
+        }
+        reward dialog.show(nth=1)
+    }
+}

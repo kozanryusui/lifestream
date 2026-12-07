@@ -1,0 +1,20 @@
+.language field_patch 1
+.field fr_e
+.accept dir 4ff2fc5483833b19 # ./ff7 en
+
+# The field of the Diamond WEAPON fight, which the contact of Diamond WEAPON
+# on the world map enters (destination 53). It loads with game moment 1568
+# (lifestream-randomizer start.rs), so its main starts the fight (formation
+# 980, a boss check) after a short shake. Right after the fight the party
+# returns to the world map where it touched him (arrival 53); the movies,
+# the game moment 1570 and the jump into Midgar of the original do not run.
+# A lost fight ends the game, as in the original.
+
+entity dir {
+    entry main {
+        after battle.start(formation=980) {
+            world.enter(arrival=53)
+            return
+        }
+    }
+}

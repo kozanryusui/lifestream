@@ -1,0 +1,81 @@
+.language field_patch 1
+.field nmkin_5
+.accept mtr 7eb164aac37c3580 # ./ff7 en
+.accept cl e7526f4aa3fb8a1d # ./ff7 en
+.accept ba 36fed047fb7f5bc4 # ./ff7 en
+.accept time 8bdd62e688bb586b # ./ff7 en
+.accept dir 528e212923912f26 # ./ff7 en
+
+# The core of Mako Reactor 1, at game moment 14 (start.rs). The Restore
+# Materia (mtr, given by cl slot 3) is check 1079 with its own flag
+# (Bank5U8[193] bit 3); the original only hides it from moment 15. The step
+# onto the core platform (walkmesh triangle 2) starts only the Guard
+# Scorpion fight (formation 324, boss check) once (Bank5U8[193] bit 4):
+# Barret's bomb scene and the countdown of the escape are off. The fight
+# plays the boss song (10) with its victory music, and the field song of
+# the reactor (makoro) stays, as no bomb is set.
+
+.song boss 10
+
+.flag restore_taken at bank5[193] bit 3
+.flag scorpion_defeated at bank5[193] bit 4
+
+entity mtr {
+    entry init {
+        after place(triangle=1) {
+            if restore_taken {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+}
+
+entity cl {
+    entry slot3 {
+        replace materia.add(materia=53) {
+            host.signal(id=1079)
+            set restore_taken
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity ba {
+    entry slot3 {
+        start {
+            return
+        }
+    }
+}
+
+entity time {
+    entry slot3 {
+        start {
+            return
+        }
+    }
+}
+
+entity dir {
+    entry main {
+        replace timer.set(nth=1) {
+            if not scorpion_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                music.battle(track=boss)
+                battle.mode(escape=false)
+                battle.start(formation=324)
+                # Random battles of the field allow escape again.
+                battle.mode()
+                set scorpion_defeated
+                music.battle(track=2)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+        }
+        replace battle.mode(nth=4) {
+        }
+    }
+}

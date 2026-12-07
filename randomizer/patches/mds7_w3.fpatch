@@ -1,0 +1,26 @@
+.language field_patch 1
+.field mds7_w3
+.accept produce 8d919519a043eba9 # ./ff7 en
+.accept cloud 3ad59f73d616001b # ./ff7 en
+
+# The Sector 7 weapon shop street. From game moment 212 the original plays
+# the battle theme (track 0); the field plays the song of the market (song
+# 36), like the other Sector 7 fields, also after a rest at the inn.
+
+.song market 36
+
+entity produce {
+    entry init {
+        replace music.play(track=0) {
+            music.play(track=market)
+        }
+    }
+}
+
+entity cloud {
+    entry slot5 {
+        replace music.play(track=0) {
+            music.play(track=market)
+        }
+    }
+}

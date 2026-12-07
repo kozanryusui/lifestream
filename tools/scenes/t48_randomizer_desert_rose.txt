@@ -1,0 +1,27 @@
+# T48: the Kalm traveller (elmin4_2, oman) takes the Desert Rose and gives the check of the trade instead of the Gold Chocobo, which stays hidden. The start flags skip the introduction of the first talk.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts next to the traveller, Down turns him to the traveller, and OK presses go through the trade question (Trade is the first answer); the capture shows the reward message.
+# args: --skip-intro --randomizer-start elmin4_2:100:55:23 --randomizer-seed 0 --randomizer-receive desert_rose
+# ticks: 820
+# capture: 800
+# expect: Randomizer receives Desert Rose
+# expect: Randomizer location 2025 is checked
+# expect: Randomizer location 2025 gives
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+400 hold down
+403 release down
+420 press ok
+500 press ok
+560 press ok
+620 press ok
+680 press ok
+740 press ok

@@ -1,0 +1,14 @@
+.language field_patch 1
+.field junonl1
+.accept border1 7e688a7e3132c90a # ./ff7 en
+
+# The way to the harbor leads to the dock with the cargo ship (jundoc1a) at
+# every game moment; the original takes the dock without the ship
+# (jundoc1b) from game moment 1008 on.
+entity border1 {
+    entry slot2 {
+        replace field.enter(field=383) {
+            field.enter(field=382, x=-1302, y=378, triangle=31, facing_steps=76)
+        }
+    }
+}

@@ -1,0 +1,17 @@
+.language field_patch 1
+.field yufy1
+.accept MATE b9b59657f7e7c6b0 # ./ff7 en
+
+# Yuffie's house. The MP Absorb pickup of the original quest end (MATE)
+# would show with the preset Bank2U8[189] bit 4; it stays hidden, because
+# the item store chest gives the MP Absorb check (uta_im.fpatch).
+
+entity MATE {
+    entry init {
+        replace model.visible(value=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}

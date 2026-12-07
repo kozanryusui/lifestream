@@ -1,0 +1,43 @@
+.language field_patch 1
+.field nvdun1
+.accept box0 313c23ef8a8dce9f # ./ff7 en
+.accept box1 ca6f35217423ae4b # ./ff7 en
+.accept mtr 9ddb4ba221c4d0f9 # ./ff7 en
+
+# The Mt. Nibel cave with the Materia Keeper. The two chests give their
+# checks; their original flags (Bank5U8[36] bits 2 and 5) mark them. The
+# Materia Keeper fight (formation 595, a boss check) stays as in the
+# original: talking to it starts the fight once (Bank1U8[232] bit 5). After
+# the fight the Counter Attack materia (mtr) shows and gives its check; its
+# original flag (Bank5U8[34] bit 6) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=156) {
+            host.signal(id=3096)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box1 {
+    entry talk {
+        replace materia.add(materia=23) {
+            host.signal(id=3097)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mtr {
+    entry talk {
+        replace materia.add(materia=13) {
+            host.signal(id=3098)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

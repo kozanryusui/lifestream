@@ -1,0 +1,57 @@
+.language field_patch 1
+.field min51_2
+.accept Kid 9acff6f315f223ee # ./ff7 en
+
+# The upstairs of the house in Sector 5 with the kid who saved his money.
+#
+# The original shows the kid only below game moment 1008 and gives his Turbo
+# Ether only after the hidden drawer of disc 1 was emptied. Here he stands at
+# his place of disc 1 on the floor at every moment, and talking to him gives
+# check 1047 with his line; his flag (Bank2U8[160] bit 6) then leaves only
+# his last line. The drawer and the Turtle's Paradise flyer stay as in the
+# original.
+
+.flag turbo_ether_given at bank2[160] bit 6
+
+entity Kid {
+    entry init {
+        # The init hides him from game moment 1008.
+        replace interaction.enabled(value=1, nth=1) {
+        }
+        replace collision.enabled(value=1, nth=1) {
+        }
+        replace model.visible(value=0, nth=1) {
+        }
+        # From moment 236 the main lays him on the bed, which the player
+        # cannot reach; he stands on the floor instead.
+        replace place(x=174) {
+            place(x=0, y=-49, z=-166, triangle=32)
+        }
+        replace animation.play(clip=3, first=0, last=0, nth=1) {
+        }
+        replace animation.play(clip=3, first=0, last=0, nth=1) {
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            if turbo_ether_given {
+                window.layout(window=0, x=80, y=145, width=234, height=41)
+                dialog.show(window=0, text=12)
+            } else {
+                window.layout(window=0, x=80, y=145, width=259, height=57)
+                dialog.show(window=0, text=8)
+                host.signal(id=1047)
+                sound.play(sound=360, channel=1)
+                window.layout(window=0, x=67, y=10, width=169, height=25)
+                dialog.show(window=0, text=10)
+                set turbo_ether_given
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=3)
+    }
+}

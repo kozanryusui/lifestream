@@ -1,0 +1,5 @@
+# Submarine: the pause menu of the language.
+# args: --field subin_1b --minigame submarine
+# ticks: 400
+# capture: 380
+300 press start

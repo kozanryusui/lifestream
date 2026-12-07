@@ -1,0 +1,25 @@
+# T49: the Fort Condor commander (convil_2, mihari) offers the rounds on demand; "Against their commander" starts the first boss fight, formation 288, without gil.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts in front of the commander, Up turns him to the commander and OK talks; the capture shows the new menu. Down selects the boss fight, and the round return field load shows the attack message, which two OK presses close.
+# args: --skip-intro --randomizer-start convil_2:85:60:18 --randomizer-seed 0
+# ticks: 1300
+# capture: 470
+# expect: Field loaded: convil_2
+# expect: Prepared encounter formation 288
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+400 hold up
+403 release up
+420 press ok
+490 press down
+510 press ok
+760 press ok
+820 press ok

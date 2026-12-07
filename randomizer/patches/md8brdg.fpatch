@@ -1,0 +1,16 @@
+.language field_patch 1
+.field md8brdg
+.accept dic 794bcef9a0bb9b91 # ./ff7 en
+
+# The Sector 8 bridge, at game moment 39 (start.rs), where the soldiers
+# corner Cloud. After the movie of Cloud's jump onto the train, the player
+# returns to the Sector 7 station (mds7st3) at the spot where Cloud lands
+# from the train, instead of the train scene.
+
+entity dic {
+    entry slot3 {
+        replace field.enter(field=138) {
+            field.enter(field=146, x=-2738, y=3017, triangle=9, facing_steps=16)
+        }
+    }
+}

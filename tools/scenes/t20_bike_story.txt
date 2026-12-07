@@ -1,0 +1,16 @@
+# T20: the story bike course starts from blackbgb, steers and swings.
+# args: --field blackbgb --minigame bike
+# ticks: 900
+# expect: Starting bike minigame on the story course
+# expect: Scene changed to Minigame(Bike) over []
+# expect: Field handed over to a minigame
+# capture: 800
+300 hold left
+360 release left
+380 press ok
+420 hold right
+480 release right
+500 press switch
+560 hold up
+620 release up
+640 press ok

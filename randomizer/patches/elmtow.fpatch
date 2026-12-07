@@ -1,0 +1,12 @@
+.language field_patch 1
+.field elmtow
+.accept trbox dee546163af28ac3 # ./ff7 en
+
+entity trbox {
+    entry talk {
+        replace inventory.add(item=247) {
+            host.signal(id=2019)
+        }
+        reward dialog.show()
+    }
+}

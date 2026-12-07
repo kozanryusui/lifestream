@@ -1,0 +1,5 @@
+# Battle Square: the greeting, choice, prompt and result windows at the extra capture ticks.
+# inspector: true
+# args: --formation 100 --actors --ai --party 0 1 2 --battle-square --scenario victory --menu-input 320:confirm --menu-input 400:confirm --menu-input 480:confirm --menu-input 560:confirm --menu-input 640:confirm --menu-input 720:confirm --menu-input 800:confirm --menu-input 880:confirm
+# ticks: 960
+# capture: 300,380,460,540,620,700,780,860

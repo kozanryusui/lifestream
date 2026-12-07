@@ -1,0 +1,35 @@
+.language field_patch 1
+.field psdun_3
+.accept item1 b0bb894725f2f4f5 # ./ff7 en
+.accept mate fc43987715e83a49 # ./ff7 en
+.accept trBox 1a23cbd2e8eb770b # ./ff7 en
+.var bank4_31: u8 at bank4[31]
+
+entity item1 {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=2002)
+        }
+        reward dialog.show()
+    }
+}
+
+entity mate {
+    entry talk {
+        # The script shows the received message when the materia result byte is 0.
+        replace materia.add(materia=11) {
+            host.signal(id=2003)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity trBox {
+    entry talk {
+        replace inventory.add(item=70) {
+            host.signal(id=2004)
+        }
+        reward dialog.show()
+    }
+}

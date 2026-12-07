@@ -1,0 +1,35 @@
+.language field_patch 1
+.field del3
+.accept earith ddbed947c9ccaf54 # ./ff7 en
+.accept tifa da2dc6bf42973c76 # ./ff7 en
+
+# The beach of Costa del Sol. Aerith and Tifa stand on the beach while they
+# are not in the party and the party has not left Costa del Sol; the
+# original does not check that they have joined. They show only while they
+# are in the roster.
+
+entity earith {
+    entry main {
+        after model.visible(value=1) {
+            if roster contains Aerith {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+}
+
+entity tifa {
+    entry main {
+        after model.visible(value=1) {
+            if roster contains Tifa {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+}

@@ -1,0 +1,27 @@
+.language field_patch 1
+.field mkt_ia
+.accept line00 c34bc3a33df3c20c # ./ff7 en
+.accept event fdc5973626bbca8d # ./ff7 en
+
+# The item store of Wall Market. The arcade machine gives the Premium Heart
+# as check 1053 from game moment 999 with the flag of the original
+# (Bank1U8[37] bit 5): line00 gives it at once, and event plays the arcade
+# scene with Tifa and Cid in the party first.
+
+entity line00 {
+    entry slot4 {
+        replace inventory.add(item=159) {
+            host.signal(id=1053)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity event {
+    entry slot3 {
+        replace inventory.add(item=159) {
+            host.signal(id=1053)
+        }
+        reward dialog.show(nth=3)
+    }
+}

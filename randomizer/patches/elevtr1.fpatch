@@ -1,0 +1,32 @@
+.language field_patch 1
+.field elevtr1
+
+# The elevator of Reactors 1 and 5. Its level (Bank1U8[225] bit 0: clear for
+# the upper floor, nmkin_1 or smkin_1; set for the lower floor, nmkin_2 or
+# smkin_2) follows the field the player comes from, as both reactors use the
+# same flag and the player can leave the elevator only on its current
+# level. The switch then moves it to the other level as in the original.
+
+.flag lower_level at bank1[225] bit 0
+.var previous: u16 at temp[30]
+
+entity elevator_level new {
+    entry init {
+        start {
+            field.previous(into=previous)
+            # 120 is nmkin_1 and 128 smkin_1; 122 is nmkin_2 and 129 smkin_2.
+            if previous == 120 {
+                clear lower_level
+            }
+            if previous == 128 {
+                clear lower_level
+            }
+            if previous == 122 {
+                set lower_level
+            }
+            if previous == 129 {
+                set lower_level
+            }
+        }
+    }
+}

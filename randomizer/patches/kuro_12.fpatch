@@ -1,0 +1,87 @@
+.language field_patch 1
+.field kuro_12
+.accept boss 6435dfe3cf33e4d1 # ./ff7 en
+.accept border1 564fc750ca994c4b # ./ff7 en
+.dialog black_text "Received “Black Materia”!"
+
+# The Demon Wall room at the end of the Temple of the Ancients. Talking to
+# or touching the wall (boss) while it is not defeated (Bank2U8[233] bit 4)
+# starts its approach through the room and the Demon Wall fight (formation
+# 644, a boss check). The original runs this only at game moment 627 and
+# plays a scene with Cloud and Aerith before the fight; here the wall comes
+# at once. The camera stays with the player: in the original the wall takes
+# the control (CC), which only the jump to kuro_82 after Cait Sith's scene
+# gives back. After the fight the door opens as in the original; Cait
+# Sith's scene, the game moment write (630) and the jump to kuro_82 do not
+# run. A lost fight ends the game, as in the original.
+#
+# The open door (border1) gives the Black Materia check once (Bank5U8[190]
+# bit 5) and then puts the party at the temple entrance (jtempl), where the
+# altar room exit arrives. The original jumps to the scene of the temple
+# collapse there.
+
+.flag wall_defeated at bank2[233] bit 4
+.flag black_materia_given at bank5[190] bit 5
+
+entity boss {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            if not wall_defeated {
+                sound.volume(value=64, channel=1)
+                start(AD.talk, priority=5)
+                sound.play(sound=383, channel=1)
+                camera.shake(y_amplitude=8, y_frames=4)
+                sound.play(sound=380, channel=2)
+                offset(x=20, y=14, z=116, easing=linear, frames=120)
+                offset.wait()
+                sound.play(sound=380, channel=2)
+                music.battle(track=4)
+                # The temple song (track 0), which the room plays once the
+                # wall is beaten; the original picks the Cait Sith song (5) for
+                # his scene.
+                music.after_battle(track=0)
+                sound.play(sound=0, channel=1)
+                sound.play(sound=0, channel=2)
+                sound.play(sound=0, channel=3)
+                battle.mode(escape=false)
+                battle.start(formation=644)
+                # Random battles of the field allow escape again.
+                battle.mode()
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+                set wall_defeated
+                camera.shake.stop()
+                sound.volume(value=127, channel=1)
+                music.battle(track=1)
+                sound.play(sound=122, channel=1)
+                call(door.talk, priority=6)
+                triangle.lock(triangle=11, value=false)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity border1 {
+    entry contact {
+        start {
+            if not black_materia_given {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                host.signal(id=3146)
+                set black_materia_given
+                sound.play(sound=360)
+                window.layout(window=0, x=60, y=10, width=200, height=25)
+                dialog.show(window=0, text=black_text)
+            }
+            field.enter(field=600, x=509, y=760, triangle=40, facing=0)
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}

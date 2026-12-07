@@ -1,0 +1,16 @@
+.language field_patch 1
+.field convil_4
+.accept ph_mat 551902457c97a98a # ./ff7 en
+.var bank4_31: u8 at bank4[31]
+
+# The Phoenix materia on the top of the mountain gives its check. The script
+# shows the received message when the materia result byte is 0.
+entity ph_mat {
+    entry talk {
+        replace materia.add(materia=84) {
+            host.signal(id=2031)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

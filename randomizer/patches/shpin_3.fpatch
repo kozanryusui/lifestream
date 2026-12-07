@@ -1,0 +1,119 @@
+.language field_patch 1
+.field shpin_3
+.accept CEFIROS 09bdc9471fdd220f # ./ff7 en
+.accept ELINE f65c17633d5129d0 # ./ff7 en
+.accept JENOVAB 3855205ed7c89aa9 # ./ff7 en
+.accept MATE 4db301fd6a6763ef # ./ff7 en
+.accept TAKARA dbc86bea164d0339 # ./ff7 en
+.accept directr 4e4550cd18121ceb # ./ff7 en
+
+# The engine room of the cargo ship without the Sephiroth scene. Sephiroth
+# is not placed and the scene line does nothing; the start flag of the dead
+# crew hides the three corpses. The arm of Jenova lies where it lands in the
+# original scene. Walking into it starts Jenova-BIRTH (formation 488, not
+# escapable), whose drop gives the boss check. A win removes the arm and
+# shows the Ifrit Materia, which gives its check once. The Wind Slash chest
+# gives its check; its original flag marks it.
+#
+# The heartbeat loop plays on channel 2 instead of channel 1. Without the
+# scene it runs for the whole visit, and the ladder, chest and battle sounds
+# on channel 1 would end it. The original fades channel 2 in after it starts,
+# so the fade now applies to the heartbeat.
+
+.flag jenova_birth_defeated at bank5[180] bit 1
+.flag ifrit_taken at bank5[180] bit 2
+.var outcome: u16 at temp[30]
+.var materia_result: u8 at bank4[31]
+
+entity directr {
+    entry init {
+        replace sound.play_group(nth=1) {
+            sound.play(sound=369, channel=2)
+        }
+    }
+}
+
+entity CEFIROS {
+    entry init {
+        after face(angle=0) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity ELINE {
+    entry enter {
+        start {
+            return
+        }
+    }
+}
+
+entity JENOVAB {
+    entry init {
+        after model.visible(value=0) {
+            if not jenova_birth_defeated {
+                # The resting spot of the arm in the original scene.
+                place(x=-6, y=-370, z=1, triangle=77)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    # The original contact entry is empty.
+    entry contact {
+        start {
+            if not jenova_birth_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                music.battle(track=2)
+                battle.start(formation=488)
+                battle.result(into=outcome)
+                music.battle(track=1)
+                if outcome & 1 {
+                } else {
+                    set jenova_birth_defeated
+                    sound.play(sound=465)
+                    collision.enabled(value=false)
+                    model.visible(value=false)
+                    call(MATE.slot3, priority=6)
+                }
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+        }
+    }
+}
+
+entity MATE {
+    entry init {
+        after model.visible(value=0) {
+            if jenova_birth_defeated {
+                if not ifrit_taken {
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+    entry talk {
+        replace materia.add(materia=76) {
+            host.signal(id=2043)
+            set ifrit_taken
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity TAKARA {
+    entry talk {
+        replace inventory.add(item=221) {
+            host.signal(id=2042)
+        }
+        reward dialog.show()
+    }
+}

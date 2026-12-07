@@ -1,0 +1,47 @@
+.language field_patch 1
+.field ithos
+.accept tifa c541f55b21ea7ff9 # ./ff7 en
+.accept chair ba2805b7b196bd7e # ./ff7 en
+.model cloud from itown1b 0
+
+# The clinic of Mideel before the Lifestream eruption.
+#
+# The intact town has no Cloud: a copy of the Cloud model of the destroyed
+# town (itown1b) and a new entity that binds it to Cloud let him walk as the
+# leader.
+#
+# At the late game moment the original shows Tifa next to Cloud in his
+# wheelchair, and talking to her starts the quake scene before the attack of
+# Ultimate WEAPON. Both are hidden. The doctor, the nurse and her free rest
+# stay.
+
+entity cloud new {
+    entry init {
+        start {
+            model.bind(model=cloud)
+            character.bind(character=Cloud)
+        }
+    }
+}
+
+entity tifa {
+    entry main {
+        start {
+            model.visible(value=false)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            return
+        }
+    }
+}
+
+entity chair {
+    entry main {
+        start {
+            model.visible(value=false)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            return
+        }
+    }
+}

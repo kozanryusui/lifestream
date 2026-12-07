@@ -1,0 +1,11 @@
+# T27: the Junon submarine chase starts from subin_1b, speeds up and fires torpedoes at the locked target.
+# args: --field subin_1b --minigame submarine
+# ticks: 900
+# expect: Starting the submarine mission 0
+# expect: Scene changed to Minigame(Submarine) over []
+# capture: 800
+100 hold menu
+140 release menu
+300 press switch
+400 press switch
+500 press switch

@@ -1,0 +1,101 @@
+.language field_patch 1
+.field itown_i
+.accept chokob f76f0149a7702c77 # ./ff7 en
+.accept cid 4d8dce6db9193972 # ./ff7 en
+.accept tifa b90bea67e508960c # ./ff7 en
+.model cloud from itown1b 0
+.dialog chocobo_scared "{PartyCharacter_0}\n“Whoa, you scared me.\n  I thought you were dead.”"
+.dialog chocobo_friendly "{PartyCharacter_0}\n“What's this? Oh, I see.\n  You want the Mimmet Greens.”"
+.dialog chocobo_refuse "{PartyCharacter_0}\n“Sorry.\n  I can't give you any.”"
+.dialog chocobo_feed "{PartyCharacter_0}\n“Fine.\n  Here, eat up.”"
+.dialog chocobo_tickle "{PartyCharacter_0}\n“Hm…\n  Maybe I'll tickle him a little.”"
+
+# The item store of Mideel before the Lifestream eruption.
+#
+# The intact town has no Cloud: a copy of the Cloud model of the destroyed
+# town (itown1b) and a new entity that binds it to Cloud let him walk as the
+# leader.
+#
+# The chocobo (chokob) gives the Contain materia for a Mimett Green when the
+# party tickles it behind the ears. The materia is check 2077, as at the
+# chocobo of the weapon store (itown_w.fpatch); the three chocobos share the
+# flag of the original (Bank5U8[179] bit 0). The party leader says the
+# lines that Cid or Tifa says in the original.
+
+.var materia_result: u8 at bank4[31]
+
+entity cloud new {
+    entry init {
+        start {
+            model.bind(model=cloud)
+            character.bind(character=Cloud)
+        }
+    }
+}
+
+entity chokob {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=69) {
+            host.signal(id=2077)
+            materia_result = 0
+        }
+        reward dialog.show(nth=7) "Received {item} from the Chocobo!"
+    }
+}
+
+entity cid {
+    entry slot5 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_scared)
+        }
+    }
+    entry slot6 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_friendly)
+        }
+    }
+    entry slot7 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_refuse)
+        }
+    }
+    entry slot8 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_feed)
+        }
+    }
+    entry slot10 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_tickle)
+        }
+    }
+}
+
+entity tifa {
+    entry slot5 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_scared)
+        }
+    }
+    entry slot6 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_friendly)
+        }
+    }
+    entry slot7 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_refuse)
+        }
+    }
+    entry slot8 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_feed)
+        }
+    }
+    entry slot10 {
+        replace dialog.show(nth=1) {
+            dialog.show(window=0, text=chocobo_tickle)
+        }
+    }
+}

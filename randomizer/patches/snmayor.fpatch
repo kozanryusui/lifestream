@@ -1,0 +1,15 @@
+.language field_patch 1
+.field snmayor
+.accept eturbo d3fbf79d7ff98be6 # ./ff7 en
+
+# The house of Gast in Icicle Inn. The Turbo Ether pickup gives its check;
+# its original flag (Bank5U8[1] bit 5) marks it.
+
+entity eturbo {
+    entry talk {
+        replace inventory.add(item=4) {
+            host.signal(id=3171)
+        }
+        reward dialog.show(nth=1)
+    }
+}

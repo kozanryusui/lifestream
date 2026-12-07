@@ -1,0 +1,14 @@
+.language field_patch 1
+.field elm
+.accept woman 2d1c8a977055b29f # ./ff7 en
+
+# The woman in Kalm tells a hint at the randomizer game moment. The signal
+# reports the shown hint; its id is 60000 plus the hint id.
+entity woman {
+    entry talk {
+        before dialog.show(nth=1) {
+            host.signal(id=60001)
+        }
+        hint dialog.show(nth=1)
+    }
+}

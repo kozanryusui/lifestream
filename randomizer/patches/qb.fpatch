@@ -1,0 +1,88 @@
+.language field_patch 1
+.field qb
+.accept line 3a253039186ab208 # ./ff7 en
+.accept lude ca996cb7f6a65911 # ./ff7 en
+.accept reno 76c167d853dc894e # ./ff7 en
+
+# The lower deck of the sunken Gelnika with Reno and Rude. Talking to either
+# of them starts the fight (formation 807, a boss check) at once: the line
+# in front of them, the scene, the animations and the lines before and after
+# the fight are left out. Only this fight (Bank2U8[135] bit 4, set before
+# the fight) hides them: the original also hides them after the Turks fight
+# of the Midgar tunnel (Bank5U8[128] bit 2), which randomizer games can win
+# first, so the main scripts end before that test. Until the fight both
+# block the corridor (x -10 to 167): Rude at x 49 and Reno at
+# x 146 get a collision radius of 40, so that with the player radius of 34
+# no gap is left (59 to the wall, 104 between them). After the fight both
+# are hidden, as in the original; a lost fight ends the game.
+
+.flag gelnika_turks_done at bank2[135] bit 4
+
+entity line {
+    entry contact {
+        start {
+            return
+        }
+    }
+}
+
+entity lude {
+    entry main {
+        # After the radius and the collision off at the start of the main.
+        after collision.enabled(value=1, nth=1) {
+            if not gelnika_turks_done {
+                collision.radius(value=40)
+                collision.enabled(value=true)
+                animation.play(clip=3, first=0, last=0, completion=hold, wait=false)
+                return
+            }
+        }
+    }
+    # The talk shares its code with the contact; only the talk starts the
+    # fight, not a touch.
+    entry talk own {
+        start {
+            if not gelnika_turks_done {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                set gelnika_turks_done
+                music.battle(track=4)
+                music.play(track=2)
+                battle.start(formation=807)
+                fade.black()
+                call(reno.slot5, priority=6)
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+                fade(color=rgb8(0, 0, 0), mode=reveal, step=8, progress=255)
+                music.battle(track=1)
+                fade.wait()
+                music.play(track=0)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+            return
+        }
+    }
+}
+
+entity reno {
+    entry main {
+        # After the radius and the collision off at the start of the main.
+        after collision.enabled(value=1, nth=1) {
+            if not gelnika_turks_done {
+                collision.radius(value=40)
+                collision.enabled(value=true)
+                return
+            }
+        }
+    }
+    # Rude's talk runs the fight and hides Reno through his slot 5, so
+    # Reno's talk only queues it and ends.
+    entry talk own {
+        start {
+            request(lude.talk, priority=6)
+            return
+        }
+    }
+}

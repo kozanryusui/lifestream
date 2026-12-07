@@ -1,0 +1,32 @@
+# T39: Copy share code puts the seed 123 and the options into the clipboard; after the seed changes to 1234, Paste share code restores 123, and Start generates seed 123.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page, whose rows are Seed, Preset, Load, Delete, Preset name, Save, Copy share code, Paste share code and Start.
+# Up three times wraps from Seed to Copy share code; OK copies. Down three times wraps to Seed, OK opens the text entry, the 4 key appends to 123 and Enter ends it. Up twice wraps to Paste share code and OK pastes; Down reaches Start.
+# The run needs a system clipboard (X11 or XWayland).
+# args: --skip-intro --randomizer-seed 123
+# ticks: 520
+# expect: Randomizer options: Copied LS1-
+# expect: Randomizer options: Pasted the share code.
+# expect: Randomizer seed 123 with
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+185 press up
+195 press up
+210 press ok
+230 press down
+240 press down
+250 press down
+340 press ok
+370 press key:Digit4
+385 press key:Enter
+410 press up
+420 press up
+440 press ok
+460 press down
+480 press ok

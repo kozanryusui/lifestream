@@ -1,0 +1,26 @@
+.language field_patch 1
+.field rktmin2
+.accept line1 a3624d8b82d5d321 # ./ff7 en
+.accept tre 08d76cb0f37ed9f4 # ./ff7 en
+
+# The house at the town square. The exit leads to the town before the launch
+# (rckt) at every game moment; the original leads to the town after the
+# launch (rckt2) from game moment 1308. The chest gives its check; its
+# original flag (Bank5U8[84] bit 3) marks it.
+
+entity line1 {
+    entry near {
+        replace field.enter(field=551) {
+            field.enter(field=557, x=703, y=557, triangle=32, facing_steps=232)
+        }
+    }
+}
+
+entity tre {
+    entry talk {
+        replace inventory.add(item=71) {
+            host.signal(id=3105)
+        }
+        reward dialog.show(nth=1)
+    }
+}

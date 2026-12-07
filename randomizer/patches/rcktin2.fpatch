@@ -1,0 +1,89 @@
+.language field_patch 1
+.field rcktin2
+.accept init db4d527f725210f5 # ./ff7 en
+.accept door c2606ac279b83d08 # ./ff7 en
+.accept leader ec7e9bd243cbca98 # ./ff7 en
+.accept ladd 51c19478313f0e81 # ./ff7 en
+.accept cloud 0a6200e254005cf3 # ./ff7 en
+
+# The ship hallway of the rocket. From game moment 1308 the original locks
+# walkmesh triangles 12 and 13 at the hatch, where the party arrives from
+# the launching pad, and shows the hatch shut. Here both stay open in both
+# directions. The leader of the soldiers stands in the hallway after the
+# Rude fight while his own fight is not done (Bank2U8[133] bits 1 and 2 set,
+# bit 3 clear); the original places him only below game moment 1314. His
+# fight (formation 819) follows on entry as in the original, without his
+# lines and Cloud's answer. The ladder down to the engine room (rcktin8) is
+# not used: from game moment 1308 the original opens it, and the engine
+# room leads into the explosion and escape pod scenes of the launch.
+
+.flag squad_done at bank2[133] bit 1
+.flag rude_done at bank2[133] bit 2
+.flag leader_done at bank2[133] bit 3
+
+entity init {
+    # The field start plays Shera's song or the rocket song, by the flag of
+    # the talk to Shera (Bank2U8[133] bit 6). Here it plays no song, so the
+    # song of the previous field goes on.
+    entry init {
+        replace music.play(track=0) {
+        }
+        replace music.play(track=1) {
+        }
+    }
+    entry main {
+        replace triangle.lock(triangle=12, value=1) {
+        }
+        replace triangle.lock(triangle=13, value=1) {
+        }
+    }
+}
+
+entity door {
+    entry talk {
+        replace background.show(state=1, bit=0) {
+        }
+    }
+}
+
+entity ladd {
+    entry near {
+        start {
+            return
+        }
+    }
+}
+
+# Cloud's answer to the leader before the fight; only the leader calls this
+# script.
+entity cloud {
+    entry slot8 {
+        replace dialog.show(text=74) {
+        }
+    }
+}
+
+entity leader {
+    entry init {
+        # The third hide is the branch of game moment 1314 and later.
+        after model.visible(value=0, nth=3) {
+            if squad_done {
+                if rude_done {
+                    if not leader_done {
+                        place(x=30, y=117, z=0, triangle=16)
+                        face(angle=315)
+                        interaction.enabled(value=true)
+                        collision.enabled(value=true)
+                        model.visible(value=true)
+                    }
+                }
+            }
+        }
+    }
+    entry main {
+        replace dialog.show(text=73) {
+        }
+        replace dialog.show(text=75) {
+        }
+    }
+}

@@ -1,0 +1,34 @@
+.language field_patch 1
+.field holu_1
+.accept drctr 282beb3b560d38e7 # ./ff7 en
+
+# The back room of Holzoff's hut. An arrival from a field outside the hut
+# plays the wake-up of the party leader, as after a collapse in the snow.
+# The shortcuts from the sign of hyou1 and from Holzoff at the top of Gaea's
+# Cliff set Bank5U8[191] bit 0 (hyou1.fpatch, gaia_32.fpatch); that arrival
+# skips the wake-up and clears the flag. The exit at the end of the
+# Whirlwind Maze (woa_3, field 711, woa_3.fpatch) also leads here and skips
+# the wake-up.
+
+.flag hut_shortcut at bank5[191] bit 0
+# The previous field, which the main of drctr reads before the wake-up.
+.var previous: u16 at temp[11]
+
+entity drctr {
+    entry main {
+        # The input lock before the wake-up; the raw value 1 turns it off.
+        after player.enabled(value=1, nth=2) {
+            if hut_shortcut {
+                clear hut_shortcut
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+            if previous == 711 {
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+        }
+    }
+}

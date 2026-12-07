@@ -1,0 +1,32 @@
+.language field_patch 1
+.field blinst_2
+.accept TAKARA 47332089bf4a0493 # ./ff7 en
+.accept TAKARB 96a5eee132e4a807 # ./ff7 en
+
+# The stairs of the Shinra Building. The two boxes on the way up are checks
+# 1015 and 1016 with the flags of the original (Bank1U8[56] bit 3, Bank1U8[59]
+# bit 6); the Behemoth Horn box shows from game moment 1008, which the
+# randomizer moment exceeds.
+#
+# The field repeats: the top line counts the flights in Bank2U8[164] (0 to
+# 6) and jumps back into the field, the bottom line counts down. As in the
+# original, each box shows only on its flight: 3 (Elixir) and 4 (Behemoth
+# Horn).
+
+entity TAKARA {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=1015)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity TAKARB {
+    entry talk {
+        replace inventory.add(item=187) {
+            host.signal(id=1016)
+        }
+        reward dialog.show(nth=1)
+    }
+}

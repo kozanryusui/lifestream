@@ -1,0 +1,25 @@
+.language field_patch 1
+.field anfrst_3
+.accept box0 8d2a412f7c0cb876 # ./ff7 en
+.accept box1 3d9e708b3fb5a67f # ./ff7 en
+
+# The two chests give their checks; their original flags (Bank5U8[37]
+# bit 3, Bank5U8[38] bit 0) mark them.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=252) {
+            host.signal(id=3112)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box1 {
+    entry talk {
+        replace inventory.add(item=188) {
+            host.signal(id=3113)
+        }
+        reward dialog.show(nth=1)
+    }
+}

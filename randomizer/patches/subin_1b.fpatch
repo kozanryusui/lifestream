@@ -1,0 +1,94 @@
+.language field_patch 1
+.field subin_1b
+.accept direct 36701da06f28f410 # ./ff7 en
+.accept cloud f578e7fc89a81d88 # ./ff7 en
+.accept SE 2f3a4e1b0834218f # ./ff7 en
+.dialog key_reward "Key to the Ancients"
+.dialog materia_reward "Huge Materia"
+
+# The cockpit of a submarine.
+#
+# - The cockpit door: arriving from the lower deck of the submarine takes the
+#   player in front of the reactor door in the tube (spipe_2), where the
+#   reactor leads back out, so the reactor can be repeated; the sounds of
+#   the submarine stop. The sound entity (SE) inits after the direct init,
+#   so on this way it does not start its loops and its main does not run.
+#   The bridge scene, its fight and the minigame do not run.
+# - The underwater map enters this field from the sunken red submarine and
+#   from the Key to the Ancients (world destination 56, with the gray
+#   submarine of a won chase). The scenes of both (cloud slots 17 and 16)
+#   are cut to the received message of their check and the way back to the
+#   underwater map; their original flags (Bank2U8[238] bits 4 and 3, set by
+#   the direct main before the scene) mark them. The Huge Materia and Key to
+#   the Ancients key items are not set.
+.var previous: u16 at temp[40]
+
+entity direct {
+    entry init {
+        start {
+            field.previous(into=previous)
+            if previous == 408 {
+                # The engine and machine sounds of the submarine stop here.
+                sound.play(sound=0, channel=1)
+                sound.play(sound=0, channel=2)
+                sound.play(sound=0, channel=3)
+                field.enter(field=419, x=3, y=355, triangle=13, facing_steps=128)
+            }
+        }
+    }
+}
+
+entity SE {
+    entry init {
+        replace sound.play(sound=464) {
+            if previous == 408 {
+            } else {
+                sound.play(sound=464, channel=3)
+            }
+        }
+        replace sound.play(sound=397) {
+            if previous == 408 {
+            } else {
+                sound.play(sound=397, channel=1)
+            }
+        }
+    }
+    entry main {
+        # The first instruction of the main loop, which plays sound 405.
+        before sound.volume.fade(target=64) {
+            if previous == 408 {
+                return
+            }
+        }
+    }
+}
+
+entity cloud {
+    entry slot16 {
+        start {
+            host.signal(id=2062)
+            sound.play(sound=360, channel=1)
+            window.layout(window=0, x=35, y=8, width=250, height=25)
+            dialog.show(window=0, text=key_reward)
+            fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+            fade.wait()
+            world.enter(arrival=56)
+            return
+        }
+        # The received message of the check comes first in the entry.
+        reward dialog.show(nth=1)
+    }
+    entry slot17 {
+        start {
+            host.signal(id=2039)
+            sound.play(sound=360, channel=1)
+            window.layout(window=0, x=35, y=8, width=250, height=25)
+            dialog.show(window=0, text=materia_reward)
+            fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+            fade.wait()
+            world.enter(arrival=56)
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}

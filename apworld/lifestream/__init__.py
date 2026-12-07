@@ -1,0 +1,429 @@
+"""Archipelago world of Lifestream, a Final Fantasy VII reimplementation.
+
+The world reads the randomizer definition that `tools randomizer build`
+writes (data/lifestream.json): items, locations, regions, events, options and
+rules. Rules arrive as Rule Builder dicts. Before `rule_from_dict`, the world
+replaces three forms that the Rule Builder does not know:
+
+- `Option` dicts become `True_` or `False_` from the slot options.
+- Counts of the form {"option": KEY} become the option value.
+- Derived counts become event items: "boss_defeated" and "<group>_defeated"
+  are event items at an event location per boss location, so a boss counts
+  also with boss locations off, as in the game; "characters" tests the item
+  group of the character items.
+
+The item pool follows the local generator of the game
+(crates/lifestream-randomizer-logic/src/generate.rs).
+"""
+
+import dataclasses
+import json
+import pkgutil
+from typing import Any
+
+from BaseClasses import Item, ItemClassification, Location, Region
+from Options import Choice, DefaultOnToggle, OptionError, PerGameCommonOptions, Range, Toggle
+from worlds.AutoWorld import World
+
+DEFINITION: dict[str, Any] = json.loads(pkgutil.get_data(__name__, "data/lifestream.json") or b"{}")
+
+# Location kinds and the toggle option that enables them; other kinds do not take part yet.
+KIND_OPTIONS = {"original": "locations_original", "boss": "locations_boss", "enemy": "locations_enemy",
+                "shop": "locations_shop"}
+
+# Pairs of range options where the first must not exceed the second.
+LIMITS = [("huge_materia_needed", "huge_materia_total"), ("holy_needed", "holy_total")]
+# Item name of the start region's area key, which is never locked, or None.
+START_KEY: str | None = next((region["start_key"] for region in DEFINITION.get("regions", []) if region["start"]), None)
+
+CHARACTER_GROUP = "Characters"
+VICTORY = "victory"
+
+# Characters other than Cloud in roster order, as the game's Character::OTHERS.
+OTHERS = ["barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+RANDOM_SLOT = "draw"
+
+
+def make_option(option: dict[str, Any]) -> type:
+    """Returns an option class for an option of the definition."""
+    attributes: dict[str, Any] = {"__doc__": option.get("help") or option["name"], "display_name": option["name"]}
+    kind = option["kind"]
+    if kind == "toggle":
+        base: type = DefaultOnToggle if option["default"] else Toggle
+    elif kind == "choice":
+        base = Choice
+        for index, value in enumerate(option["values"]):
+            attributes[f"option_{value}"] = index
+        attributes["default"] = option["values"].index(option["default"])
+    else:
+        base = Range
+        attributes["range_start"] = option["min"]
+        attributes["range_end"] = option["max"]
+        attributes["default"] = option["default"]
+    return type("".join(part.title() for part in option["key"].split("_")), (base,), attributes)
+
+
+LifestreamOptions = dataclasses.make_dataclass(
+    "LifestreamOptions",
+    [(option["key"], make_option(option)) for option in DEFINITION["options"]],
+    bases=(PerGameCommonOptions,),
+)
+
+
+class LifestreamItem(Item):
+    game = "Lifestream"
+
+
+class LifestreamLocation(Location):
+    game = "Lifestream"
+
+
+class LifestreamWorld(World):
+    """Final Fantasy VII in Lifestream, as an open world: the game starts in
+    Kalm at the end of the story, and items, characters and vehicles open the
+    world."""
+
+    game = "Lifestream"
+    options_dataclass = LifestreamOptions
+    topology_present = True
+    item_name_to_id = {item["name"]: item["id"] for item in DEFINITION["items"]}
+    location_name_to_id = {location["name"]: location["id"] for location in DEFINITION["locations"]}
+    item_name_groups = {CHARACTER_GROUP: {item["name"] for item in DEFINITION["items"] if item["character"]}}
+    origin_region_name = next(region["name"] for region in DEFINITION["regions"] if region["start"])
+    # Universal Tracker regenerates the world from the slot data alone.
+    ut_can_gen_without_yaml = True
+
+    @staticmethod
+    def interpret_slot_data(slot_data: dict[str, Any]) -> dict[str, Any]:
+        """Returns the slot data that Universal Tracker passes to its regeneration."""
+        return slot_data
+
+    def option_value(self, key: str) -> int | str:
+        """Returns the value of an option as the game stores it: choices as
+        their value name, toggles as 0 or 1, ranges as numbers."""
+        option = getattr(self.options, key)
+        if isinstance(option, Choice):
+            return option.current_key
+        return int(option.value)
+
+    roster: list[str]
+    open_keys: list[str]
+    boss_map: dict[int, int]
+    formation_map: dict[int, int]
+
+    def draw_open_keys(self) -> list[str]:
+        """Draws the locked areas, as the game's `draw_open_keys`, and returns
+        the item keys of the area keys owned from the start: the start key,
+        every key of a group whose toggle is off and the keys that the draw
+        leaves open."""
+        groups: dict[tuple[str, str | None], list[str]] = {}
+        for item in DEFINITION["items"]:
+            if item["key_toggle"] and item["name"] != START_KEY:
+                groups.setdefault((item["key_toggle"], item["key_locked_count"]), []).append(item["key"])
+        locked: set[str] = set()
+        for (toggle, count_option), keys in groups.items():
+            if not self.option_value(toggle):
+                continue
+            count = self.option_value(count_option) if count_option else len(keys)
+            locked.update(self.random.sample(keys, min(int(count), len(keys))))
+        return [item["key"] for item in DEFINITION["items"] if item["key_toggle"] and item["key"] not in locked]
+
+    def draw_boss_map(self) -> dict[int, int]:
+        """Draws the bosses of the boss shuffle, as the game's `draw_boss_map`,
+        and returns the boss location id by site location id: a permutation of
+        the shuffled boss locations in the game, empty while the option is off."""
+        if not self.option_value("boss_shuffle"):
+            return {}
+        sites = [location["id"] for location in DEFINITION["locations"]
+                 if location["shuffled"] and self.rule_holds_options(location["pool"])]
+        bosses = list(sites)
+        self.random.shuffle(bosses)
+        return dict(zip(sites, bosses))
+
+    def draw_formation_map(self) -> dict[int, int]:
+        """Draws the formations of the enemy shuffle, as the game's
+        `draw_formation_map`, and returns the placed formation id by site
+        formation id: a permutation of the shuffled formations whose pool rule
+        holds, empty while the option is off. Formations with held enemies take sites of regular
+        formations."""
+        if not self.option_value("enemy_shuffle"):
+            return {}
+        pool = [formation for formation in DEFINITION["formations"]
+                if formation["shuffled"] and self.rule_holds_options(formation["pool"])]
+        held = [formation["id"] for formation in pool if formation["held"]]
+        free = [formation["id"] for formation in pool if not formation["held"]]
+        regular = [formation["id"] for formation in pool if not formation["special"]]
+        if len(regular) < len(held):
+            raise OptionError(f"Lifestream: {len(regular)} regular formations for {len(held)} formations "
+                              "with held enemies")
+        self.random.shuffle(regular)
+        placed = dict(zip(regular, held))
+        sites = [formation["id"] for formation in pool if formation["id"] not in placed]
+        self.random.shuffle(free)
+        placed.update(zip(sites, free))
+        return placed
+
+    def draw_roster(self) -> list[str]:
+        """Draws the characters of the start roster after Cloud, as the game's
+        `draw_roster`: fixed slots first, then random slots from the enabled
+        characters that no slot holds, in slot order. A random roster size
+        is drawn from roster_size to roster_size_max."""
+        size = self.option_value("roster_size")
+        if self.option_value("roster_size_random"):
+            most = self.option_value("roster_size_max")
+            if size > most:
+                raise OptionError("Lifestream: option roster_size is above roster_size_max")
+            size = self.random.randint(size, most)
+        enabled = [key for key in OTHERS if self.option_value(f"character_{key}") == 1]
+        if size - 1 > len(enabled):
+            raise OptionError(f"Lifestream: the start roster of {size} needs {size - 1} enabled "
+                              f"characters besides Cloud, {len(enabled)} are enabled")
+        slots: list[str | None] = []
+        for slot in range(2, size + 1):
+            value = self.option_value(f"roster_slot_{slot}")
+            if value == RANDOM_SLOT:
+                slots.append(None)
+                continue
+            if value not in enabled:
+                raise OptionError(f"Lifestream: roster_slot_{slot} names {value}, whose character option is off")
+            if value in slots:
+                raise OptionError(f"Lifestream: roster_slot_{slot} names {value}, which an earlier slot holds")
+            slots.append(value)
+        free = [key for key in enabled if key not in slots]
+        return [slot if slot else free.pop(self.random.randrange(len(free))) for slot in slots]
+
+    def generate_early(self) -> None:
+        # Universal Tracker passes the slot data of the tracked slot; its
+        # options replace the options of the YAML.
+        passthrough = getattr(self.multiworld, "re_gen_passthrough", {}).get(self.game)
+        if passthrough:
+            for key, value in passthrough["options"].items():
+                option = getattr(self.options, key, None)
+                if isinstance(option, Choice):
+                    option.value = option.options[value]
+                elif option is not None:
+                    option.value = int(value)
+        for needed, total in LIMITS:
+            if self.option_value(needed) > self.option_value(total):
+                raise OptionError(f"Lifestream: option {needed} is above {total}")
+        if passthrough:
+            self.roster = list(passthrough.get("roster", []))
+            self.open_keys = list(passthrough.get("open_keys", []))
+            # JSON object keys are strings.
+            self.boss_map = {int(site): int(boss) for site, boss in passthrough.get("boss_map", {}).items()}
+            self.formation_map = {int(site): int(placed)
+                                  for site, placed in passthrough.get("formation_map", {}).items()}
+        else:
+            self.roster = self.draw_roster()
+            self.open_keys = self.draw_open_keys()
+            self.boss_map = self.draw_boss_map()
+            self.formation_map = self.draw_formation_map()
+        # The start roster is owned from the start; the game finds these
+        # characters available already and ignores their items.
+        for key in self.roster:
+            self.multiworld.push_precollected(self.create_item(self.character_item(key)))
+        # The keys of the open areas are owned from the start too.
+        for name in self.open_key_names():
+            self.multiworld.push_precollected(self.create_item(name))
+        # Items whose start rule holds, as the game's `start_items`.
+        for name in self.start_item_names():
+            self.multiworld.push_precollected(self.create_item(name))
+
+    def start_item_names(self) -> list[str]:
+        """Returns the names of the items whose start rule holds."""
+        return [item["name"] for item in DEFINITION["items"]
+                if item["start"] is not None and self.rule_holds_options(item["start"])]
+
+    def open_key_names(self) -> list[str]:
+        """Returns the item names of the open area keys."""
+        return [item["name"] for item in DEFINITION["items"] if item["key"] in self.open_keys]
+
+    @staticmethod
+    def character_item(key: str) -> str:
+        """Returns the item name of a character key."""
+        return next(item["name"] for item in DEFINITION["items"] if item["key"] == f"character_{key}")
+
+    def create_item(self, name: str) -> Item:
+        item = next(item for item in DEFINITION["items"] if item["name"] == name)
+        if "progression" in item["categories"]:
+            classification = ItemClassification.progression
+        elif "unique" in item["categories"]:
+            classification = ItemClassification.useful
+        elif "trap" in item["categories"]:
+            classification = ItemClassification.trap
+        else:
+            classification = ItemClassification.filler
+        return LifestreamItem(name, classification, item["id"], self.player)
+
+    def create_event(self, region: Region, location_name: str, item_name: str) -> LifestreamLocation:
+        """Adds an event location with a locked event item to the region."""
+        location = LifestreamLocation(self.player, location_name, None, region)
+        location.place_locked_item(LifestreamItem(item_name, ItemClassification.progression, None, self.player))
+        region.locations.append(location)
+        return location
+
+    def option_holds(self, args: dict[str, Any]) -> bool:
+        """Evaluates an Option dict: a toggle test without value, else an equality
+        or, with `at_least`, a minimum test."""
+        current = self.option_value(args["option"])
+        if args["value"] is None:
+            matched = current == 1
+        elif args.get("at_least"):
+            matched = current >= args["value"]
+        else:
+            matched = current == args["value"]
+        return matched != args["negated"]
+
+    def convert(self, rule: dict[str, Any]) -> dict[str, Any]:
+        """Replaces the Option dicts, option counts and the character count of a rule dict."""
+        name = rule["rule"]
+        if name == "Option":
+            return {"rule": "True_" if self.option_holds(rule["args"]) else "False_", "args": {}}
+        if "children" in rule:
+            return {**rule, "children": [self.convert(child) for child in rule["children"]]}
+        args = dict(rule.get("args", {}))
+        if isinstance(args.get("count"), dict):
+            args["count"] = self.option_value(args["count"]["option"])
+        if name == "Has" and args.get("item_name") == "characters":
+            return {"rule": "HasGroup", "args": {"item_name_group": CHARACTER_GROUP, "count": args["count"]}}
+        return {**rule, "args": args}
+
+    def rule(self, rule: dict[str, Any]) -> Any:
+        return self.rule_from_dict(self.convert(rule))
+
+    def location_enabled(self, location: dict[str, Any]) -> bool:
+        option = KIND_OPTIONS.get(location["kind"])
+        return option is not None and self.option_value(option) == 1
+
+    def create_regions(self) -> None:
+        regions = {region["name"]: Region(region["name"], self.player, self.multiworld) for region in DEFINITION["regions"]}
+        self.multiworld.regions.extend(regions.values())
+        for region in DEFINITION["regions"]:
+            for exit_ in region["exits"]:
+                self.create_entrance(regions[region["name"]], regions[exit_["to"]], self.rule(exit_["rule"]))
+        groups = {derived["source"]["group"]: derived["key"] for derived in DEFINITION["derived"]
+                  if isinstance(derived["source"], dict)}
+        by_id = {location["id"]: location for location in DEFINITION["locations"]}
+        site_of = {boss: site for site, boss in self.boss_map.items()}
+        for location in DEFINITION["locations"]:
+            # A location whose pool rule fails is not in the game, for example
+            # one that needs a character that is off.
+            if not self.rule_holds_options(location["pool"]):
+                continue
+            # A boss that the boss shuffle moves takes the region and the rule of its site.
+            site = by_id[site_of.get(location["id"], location["id"])]
+            region = regions[site["region"]]
+            rule = site["rule"]
+            if self.location_enabled(location):
+                created = LifestreamLocation(self.player, location["name"], location["id"], region)
+                region.locations.append(created)
+                self.set_rule(created, self.rule(rule))
+            elif location["kind"] == "original" and location["vanilla"]:
+                # A disabled original location keeps its vanilla item.
+                created = LifestreamLocation(self.player, location["name"], location["id"], region)
+                region.locations.append(created)
+                self.set_rule(created, self.rule(rule))
+                created.place_locked_item(self.create_item(location["vanilla"]))
+            if location["kind"] == "boss":
+                # Boss wins count whether the boss location takes part or not.
+                counts = ["boss_defeated"] + ([groups[location["group"]]] if location["group"] in groups else [])
+                for count in counts:
+                    event = self.create_event(region, f"{location['name']} ({count})", count)
+                    self.set_rule(event, self.rule(rule))
+        enemy_rules = self.enemy_event_rules()
+        for event in DEFINITION["events"]:
+            # An event of switched-off content does not exist.
+            if not self.rule_holds_options(event["pool"]):
+                continue
+            created = self.create_event(regions[event["region"]], event["name"], event["name"])
+            self.set_rule(created, self.rule(enemy_rules.get(event["name"], event["rule"])))
+
+    def enemy_event_rules(self) -> dict[str, dict[str, Any]]:
+        """Returns the rule of each enemy event by event name, as the game's
+        `Logic::with_formations`: a source of the site of a formation with the
+        enemy holds. A formation that the enemy shuffle does not move is its
+        own site."""
+        by_id = {formation["id"]: formation for formation in DEFINITION["formations"]}
+        site_of = {placed: site for site, placed in self.formation_map.items()}
+        rules: dict[str, dict[str, Any]] = {}
+        for enemy_event in DEFINITION["enemy_events"]:
+            children = [by_id[site_of.get(formation["id"], formation["id"])]["rule"]
+                        for formation in DEFINITION["formations"] if enemy_event["enemy"] in formation["enemies"]]
+            rules[enemy_event["name"]] = {"rule": "Or", "options": [], "filtered_resolution": False,
+                                          "children": children}
+        return rules
+
+    def create_items(self) -> None:
+        in_game = [location for location in DEFINITION["locations"] if self.rule_holds_options(location["pool"])]
+        open_locations = [location for location in in_game if self.location_enabled(location)]
+        fixed = [location["vanilla"] for location in in_game
+                 if not self.location_enabled(location) and location["kind"] == "original" and location["vanilla"]]
+        roster_items = {self.character_item(key) for key in self.roster}
+        roster_items.update(self.open_key_names())
+        roster_items.update(self.start_item_names())
+        progression: list[str] = []
+        unique: list[str] = []
+        filler: list[str] = []
+        for item in DEFINITION["items"]:
+            if not self.rule_holds_options(item["pool"]) or item["name"] in roster_items:
+                continue
+            count = (
+                self.option_value(item["count_option"])
+                if item["count_option"] and self.rule_holds_options(item["count_when"])
+                else item["count"]
+            )
+            if "progression" in item["categories"]:
+                progression += [item["name"]] * count
+            elif "unique" in item["categories"]:
+                unique += [item["name"]] * count
+            if "filler" in item["categories"]:
+                filler.append(item["name"])
+        # A vanilla item that a disabled location keeps leaves the pool once.
+        for name in fixed:
+            if name in unique:
+                unique.remove(name)
+        if len(progression) > len(open_locations):
+            raise OptionError(
+                f"Lifestream: {len(progression)} progression items do not fit {len(open_locations)} open locations")
+        rest = len(open_locations) - len(progression)
+        traps = [(item["name"], self.option_value(f"trap_weight_{item['effect_trap']}"))
+                 for item in DEFINITION["items"] if item.get("effect_trap")]
+        traps = [(name, weight) for name, weight in traps if weight > 0]
+        # As the game's generator: traps take `trap_percent` of the open locations,
+        # by weight, before the unique items.
+        trap_count = min(len(open_locations) * self.option_value("trap_percent") // 100, rest) if traps else 0
+        trap_items = self.random.choices([name for name, _ in traps], [weight for _, weight in traps],
+                                         k=trap_count) if trap_count else []
+        self.random.shuffle(unique)
+        pool = progression + trap_items + unique[:rest - trap_count]
+        pool += [self.random.choice(filler) for _ in range(len(open_locations) - len(pool))]
+        self.multiworld.itempool += [self.create_item(name) for name in pool]
+
+    def rule_holds_options(self, rule: dict[str, Any]) -> bool:
+        """Evaluates a pool rule, which tests options only."""
+        name = rule["rule"]
+        if name == "Option":
+            return self.option_holds(rule["args"])
+        if name == "And":
+            return all(self.rule_holds_options(child) for child in rule["children"])
+        if name == "Or":
+            return any(self.rule_holds_options(child) for child in rule["children"])
+        return name == "True_"
+
+    def set_rules(self) -> None:
+        victory = next(event["name"] for event in DEFINITION["events"] if event["key"] == VICTORY)
+        self.set_completion_rule(self.rule_from_dict({"rule": "Has", "args": {"item_name": victory}}))
+
+    def get_filler_item_name(self) -> str:
+        return self.random.choice([item["name"] for item in DEFINITION["items"] if "filler" in item["categories"]])
+
+    def fill_slot_data(self) -> dict[str, Any]:
+        return {
+            "format": DEFINITION["format"],
+            "version": DEFINITION["version"],
+            "options": {option["key"]: self.option_value(option["key"]) for option in DEFINITION["options"]},
+            "roster": self.roster,
+            "open_keys": self.open_keys,
+            "boss_map": self.boss_map,
+            "formation_map": self.formation_map,
+        }

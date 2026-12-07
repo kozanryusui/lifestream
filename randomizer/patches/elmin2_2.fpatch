@@ -1,0 +1,34 @@
+.language field_patch 1
+.field elmin2_2
+.accept cloud de1db3f6618691ec # ./ff7 en
+.accept tifa 37fd0b9535a943cf # ./ff7 en
+.accept cid 1601491cc1383916 # ./ff7 en
+
+# The cupboard search runs in the entity of the party leader; all three give
+# the same check. The second message is the empty cupboard.
+entity cloud {
+    entry slot3 {
+        replace inventory.add(item=3) {
+            host.signal(id=2017)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tifa {
+    entry slot3 {
+        replace inventory.add(item=3) {
+            host.signal(id=2017)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity cid {
+    entry slot3 {
+        replace inventory.add(item=3) {
+            host.signal(id=2017)
+        }
+        reward dialog.show(nth=1)
+    }
+}

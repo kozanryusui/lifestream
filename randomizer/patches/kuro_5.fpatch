@@ -1,0 +1,16 @@
+.language field_patch 1
+.field kuro_5
+.accept box1 2b829311fb2db5e9 # ./ff7 en
+
+# The room below the clock of the Temple of the Ancients. The box gives its
+# check; its original flag (Bank2U8[239] bit 4) marks it. Every entry starts
+# the Ancient Dragon fight (formation 648), as in the original.
+
+entity box1 {
+    entry talk {
+        replace inventory.add(item=138) {
+            host.signal(id=3140)
+        }
+        reward dialog.show(nth=1)
+    }
+}

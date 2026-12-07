@@ -1,0 +1,934 @@
+# Options of a randomizer game. `page` selects the page of the options window;
+# `visible` hides an option while its rule fails, `indent` shows it under the
+# option above, and `value_help` gives a help text per value of a choice.
+
+# Goals
+
+[[option]]
+key = "goal"
+name = "Goal"
+page = "goals"
+value_help = ["Defeat Sephiroth in the Northern Cave.", "Collect enough Holy Materia fragments.", "Defeat Emerald or Ruby WEAPON, or both.", "Check a share of the locations."]
+kind = "choice"
+values = ["sephiroth", "holy", "weapon_hunt", "item_collection"]
+labels = ["Sephiroth", "Holy", "Weapon Hunt", "Item Collection"]
+default = "sephiroth"
+
+[[option]]
+key = "weapon_hunt_target"
+name = "WEAPONs to defeat"
+page = "goals"
+value_help = ["Defeat Emerald WEAPON.", "Defeat Ruby WEAPON.", "Defeat Emerald and Ruby WEAPON."]
+visible = 'option.goal == "weapon_hunt"'
+indent = 1
+kind = "choice"
+values = ["emerald", "ruby", "both"]
+labels = ["Emerald", "Ruby", "Both"]
+default = "both"
+
+[[option]]
+key = "find_huge_materia"
+name = "Find Huge Materia"
+page = "goals"
+help = "Huge Materia open the crater barrier."
+visible = 'option.goal == "sephiroth"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "huge_materia_needed"
+name = "Huge Materia needed"
+page = "goals"
+help = "Huge Materia that open the barrier."
+visible = 'option.goal == "sephiroth" & option.find_huge_materia'
+indent = 2
+kind = "range"
+min = 1
+max = 4
+default = 4
+
+[[option]]
+key = "huge_materia_total"
+name = "Huge Materia placed"
+page = "goals"
+help = "Huge Materia hidden in the world."
+visible = 'option.goal == "sephiroth" & option.find_huge_materia'
+indent = 2
+kind = "range"
+min = 1
+max = 4
+default = 4
+
+[[option]]
+key = "jenova_hunt"
+name = "Jenova Hunt"
+page = "goals"
+help = "Jenova bosses open the final descent."
+visible = 'option.goal == "sephiroth"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
+key = "jenova_count"
+name = "Jenova bosses needed"
+page = "goals"
+help = "Jenova bosses to defeat."
+visible = 'option.goal == "sephiroth" & option.jenova_hunt'
+indent = 2
+kind = "range"
+min = 1
+max = 3
+default = 3
+
+[[option]]
+key = "boss_hunt"
+name = "Boss Hunt"
+page = "goals"
+help = "Bosses open the final descent."
+visible = 'option.goal == "sephiroth"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
+key = "boss_hunt_count"
+name = "Bosses needed"
+page = "goals"
+help = "Bosses to defeat."
+visible = 'option.goal == "sephiroth" & option.boss_hunt'
+indent = 2
+kind = "range"
+min = 1
+max = 45
+default = 10
+
+[[option]]
+key = "holy_hunt"
+name = "Holy Hunt"
+page = "goals"
+help = "Holy fragments open the final descent."
+visible = 'option.goal == "sephiroth"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
+key = "holy_needed"
+name = "Holy fragments needed"
+page = "goals"
+help = "Fragments you need to collect."
+visible = 'option.goal == "holy" | option.goal == "sephiroth" & option.holy_hunt'
+indent = 2
+kind = "range"
+min = 1
+max = 20
+default = 5
+
+[[option]]
+key = "holy_total"
+name = "Holy fragments placed"
+page = "goals"
+help = "Fragments hidden in the world."
+visible = 'option.goal == "holy" | option.goal == "sephiroth" & option.holy_hunt'
+indent = 2
+kind = "range"
+min = 1
+max = 20
+default = 7
+
+[[option]]
+key = "item_hunt"
+name = "Item Hunt"
+page = "goals"
+help = "Checks open the final descent."
+visible = 'option.goal == "sephiroth"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
+key = "item_collection_percent"
+name = "Checks needed (%)"
+page = "goals"
+help = "Share of the locations to check."
+visible = 'option.goal == "item_collection" | option.goal == "sephiroth" & option.item_hunt'
+indent = 2
+kind = "range"
+min = 5
+max = 100
+step = 5
+default = 50
+
+[[option]]
+key = "friends"
+name = "Looking for Friends"
+page = "goals"
+help = "Party members open the final descent."
+visible = 'option.goal == "sephiroth"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
+key = "friends_count"
+name = "Party members needed"
+page = "goals"
+help = "Party members to find besides Cloud."
+visible = 'option.goal == "sephiroth" & option.friends'
+indent = 2
+kind = "range"
+min = 1
+max = 8
+default = 3
+
+# Locations
+
+[[option]]
+key = "locations_original"
+name = "Chests and events"
+page = "locations"
+help = "Chests and gifts hold random items."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "locations_boss"
+name = "Boss drops"
+page = "locations"
+help = "Bosses drop random items."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "weapon_checks"
+name = "Emerald and Ruby WEAPON"
+page = "locations"
+help = "Emerald WEAPON and Ruby WEAPON are boss checks."
+visible = 'option.locations_boss & option.goal != "weapon_hunt"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
+key = "boss_shuffle"
+name = "Boss shuffle"
+page = "locations"
+help = "Each boss fight starts another boss."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "enemy_shuffle"
+name = "Enemy shuffle"
+page = "locations"
+help = "Random enemy encounters are shuffled with each other."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "locations_enemy"
+name = "Enemy drops"
+page = "locations"
+help = "Each enemy drops a random item once."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "locations_shop"
+name = "Shop checks"
+page = "locations"
+help = "Shops sell random items once each."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "shop_slots"
+name = "Shop checks per shop"
+page = "locations"
+help = "Random items for sale in each shop."
+visible = "option.locations_shop"
+indent = 1
+kind = "range"
+min = 1
+max = 3
+default = 3
+
+[[option]]
+key = "shop_stock"
+name = "Shop stock"
+page = "locations"
+value_help = ["Shops sell their usual goods.", "Goods change but stay the same kind.", "Any shop can sell anything."]
+kind = "choice"
+values = ["vanilla", "shuffled", "mixed"]
+labels = ["Vanilla", "Shuffled", "Mixed"]
+default = "shuffled"
+
+[[option]]
+key = "minigame_checks"
+name = "Minigame checks"
+page = "locations"
+help = "Gold Saucer minigame prizes are checks. Without them the prizes give a Potion."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "minigame_bike"
+name = "G-Bike"
+page = "locations"
+help = "The G-Bike prize is a check."
+visible = "option.minigame_checks"
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "minigame_snowboard"
+name = "Snowboard"
+page = "locations"
+help = "The three snowboard course prizes are checks."
+visible = "option.minigame_checks"
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "minigame_submarine"
+name = "Submarine"
+page = "locations"
+help = "The five submarine prizes are checks."
+visible = "option.minigame_checks"
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "minigame_speed_square"
+name = "Speed Square"
+page = "locations"
+help = "The Speed Square prizes are checks."
+visible = "option.minigame_checks"
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "minigame_mog_house"
+name = "Mog House"
+page = "locations"
+help = "The Mog House prize is a check."
+visible = "option.minigame_checks"
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "huge_materia_merges"
+name = "Huge Materia merges"
+page = "locations"
+help = "Huge Materia merges are checks; the materia only needs to be owned."
+kind = "toggle"
+default = false
+
+# Area keys. A locked area needs its key item; the other areas are open,
+# and their keys are owned from the start. The start region (Kalm) is never
+# locked, so 13 towns can be locked.
+
+[[option]]
+key = "town_keys"
+name = "Town keys"
+page = "locations"
+help = "Towns need their key."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "locked_towns"
+name = "Locked towns"
+page = "locations"
+help = "Towns that need their key."
+visible = "option.town_keys"
+indent = 1
+kind = "range"
+min = 1
+max = 13
+default = 13
+
+[[option]]
+key = "dungeon_keys"
+name = "Dungeon keys"
+page = "locations"
+help = "Dungeons need their key."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "locked_dungeons"
+name = "Locked dungeons"
+page = "locations"
+help = "Dungeons that need their key."
+visible = "option.dungeon_keys"
+indent = 1
+kind = "range"
+min = 1
+max = 11
+default = 11
+
+[[option]]
+key = "midgar_key"
+name = "Midgar key"
+page = "locations"
+help = "Midgar needs its key."
+kind = "toggle"
+default = false
+
+# Balance
+
+[[option]]
+key = "exp_percent"
+name = "EXP gain (%)"
+page = "balance"
+help = "Experience from battles, in percent."
+kind = "range"
+step = 10
+min = 0
+max = 1000
+default = 200
+
+[[option]]
+key = "gil_percent"
+name = "Gil gain (%)"
+page = "balance"
+help = "Gil from battles, in percent."
+kind = "range"
+step = 10
+min = 0
+max = 1000
+default = 200
+
+[[option]]
+key = "ap_percent"
+name = "AP gain (%)"
+page = "balance"
+help = "AP from battles, in percent."
+kind = "range"
+step = 10
+min = 0
+max = 1000
+default = 200
+
+[[option]]
+key = "enemy_stats_percent"
+name = "Enemy stats (%)"
+page = "balance"
+help = "HP, MP and stats of the enemies, in percent."
+kind = "range"
+step = 10
+min = 10
+max = 500
+default = 100
+
+[[option]]
+key = "level_scaling"
+name = "Level scaling"
+page = "balance"
+value_help = ["Enemies keep their own levels.", "Enemies scale toward the highest level among the recruited characters.", "Enemies scale toward a level that rises with the items received from checks."]
+kind = "choice"
+values = ["off", "party", "checks"]
+labels = ["Off", "Party level", "Checks"]
+default = "off"
+
+[[option]]
+key = "level_scaling_up"
+name = "Weaker enemies"
+page = "balance"
+value_help = ["Enemies below the scaling level keep their levels.", "They move up half of the way to the scaling level.", "They move up three quarters of the way.", "They move up to the scaling level."]
+visible = 'option.level_scaling != "off"'
+indent = 1
+kind = "choice"
+values = ["unchanged", "half", "most", "full"]
+labels = ["Unchanged", "Half", "Most", "Full"]
+default = "most"
+
+[[option]]
+key = "level_scaling_down"
+name = "Stronger enemies"
+page = "balance"
+value_help = ["Enemies above the scaling level keep their levels.", "They move down half of the way to the scaling level.", "They move down three quarters of the way.", "They move down to the scaling level."]
+visible = 'option.level_scaling != "off"'
+indent = 1
+kind = "choice"
+values = ["unchanged", "half", "most", "full"]
+labels = ["Unchanged", "Half", "Most", "Full"]
+default = "most"
+
+[[option]]
+key = "level_scaling_fade"
+name = "Fade out"
+page = "balance"
+value_help = ["The scaling keeps its strength.", "Stronger enemies move down less as the party levels up, and not at all from the fade-out level.", "All enemies scale less as the party levels up, and not at all from the fade-out level."]
+visible = 'option.level_scaling == "party"'
+indent = 1
+kind = "choice"
+values = ["never", "stronger", "all"]
+labels = ["Never", "Stronger enemies", "All enemies"]
+default = "never"
+
+[[option]]
+key = "level_scaling_fade_level"
+name = "Fade-out level"
+page = "balance"
+help = "Party level at which the scaling stops."
+visible = 'option.level_scaling == "party" & option.level_scaling_fade != "never"'
+indent = 2
+kind = "range"
+min = 2
+max = 99
+default = 50
+
+[[option]]
+key = "level_scaling_start_level"
+name = "Start level"
+page = "balance"
+help = "Scaling level before any item is received."
+visible = 'option.level_scaling == "checks"'
+indent = 1
+kind = "range"
+min = 1
+max = 99
+default = 5
+
+[[option]]
+key = "level_scaling_final_level"
+name = "Final level"
+page = "balance"
+help = "Scaling level when every item is received."
+visible = 'option.level_scaling == "checks"'
+indent = 1
+kind = "range"
+min = 1
+max = 99
+default = 99
+
+[[option]]
+key = "level_scaling_last_bosses"
+name = "Last bosses"
+page = "balance"
+value_help = ["Jenova SYNTHESIS, Bizarro Sephiroth and Safer Sephiroth scale like other enemies.", "They only move up.", "They only move down.", "They keep their own levels."]
+visible = 'option.level_scaling != "off"'
+indent = 1
+kind = "choice"
+values = ["scaled", "only_up", "only_down", "unscaled"]
+labels = ["Scaled", "Only up", "Only down", "Unscaled"]
+default = "scaled"
+
+[[option]]
+key = "level_scaling_weapons"
+name = "Emerald and Ruby"
+page = "balance"
+value_help = ["Emerald WEAPON and Ruby WEAPON scale like other enemies.", "They only move up.", "They only move down.", "They keep their own levels."]
+visible = 'option.level_scaling != "off"'
+indent = 1
+kind = "choice"
+values = ["scaled", "only_up", "only_down", "unscaled"]
+labels = ["Scaled", "Only up", "Only down", "Unscaled"]
+default = "scaled"
+
+[[option]]
+key = "start_level_bonus"
+name = "Extra start levels"
+page = "balance"
+help = "Levels above the start level; the others reach at most Cloud's level."
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+# Party
+
+[[option]]
+key = "character_barret"
+name = "Barret"
+page = "party"
+help = "Barret can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "character_tifa"
+name = "Tifa"
+page = "party"
+help = "Tifa can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "character_aerith"
+name = "Aerith"
+page = "party"
+help = "Aerith can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "character_red_xiii"
+name = "Red XIII"
+page = "party"
+help = "Red XIII can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "character_yuffie"
+name = "Yuffie"
+page = "party"
+help = "Yuffie can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "character_cait_sith"
+name = "Cait Sith"
+page = "party"
+help = "Cait Sith can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "character_vincent"
+name = "Vincent"
+page = "party"
+help = "Vincent can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "character_cid"
+name = "Cid"
+page = "party"
+help = "Cid can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "character_sephiroth"
+name = "Sephiroth"
+page = "party"
+help = "Sephiroth can join your party. He never starts in the roster."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "roster_size"
+name = "Start roster"
+page = "party"
+help = "Characters at the start; the fewest if random."
+kind = "range"
+min = 1
+max = 9
+default = 1
+
+[[option]]
+key = "roster_size_random"
+name = "Random start roster"
+page = "party"
+help = "Draws the size of the start roster."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "roster_size_max"
+name = "Start roster maximum"
+page = "party"
+help = "The most characters at the start."
+visible = "option.roster_size_random"
+indent = 1
+kind = "range"
+min = 1
+max = 9
+default = 9
+
+[[option]]
+key = "roster_slot_2"
+name = "Roster slot 2"
+page = "party"
+value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+visible = "option.roster_size >= 2 | option.roster_size_random & option.roster_size_max >= 2"
+indent = 1
+kind = "choice"
+values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+default = "draw"
+
+[[option]]
+key = "roster_slot_3"
+name = "Roster slot 3"
+page = "party"
+value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+visible = "option.roster_size >= 3 | option.roster_size_random & option.roster_size_max >= 3"
+indent = 1
+kind = "choice"
+values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+default = "draw"
+
+[[option]]
+key = "roster_slot_4"
+name = "Roster slot 4"
+page = "party"
+value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+visible = "option.roster_size >= 4 | option.roster_size_random & option.roster_size_max >= 4"
+indent = 1
+kind = "choice"
+values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+default = "draw"
+
+[[option]]
+key = "roster_slot_5"
+name = "Roster slot 5"
+page = "party"
+value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+visible = "option.roster_size >= 5 | option.roster_size_random & option.roster_size_max >= 5"
+indent = 1
+kind = "choice"
+values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+default = "draw"
+
+[[option]]
+key = "roster_slot_6"
+name = "Roster slot 6"
+page = "party"
+value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+visible = "option.roster_size >= 6 | option.roster_size_random & option.roster_size_max >= 6"
+indent = 1
+kind = "choice"
+values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+default = "draw"
+
+[[option]]
+key = "roster_slot_7"
+name = "Roster slot 7"
+page = "party"
+value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+visible = "option.roster_size >= 7 | option.roster_size_random & option.roster_size_max >= 7"
+indent = 1
+kind = "choice"
+values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+default = "draw"
+
+[[option]]
+key = "roster_slot_8"
+name = "Roster slot 8"
+page = "party"
+value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+visible = "option.roster_size >= 8 | option.roster_size_random & option.roster_size_max >= 8"
+indent = 1
+kind = "choice"
+values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+default = "draw"
+
+[[option]]
+key = "roster_slot_9"
+name = "Roster slot 9"
+page = "party"
+value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+visible = "option.roster_size >= 9 | option.roster_size_random & option.roster_size_max >= 9"
+indent = 1
+kind = "choice"
+values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+default = "draw"
+
+[[option]]
+key = "limits"
+name = "Limits"
+page = "party"
+value_help = ["Learn limits as in the original.", "Each limit is an item to find.", "Each find teaches the next limit.", "Characters start with random limits."]
+kind = "choice"
+values = ["vanilla", "items", "progressive", "random_start"]
+labels = ["Vanilla", "Items", "Progressive", "Random start"]
+default = "vanilla"
+
+[[option]]
+key = "random_equipment"
+name = "Random equipment"
+page = "party"
+help = "Characters join with random gear."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "random_equipment_strength"
+name = "Equipment strength"
+page = "party"
+value_help = ["The weakest third of the gear.", "The weakest two thirds of the gear.", "Any gear."]
+visible = "option.random_equipment"
+indent = 1
+kind = "choice"
+values = ["low", "medium", "high"]
+labels = ["Low", "Medium", "High"]
+default = "medium"
+
+[[option]]
+key = "extended_items"
+name = "Extended items"
+page = "party"
+help = "Adds items that the original game does not have to the item pool."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "starting_materia"
+name = "Starting materia"
+page = "party"
+help = "Most random materia a character brings."
+kind = "range"
+min = 0
+max = 16
+default = 0
+
+[[option]]
+key = "master_command_count"
+name = "Master Command"
+page = "party"
+help = "Copies of Master Command in the pool; 0 leaves it out."
+kind = "range"
+min = 0
+max = 2
+default = 1
+
+[[option]]
+key = "master_magic_count"
+name = "Master Magic"
+page = "party"
+help = "Copies of Master Magic in the pool; 0 leaves it out."
+kind = "range"
+min = 0
+max = 2
+default = 1
+
+[[option]]
+key = "master_summon_count"
+name = "Master Summon"
+page = "party"
+help = "Copies of Master Summon in the pool; 0 leaves it out."
+kind = "range"
+min = 0
+max = 2
+default = 1
+
+[[option]]
+key = "materia_ap"
+name = "Materia AP"
+page = "party"
+help = "Found materia comes with random AP."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "enemy_skills"
+name = "Enemy Skills"
+page = "party"
+help = "Skills an Enemy Skill materia knows."
+kind = "range"
+min = 0
+max = 24
+default = 0
+
+# Extras
+
+[[option]]
+key = "trap_percent"
+name = "Traps (%)"
+page = "extras"
+help = "Share of the items that are traps."
+kind = "range"
+min = 0
+max = 50
+default = 0
+
+[[option]]
+key = "trap_weight_sound"
+name = "Sound Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 10
+
+[[option]]
+key = "trap_weight_depression"
+name = "Depression Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 5
+
+[[option]]
+key = "trap_weight_aggression"
+name = "Aggression Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 5
+
+[[option]]
+key = "trap_weight_damage"
+name = "Damage Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 1
+
+[[option]]
+key = "trap_weight_limit_reset"
+name = "Limit Reset Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 5
+
+[[option]]
+key = "hints"
+name = "Hints"
+page = "extras"
+help = "Some townspeople give hints."
+kind = "toggle"
+default = true
+
+[[option]]
+key = "joke_hints"
+name = "Joke hints (%)"
+page = "extras"
+help = "Share of the hints that are jokes."
+visible = "option.hints"
+indent = 1
+kind = "range"
+min = 0
+max = 100
+default = 20

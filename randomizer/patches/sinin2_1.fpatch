@@ -1,0 +1,61 @@
+.language field_patch 1
+.field sinin2_1
+.accept box0 8fa82d08677f8f97 # ./ff7 en
+.accept mtr 203c5d051f3140b1 # ./ff7 en
+.accept lin1 0ea7a8e03981fe13 # ./ff7 en
+
+# The mansion room with the safe. The safe dial and the Lost Number fight
+# stay as in the original; the fight is a boss check (formation 576).
+#
+# - The chest (box0) gives its check; its original flag (Bank5U8[35] bit 3)
+#   marks it.
+# - The Odin materia (mtr) shows after the fight and gives its check; its
+#   original flag (Bank5U8[34] bit 4) marks it.
+# - The Key to the Basement in the opened safe (lin1) gives its check once;
+#   its event flag (Bank1U8[232] bit 1) marks it. The key item flag
+#   (Bank1U8[67] bit 4) cannot be anchored, so the patch keeps the flag of
+#   the player and restores it after the gift. The door to the coffin room
+#   tests the key item (sininb2.fpatch).
+
+.flag basement_key at bank1[67] bit 4
+.var kept_key: u8 at temp[240]
+.var materia_result: u8 at bank4[31]
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=172) {
+            host.signal(id=3088)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mtr {
+    entry talk {
+        replace materia.add(materia=79) {
+            host.signal(id=3090)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity lin1 {
+    entry near {
+        before dialog.show(nth=1) {
+            kept_key = 0
+            if basement_key {
+                kept_key = 1
+            }
+        }
+        reward dialog.show(nth=1)
+        # The second release of the player follows the key flags.
+        after player.enabled(value=0, nth=2) {
+            if kept_key == 0 {
+                clear basement_key
+            }
+            # After the restore, so a key placed here stays.
+            host.signal(id=3091)
+        }
+    }
+}

@@ -1,0 +1,5 @@
+# Chocobo race: the title, rank labels, runner names and prizes of the result screen.
+# args: --field crcin_1 --minigame chocobo
+# ticks: 4700
+# capture: 4600
+200 press start

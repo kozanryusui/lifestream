@@ -1,0 +1,147 @@
+.language field_patch 1
+.field mds7plr1
+.accept stagedr ca2b5752489bdc52 # ./ff7 en
+.accept tobira 23af13d5eb7711db # ./ff7 en
+.accept guardL 8a0b731862046d86 # ./ff7 en
+.accept guardR 6e471d4c9a38bec7 # ./ff7 en
+.accept produce f68fed24f7ad19ba # ./ff7 en
+.accept man1 e2466903409a6abb # ./ff7 en
+.accept cloud 78f800a91dee7802 # ./ff7 en
+.accept earith 9189d7429966e17a # ./ff7 en
+.accept ballet 8af1127e1227fdc5 # ./ff7 en
+.accept tifa 4ad41397a6348e9f # ./ff7 en
+
+# The square in front of the Sector 7 pillar. The door to the pillar is open:
+# walkmesh triangle 260 stays unlocked and the door shows open (background
+# state 1 bit 1). The two guards on the south exit to the Sector 6 park
+# (mds6_2) are hidden, so the player can walk south. The exit line itself
+# lies closer to the walkmesh edge than the player can walk, so a new line
+# just north of it enters mds6_2 at the arrival point of the exit. The man
+# who leads the player to the pillar scene (man1, which enters mds7plr2) is
+# hidden: his init hides him at every game moment, not only at 108. The square
+# plays the song of the market (song 36), like the other Sector 7 fields,
+# instead of the battle theme of the plate fall. The way back to Sector 6 is
+# one-way, so the exit line asks "Return to Sector 6?" first. The cursor
+# starts on "No", which steps the party leader back into the square.
+
+.song market 36
+.dialog return_sector_6 "Return to Sector 6?\n\tNo\n\tYes"
+.var answer: u8 at temp[40]
+
+entity produce {
+    entry init {
+        replace music.play(track=0) {
+            music.play(track=market)
+        }
+    }
+}
+
+entity stagedr {
+    entry main {
+        replace triangle.lock(triangle=260, value=1) {
+        }
+    }
+}
+
+entity tobira {
+    entry init {
+        replace background.show(bit=0) {
+            background.show(state=state1, bit=1)
+        }
+    }
+    entry contact {
+        start {
+            background.hide(state=state1, bit=0)
+            background.show(state=state1, bit=1)
+            return
+        }
+    }
+}
+
+entity man1 {
+    entry init {
+        # The hide that follows runs at every game moment.
+        replace opcode.IFSW(left=0, right=108) {
+        }
+    }
+}
+
+entity guardL {
+    entry init {
+        after place(triangle=95) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity guardR {
+    entry init {
+        after place(triangle=12) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity cloud {
+    entry slot12 own {
+        start {
+            move(x=-40, y=-860)
+            return
+        }
+    }
+}
+
+entity earith {
+    entry slot12 own {
+        start {
+            move(x=-40, y=-860)
+            return
+        }
+    }
+}
+
+entity ballet {
+    entry slot12 own {
+        start {
+            move(x=-40, y=-860)
+            return
+        }
+    }
+}
+
+entity tifa {
+    entry slot12 own {
+        start {
+            move(x=-40, y=-860)
+            return
+        }
+    }
+}
+
+entity south_exit new {
+    entry init {
+        start {
+            line.set(x1=-172, y1=-920, z1=0, x2=93, y2=-920, z2=0)
+        }
+    }
+    entry contact {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=8, y=8, width=150, height=57)
+            answer = 1
+            dialog.choice(window=0, text=return_sector_6, first=1, last=2, into=answer)
+            if answer == 2 {
+                field.enter(field=192, x=-1312, y=1270, triangle=241, facing_steps=28)
+                return
+            }
+            call(party[0].slot12, priority=6)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+    }
+}

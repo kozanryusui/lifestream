@@ -1,0 +1,78 @@
+.language field_patch 1
+.field blin62_1
+.accept DOMINO 03614d3aae96c0ca # ./ff7 en
+
+# The 62nd floor of the Shinra Building, the office of the Mayor, Domino.
+#
+# Domino (DOMINO) asks only for the password, which the field picks on the
+# first entry (Bank2U8[182] bits 0 to 3) and the rooms of the floor hint
+# at. The right answer gives check 1038, his Keycard 65, and check 1039, his
+# Elemental materia, after any number of wrong answers; the original gives
+# the materia only for an answer on the first try. He gives no key card and
+# no access level: the Shinra Keycard item gives both. His flag
+# (Bank2U8[179] bit 4) ends the question.
+
+.flag answered at bank2[179] bit 4
+.flag elemental_given at bank2[188] bit 1
+.var password: u8 at bank2[182]
+.var answer: u8 at temp[5]
+.var right: u8 at temp[6]
+
+entity DOMINO {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            if answered {
+                window.layout(window=2, x=30, y=135, width=245, height=73)
+                dialog.show(window=2, text=20)
+            } else {
+                answer = 0
+                window.layout(window=2, x=170, y=20, width=189, height=137)
+                dialog.choice(window=2, text=9, first=1, last=7, into=answer)
+                # Answers 1, 2, 4 and 5 name the passwords of the bits 0, 3,
+                # 1 and 2.
+                right = 0
+                if answer == 1 {
+                    if password & 1 {
+                        right = 1
+                    }
+                }
+                if answer == 2 {
+                    if password & 8 {
+                        right = 1
+                    }
+                }
+                if answer == 4 {
+                    if password & 2 {
+                        right = 1
+                    }
+                }
+                if answer == 5 {
+                    if password & 4 {
+                        right = 1
+                    }
+                }
+                if right == 1 {
+                    host.signal(id=1038)
+                    sound.play(sound=360, channel=1)
+                    window.layout(window=2, x=69, y=16, width=166, height=25)
+                    dialog.show(window=2, text=19)
+                    host.signal(id=1039)
+                    sound.play(sound=360, channel=1)
+                    dialog.show(window=2, text=42)
+                    set answered
+                    set elemental_given
+                } else if answer != 7 {
+                    window.layout(window=2, x=30, y=135, width=245, height=57)
+                    dialog.show(window=2, text=10)
+                }
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+        reward dialog.show(nth=3)
+    }
+}

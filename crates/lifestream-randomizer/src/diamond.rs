@@ -1,0 +1,151 @@
+//! Spawns Diamond WEAPON once the player owns every placed Huge Materia, and
+//! holds Ultimate WEAPON back until Diamond WEAPON is won.
+//!
+//! Ultimate WEAPON spawns from game moment 1580 in the original, so the
+//! randomizer moment would show it from the start, and an early Highwind
+//! could lead to its drop. [`sync_ultimate_weapon`] keeps it in
+//! [`WorldWithheldModels`] until the boss location of Diamond WEAPON is won.
+//!
+//! The original raises Diamond WEAPON in a Highwind scene and lets him walk
+//! from the sea to Midgar. Randomizer games skip both: [`sync_diamond_weapon`]
+//! sets the world flags of a Diamond WEAPON that rose, walked and arrived,
+//! and saves his position at the end of the walk, once the player owns as
+//! many Huge Materia items as the game places (at most 4). The world map
+//! shows him there from its next start. His contact clears the spawn flag
+//! before the fight in `fr_e` (`fr_e.fpatch`), so he never comes back; a
+//! flag of the randomizer keeps this module from spawning him again.
+//!
+//! | Flag | Meaning |
+//! | --- | --- |
+//! | `Bank4U8[82]` bit 3 | Spawned; the only spawn test of the world map |
+//! | `Bank4U8[132]` bits 5 to 7 | Risen, walk started, walk sound played |
+//! | `Bank4U8[133]` bit 0 | Arrived; the world script stops his walk |
+//! | `Bank4U8[133]` bit 1 | Touched; keeps the Diamond music state off the world map |
+//! | `Bank4U8[133]` bit 4 | Highwind boarding scene of Diamond WEAPON done |
+//! | `Bank4U8[144..146]` | Walk counter, 4037 at the end of the walk |
+//! | `Bank5U8[191]` bit 5 | Randomizer: spawned once |
+
+use crate::goal::{huge_materia_placed, owned_items, session_options};
+use crate::session::RandomizerSession;
+use crate::RandomizerDefinition;
+
+use bevy::prelude::{DetectChanges, Local, Res, ResMut};
+use lifestream_app::game::GameMemory;
+use lifestream_randomizer_logic::logic::Logic;
+use lifestream_state::{BankId, FF7Memory, VehiclePlacement};
+use lifestream_worldmap::{WorldModel, WorldWithheldModels};
+use log::{error, info};
+
+/// Key of the boss location of Diamond WEAPON.
+const DIAMOND_WEAPON_LOCATION: &str = "boss_diamond_weapon";
+
+/// World model id of Diamond WEAPON.
+const DIAMOND_WEAPON_MODEL: u8 = 10;
+
+/// End of the walk of Diamond WEAPON in front of Midgar, in world units: mesh
+/// (22, 14), local (4831, 1323), so x = 22 * 8192 + 4831 and z = 14 * 8192 +
+/// 1323. No script stores it; it follows from the walk of his world script
+/// (the start at mesh (20, 11), local (4249, 2373), and the speed and facing
+/// per walk tick) from a counter of about 250 when he starts walking. His
+/// facing there is 11 of 256 steps, native 11 * 16.
+const DIAMOND_WEAPON_END: VehiclePlacement = VehiclePlacement {
+    x: 185_055,
+    y: 0,
+    z: 116_011,
+    heading: 176,
+};
+
+/// Walk counter at the end of the walk; the world script holds it there.
+const WALK_END: u16 = 4037;
+
+/// Sets the world flags and the position of Diamond WEAPON once the player
+/// owns every placed Huge Materia.
+///
+/// Runs every frame and acts when the session changes, such as when a Huge
+/// Materia arrives, and on the first frame of a session.
+pub(crate) fn sync_diamond_weapon(
+    session: Option<Res<RandomizerSession>>,
+    definition: Res<RandomizerDefinition>,
+    memory: Option<ResMut<GameMemory>>,
+    mut checked: Local<bool>,
+) {
+    let (Some(session), Some(mut memory)) = (session, memory) else {
+        *checked = false;
+        return;
+    };
+    if *checked && !session.is_changed() {
+        return;
+    }
+    *checked = true;
+    let memory = &mut memory.memory;
+    if memory.read_u8(&BankId::Bank5U8, 191) & 0x20 != 0 {
+        return;
+    }
+    let logic = match Logic::new(&definition.0) {
+        Ok(logic) => logic,
+        Err(failure) => {
+            error!("Randomizer rules: {failure:#}");
+            return;
+        }
+    };
+    let placed = huge_materia_placed(&logic, &session_options(&logic, &session));
+    let owned = owned_items(&definition.0, &session, memory)
+        .get("huge_materia")
+        .copied()
+        .unwrap_or(0);
+    if owned < placed {
+        return;
+    }
+    if let Err(failure) = memory.place_extra_world_model(DIAMOND_WEAPON_MODEL, &DIAMOND_WEAPON_END)
+    {
+        error!("Diamond WEAPON placement: {failure:#}");
+        return;
+    }
+    let set = |memory: &mut FF7Memory, address: u8, bits: u8| {
+        let value = memory.read_u8(&BankId::Bank4U8, address);
+        memory.write_u8(&BankId::Bank4U8, address, value | bits);
+    };
+    set(memory, 82, 0x08);
+    set(memory, 132, 0xE0);
+    set(memory, 133, 0x13);
+    let [low, high] = WALK_END.to_le_bytes();
+    memory.write_u8(&BankId::Bank4U8, 144, low);
+    memory.write_u8(&BankId::Bank4U8, 145, high);
+    let spawned = memory.read_u8(&BankId::Bank5U8, 191) | 0x20;
+    memory.write_u8(&BankId::Bank5U8, 191, spawned);
+    info!("Diamond WEAPON spawned with {owned} of {placed} Huge Materia");
+}
+
+/// Holds Ultimate WEAPON back on the world map until Diamond WEAPON is won.
+///
+/// Runs every frame. The world map reads the list at its next entry, so a
+/// win shows Ultimate WEAPON from the next world map start. Games without a
+/// session spawn it as the original does.
+pub(crate) fn sync_ultimate_weapon(
+    session: Option<Res<RandomizerSession>>,
+    definition: Res<RandomizerDefinition>,
+    mut withheld: ResMut<WorldWithheldModels>,
+) {
+    let held = session.as_ref().is_some_and(|session| {
+        !definition
+            .0
+            .locations
+            .iter()
+            .filter(|location| location.key == DIAMOND_WEAPON_LOCATION)
+            .any(|location| {
+                // The boss shuffle can place another boss at the Diamond WEAPON site.
+                let state = &session.state;
+                let boss = state.boss_map.get(&location.id).unwrap_or(&location.id);
+                state.defeated.contains(boss)
+            })
+    });
+    let models = if held {
+        vec![WorldModel::UltimaWeapon]
+    } else {
+        Vec::new()
+    };
+    if withheld.models != models {
+        info!("Randomizer holds back the world models {models:?}");
+        withheld.models = models;
+    }
+}

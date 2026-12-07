@@ -1,0 +1,28 @@
+.language field_patch 1
+.field las2_4
+.accept mtr_1 3b8514130374df27 # ./ff7 en
+.accept mtr_2 5b0fbd6d1e1e3c16 # ./ff7 en
+
+# Northern Cave (Middle Path). The pickups are checks with the flags of the original.
+
+.var bank4_31: u8 at bank4[31]
+
+entity mtr_1 {
+    entry talk {
+        replace materia.add(materia=24) {
+            host.signal(id=3226)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mtr_2 {
+    entry talk {
+        replace materia.add(materia=19) {
+            host.signal(id=3227)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

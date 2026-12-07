@@ -1,0 +1,730 @@
+# Flags that a randomizer game sets at its start, so that scenes and
+# tutorials of the original game do not run. Bank is 1 to 5, bit 0 to 7.
+
+[[preset]]
+bank = 4
+address = 133
+bit = 3
+reason = "World map save tutorial; the world map Cloud script shows message 53 while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 207
+bit = 3
+reason = "Impaled Midgar Zolom scene: the marsh mesh event next to the Mythril Mine enters sichi while the bit is clear, and sichi sets it"
+
+[[preset]]
+bank = 4
+address = 133
+bit = 5
+reason = "Buggy tutorial; the world map Buggy script shows it once on world entry while the bit is clear, wherever the player is"
+
+[[preset]]
+bank = 2
+address = 137
+bit = 6
+reason = "Kalm traveller introduction; the elmin4_2 traveller explains his trades on the first talk while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 128
+bit = 1
+reason = "Kalm arrival scene; the elm line of entity first plays the party talk (So this is Kalm?) while the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 168
+bit = 0
+reason = "Fort Condor met; the commander and the old man skip the first meeting"
+
+[[preset]]
+bank = 1
+address = 168
+bit = 1
+reason = "Fort Condor joined; opens the Fort Condor shops and the rounds of the commander"
+
+[[preset]]
+bank = 1
+address = 129
+bit = 2
+reason = "Lower Junon resting scene; the jumin director offers the rest while the bit is clear, and its scene sets the flag of the original Shiva scene"
+
+[[preset]]
+bank = 2
+address = 185
+bit = 0
+reason = "Cargo ship lookout scene; Rufus and Heidegger stand on the deck and Barret's talk runs the alarm scene while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 185
+bit = 1
+reason = "Cargo ship deck gathering; the ship_1 line runs the gathering scene and Cloud stays in disguise on the deck while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 185
+bit = 2
+reason = "Engine room dead crew; the three shpin_3 corpses of the Sephiroth scene show while the bit is clear, and no original script sets it"
+
+[[preset]]
+bank = 2
+address = 224
+bit = 0
+reason = "Costa del Sol harbor arrival; the del1 exit runs the arrival scene in del12 while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 78
+bit = 4
+reason = "Battle Square Sprint Shoes question asked; the coloss man asks it on the first talk while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 78
+bit = 3
+reason = "Battle Square Sprint Shoes question accepted; a refused question and a later won run hide the coloss man for good"
+
+[[preset]]
+bank = 3
+address = 132
+bit = 0
+reason = "Weapon seller's first-visit scene; the zz2 init plays the Keystone talk from game moment 609 while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 129
+bit = 4
+reason = "Gongaga reactor entry scene; the gnmk line1 pans the camera and shows the party line while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 171
+bit = 7
+reason = "Cosmo Canyon first arrival; the cos_btm init jumps to the arrival scene field cosmo while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 188
+bit = 3
+reason = "Observatory greeting; the bugin1b AD main plays Bugenhagen's greeting while the bit is clear, and after a Huge Materia talk the party flies to the Highwind (fship_4)"
+
+[[preset]]
+bank = 2
+address = 173
+bit = 0
+reason = "Cave of the Gi Bugenhagen line; the gidun_1 line plays his scene while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 173
+bit = 1
+reason = "Cave of the Gi Bugenhagen line; the gidun_2 line plays his scene while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 173
+bit = 2
+reason = "Cave of the Gi Bugenhagen line; the gidun_4 line plays his scene while the bit is clear, and sets it"
+
+[[preset]]
+bank = 4
+address = 82
+bit = 4
+reason = "Observatory elevator; the bugin1a switch goes up to the Huge Materia room only with a room flag; bugin1b shows the Huge Materia by the count of Huge Materia items instead of these flags"
+
+[[preset]]
+bank = 2
+address = 170
+bit = 1
+reason = "Bugenhagen's call through the door; the bugin2 DOOR shows his line on entry while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 20
+bit = 2
+reason = "Nibelheim first arrival; the nivl_3 F_NIVL line plays the party talk at the town entrance while the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 233
+bit = 4
+reason = "Shinra Mansion flashback with Zack; the sininb32 init jumps to the scene field sininb36 from game moment 1200 while the bit is clear"
+
+[[preset]]
+bank = 1
+address = 231
+bit = 1
+reason = "Shinra Mansion laboratory scene with Sephiroth; the sininb42 init plays it while the bit is clear, and sets it"
+
+[[preset]]
+bank = 5
+address = 34
+bit = 0
+reason = "Destruct materia that Sephiroth drops in the sininb42 scene; the mtr init shows it at its landing place only with the bit set"
+
+[[preset]]
+bank = 2
+address = 130
+bit = 3
+reason = "Rocket Town arrival scene; the rckt init and the cloud script play the arrival walk while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 134
+bit = 3
+reason = "Rocket Huge Materia room arrival; the rcktin4 cloud script shows Cloud's line on entry while the bit is clear and sets it, and the rcktin5 line to the hallway plays Cid's scene instead of the map jump while the bit and Bank2U8[133] bit 4 are clear"
+
+# Bank3U8[143] counts Vincent's scenes with Lucrecia from 0 (nivl_4 tests 0
+# first); the zz4 scene after the flashback raises it from 8 to 9. A new game
+# holds 0, so bits 0 and 3 give 9.
+[[preset]]
+bank = 3
+address = 143
+bit = 0
+reason = "Lucrecia's scene counter 9, with bit 3; at 9 the zz4 flashback line and Lucrecia's first scene stay off"
+
+[[preset]]
+bank = 3
+address = 143
+bit = 3
+reason = "Lucrecia's scene counter 9, with bit 0"
+
+
+# Wutai. The materia quest of the original runs on Bank2U8[189..191]; these
+# flags put the town after the quest parts that would play scenes. The item
+# store chest does not need the quest flag Bank2U8[189] bit 1 (uta_im.fpatch);
+# bit 2 (the door of Yuffie's house) stays clear, so yufy1 and yufy2 stay
+# closed and their scenes do not play.
+[[preset]]
+bank = 2
+address = 189
+bit = 0
+reason = "Wutai bell path; the uutai2 AD init locks walkmesh triangle 114 to the bell and the door to uttmpin4 while the bit is clear; set, Godo in uttmpin2 is hidden"
+
+[[preset]]
+bank = 2
+address = 189
+bit = 4
+reason = "Cat's house stairs; the utmin1 CATA init keeps walkmesh triangle 4 to the hidden passages (hideway3) locked while the bit is clear; set, the cats and the praying people of uttmpin3 change places only"
+
+[[preset]]
+bank = 2
+address = 191
+bit = 0
+reason = "Corneo's kidnapping scene; the uttmpin4 AD init plays it on entry while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 191
+bit = 1
+reason = "Turks fight on Wutai's main mountain; the uttmpin3 AD init plays the scene with formation 622 while bit 0 is set and the bit is clear, and the uttmpin2 soldiers show"
+
+[[preset]]
+bank = 2
+address = 191
+bit = 2
+reason = "Turks truce; with bit 1 set and the bit clear the uutai2 Reno and Rude walk in on entry and Reno's talk plays the truce, which also sets Bank4U8[80] bit 5 (the Turks of the Da-chao statue)"
+
+[[preset]]
+bank = 2
+address = 190
+bit = 2
+reason = "Yuffie's house scene; the yufy1 directr plays Yuffie's \"follow me\" scene on entry while the bit is clear, and sets it"
+
+# Temple of the Ancients. The scenes of the temple run on Bank2U8[233] and
+# Bank2U8[234]; these flags put the temple after the scenes that would play
+# on entry or block the way. Bank2U8[233] bit 4 (Demon Wall defeated) and
+# bits 0 and 5 (clock room) stay clear; kuro_12.fpatch starts the Demon Wall
+# fight on the clear bit 4. Bank2U8[234] bit 2 (the Tseng scene in jtmpin1)
+# runs only at game moment 604 and bit 4 (Cloud's line at a kuro_1 line)
+# plays a line only.
+[[preset]]
+bank = 2
+address = 233
+bit = 1
+reason = "Aerith's line before the first Ancient Dragon fight; the kuro_5 direct main plays it with a party split on the first entry while the bit is clear, and sets it; set, the fight of every entry starts at once"
+
+[[preset]]
+bank = 2
+address = 233
+bit = 2
+reason = "Key guard scene; the kuro_7 direct main plays Aerith's scene and the explanation of the guard's course on the first entry while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 233
+bit = 3
+reason = "Key guard caught; while the bit is clear the kuro_7 door stays shut, walkmesh triangle 101 is locked and the guard chase runs without random encounters; set, the door opens on entry and the guard stands still"
+
+[[preset]]
+bank = 2
+address = 233
+bit = 6
+reason = "Aerith's entrance scene at the temple door; the jtempl border2 line plays it while the bit is clear and Aerith is in the party, and sets it; set, the line is off and with bit 7 the cloaked man No. 9 is not shown"
+
+[[preset]]
+bank = 2
+address = 233
+bit = 7
+reason = "Cloaked man No. 9 at the temple entrance; the jtempl kuroman shows with bit 6 set while the bit is clear, and his talk plays his scene and sets it"
+
+[[preset]]
+bank = 2
+address = 234
+bit = 1
+reason = "First flight of the Ancient in kuro_1; the bord14 line sends him off while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 234
+bit = 3
+reason = "Arrival scene in the kuro_1 stair maze; the kuro_1 direct main plays it with the party lines and the Ancient on entry while the bit is clear, and sets it; the jump menu of blackbg2 also sets it"
+
+[[preset]]
+bank = 2
+address = 234
+bit = 5
+reason = "Camera pan over the temple entrance; the jtempl direct main plays it on entry at game moment 604 while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 234
+bit = 6
+reason = "Second flight of the Ancient in kuro_1; the bord16 line sends him off while the bit is clear, and sets it; set, the kuro_1 shop init hides him (kuro_1.fpatch shows him at the arrival)"
+
+[[preset]]
+bank = 2
+address = 234
+bit = 7
+reason = "First talk to the kuro_2 vendor; while the bit is clear his talk plays Aerith's scene about the Ancients instead of the shop menu, and sets it"
+
+# The Forgotten Capital.
+[[preset]]
+bank = 2
+address = 132
+bit = 3
+reason = "First rest in the Forgotten Capital; the losinn bed line plays the party chat once while the bit is clear, and sets it. Bit 4 (the night scene) stays clear: set, the beds refuse a rest and the city gets the night tint"
+
+# Icicle Inn. Bank1U8[130] holds the town state of the original.
+[[preset]]
+bank = 1
+address = 130
+bit = 0
+reason = "Elena's ambush at the Icicle Inn cliff; the snow snowbd line plays it while the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 130
+bit = 7
+reason = "Icicle Inn after the ambush; with bit 0 set and the bit clear, the snow drctr init locks walkmesh triangles 96 and 276 in front of the south exit and Shinra soldiers stand in the streets"
+
+[[preset]]
+bank = 1
+address = 130
+bit = 5
+reason = "The hurt boy's scene in snmin1, which runs only before game moment 1008; set, the cat starts out of the way and the Snowboard can be taken"
+
+# Holzoff's hut. Bank1U8[131] bits 6 and 7 and Bank1U8[132] bit 0 hold the
+# visits of the original.
+[[preset]]
+bank = 1
+address = 131
+bit = 6
+reason = "First visit of Holzoff's hut; the holu_2 init plays Holzoff's greeting or the wake-up talk after a collapse while the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 131
+bit = 7
+reason = "Holzoff's story of the cliff; the holu_1 drctr plays it with a rest on the way from holu_2 while bit 6 is set and the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 132
+bit = 0
+reason = "Party split at the foot of Gaea's Cliff; the gaiafoot init plays the scene with a choice while Bank1U8[131] bits 6 and 7 are set and the bit is clear"
+
+[[preset]]
+bank = 1
+address = 185
+bit = 0
+reason = "Arrival in the Great Glacier; the hyou1 event line plays the party scene after the fall while the bit is clear, also on the way in from the world map. The snowboard ride of snow.fpatch writes 1 instead of the original 0, so the bit stays set"
+
+# Gaea's Cliff.
+[[preset]]
+bank = 1
+address = 134
+bit = 4
+reason = "Cloaked man in gaiin_6; the drctr main plays his jump on entry while the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 131
+bit = 0
+reason = "Crater view at the top of Gaea's Cliff; the gaia_32 ladd5 line plays movie 20 while the bit is clear and sets it, and the lines on to crater_1 (tocrtr1, tocrtr2) work only with the bit set"
+
+# The Whirlwind Maze. Bank1U8[132] and Bank1U8[133] hold its scenes; bit 5
+# of Bank1U8[133] (the cloaked men with gifts in woa_1) stays clear.
+[[preset]]
+bank = 1
+address = 132
+bit = 7
+reason = "Arrival talk in crater_1 with a party split; the drctr main plays it while the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 132
+bit = 2
+reason = "Tifa scene of crater_2; the drctr main and the evline1 line put Tifa into the party, lock Cloud and Tifa and open the party select while the bit is clear"
+
+[[preset]]
+bank = 1
+address = 132
+bit = 3
+reason = "Highwind flashback; the trnad_2 hikutei line enters fship_22 while the bit is clear"
+
+[[preset]]
+bank = 1
+address = 132
+bit = 4
+reason = "Sephiroth scene and Jenova·DEATH; the trnad_4 discver line plays them while the bit is clear, and Sephiroth and two cloaked men stand in the field; trnad_4.fpatch starts the fight with a new Jenova arm"
+
+[[preset]]
+bank = 1
+address = 132
+bit = 6
+reason = "Nibelheim illusion; the woa_3 gonivl lines in front of exit 0 enter nivgate while the bit is clear"
+
+[[preset]]
+bank = 1
+address = 133
+bit = 2
+reason = "Black Materia handed over; the trnad_4 cdmtra materia (MP Turbo) shows only with the bit set, which trnad_1 sets"
+
+[[preset]]
+bank = 1
+address = 133
+bit = 3
+reason = "Wind hint of woa_1; the setume lines play it with a party split while the bit is clear"
+
+[[preset]]
+bank = 1
+address = 133
+bit = 4
+reason = "Camera pan over the cloaked men in trnad_3; the drctr main plays it on entry while the bit is clear"
+
+[[preset]]
+bank = 1
+address = 133
+bit = 6
+reason = "Cloaked man in crater_1; the blkdown line plays his flicker and line while the bit is clear, and the man stands there"
+
+[[preset]]
+bank = 1
+address = 133
+bit = 7
+reason = "Cloaked man in trnad_2; the drctr main plays his walk and fall on entry while the bit is clear"
+
+# The gray submarine.
+[[preset]]
+bank = 1
+address = 122
+bit = 2
+reason = "Dismount tutorial of the gray submarine; the surface submarine model forces a dismount and shows message 61 while the bit is clear and the gray submarine (Bank4U8[80] bit 3) is owned"
+
+# The sunken Gelnika. Bank2U8[135] bits 0 to 3 hold the remarks of Cloud;
+# bit 4 (the Turks fight) stays clear.
+[[preset]]
+bank = 2
+address = 135
+bit = 0
+reason = "Cloud's remark on the upper deck of the Gelnika; the qa line plays it while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 135
+bit = 1
+reason = "Cloud's remark on entering the Gelnika research room; the qc cloud main plays it while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 135
+bit = 2
+reason = "Cloud's remark on entering the Gelnika cargo room; the qd cloud main plays it while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 135
+bit = 3
+reason = "Cloud's remark at the qd line1 in the Gelnika cargo room; it plays while the bit is clear, and sets it"
+
+[[preset]]
+bank = 5
+address = 178
+bit = 7
+reason = "Scene of the old man and Cid in the Mideel Elixir house; the itmin2 out line plays it on leaving after the Elixir is taken while the bit is clear, and sets it"
+
+# The Midgar Raid: the disc 1 arrival scenes on the way to the Shinra
+# Building and the party members who wait in the tunnels.
+[[preset]]
+bank = 2
+address = 168
+bit = 5
+reason = "Disc 1 wire climb arrival in md0; the md0 main plays it and jumps to sinbil_1 on every entry while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 168
+bit = 6
+reason = "Disc 1 arrival scene in front of the Shinra Building; the sinbil_1 AD main plays it with Barret and Tifa while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 195
+bit = 0
+reason = "Cait Sith scene in sinbil_1; the KETLINE line plays it at game moment 1008 and above while the bit is clear"
+
+[[preset]]
+bank = 5
+address = 135
+bit = 0
+reason = "Barret waits in tunnel section 6 of the Midgar Raid while the bit is clear"
+
+[[preset]]
+bank = 5
+address = 135
+bit = 1
+reason = "Tifa waits in tunnel section 2 of the Midgar Raid while the bit is clear"
+
+[[preset]]
+bank = 5
+address = 135
+bit = 2
+reason = "Yuffie waits in tunnel section 3 of the Midgar Raid while the bit is clear"
+
+[[preset]]
+bank = 5
+address = 135
+bit = 3
+reason = "Cid waits in tunnel section 1 of the Midgar Raid while the bit is clear"
+
+[[preset]]
+bank = 5
+address = 128
+bit = 7
+reason = "Red XIII waits in tunnel section 15 of the Midgar Raid while the bit is clear"
+
+# The Shinra Building at game moment 285: the scripted rides and scenes of
+# disc 1 that the floors would play.
+[[preset]]
+bank = 2
+address = 163
+bit = 5
+reason = "Elevator ride from the lobby to the 59th floor with its fights; blinele plays it while the bit is clear and then only runs between the lobby and the 59th floor"
+
+[[preset]]
+bank = 2
+address = 172
+bit = 3
+reason = "Sneaking past the guards on the 60th floor; the blin60_1 lines start it while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 172
+bit = 4
+reason = "First entry of the 60th floor; blin60_1 jumps to blin60_2, which plays a movie, while the bit is clear"
+
+[[preset]]
+bank = 1
+address = 226
+bit = 7
+reason = "Red XIII stands in blin671b and blin673b while the bit is clear"
+
+[[preset]]
+bank = 5
+address = 34
+bit = 3
+reason = "Enemy Skill materia dropped in Hojo's lab (blin68_2) after the Sample fight; the mtr init shows it only while the bit is set, and picking it up starts the fight in a randomizer game"
+
+[[preset]]
+bank = 5
+address = 128
+bit = 0
+reason = "Cait Sith scene in md8_32 in front of the Sister Ray; it plays while the bit is clear and Cait Sith is in the party, and sets it"
+
+[[preset]]
+bank = 1
+address = 165
+bit = 7
+reason = "Batteries bought at the Wall Market weapon store; the Ether box on the wire climb (wcrimb_2) takes a battery only with the bit set, which the Batteries item does not set"
+
+# Don Corneo's mansion without the scenes of the dress-up and the audition.
+
+[[preset]]
+bank = 2
+address = 163
+bit = 0
+reason = "Corneo mansion: the audition scene in colne_5 plays while the bit is clear; with bits 0 to 3 set the mansion is empty and open"
+
+[[preset]]
+bank = 2
+address = 163
+bit = 1
+reason = "Corneo mansion: the courtyard door and the doorman scenes of colne_1; with bits 0 to 3 set the mansion is empty and open"
+
+[[preset]]
+bank = 2
+address = 163
+bit = 2
+reason = "Corneo mansion: the scenes of the mansion floors; with bits 0 to 3 set the mansion is empty and open"
+
+[[preset]]
+bank = 2
+address = 163
+bit = 3
+reason = "Corneo mansion: Scotch's scene in colne_3; with bits 0 to 3 set the mansion is empty and open"
+
+[[preset]]
+bank = 2
+address = 129
+bit = 7
+reason = "Train tunnel (tunnel_1): the scene where the party jumps off the train plays at the first visit while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 128
+bit = 0
+reason = "Train tunnel with the sensors (tunnel_2): Cloud's thought about the sensors plays at the first visit while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 130
+bit = 0
+reason = "Sector 4 plate (sbwy4_3, sbwy4_5, sbwy4_6): Jessie, Wedge and Biggs stand and talk while the bit is clear"
+
+[[preset]]
+bank = 3
+address = 141
+bit = 0
+reason = "Northern Cave (las4_0): the reunion scene of the party, which also makes every character available, plays at the first visit while the bit is clear"
+
+[[preset]]
+bank = 5
+address = 149
+bit = 1
+reason = "Northern Cave (las0_8): the scene where the party splits up plays at the ladder while the bit is clear; the bit also opens the ladder"
+
+[[preset]]
+bank = 2
+address = 211
+bit = 2
+reason = "7th Heaven (mds7pb_1): the scene where Marlene runs to Barret plays at the first visit while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 208
+bit = 0
+reason = "Sector 7 pillar square (mds7plr1): AVALANCHE runs off to the left at the first visit while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 214
+bit = 0
+reason = "AVALANCHE hideout (mds7pb_2): the meeting scene, which sets the party, starts only while the bit is clear"
+
+[[preset]]
+bank = 2
+address = 162
+bit = 2
+reason = "Corneo mansion: opens the doors of colne_2 to colne_3 and colne_5 without the scenes"
+
+[[preset]]
+bank = 2
+address = 162
+bit = 3
+reason = "Corneo mansion: opens the doors of colne_2 to colne_3 and colne_5 without the scenes"
+
+[[preset]]
+bank = 2
+address = 162
+bit = 7
+reason = "Corneo mansion: opens the doors of colne_2 to colne_3 and colne_5 without the scenes"
+
+[[preset]]
+bank = 2
+address = 132
+bit = 2
+reason = "Gongaga village: the line5 line pans the camera to the destroyed reactor while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 129
+bit = 5
+reason = "Gongaga jungle (gonjun1): Barret's scene plays once the reactor scene bit (2/132/2) and the Gongaga visit bit (2/129/6) are set while this bit is clear"
+
+[[preset]]
+bank = 1
+address = 134
+bit = 0
+reason = "Lower Junon (ujunon1): Cloud calls the town run-down at an entry from a field other than junin7 while the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 122
+bit = 0
+reason = "Upper Junon (junonr1): the evl0 line jumps to junone22 to show the missing Sister Ray while the bit is clear, and sets it"
+
+[[preset]]
+bank = 5
+address = 132
+bit = 2
+reason = "Underwater reactor (semkin_4): the crane carries the Huge Materia away while the bit is clear; the semkin fields then start in the state after the scene"
+
+[[preset]]
+bank = 5
+address = 134
+bit = 6
+reason = "Underwater reactor (semkin_5): the opening scene at the submarine dock plays while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 191
+bit = 5
+reason = "Cosmo Canyon (cos_btm): the LINEO line tells that Bugenhagen is down while the bit is clear, and sets it"
+
+[[preset]]
+bank = 1
+address = 226
+bit = 6
+reason = "Junon airport elevator (junair): the bit marks the elevator at the level of the field exits, where every entry arrives; clear, the party models and the walkmesh locks start at the other level"
+
+[[preset]]
+bank = 3
+address = 132
+bit = 3
+reason = "Old man's house (zz1): the sleeping man tells the Large Materia hint once from game moment 1299 while the bit is clear, instead of the battle count"
+
+[[preset]]
+bank = 2
+address = 22
+bit = 6
+reason = "Highwind meeting room (fship_3): the crew member offers PHS, save and recovery only with the bit; Cloud's return scene of game moment 1199 sets it"
+
+[[preset]]
+bank = 1
+address = 128
+bit = 0
+reason = "Barret's Corel memory; the ropest evline2 contact walks Cloud back and jumps to the flashback (field 469) while the bit is clear, which the moment-430 arrival sets"
+
+[[preset]]
+bank = 2
+address = 70
+bit = 2
+reason = "Ghost Hotel butler scene; the ghotin_1 dic init plays it from game moment 1008 while the bit is clear, and sets it"
+
+[[preset]]
+bank = 2
+address = 67
+bit = 6
+reason = "Ghost Hotel first-arrival butler scene; the ghotin_1 dic init plays it on the arrival from the entrance (field 491) while the bit is clear, and sets it"

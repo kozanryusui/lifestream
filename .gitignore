@@ -1,0 +1,30 @@
+# The repository root is an allowlist. A new root entry stays ignored until it
+# is listed here, so local notes, plans and game data cannot be added by
+# accident. tools/check-public.sh checks the same list.
+/*
+!/.gitignore
+!/AGENTS.md
+!/CONTEXT.md
+!/CONTRIBUTING.md
+!/Cargo.lock
+!/Cargo.toml
+!/LICENSE
+!/README.md
+!/apworld/
+!/crates/
+!/doc/
+!/lgp/
+!/lifestream/
+!/randomizer/
+!/release-build.sh
+!/release-lgp-windows.sh
+!/release-lifestream-windows.sh
+!/release-lifestream.sh
+!/rust-toolchain.toml
+!/test2/
+!/tools/
+
+# Local files inside the public directories.
+debug*.bin
+/doc/ff7_encounters.txt
+/randomizer/generated/*.apworld

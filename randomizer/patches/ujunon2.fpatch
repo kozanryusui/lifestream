@@ -1,0 +1,45 @@
+.language field_patch 1
+.field ujunon2
+.accept prisl 6a9e1c6e4f78af07 # ./ff7 en
+
+# Bottomswell on the beach of randomizer games. Priscilla stands on the
+# beach until Bottomswell is defeated; talking to her raises Bottomswell
+# and starts the fight without the lines of the original scene (formation 480), whose drop gives the boss check.
+# A win hides her for good: the beach loads again without her, and the
+# rescue scene of the original does not run.
+
+.var outcome: u16 at temp[13]
+.flag bottomswell_defeated at bank1[129] bit 7
+
+entity prisl {
+    entry init {
+        # The original shows her only before game moment 388.
+        after face(angle=32) {
+            if not bottomswell_defeated {
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+                return
+            }
+        }
+    }
+    entry talk {
+        after menu.enabled(value=1) {
+            if not bottomswell_defeated {
+                call(maru.slot3, priority=6)
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+                battle.mode(escape=false)
+                battle.start(formation=480)
+                battle.result(into=outcome)
+                if outcome & 1 {
+                } else {
+                    set bottomswell_defeated
+                }
+                field.enter(field=429, x=-512, y=670, triangle=26, facing=0)
+                return
+            }
+        }
+    }
+}

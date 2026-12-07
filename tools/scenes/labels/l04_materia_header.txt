@@ -1,0 +1,11 @@
+# Materia menu: the Check and Arrange labels beside the socket backing. Opens the arrange list.
+# args: --load-save debug/session10/1793492763716_fship_3.las
+# requires: debug/session10/1793492763716_fship_3.las
+# ticks: 600
+# capture: 590
+300 press menu
+360 press down
+375 press down
+400 press ok
+460 press ok
+530 press up

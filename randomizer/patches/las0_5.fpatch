@@ -1,0 +1,67 @@
+.language field_patch 1
+.field las0_5
+.accept tre1 36ccb9ec6e955877 # ./ff7 en
+.accept tre2 e071264069de9fe1 # ./ff7 en
+.accept tre3 92cc9fc6fea82371 # ./ff7 en
+.accept tre4 b86eed481cf8a85a # ./ff7 en
+.accept tre5 7c6c21be1dd848fb # ./ff7 en
+.accept mate 1adbe5eadce95a55 # ./ff7 en
+
+# Northern Cave. The pickups are checks with the flags of the original.
+
+.var bank4_31: u8 at bank4[31]
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=74) {
+            host.signal(id=3203)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre2 {
+    entry talk {
+        replace inventory.add(item=71) {
+            host.signal(id=3204)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre3 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3205)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre4 {
+    entry talk {
+        replace inventory.add(item=73) {
+            host.signal(id=3206)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre5 {
+    entry talk {
+        replace inventory.add(item=72) {
+            host.signal(id=3207)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mate {
+    entry talk {
+        replace materia.add(materia=28) {
+            host.signal(id=3208)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

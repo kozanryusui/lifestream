@@ -1,0 +1,23 @@
+# T42: with area keys on and no Mythril Mine Key, the swamp entrance of the Mythril Mine refuses the entry: a dialog says that the key opens it, and the field does not load.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts in psdun_2 next to its world map exit; Up leaves for the world map, where Cloud arrives in front of the mine. Down walks back into the entrance triangle; OK closes the dialog.
+# The randomizer start sets the impaled Midgar Zolom scene as seen, so the arrival does not enter sichi.
+# args: --skip-intro --randomizer-start psdun_2:606:703:115 --randomizer-seed 0 --randomizer-option keys=1
+# ticks: 760
+# capture: 660,740
+# expect: World entrance 4 is locked
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+260 hold up
+420 release up
+540 hold down
+700 release down
+705 press ok

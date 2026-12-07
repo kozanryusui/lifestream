@@ -1,0 +1,37 @@
+.language field_patch 1
+.field blin68_2
+.accept mtr 76ba5b36a8ce9afb # ./ff7 en
+
+# Hojo's lab on the 68th floor of the Shinra Building. The Enemy Skill
+# materia lies on the floor where the original drops it after the Sample
+# fight (Bank5U8[34] bit 3, start.toml), until the player takes it (bit 2).
+# Picking it up starts the Sample fight (formation 456, boss check 1205) with
+# the boss music of the field, then gives the materia check 1046. The fight
+# is done once Bank5U8[192] bit 1 is set.
+
+.flag sample_defeated at bank5[192] bit 1
+.var materia_result: u8 at bank4[31]
+
+entity mtr {
+    entry talk {
+        start {
+            if not sample_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                music.battle(track=5)
+                battle.mode(escape=false)
+                battle.start(formation=456)
+                # Random battles of the field allow escape again.
+                battle.mode()
+                set sample_defeated
+                music.battle(track=2)
+            }
+        }
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=44) {
+            host.signal(id=1046)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,18 @@
+.language field_patch 1
+.field kuro_3
+.accept mtra1 19fb0b33865404a5 # ./ff7 en
+
+# The rolling rock corridor of the Temple of the Ancients. The Morph
+# materia gives its check; its original flag (Bank5U8[112] bit 0) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity mtra1 {
+    entry talk {
+        replace materia.add(materia=40) {
+            host.signal(id=3139)
+            materia_result = 0
+        }
+        reward dialog.show(nth=2)
+    }
+}

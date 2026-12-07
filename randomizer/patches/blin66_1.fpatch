@@ -1,0 +1,15 @@
+.language field_patch 1
+.field blin66_1
+.accept st0 b17cdfb6f0716d78 # ./ff7 en
+
+# The way to the 67th floor of the Shinra Building leads to the field after
+# the escape of Jenova (blin671b) at every game moment. The original selects
+# it from game moment 302, and blin67_1 below.
+
+entity st0 {
+    entry slot3 {
+        replace field.enter(field=256) {
+            field.enter(field=257, x=943, y=126, triangle=85, facing_steps=64)
+        }
+    }
+}

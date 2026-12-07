@@ -1,0 +1,25 @@
+.language field_patch 1
+.field sinin1_2
+.accept box0 51a0114f61fdb5ff # ./ff7 en
+.accept box1 c6a6730f8df7b146 # ./ff7 en
+
+# The chests on the mansion's first floor give their checks; their original
+# flags (Bank5U8[35] bits 1 and 2) mark them.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=222) {
+            host.signal(id=3086)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box1 {
+    entry talk {
+        replace inventory.add(item=236) {
+            host.signal(id=3087)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,26 @@
+.language field_patch 1
+.field fship_3
+.accept crew 55fd4df8dc7c5712 # ./ff7 en
+
+# The meeting room of the Highwind. The crew member offers the PHS, saving
+# and recovery once Cloud's return scene set Bank2U8[22] bit 6 (start.toml).
+# His party select closes only on a party of the size it asks for, three in
+# the original. Here the size follows the available characters (query 11
+# counts them besides Cloud): two with one more character, none with Cloud
+# alone, where the select does not open.
+
+.var have: u16 at temp[40]
+
+entity crew {
+    entry talk {
+        replace menu.open(nth=3) {
+            host.query(query=11, into=have)
+            if have == 1 {
+                menu.open(screen=party_select, mode=2)
+            }
+            if have > 1 {
+                menu.open(screen=party_select)
+            }
+        }
+    }
+}

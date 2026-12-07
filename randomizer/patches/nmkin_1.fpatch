@@ -1,0 +1,74 @@
+.language field_patch 1
+.field nmkin_1
+.accept dir f0fb813a711d60fd # ./ff7 en
+.accept entity5 6910fa7389e30737 # ./ff7 en
+.accept drE 15e42da8bb4fa3e5 # ./ff7 en
+.accept av_b 6b328c3661905c9f # ./ff7 en
+.accept av_j 777f78369eb5b015 # ./ff7 en
+.accept fe0 ce822f7ef5ae18b8 # ./ff7 en
+
+# The entrance of Mako Reactor 1, at game moment 14 (start.rs). All doors are
+# open without Biggs and Jessie, who are hidden: the field start sets the
+# flags of the two doors that Biggs and Jessie open (Bank1U8[225] bits 3 and
+# 4, which the doors read on every load), and the coded door (entity5,
+# walkmesh triangle 61) stays open. The Phoenix Down (fe0) is check 1077 with
+# the flag of the original (Bank5U8[32] bit 3).
+
+.flag door_1_open at bank1[225] bit 3
+.flag door_2_open at bank1[225] bit 4
+
+entity dir {
+    entry init {
+        start {
+            set door_1_open
+            set door_2_open
+        }
+        replace triangle.lock(triangle=61, value=1) {
+        }
+    }
+}
+
+entity entity5 {
+    entry init {
+        replace offset(nth=1) {
+            offset(x=150, y=0, z=-22, easing=instant, frames=0)
+        }
+    }
+}
+
+entity drE {
+    entry talk {
+        start {
+            return
+        }
+    }
+}
+
+entity av_b {
+    entry init {
+        after model.bind(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity av_j {
+    entry init {
+        after model.bind(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity fe0 {
+    entry talk {
+        replace inventory.add(item=7) {
+            host.signal(id=1077)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,74 @@
+.language field_patch 1
+.field zcoal_3
+.accept cid c2ae25ecb22e9e68 # ./ff7 en
+.accept cid e6c25c092e41b019 # Steam en
+.dialog huge_materia "Received “Huge Materia”!"
+
+# The engine of the Corel train event. The fight against the soldier
+# (formation 812, a boss check) follows without the lines of the original
+# scene. A win gives the Huge Materia check and sets the flags of the
+# original success (Bank5U8[145] bits 3 and 5) and of the Huge Materia that
+# North Corel gives (Bank1U8[128] bit 6), so North Corel stays as after the
+# original event; the thanks scene there (ncorel3, Bank1U8[128] bit 1) counts
+# as done, so the way from Mt. Corel leads to the town, and the boy in ncoin2
+# gives the Ultima. Then the party of the event start comes back, with the
+# leader byte as before, and the player
+# stands at the start of the event in front of the Corel reactor (mtcrl_2).
+# When the timer runs out, also during the fight, the game is over instead
+# of the failed story path to North Corel.
+#
+# The train party can hold any characters. The party members without an
+# entity in this field do not move in the split before the fight.
+
+.flag train_success at bank5[145] bit 3
+.flag train_finished at bank5[145] bit 5
+.flag huge_materia_given at bank1[128] bit 6
+.flag thanks_scene_done at bank1[128] bit 1
+.var party_1: u8 at bank5[181]
+.var party_2: u8 at bank5[182]
+.var party_3: u8 at bank5[183]
+.var leader_kept: u8 at bank5[185]
+.var leader: u8 at bank2[9]
+.var outcome: u8 at temp[30]
+
+entity cid {
+    entry main {
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace battle.start(formation=812) {
+            battle.start(formation=812)
+            # Result bit 1 is the timeout.
+            battle.result(into=outcome)
+            if outcome & 2 {
+                game.over()
+                return
+            }
+            host.signal(id=2048)
+            window.layout(window=0, x=60, y=8, width=200, height=25)
+            dialog.show(window=0, text=huge_materia)
+            set train_success
+            set train_finished
+            set huge_materia_given
+            set thanks_scene_done
+            # The menu keeps the slots of remaining members; clearing the party
+            # first restores the menu order as well.
+            party.set(members=(empty, empty, empty))
+            party.set(members=(party_1, party_2, party_3))
+            roster.unlock(character=Cid)
+            leader = leader_kept
+            field.enter(field=460, x=50, y=-560, triangle=232, facing_steps=0)
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+    entry slot3 {
+        replace dialog.show(nth=1) {
+            game.over()
+            return
+        }
+    }
+}

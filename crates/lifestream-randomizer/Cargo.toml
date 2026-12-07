@@ -1,0 +1,36 @@
+[package]
+name = "lifestream-randomizer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+lifestream-app = { path = "../lifestream-app" }
+lifestream-battle = { path = "../lifestream-battle" }
+lifestream-credits = { path = "../lifestream-credits" }
+lifestream-field = { path = "../lifestream-field" }
+lifestream-vm-field = { path = "../lifestream-vm-field" }
+lifestream-vm-world = { path = "../lifestream-vm-world" }
+lifestream-formats = { path = "../lifestream-formats" }
+lifestream-lang = { path = "../lifestream-lang" }
+lifestream-localization = { path = "../lifestream-localization" }
+lifestream-media = { path = "../lifestream-media" }
+lifestream-menu = { path = "../lifestream-menu" }
+lifestream-randomizer-logic = { path = "../lifestream-randomizer-logic" }
+lifestream-render = { path = "../lifestream-render" }
+lifestream-state = { path = "../lifestream-state" }
+lifestream-types = { path = "../lifestream-types" }
+lifestream-ui = { path = "../lifestream-ui" }
+lifestream-worldmap = { path = "../lifestream-worldmap" }
+anyhow = { workspace = true }
+bevy = { workspace = true }
+log = { workspace = true }
+rand = { workspace = true }
+serde = { workspace = true }
+archipelago_rs = { version = "3.0.1", default-features = false, features = ["rustls"] }
+bevy_clipboard = { version = "0.20", features = ["system_clipboard"] }
+
+[lints]
+workspace = true

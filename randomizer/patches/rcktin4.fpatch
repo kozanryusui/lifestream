@@ -1,0 +1,96 @@
+.language field_patch 1
+.field rcktin4
+.accept doing 69ded5e9a01a82b8 # ./ff7 en
+.accept cid 19bfdeef20db6fa0 # ./ff7 en
+.accept cloud 17fdf16526e65cf5 # ./ff7 en
+.accept materia f53de1c57fafb048 # ./ff7 en
+.accept mes2 759a8653800e88f7 # ./ff7 en
+.accept doing 690e869dbe108cf8 # Steam en
+.accept init b6476e057aa670d4 # ./ff7 en
+
+# The Huge Materia room of the rocket. Cid comes in on the first crossing of
+# the event line and explains the control panel; the passcode input, the
+# three-minute timer and Cid's hints stay. The lines of the input result,
+# Cid's lines about the result and the walk to the capsule are not used. A
+# correct passcode opens the capsule and gives the Huge Materia check; the
+# original key items and room flags are not given, because the Huge
+# Materia room of the observatory counts the Huge Materia items. The
+# arrival line of the room does not play (Bank2U8[134] bit 3, start.toml).
+# When the timer runs out, the game is over instead of the original loss of
+# the capsule (Bank2U8[134] bit 7), so the capsule cannot be lost.
+
+entity doing {
+    entry slot3 {
+        replace dialog.show(text=185, nth=1) {
+        }
+        replace dialog.show(text=185, nth=1) {
+        }
+        replace dialog.show(text=163) {
+        }
+    }
+}
+
+entity cid {
+    entry slot5 {
+        replace dialog.show(text=161) {
+        }
+        replace dialog.show(text=162) {
+        }
+    }
+    entry slot6 {
+        replace dialog.show(text=164) {
+        }
+    }
+    entry slot8 {
+        replace dialog.show(text=183) {
+        }
+        replace dialog.show(text=184) {
+        }
+    }
+}
+
+entity cloud {
+    entry slot18 {
+        start {
+            return
+        }
+    }
+    entry slot19 {
+        start {
+            call(materia.slot4, priority=6)
+            return
+        }
+    }
+}
+
+entity materia {
+    entry slot4 {
+        after dialog.show(text=6) {
+            host.signal(id=3108)
+            return
+        }
+        reward dialog.show(text=6)
+    }
+}
+
+entity mes2 {
+    entry slot4 {
+        start {
+            wait(frames=60)
+            game.over()
+            return
+        }
+    }
+}
+
+# The field start plays Shera's song or the rocket song, by the flag of the
+# talk to Shera (Bank2U8[133] bit 6). Here it plays no song, so the song of
+# the previous field goes on.
+entity init {
+    entry init {
+        replace music.play(track=0) {
+        }
+        replace music.play(track=1) {
+        }
+    }
+}

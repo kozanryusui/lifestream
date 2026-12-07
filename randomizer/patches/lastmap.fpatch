@@ -1,0 +1,1470 @@
+.language field_patch 1
+.field lastmap
+.accept HEN e40a3a82272230db # ./ff7 en
+.accept CLOUD 73dd1cbe09578c2d # ./ff7 en
+.accept AD3 dc3fd96b23571349 # ./ff7 en
+.accept MESS 095758f3e2bf6148 # ./ff7 en
+.accept BALLET c005f19e1c6584f2 # ./ff7 en
+.accept TIFA 1d72f8831ce1fa7b # ./ff7 en
+.accept RED 8239fe47fd0a229e # ./ff7 en
+.accept CID ef6033019a21ac2b # ./ff7 en
+.accept YUFI 4de447a8e088d03f # ./ff7 en
+.accept KETCY dc64b6aa278d1efb # ./ff7 en
+.accept VINCENT 4628e11440a96426 # ./ff7 en
+.accept shade1 64bafbe1de114f97 # ./ff7 en
+
+# The last battlefield.
+#
+# The field start records the roster in Bank5U8[196] (bits 0 to 7: Barret,
+# Tifa, Aerith, Red XIII, Yuffie, Cait Sith, Vincent, Cid) and Bank5U8[197]
+# bit 0 (Sephiroth); no field script uses the two bytes. It does this because the party selects of the party split make the
+# members of each party unavailable for the next select. The checks of the
+# roster below read the record.
+#
+# Only the characters in the roster take part in the scenes. The init of
+# each character entity hides an absent character, and every other script
+# of the entity ends at once, so it neither moves nor speaks. Cait Sith's
+# script 6 still sets the flag that the scene waits for (temp[4]). The lines
+# of the characters that the director entities show (AD3, MESS) and Cloud's
+# answers to the reunion lines (CLOUD script 3) show only while the speaker
+# is in the roster. "Just a moment!" makes only the characters of the
+# roster available again (AD3); las4_0.fpatch does the same after the last
+# battles.
+#
+# The scripts of Yuffie, Vincent and the directors test the recruit flags
+# of the original (Bank2U8[207] bit 0, Bank4U8[80] bit 2), which randomizer
+# games do not set. The field start sets them for the characters of the
+# roster; the fields of the last dungeon test them as well. sininb2 clears
+# Vincent's flag again while his coffin check is open.
+#
+# The field start also sets the number of parties of the Bizarro Sephiroth
+# fight (Bank2U8[204]), which the original field never raises above 1: two
+# parties with at least 4 characters in the roster, three with at least 7.
+# The selects of the parties close on 1 to 3 members (lifestream-menu), so
+# each party leaves at least one character for the last party.
+#
+# After the select of a party, HEN scripts 3 and 4 make its members
+# unavailable for the next select; the original checks every character but
+# Aerith and Sephiroth, who cannot be in the roster there. The patch does
+# the same for them (characters 3 and 10).
+#
+# With one party, the roster holds at most three characters. HEN script 3
+# clears the party and adds Cloud, then every character of the roster joins
+# him in place of the party select.
+
+.var have: u8 at temp[40]
+.var cait_done: u8 at temp[4]
+.var parties: u8 at bank2[204]
+.var party_1_second: u8 at bank5[97]
+.var party_1_third: u8 at bank5[98]
+.var party_2_first: u8 at bank5[99]
+.var party_2_second: u8 at bank5[100]
+.var party_2_third: u8 at bank5[101]
+.flag has_barret at bank5[196] bit 0
+.flag has_tifa at bank5[196] bit 1
+.flag has_aerith at bank5[196] bit 2
+.flag has_red at bank5[196] bit 3
+.flag has_yuffie at bank5[196] bit 4
+.flag has_cait at bank5[196] bit 5
+.flag has_vincent at bank5[196] bit 6
+.flag has_cid at bank5[196] bit 7
+.flag has_sephiroth at bank5[197] bit 0
+.flag yuffie_recruited at bank2[207] bit 0
+.flag vincent_recruited at bank4[80] bit 2
+
+entity shade1 {
+    entry init {
+        start {
+            clear has_barret
+            if roster contains Barret {
+                set has_barret
+            }
+            clear has_tifa
+            if roster contains Tifa {
+                set has_tifa
+            }
+            clear has_aerith
+            if roster contains Aerith {
+                set has_aerith
+            }
+            clear has_red
+            if roster contains RedXIII {
+                set has_red
+            }
+            clear has_yuffie
+            if roster contains Yuffie {
+                set has_yuffie
+                set yuffie_recruited
+            }
+            clear has_cait
+            if roster contains CaitSith {
+                set has_cait
+            }
+            clear has_vincent
+            if roster contains Vincent {
+                set has_vincent
+                set vincent_recruited
+            }
+            clear has_cid
+            if roster contains Cid {
+                set has_cid
+            }
+            clear has_sephiroth
+            if roster contains Sephiroth {
+                set has_sephiroth
+            }
+            # The roster count includes Cloud.
+            have = 1
+            if has_barret {
+                have += 1 wrap
+            }
+            if has_tifa {
+                have += 1 wrap
+            }
+            if has_aerith {
+                have += 1 wrap
+            }
+            if has_red {
+                have += 1 wrap
+            }
+            if has_yuffie {
+                have += 1 wrap
+            }
+            if has_cait {
+                have += 1 wrap
+            }
+            if has_vincent {
+                have += 1 wrap
+            }
+            if has_cid {
+                have += 1 wrap
+            }
+            if has_sephiroth {
+                have += 1 wrap
+            }
+            parties = 1
+            if have > 3 {
+                parties = 2
+            }
+            if have > 6 {
+                parties = 3
+            }
+        }
+    }
+}
+
+entity HEN {
+    entry slot3 {
+        # The script clears the party and adds Cloud before the select of
+        # the single party. With at most three characters in the roster,
+        # every character of the roster joins him without the select.
+        replace menu.open(nth=1) {
+            if has_barret {
+                party.add(character=Barret)
+            }
+            if has_tifa {
+                party.add(character=Tifa)
+            }
+            if has_aerith {
+                party.add(character=Aerith)
+            }
+            if has_red {
+                party.add(character=RedXIII)
+            }
+            if has_yuffie {
+                party.add(character=Yuffie)
+            }
+            if has_cait {
+                party.add(character=CaitSith)
+            }
+            if has_vincent {
+                party.add(character=Vincent)
+            }
+            if has_cid {
+                party.add(character=Cid)
+            }
+            if has_sephiroth {
+                party.add(character=Sephiroth)
+            }
+        }
+        after party.read(nth=1) {
+            if party_1_second == 3 {
+                roster.available(character=Aerith, value=false)
+                party.remove(character=Aerith)
+            }
+            if party_1_third == 3 {
+                roster.available(character=Aerith, value=false)
+                party.remove(character=Aerith)
+            }
+            if party_1_second == 10 {
+                roster.available(character=Sephiroth, value=false)
+                party.remove(character=Sephiroth)
+            }
+            if party_1_third == 10 {
+                roster.available(character=Sephiroth, value=false)
+                party.remove(character=Sephiroth)
+            }
+        }
+    }
+    entry slot4 {
+        after party.read(nth=1) {
+            if party_2_first == 3 {
+                roster.available(character=Aerith, value=false)
+                party.remove(character=Aerith)
+            }
+            if party_2_second == 3 {
+                roster.available(character=Aerith, value=false)
+                party.remove(character=Aerith)
+            }
+            if party_2_third == 3 {
+                roster.available(character=Aerith, value=false)
+                party.remove(character=Aerith)
+            }
+            if party_2_first == 10 {
+                roster.available(character=Sephiroth, value=false)
+                party.remove(character=Sephiroth)
+            }
+            if party_2_second == 10 {
+                roster.available(character=Sephiroth, value=false)
+                party.remove(character=Sephiroth)
+            }
+            if party_2_third == 10 {
+                roster.available(character=Sephiroth, value=false)
+                party.remove(character=Sephiroth)
+            }
+        }
+    }
+}
+
+# Cloud names the character of the reunion line: Barret, Cid or Tifa.
+entity CLOUD {
+    entry slot3 {
+        replace dialog.show(nth=1) {
+            if has_barret {
+                dialog.show(window=0, text=6)
+            }
+        }
+        replace dialog.show(nth=2) {
+            if has_cid {
+                dialog.show(window=0, text=5)
+            }
+        }
+        replace dialog.show(nth=3) {
+            if has_tifa {
+                dialog.show(window=0, text=7)
+            }
+        }
+    }
+}
+
+entity AD3 {
+    entry slot3 {
+        replace dialog.show(nth=2) {
+            if has_barret {
+                dialog.show(window=3, text=17)
+            }
+        }
+        replace dialog.show(nth=3) {
+            if has_cid {
+                dialog.show(window=3, text=18)
+            }
+        }
+        replace dialog.show(nth=4) {
+            if has_red {
+                dialog.show(window=3, text=20)
+            }
+        }
+        replace dialog.show(nth=5) {
+            if has_cait {
+                dialog.show(window=3, text=21)
+            }
+        }
+        replace dialog.show(nth=6) {
+            if has_yuffie {
+                dialog.show(window=3, text=22)
+            }
+        }
+        replace dialog.show(nth=7) {
+            if has_tifa {
+                dialog.show(window=3, text=23)
+            }
+        }
+        replace dialog.show(nth=10) {
+            if has_tifa {
+                dialog.show(window=3, text=26)
+            }
+        }
+        replace dialog.show(nth=12) {
+            if has_tifa {
+                dialog.show(window=3, text=28)
+            }
+        }
+        # "Just a moment!" makes every character available again for a new
+        # party select. Here only the characters of the roster: the
+        # snapshot of the field start holds them.
+        replace roster.available(character=1, value=1) {
+            if has_barret {
+                roster.available(character=Barret, value=true)
+            }
+        }
+        replace roster.available(character=2, value=1) {
+            if has_tifa {
+                roster.available(character=Tifa, value=true)
+            }
+        }
+        replace roster.available(character=4, value=1) {
+            if has_red {
+                roster.available(character=RedXIII, value=true)
+            }
+        }
+        replace roster.available(character=5, value=1) {
+            if has_yuffie {
+                roster.available(character=Yuffie, value=true)
+            }
+        }
+        replace roster.available(character=6, value=1) {
+            if has_cait {
+                roster.available(character=CaitSith, value=true)
+            }
+        }
+        replace roster.available(character=7, value=1) {
+            if has_vincent {
+                roster.available(character=Vincent, value=true)
+            }
+        }
+        replace roster.available(character=8, value=1) {
+            if has_cid {
+                roster.available(character=Cid, value=true)
+            }
+            if has_sephiroth {
+                roster.available(character=Sephiroth, value=true)
+            }
+        }
+    }
+}
+
+entity MESS {
+    entry slot4 {
+        replace dialog.show(nth=1) {
+            if has_barret {
+                dialog.show(window=3, text=14)
+            }
+        }
+    }
+}
+
+entity BALLET {
+    entry init {
+        after character.bind(character=1) {
+            if has_barret {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if has_barret {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity TIFA {
+    entry init {
+        after character.bind(character=2) {
+            if has_tifa {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if has_tifa {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity RED {
+    entry init {
+        after character.bind(character=4) {
+            if has_red {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if has_red {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity CID {
+    entry init {
+        after character.bind(character=8) {
+            if has_cid {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if has_cid {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity YUFI {
+    entry init {
+        after character.bind(character=5) {
+            if has_yuffie {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot9 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if has_yuffie {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity KETCY {
+    entry init {
+        after character.bind(character=6) {
+            if has_cait {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if has_cait {
+            } else {
+                cait_done = 1
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if has_cait {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity VINCENT {
+    entry init {
+        after character.bind(character=7) {
+            if has_vincent {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if has_vincent {
+            } else {
+                return
+            }
+        }
+    }
+}

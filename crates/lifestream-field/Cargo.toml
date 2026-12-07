@@ -1,0 +1,37 @@
+[package]
+name = "lifestream-field"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+# Development inspectors, overlays and traces; the release build leaves them out.
+dev-tools = []
+
+[[example]]
+name = "field_model"
+required-features = ["dev-tools"]
+
+[dev-dependencies]
+env_logger = { workspace = true }
+
+[dependencies]
+lifestream-types = { path = "../lifestream-types" }
+lifestream-app = { path = "../lifestream-app" }
+lifestream-media = { path = "../lifestream-media" }
+lifestream-render = { path = "../lifestream-render" }
+lifestream-ui = { path = "../lifestream-ui" }
+anyhow = { workspace = true }
+bevy = { workspace = true }
+clap = { workspace = true }
+log = { workspace = true }
+rand = { workspace = true }
+lifestream-formats = { path = "../lifestream-formats" }
+lifestream-state = { path = "../lifestream-state" }
+lifestream-vm-field = { path = "../lifestream-vm-field" }
+lifestream-vfs = { path = "../lifestream-vfs" }
+
+[lints]
+workspace = true

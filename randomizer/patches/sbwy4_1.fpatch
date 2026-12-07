@@ -1,0 +1,15 @@
+.language field_patch 1
+.field sbwy4_1
+.accept item3 8477f8d33765a1f2 # ./ff7 en
+
+# The Sector 4 plate below the duct. The Ether (item3) is check 1080 with
+# the flag of the original (Bank5U8[80] bit 2).
+
+entity item3 {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=1080)
+        }
+        reward dialog.show(nth=1)
+    }
+}

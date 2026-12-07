@@ -1,0 +1,25 @@
+.language field_patch 1
+.field mtnvl2
+.accept box0 b9b5b142402ddd42 # ./ff7 en
+.accept box1 e045a40ddcec7792 # ./ff7 en
+
+# The Mt. Nibel entrance. The two chests give their checks; their original
+# flags (Bank5U8[36] bits 0 and 1) mark them.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=136) {
+            host.signal(id=3094)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box1 {
+    entry talk {
+        replace inventory.add(item=183) {
+            host.signal(id=3095)
+        }
+        reward dialog.show(nth=1)
+    }
+}

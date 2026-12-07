@@ -1,0 +1,458 @@
+//! Checks the references and ids of a definition.
+//!
+//! [`validate`] checks what the definition alone can show: unique keys, ids
+//! and names, one exit per region and destination, known references in
+//! every rule and binding, valid raw ids of
+//! the effects, area key entrances in 1 to 64 that no other key lists, one
+//! start region whose key is an area key item, location ids below the stable and hint signals of `SIGNAL`
+//! and unique hint ids. The checks against the game data and the patches run
+//! in `tools randomizer build`.
+
+use crate::definition::{
+    Binding, Definition, Effect, OptionKind, HINT_SIGNAL_BASE, MAX_GP, STABLE_SIGNAL_BASE,
+};
+use crate::logic::Logic;
+use crate::rule::{OptionValue, Rule};
+
+use anyhow::{bail, Result};
+use std::collections::{HashMap, HashSet};
+
+/// Highest vanilla item id: the last accessory.
+const MAX_ITEM_ID: u16 = 0x13F;
+
+/// Highest vanilla materia id.
+const MAX_MATERIA_ID: u8 = 0x7F;
+
+/// Number of vanilla key item bits.
+const KEY_ITEM_BITS: u8 = 64;
+
+/// Highest world map field destination; destinations count from 1.
+const MAX_WORLD_DESTINATION: u8 = 64;
+
+/// Highest formation id.
+const MAX_FORMATION: u16 = 1023;
+
+/// Reports every value that appears more than once.
+fn unique(problems: &mut Vec<String>, what: &str, values: impl Iterator<Item = String>) {
+    let mut seen = HashSet::new();
+    for value in values {
+        if !seen.insert(value.clone()) {
+            problems.push(format!("duplicate {what} {value}"));
+        }
+    }
+}
+
+/// Checks the definition and fails with every problem found.
+pub fn validate(definition: &Definition) -> Result<()> {
+    let mut problems = Vec::new();
+    unique(
+        &mut problems,
+        "item key",
+        definition.items.iter().map(|item| item.key.clone()),
+    );
+    unique(
+        &mut problems,
+        "item id",
+        definition.items.iter().map(|item| item.id.to_string()),
+    );
+    unique(
+        &mut problems,
+        "item name",
+        definition.items.iter().map(|item| item.name.clone()),
+    );
+    unique(
+        &mut problems,
+        "location key",
+        definition
+            .locations
+            .iter()
+            .map(|location| location.key.clone()),
+    );
+    unique(
+        &mut problems,
+        "location id",
+        definition
+            .locations
+            .iter()
+            .map(|location| location.id.to_string()),
+    );
+    unique(
+        &mut problems,
+        "location name",
+        definition
+            .locations
+            .iter()
+            .map(|location| location.name.clone()),
+    );
+    unique(
+        &mut problems,
+        "region key",
+        definition.regions.iter().map(|region| region.key.clone()),
+    );
+    unique(
+        &mut problems,
+        "region name",
+        definition.regions.iter().map(|region| region.name.clone()),
+    );
+    unique(
+        &mut problems,
+        "event key",
+        definition.events.iter().map(|event| event.key.clone()),
+    );
+    unique(
+        &mut problems,
+        "option key",
+        definition.options.iter().map(|option| option.key.clone()),
+    );
+    unique(
+        &mut problems,
+        "hint id",
+        definition.hints.iter().map(|hint| hint.id.to_string()),
+    );
+    for hint in &definition.hints {
+        if hint.id == 0 || hint.id > u16::MAX - HINT_SIGNAL_BASE {
+            problems.push(format!(
+                "hint {} needs an id from 1 to {}",
+                hint.key,
+                u16::MAX - HINT_SIGNAL_BASE
+            ));
+        }
+    }
+    for option in &definition.options {
+        if let OptionKind::Choice {
+            values,
+            default,
+            labels,
+        } = &option.kind
+        {
+            if !values.contains(default) {
+                problems.push(format!(
+                    "option {} has the unknown default {default}",
+                    option.key
+                ));
+            }
+            if !option.value_help.is_empty() && option.value_help.len() != values.len() {
+                problems.push(format!(
+                    "option {} has {} value help texts for {} values",
+                    option.key,
+                    option.value_help.len(),
+                    values.len()
+                ));
+            }
+            if !labels.is_empty() && labels.len() != values.len() {
+                problems.push(format!(
+                    "option {} has {} labels for {} values",
+                    option.key,
+                    labels.len(),
+                    values.len()
+                ));
+            }
+        }
+    }
+
+    let items: HashSet<&str> = definition
+        .items
+        .iter()
+        .map(|item| item.key.as_str())
+        .chain(
+            definition
+                .derived
+                .iter()
+                .map(|derived| derived.key.as_str()),
+        )
+        .collect();
+    let regions: HashSet<&str> = definition
+        .regions
+        .iter()
+        .map(|region| region.key.as_str())
+        .collect();
+    let locations: HashSet<&str> = definition
+        .locations
+        .iter()
+        .map(|location| location.key.as_str())
+        .collect();
+    let events: HashSet<&str> = definition
+        .events
+        .iter()
+        .map(|event| event.key.as_str())
+        .collect();
+    let options: HashMap<&str, &OptionKind> = definition
+        .options
+        .iter()
+        .map(|option| (option.key.as_str(), &option.kind))
+        .collect();
+
+    match definition
+        .regions
+        .iter()
+        .filter(|region| region.start)
+        .count()
+    {
+        1 => {}
+        count => problems.push(format!("{count} start regions; exactly one region starts")),
+    }
+    for region in &definition.regions {
+        if let Some(key) = &region.start_key {
+            let is_key = definition
+                .items
+                .iter()
+                .any(|item| item.key == *key && matches!(item.effect, Effect::Key(_)));
+            if !region.start || !is_key {
+                problems.push(format!(
+                    "region {} names {key}, but only the start region names an area key item",
+                    region.key
+                ));
+            }
+        }
+        // Archipelago names an exit after its source and destination.
+        unique(
+            &mut problems,
+            &format!("exit of region {} to", region.key),
+            region.exits.iter().map(|exit| exit.to.clone()),
+        );
+        for exit in &region.exits {
+            if !regions.contains(exit.to.as_str()) {
+                problems.push(format!(
+                    "region {} exits to unknown region {}",
+                    region.key, exit.to
+                ));
+            }
+        }
+    }
+    for event in &definition.events {
+        if !regions.contains(event.region.as_str()) {
+            problems.push(format!(
+                "event {} is in unknown region {}",
+                event.key, event.region
+            ));
+        }
+    }
+    let sources = definition
+        .formations
+        .iter()
+        .map(|formation| (format!("formation {}", formation.id), &formation.sources))
+        .chain(
+            definition
+                .fights
+                .iter()
+                .map(|fight| (format!("fight {}", fight.key), &fight.sources)),
+        );
+    for (owner, sources) in sources {
+        for source in sources
+            .iter()
+            .filter(|source| !regions.contains(source.region.as_str()))
+        {
+            problems.push(format!(
+                "{owner} has a source in unknown region {}",
+                source.region
+            ));
+        }
+    }
+    for encounters in &definition.encounters {
+        if !regions.contains(encounters.region.as_str()) {
+            problems.push(format!(
+                "encounter areas of unknown region {}",
+                encounters.region
+            ));
+        }
+    }
+    // An entrance or exit that two items list fails the second item. Area
+    // keys list their exits in the key effect; only key items list item
+    // gateways.
+    let mut locked_entrances = HashSet::new();
+    let mut locked_gateways = HashSet::new();
+    for item in &definition.items {
+        if item.id == 0 || item.count == 0 {
+            problems.push(format!("item {} needs an id and a count above 0", item.key));
+        }
+        let valid = match &item.effect {
+            Effect::Item(id) => *id <= MAX_ITEM_ID,
+            Effect::ItemPack(pack) => pack.item <= MAX_ITEM_ID && (1..=99).contains(&pack.amount),
+            Effect::Materia(id) => *id <= MAX_MATERIA_ID,
+            Effect::KeyItem(bit) => *bit < KEY_ITEM_BITS,
+            Effect::Gp(amount) => *amount <= MAX_GP,
+            Effect::Flag(flag) => (1..=5).contains(&flag.bank) && flag.bit <= 7,
+            Effect::Key(key) => {
+                key.entrances.iter().all(|entrance| {
+                    (1..=MAX_WORLD_DESTINATION).contains(entrance)
+                        && locked_entrances.insert(*entrance)
+                }) && key
+                    .gateways
+                    .iter()
+                    .all(|gateway| locked_gateways.insert((gateway.field.clone(), gateway.exit)))
+            }
+            _ => true,
+        } && (item.gateways.is_empty() || matches!(item.effect, Effect::KeyItem(_)))
+            && item
+                .gateways
+                .iter()
+                .all(|gateway| locked_gateways.insert((gateway.field.clone(), gateway.exit)));
+        if !valid {
+            problems.push(format!(
+                "item {} has an invalid effect {:?}",
+                item.key, item.effect
+            ));
+        }
+    }
+    for location in &definition.locations {
+        if !regions.contains(location.region.as_str()) {
+            problems.push(format!(
+                "location {} is in unknown region {}",
+                location.key, location.region
+            ));
+        }
+        if let Some(vanilla) = &location.vanilla {
+            if !items.contains(vanilla.as_str()) {
+                problems.push(format!(
+                    "location {} names unknown item {vanilla}",
+                    location.key
+                ));
+            }
+        }
+        if location.id == 0 || location.id >= u32::from(STABLE_SIGNAL_BASE) {
+            problems.push(format!(
+                "location {} needs an id from 1 to {}, below the stable and hint signals",
+                location.key,
+                STABLE_SIGNAL_BASE - 1
+            ));
+        }
+        if let Binding::Battle(battle) = &location.binding {
+            for formation in battle.formations().filter(|id| *id > MAX_FORMATION) {
+                problems.push(format!(
+                    "location {} names formation {formation}",
+                    location.key
+                ));
+            }
+        }
+    }
+
+    let groups: HashSet<&str> = definition
+        .groups
+        .iter()
+        .map(|group| group.key.as_str())
+        .collect();
+    for location in &definition.locations {
+        if let Some(group) = &location.group {
+            if !groups.contains(group.as_str()) {
+                problems.push(format!(
+                    "location {} names unknown group {group}",
+                    location.key
+                ));
+            }
+        }
+    }
+    for item in &definition.items {
+        if let Some(option) = &item.count_option {
+            if !matches!(
+                definition
+                    .options
+                    .iter()
+                    .find(|candidate| candidate.key == *option)
+                    .map(|option| &option.kind),
+                Some(OptionKind::Range { .. })
+            ) {
+                problems.push(format!(
+                    "item {} counts by {option}, which is no range option",
+                    item.key
+                ));
+            }
+        }
+    }
+    for preset in &definition.presets {
+        if !(1..=5).contains(&preset.bank) || preset.bit > 7 {
+            problems.push(format!(
+                "start flag bank {} bit {} is outside banks 1 to 5 and bits 0 to 7",
+                preset.bank, preset.bit
+            ));
+        }
+    }
+
+    match Logic::new(definition) {
+        Ok(logic) => {
+            logic.rules(|owner, rule| {
+                rule.visit(&mut |part| {
+                    let problem = match part {
+                        Rule::Has { item, .. } if !items.contains(item.as_str()) => {
+                            Some(format!("unknown item {item}"))
+                        }
+                        Rule::Region(region) if !regions.contains(region.as_str()) => {
+                            Some(format!("unknown region {region}"))
+                        }
+                        Rule::Location(location) if !locations.contains(location.as_str()) => {
+                            Some(format!("unknown location {location}"))
+                        }
+                        Rule::Event(event) if !events.contains(event.as_str()) => {
+                            Some(format!("unknown event {event}"))
+                        }
+                        Rule::Option {
+                            option,
+                            value,
+                            at_least,
+                            ..
+                        } => match (options.get(option.as_str()), value) {
+                            (Some(OptionKind::Range { .. }), Some(OptionValue::Integer(_)))
+                                if *at_least =>
+                            {
+                                None
+                            }
+                            (_, _) if *at_least => {
+                                Some(format!("option {option} is no range for a comparison"))
+                            }
+                            (None, _) => Some(format!("unknown option {option}")),
+                            (Some(OptionKind::Toggle { .. }), None) => None,
+                            (
+                                Some(OptionKind::Choice { values, .. }),
+                                Some(OptionValue::Text(text)),
+                            ) if values.contains(text) => None,
+                            (
+                                Some(OptionKind::Range { min, max, .. }),
+                                Some(OptionValue::Integer(number)),
+                            ) if (min..=max).contains(&number) => None,
+                            _ => Some(format!("option {option} has no value {value:?}")),
+                        },
+                        _ => None,
+                    };
+                    if let Some(problem) = problem {
+                        problems.push(format!("{owner}: {problem}"));
+                    }
+                })
+            });
+            // Pools are fixed before the fill, so their rules can test options only.
+            let owners = definition
+                .items
+                .iter()
+                .map(|item| format!("item {}", item.key))
+                .zip(&logic.pools)
+                .chain(
+                    definition
+                        .locations
+                        .iter()
+                        .map(|location| format!("location {}", location.key))
+                        .zip(&logic.location_pools),
+                )
+                .chain(
+                    definition
+                        .options
+                        .iter()
+                        .map(|option| format!("option {}", option.key))
+                        .zip(&logic.option_visibility),
+                );
+            for (owner, rule) in owners {
+                rule.visit(&mut |part| {
+                    if matches!(
+                        part,
+                        Rule::Has { .. } | Rule::Region(_) | Rule::Location(_) | Rule::Event(_)
+                    ) {
+                        problems.push(format!("pool of {owner}: tests more than options"));
+                    }
+                });
+            }
+        }
+        Err(error) => problems.push(format!("{error:#}")),
+    }
+
+    if !problems.is_empty() {
+        bail!("randomizer definition:\n{}", problems.join("\n"));
+    }
+    Ok(())
+}

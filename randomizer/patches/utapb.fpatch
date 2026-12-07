@@ -1,0 +1,41 @@
+.language field_patch 1
+.field utapb
+.accept OYAJI 21393b7b1c2d0c2a # ./ff7 en
+
+# Turtle's Paradise in Wutai. Once the party has read all seven flyers
+# (Bank2U8[194] bits 0 to 6), the owner (OYAJI) gives checks 3194 to 3200 in
+# one talk, where the original gives the Power, Guard, Magic, Mind, Speed and
+# Luck Source and a Megalixir; his flag (bit 7) ends the prizes.
+
+entity OYAJI {
+    entry talk {
+        replace inventory.add(item=71) {
+            host.signal(id=3194)
+        }
+        replace inventory.add(item=72) {
+            host.signal(id=3195)
+        }
+        replace inventory.add(item=73) {
+            host.signal(id=3196)
+        }
+        replace inventory.add(item=74) {
+            host.signal(id=3197)
+        }
+        replace inventory.add(item=75) {
+            host.signal(id=3198)
+        }
+        replace inventory.add(item=76) {
+            host.signal(id=3199)
+        }
+        replace inventory.add(item=6) {
+            host.signal(id=3200)
+        }
+        reward dialog.show(nth=5)
+        reward dialog.show(nth=6)
+        reward dialog.show(nth=7)
+        reward dialog.show(nth=8)
+        reward dialog.show(nth=9)
+        reward dialog.show(nth=10)
+        reward dialog.show(nth=11)
+    }
+}

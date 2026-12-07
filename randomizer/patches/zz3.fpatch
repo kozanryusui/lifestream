@@ -1,0 +1,21 @@
+.language field_patch 1
+.field zz3
+.accept mat 40accf0d85eb4b12 # ./ff7 en
+
+# The house of the Chocobo Sage. Talking to the chocobo in the house shows
+# the Enemy Skill materia (Bank1U8[51] bit 6), as in the original; the
+# materia gives its check, and its original flag (Bank1U8[51] bit 7) marks
+# it.
+
+.var materia_result: u8 at bank4[31]
+
+entity mat {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=44) {
+            host.signal(id=2073)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

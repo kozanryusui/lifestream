@@ -1,0 +1,105 @@
+.language field_patch 1
+.field md0
+.accept LINEJ ec98f37c0dcc8126 # ./ff7 en
+.dialog down_both "Climb down where?\n\tInto the tunnel\n\tDown to Sector 6\n\tStay here"
+.dialog down_tunnel "Climb down into the tunnel?\n\tYes\n\tStay here"
+.dialog down_sector6 "Climb down to Sector 6?\n\tYes\n\tStay here"
+.dialog down_none "There is no way down from here."
+
+# Sector 0 in front of the Shinra Building. The line down (LINEJ) leads
+# into section 0 of the Winding Tunnel (tunnel_4) in the original; it lies
+# in front of the exit to the wire climb of Sector 6 (exit 0, wcrimb_2).
+#
+# Here the line asks where to climb down, with the ways that the player can
+# go on from:
+#
+# - Into the tunnel, with the Highwind (Bank1U8[127] bit 4): the tunnels
+#   lead back to the Highwind only. The original code runs. It only arrives
+#   at section 0 from the tunnels, so the section counter (Bank5U8[129]) and
+#   the ladder flag of section 0 (Bank5U8[131] bit 6) already hold that
+#   section. From the Shinra Building or Wall Market they can hold another
+#   one: the line sets both.
+# - Down to Sector 6, with both batteries of the wire climb placed
+#   (Bank1U8[165] bits 1 and 2): the way up from Sector 6. After a jump from
+#   the Highwind (Bank5U8[194] bit 0, fship_12.fpatch) the Highwind parks at
+#   the Midgar exit (SIGNAL 58900).
+# - Stay here: Cloud steps back from the line.
+
+.var section: u8 at bank5[129]
+.flag ladder_open at bank5[131] bit 6
+.flag highwind_owned at bank1[127] bit 4
+.flag battery_1 at bank1[165] bit 1
+.flag battery_2 at bank1[165] bit 2
+.flag raid_entered at bank5[194] bit 0
+# The rain of the raid (md8brdg2) stops with the Hojo scene in the
+# original; a way out of the raid stops it too.
+.flag rain at bank5[131] bit 7
+.var tunnel_open: u8 at temp[40]
+.var sector6_open: u8 at temp[41]
+.var choice: u8 at temp[42]
+
+entity LINEJ {
+    entry slot5 {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            tunnel_open = 0
+            if highwind_owned {
+                tunnel_open = 1
+            }
+            sector6_open = 0
+            if battery_1 {
+                if battery_2 {
+                    sector6_open = 1
+                }
+            }
+            # 1 into the tunnel, 2 down to Sector 6, 3 stay here.
+            choice = 3
+            if tunnel_open == 1 {
+                if sector6_open == 1 {
+                    window.layout(window=0, x=16, y=16, width=176, height=73)
+                    dialog.choice(window=0, text=down_both, first=1, last=3, into=choice)
+                } else {
+                    window.layout(window=0, x=16, y=16, width=200, height=57)
+                    dialog.choice(window=0, text=down_tunnel, first=1, last=2, into=choice)
+                    if choice == 2 {
+                        choice = 3
+                    }
+                }
+            } else {
+                if sector6_open == 1 {
+                    window.layout(window=0, x=16, y=16, width=184, height=57)
+                    dialog.choice(window=0, text=down_sector6, first=1, last=2, into=choice)
+                    if choice == 1 {
+                        choice = 2
+                    } else {
+                        choice = 3
+                    }
+                } else {
+                    window.layout(window=0, x=16, y=16, width=224, height=25)
+                    dialog.show(window=0, text=down_none)
+                }
+            }
+            if choice == 2 {
+                call(CLOUD.slot5, priority=6)
+                if raid_entered {
+                    host.signal(id=58900)
+                    clear raid_entered
+                    clear rain
+                }
+                field.enter(field=224, x=-38, y=1497, triangle=3, facing=0)
+                return
+            }
+            if choice == 3 {
+                place(x=-4600, y=-13557, z=485, triangle=17)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+        }
+        before field.enter(field=736) {
+            section = 0
+            set ladder_open
+        }
+    }
+}

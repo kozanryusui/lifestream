@@ -1,0 +1,16 @@
+.language field_patch 1
+.field rcktin5
+.accept init 5e57594de03de795 # ./ff7 en
+
+# A room of the rocket. The field start plays Shera's song or the rocket
+# song, by the flag of the talk to Shera (Bank2U8[133] bit 6). Here it
+# plays no song, so the song of the previous field goes on.
+
+entity init {
+    entry init {
+        replace music.play(track=0) {
+        }
+        replace music.play(track=1) {
+        }
+    }
+}

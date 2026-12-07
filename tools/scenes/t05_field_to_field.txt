@@ -1,0 +1,12 @@
+# T5: walking into an exit of md1_2 jumps to md1_1.
+# Walkmesh triangle 56 lies next to the md1_1 exit line; the exit lies down and right.
+# args: --field md1_2 --walkmesh 56
+# ticks: 800
+# expect: Field loaded: md1_2
+# expect: Completing map jump to md1_1
+# expect: Field loaded: md1_1
+# expect: Scene changed to Field over []
+150 hold down
+150 hold right
+600 release down
+600 release right

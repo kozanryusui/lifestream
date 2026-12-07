@@ -1,0 +1,451 @@
+.language field_patch 1
+.field las4_0
+.accept dic 7ab422a5af5f343f # ./ff7 en
+.accept ballet 6113dcb33efce85c # ./ff7 en
+.accept tifa 7333ec557859bf5d # ./ff7 en
+.accept red a8b8989a1e316200 # ./ff7 en
+.accept cid 638136600cf6a9fe # ./ff7 en
+.accept cait c67fcdb73e18598a # ./ff7 en
+.accept yufi 5822d89f3596c438 # ./ff7 en
+.accept vincent e989823af58681e3 # ./ff7 en
+
+# The bottom of the Northern Cave, at game moment 1998 (start.rs), where the
+# party gathers before the final descent; 1999 after the last battle, for
+# the ending. The reunion scene of the original is off (preset Bank3U8[141]
+# bit 0), and with it the part of the field start that makes every
+# character available.
+#
+# Only the characters in the roster stand here. Each gives one gift once, a
+# check with its own flag (Bank3U8[142] bits 0 to 6; the original gift
+# depends on the path of the party split).
+#
+# The line to the final descent (l2) checks the goal first. While a
+# condition is unmet, Cloud names it and the descent does not start; with a
+# goal other than Sephiroth the descent stays closed. Then it
+# asks "Let's get going", opens the party select while more than three
+# characters are available, and enters las4_2, without the farewell scene
+# of the original.
+
+.dialog jenova_left "{Character_0}\n“Jenova is still out there...”"
+.dialog need_allies "{Character_0}\n“I need more allies to win against him...”"
+.dialog need_holy "{Character_0}\n“We cannot defeat him without Holy...”"
+.dialog need_bosses "{Character_0}\n“There are still bosses to defeat...”"
+.dialog need_items "{Character_0}\n“We need more equipment to defeat him...”"
+.dialog goal_elsewhere "{Character_0}\n“Our goal is somewhere else...”"
+.var goal_met: u16 at temp[40]
+.var have: u16 at temp[42]
+.var need: u16 at temp[44]
+.var answer: u8 at temp[46]
+.flag has_barret at bank5[196] bit 0
+.flag has_tifa at bank5[196] bit 1
+.flag has_red at bank5[196] bit 3
+.flag has_yuffie at bank5[196] bit 4
+.flag has_cait at bank5[196] bit 5
+.flag has_vincent at bank5[196] bit 6
+.flag has_cid at bank5[196] bit 7
+.flag has_sephiroth at bank5[197] bit 0
+.flag ballet_gift at bank3[142] bit 0
+.flag tifa_gift at bank3[142] bit 1
+.flag red_gift at bank3[142] bit 2
+.flag cid_gift at bank3[142] bit 3
+.flag cait_gift at bank3[142] bit 4
+.flag yufi_gift at bank3[142] bit 5
+.flag vincent_gift at bank3[142] bit 6
+
+entity dic {
+    entry init {
+        # The field start makes every character available: at the reunion,
+        # which does not play, and at game moment 1999, after the last
+        # battles, where the party split of lastmap left the members of its
+        # parties unavailable. Here the second start makes only the
+        # characters of the roster available again, from the record of
+        # lastmap (Bank5U8[196] and Bank5U8[197]), so the ending shows only them.
+        replace roster.available(character=1, value=1, nth=2) {
+            roster.available(character=Cloud, value=true)
+            if has_barret {
+                roster.available(character=Barret, value=true)
+            }
+        }
+        replace roster.available(character=1, value=1, nth=1) {
+        }
+        replace roster.available(character=2, value=1, nth=2) {
+            if has_tifa {
+                roster.available(character=Tifa, value=true)
+            }
+        }
+        replace roster.available(character=2, value=1, nth=1) {
+        }
+        replace roster.available(character=4, value=1, nth=2) {
+            if has_red {
+                roster.available(character=RedXIII, value=true)
+            }
+        }
+        replace roster.available(character=4, value=1, nth=1) {
+        }
+        replace roster.available(character=5, value=1, nth=2) {
+            if has_yuffie {
+                roster.available(character=Yuffie, value=true)
+            }
+        }
+        replace roster.available(character=5, value=1, nth=1) {
+        }
+        replace roster.available(character=6, value=1, nth=2) {
+            if has_cait {
+                roster.available(character=CaitSith, value=true)
+            }
+        }
+        replace roster.available(character=6, value=1, nth=1) {
+        }
+        replace roster.available(character=7, value=1, nth=2) {
+            if has_vincent {
+                roster.available(character=Vincent, value=true)
+            }
+        }
+        replace roster.available(character=7, value=1, nth=1) {
+        }
+        replace roster.available(character=8, value=1, nth=2) {
+            if has_cid {
+                roster.available(character=Cid, value=true)
+            }
+            if has_sephiroth {
+                roster.available(character=Sephiroth, value=true)
+            }
+        }
+        replace roster.available(character=8, value=1, nth=1) {
+        }
+    }
+    entry main {
+        # At game moment 1999, after the last battles, the party talks
+        # before Cloud's last fight. Here only the end of that scene runs:
+        # the music, Cloud alone, the movie, the fight (formation 925) and
+        # the credits.
+        after loadout.return(character=0) {
+            music.volume(value=127)
+            sound.volume(value=127, channel=1)
+            music.play(track=2)
+            party.set(members=(Cloud, empty, empty))
+            characters.restore()
+            fade.black()
+            movie.prepare(movie=25)
+            movie.play()
+            fade.black()
+            battle.start(formation=925)
+            fade.black()
+            menu.open(screen=credits)
+            return
+        }
+    }
+    entry slot3 own {
+        start {
+            host.query(query=1, into=goal_met)
+            if goal_met == 0 {
+                window.layout(window=1, x=60, y=40, width=240, height=41)
+                host.query(query=5, into=have)
+                host.query(query=6, into=need)
+                if have < need {
+                    dialog.show(window=1, text=jenova_left)
+                    return
+                }
+                host.query(query=11, into=have)
+                host.query(query=12, into=need)
+                if have < need {
+                    dialog.show(window=1, text=need_allies)
+                    return
+                }
+                host.query(query=9, into=have)
+                host.query(query=10, into=need)
+                if have < need {
+                    dialog.show(window=1, text=need_holy)
+                    return
+                }
+                host.query(query=7, into=have)
+                host.query(query=8, into=need)
+                if have < need {
+                    dialog.show(window=1, text=need_bosses)
+                    return
+                }
+                # Query 54: the checks of the item condition.
+                host.query(query=54, into=have)
+                if have == 0 {
+                    dialog.show(window=1, text=need_items)
+                    return
+                }
+                # The Weapon Hunt and Item Collection goals keep the descent
+                # closed without a condition of their own.
+                dialog.show(window=1, text=goal_elsewhere)
+                return
+            }
+            window.resize(window=1, x=80, y=40, width=143, height=57)
+            answer = 2
+            dialog.choice(window=1, text=51, first=1, last=2, into=answer)
+            if answer == 2 {
+                return
+            }
+            # Query 11 counts the available characters besides Cloud. The
+            # party select closes only on a party of three, so it opens only
+            # when there is a choice: more than three characters in all.
+            host.query(query=11, into=have)
+            if have > 2 {
+                menu.open(screen=party_select)
+            }
+            fade(color=rgb8(255, 255, 255), mode=cover_add, step=4)
+            fade.wait()
+            field.enter(field=765, x=0, y=0, triangle=0, facing=0)
+            return
+        }
+    }
+}
+
+entity ballet {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains Barret {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=8, direction=closest)
+            if not ballet_gift {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=8)
+                host.signal(id=3239)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=9)
+                set ballet_gift
+            } else {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=12)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity tifa {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains Tifa {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=8, direction=closest)
+            if not tifa_gift {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=3)
+                host.signal(id=3240)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=30)
+                set tifa_gift
+            } else {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=7)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity red {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains RedXIII {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=8, direction=closest)
+            if not red_gift {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=13)
+                host.signal(id=3241)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=15)
+                set red_gift
+            } else {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=18)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity cid {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains Cid {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=8, direction=closest)
+            if not cid_gift {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=19)
+                host.signal(id=3242)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=21)
+                set cid_gift
+            } else {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=23)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity cait {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains CaitSith {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=8, direction=closest)
+            if not cait_gift {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=24)
+                host.signal(id=3243)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=25)
+                set cait_gift
+            } else {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=28)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity yufi {
+    entry init {
+        # The init shows Yuffie only while she is available.
+        after character.bind(character=5) {
+            if roster contains Yuffie {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=8, direction=closest)
+            if not yufi_gift {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=43)
+                host.signal(id=3244)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=46)
+                set yufi_gift
+            } else {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=50)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity vincent {
+    entry init {
+        # The init shows Vincent only while he is available.
+        after character.bind(character=7) {
+            if roster contains Vincent {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=8, direction=closest)
+            if not vincent_gift {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=29)
+                host.signal(id=3245)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=32)
+                set vincent_gift
+            } else {
+                window.layout(window=1, x=30, y=100, width=240, height=57)
+                dialog.show(window=1, text=34)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}

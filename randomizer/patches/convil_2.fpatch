@@ -1,0 +1,322 @@
+.language field_patch 1
+.field convil_2
+.accept init 39fa21c87d14be36 # ./ff7 en
+.accept mihari 99e8c9d605ef60cd # ./ff7 en
+.accept event 184459a4a3a76586 # ./ff7 en
+.accept itemget 495e27f6727c6522 # ./ff7 en
+.dialog condor_menu "Commander\n“How will you take them on?”\n\tWith the troops\n\tAgainst their commander\n\tNot now"
+.dialog condor_menu_hatched "Commander\n“How will you take them on?”\n\tWith the troops\n\tNot now"
+.dialog condor_gil "Commander\n“The troops need 4000 gil.”"
+.dialog condor_menu_done "Commander\n“How will you take them on?”\n\tAgainst their commander\n\tNot now"
+
+# Fort Condor of randomizer games: the commander starts a round on demand.
+#
+# - "With the troops" plays the minigame, which needs 4000 gil. A won
+#   minigame gives all four minigame checks (Magic Comb, Peace Ring,
+#   Megalixir, Superball): the return calls the reward script once per open
+#   check, with the battle number of that check, and pays the gil of the
+#   round only once. A lost minigame starts the next boss fight. When the
+#   four checks are done, the commander no longer offers the minigame.
+# - "Against their commander" starts the next boss fight without gil.
+# - The boss fights come in a fixed order: formations 288, 289 and 290.
+#   Query 36 answers how many are won. The third win starts the hatching,
+#   which opens the way to the Phoenix materia and the Huge Materia.
+# - After the hatching the commander offers the minigame only, while its
+#   checks are open. It runs as a regular round: a won minigame gives the
+#   checks, and a lost one starts no boss fight. Without open checks the
+#   talk continues with the original talk.
+#
+# The game moment does not decide anything: no battle becomes due, no
+# missed battle is paid out, and a lost final battle does not end the fort.
+
+.var choice: u8 at temp[0]
+.var gil_ok: u8 at temp[1]
+.var busy: u8 at temp[12]
+.var bosses: u8 at temp[244]
+.var party_size: u16 at temp[21]
+.var outcome: u16 at temp[13]
+.var battle_number: u8 at bank1[169]
+.var lost: u8 at bank1[172]
+.var round: u8 at bank1[176]
+.var condor_away: u8 at bank4[81]
+.var round_gil: u8 at bank1[170]
+.var checks_done: u8 at temp[245]
+.var repeated: u8 at temp[246]
+.flag hatched at bank1[168] bit 6
+.flag condor_gone at bank1[168] bit 4
+.flag condor_lost at bank1[168] bit 7
+.flag comb_given at bank1[177] bit 4
+.flag ring_given at bank1[177] bit 5
+.flag megalixir_given at bank1[177] bit 6
+.flag superball_given at bank1[177] bit 7
+
+entity init {
+    entry init {
+        after gil.read() {
+            host.query(query=36, into=bosses)
+        }
+    }
+}
+
+entity mihari {
+    entry talk {
+        # Raw 1 disables the menu; the original talk continues after the
+        # hatching when the player chooses "Not now".
+        after menu.enabled(value=1, nth=1) {
+            if busy == 0 {
+                checks_done = 0
+                if comb_given {
+                    if ring_given {
+                        if megalixir_given {
+                            if superball_given {
+                                checks_done = 1
+                            }
+                        }
+                    }
+                }
+                choice = 4
+                if checks_done != 0 {
+                    if not hatched {
+                        window.resize(window=1, x=100, y=20, width=200, height=57)
+                        dialog.choice(window=1, text=condor_menu_done, first=2, last=3, into=choice)
+                        choice++ wrap
+                    }
+                } else if hatched {
+                    window.resize(window=1, x=100, y=20, width=200, height=57)
+                    dialog.choice(window=1, text=condor_menu_hatched, first=2, last=3, into=choice)
+                    if choice == 3 {
+                        choice = 4
+                    }
+                } else {
+                    window.resize(window=1, x=100, y=20, width=200, height=73)
+                    dialog.choice(window=1, text=condor_menu, first=2, last=4, into=choice)
+                }
+                if choice == 2 {
+                    call(event2.slot4, priority=6)
+                    if gil_ok == 0 {
+                        window.resize(window=1, x=100, y=20, width=180, height=41)
+                        dialog.show(window=1, text=condor_gil)
+                    } else {
+                        battle_number = 4
+                        if not superball_given {
+                            battle_number = 3
+                        }
+                        if not megalixir_given {
+                            battle_number = 2
+                        }
+                        if not ring_given {
+                            battle_number = 1
+                        }
+                        if not comb_given {
+                            battle_number = 1
+                        }
+                        # The final round of the hatching returns through
+                        # slot11, which would hatch again.
+                        if hatched {
+                            round = 2
+                        }
+                        call(event.slot7, priority=5)
+                    }
+                } else if choice == 3 {
+                    # The return of a lost minigame starts the boss fight.
+                    lost = 1
+                    round = 2
+                    field.enter(field=356, x=9, y=114, triangle=17, facing=0)
+                }
+                # After the hatching, "Not now" continues with the original talk.
+                if not hatched {
+                    player.enabled(value=true)
+                    menu.enabled(value=true)
+                    return
+                }
+                if choice != 4 {
+                    player.enabled(value=true)
+                    menu.enabled(value=true)
+                    return
+                }
+            }
+        }
+    }
+}
+
+entity event {
+    # The return of a won final round.
+    entry slot9 {
+        after opcode.REQEW(entity=12, priority=161) {
+            round_gil = 0
+            repeated = 1
+            if not superball_given {
+                battle_number = 3
+                if not megalixir_given {
+                    battle_number = 2
+                }
+                if not ring_given {
+                    battle_number = 1
+                }
+                if not comb_given {
+                    battle_number = 1
+                }
+                call(itemget.talk, priority=5)
+            }
+            if not superball_given {
+                battle_number = 3
+                if not megalixir_given {
+                    battle_number = 2
+                }
+                if not ring_given {
+                    battle_number = 1
+                }
+                if not comb_given {
+                    battle_number = 1
+                }
+                call(itemget.talk, priority=5)
+            }
+            if not superball_given {
+                battle_number = 3
+                if not megalixir_given {
+                    battle_number = 2
+                }
+                if not ring_given {
+                    battle_number = 1
+                }
+                if not comb_given {
+                    battle_number = 1
+                }
+                call(itemget.talk, priority=5)
+            }
+            repeated = 0
+        }
+    }
+    # The return of a regular round.
+    entry slot10 {
+        # After the hatching a lost minigame ends the round without a fight.
+        start {
+            if hatched {
+                if lost != 0 {
+                    lost = 0
+                    return
+                }
+            }
+        }
+        # The first formation branch runs; its battle follows the boss order.
+        before music.battle(track=1) {
+            party_size = 1
+        }
+        replace battle.start(formation=288, nth=1) {
+            if bosses == 0 {
+                battle.start(formation=288)
+            } else if bosses == 1 {
+                battle.start(formation=289)
+            } else {
+                battle.start(formation=290)
+            }
+        }
+        # The field stays loaded under the battle, so the count goes on here;
+        # query 36 gives it at the next field load. The third win runs the
+        # hatching of the final round, as a won final minigame does.
+        # A won minigame gives every open check: the reward script runs
+        # again for each of them; the gil of the round pays once.
+        after opcode.REQEW(entity=12, priority=161) {
+            round_gil = 0
+            repeated = 1
+            if not superball_given {
+                battle_number = 3
+                if not megalixir_given {
+                    battle_number = 2
+                }
+                if not ring_given {
+                    battle_number = 1
+                }
+                if not comb_given {
+                    battle_number = 1
+                }
+                call(itemget.talk, priority=5)
+            }
+            if not superball_given {
+                battle_number = 3
+                if not megalixir_given {
+                    battle_number = 2
+                }
+                if not ring_given {
+                    battle_number = 1
+                }
+                if not comb_given {
+                    battle_number = 1
+                }
+                call(itemget.talk, priority=5)
+            }
+            if not superball_given {
+                battle_number = 3
+                if not megalixir_given {
+                    battle_number = 2
+                }
+                if not ring_given {
+                    battle_number = 1
+                }
+                if not comb_given {
+                    battle_number = 1
+                }
+                call(itemget.talk, priority=5)
+            }
+            repeated = 0
+        }
+        after battle.result(nth=1) {
+            if outcome & 1 {
+            } else if bosses == 2 {
+                lost = 0
+                round = 3
+                field.enter(field=356, x=9, y=114, triangle=17, facing=0)
+            } else {
+                bosses++ wrap
+            }
+        }
+    }
+    # The return of the final round: a lost boss fight leaves for the fort
+    # entrance as in the original, but the fort stays open.
+    entry slot11 {
+        before field.enter(nth=1) {
+            condor_away = 0
+            clear condor_gone
+            clear condor_lost
+        }
+    }
+}
+
+# The one-time minigame rewards give the four checks, in patch order. The
+# repeated calls of a won round leave out the commander's lead-in before
+# the Peace Ring, the Megalixir and the Superball, so it shows once.
+entity itemget {
+    entry talk {
+        replace dialog.show(nth=8) {
+            if repeated == 0 {
+                dialog.show(window=1, text=52)
+            }
+        }
+        replace dialog.show(nth=12) {
+            if repeated == 0 {
+                dialog.show(window=1, text=52)
+            }
+        }
+        replace dialog.show(nth=16) {
+            if repeated == 0 {
+                dialog.show(window=1, text=52)
+            }
+        }
+        replace inventory.add(item=182) {
+            host.signal(id=2027)
+        }
+        reward dialog.show(nth=19)
+        replace inventory.add(item=305) {
+            host.signal(id=2028)
+        }
+        reward dialog.show(nth=17)
+        replace inventory.add(item=6) {
+            host.signal(id=2029)
+        }
+        reward dialog.show(nth=13)
+        replace inventory.add(item=224) {
+            host.signal(id=2030)
+        }
+        reward dialog.show(nth=9)
+    }
+}

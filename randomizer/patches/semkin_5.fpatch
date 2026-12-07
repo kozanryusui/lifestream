@@ -1,0 +1,44 @@
+.language field_patch 1
+.field semkin_5
+.accept line ba6027ac3e62c27e # ./ff7 en
+.accept init e1e359692dd03805 # ./ff7 en
+
+# The room of Carry Armor leads on only through the fight. On a later pass
+# the line of the fight takes the player to the next room.
+#
+# The line starts the scene with Reno (init script 3). Here it starts the
+# fight at once, with the music of the original: Carry Armor (formation
+# 780, its boss check), then the flag of the fight and the way on to the
+# next room.
+
+.flag carry_armor_done at bank5[133] bit 1
+
+entity line {
+    entry slot2 {
+        start {
+            if carry_armor_done {
+                field.enter(field=426, x=-1550, y=-1161, triangle=1, facing=0)
+                return
+            }
+        }
+    }
+}
+
+entity init {
+    entry slot3 {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            music.play(track=1)
+            music.after_battle(track=2)
+            battle.mode(escape=false)
+            battle.start(formation=780)
+            fade.black()
+            set carry_armor_done
+            field.enter(field=426, x=-1550, y=-1161, triangle=1, facing=0)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

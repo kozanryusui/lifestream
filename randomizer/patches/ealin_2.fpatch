@@ -1,0 +1,20 @@
+.language field_patch 1
+.field ealin_2
+.accept zu 57218a158a1e4c61 # ./ff7 en
+
+# Upstairs in Aerith's house. The pot (zu) gives checks 1050 and 1051, where
+# the original gives a Potion and a Phoenix Down, with the flag of the
+# original (Bank1U8[48] bit 1).
+
+entity zu {
+    entry talk {
+        replace inventory.add(item=0) {
+            host.signal(id=1050)
+        }
+        replace inventory.add(item=7) {
+            host.signal(id=1051)
+        }
+        reward dialog.show(nth=1)
+        reward dialog.show(nth=2)
+    }
+}

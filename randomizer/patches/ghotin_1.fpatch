@@ -1,0 +1,17 @@
+.language field_patch 1
+.field ghotin_1
+.accept ll 077b517a0973a913 # ./ff7 en
+
+# The Ghost Hotel lobby. The line at the top of the stairs on the right,
+# which sends the player back to the counter in the original, leads into the
+# hotel room (ghotin_2) next to its door. The original reaches the room only
+# during the date story.
+
+entity ll {
+    entry enter {
+        start {
+            field.enter(field=494, x=-361, y=-28, triangle=105, facing_steps=64)
+            return
+        }
+    }
+}

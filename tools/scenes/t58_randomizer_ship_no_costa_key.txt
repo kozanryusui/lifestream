@@ -1,0 +1,35 @@
+# T58: with keys on and without the Costa del Sol Key, the fifth row of the cargo ship sailor of a randomizer game names the missing key and takes the player ashore in Junon (jundoc1a).
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Keys are on; seed 0 owns only the Kalm Key. Cloud starts next to the south end of the sailor's patrol; OK talks to him, Down four times selects the fifth row, OK closes the message.
+# args: --skip-intro --randomizer-start ship_1:-470:-139:50 --randomizer-seed 0 --randomizer-option keys=1
+# ticks: 1400
+# capture: 945, 1350
+# expect: Field loaded: ship_1
+# expect: Field loaded: jundoc1a
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+560 hold up
+576 release up
+580 hold right
+590 release right
+735 hold left
+739 release left
+742 press ok
+750 press ok
+758 press ok
+766 press ok
+774 press ok
+830 press down
+840 press down
+850 press down
+860 press down
+880 press ok
+950 press ok

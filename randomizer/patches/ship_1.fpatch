@@ -1,0 +1,109 @@
+.language field_patch 1
+.field ship_1
+.accept TIFA2 847f61afcfc06774 # ./ff7 en
+.accept YUFI2 9eb43c17737b3a9c # ./ff7 en
+.accept EARITH2 304f6aea0462aa9e # ./ff7 en
+.accept RED2 f614eb6e3a7e25ba # ./ff7 en
+.accept BALLET2 76d9a59a9e885d5b # ./ff7 en
+.accept URIKO 55df1a1b2b788b7f # ./ff7 en
+.dialog uriko_menu "“How you feelin'!”\n\tI'm tired…\n\tSomething's missing\n\tLeave me alone\n\tGo ashore in Junon\n\tGo ashore in Costa del Sol"
+.dialog no_junon_key "“No going ashore in Junon\n  without the Junon Key.\n  We're putting you off in Costa del Sol.”"
+.dialog no_costa_key "“No going ashore in Costa del Sol\n  without the Costa del Sol Key.\n  We're putting you off in Junon.”"
+
+# The deck of the cargo ship. The start flag of the deck gathering leaves
+# the disguised party members, who offer the party menu there, in place for
+# every character outside the party; they are not placed.
+#
+# The sailor who sells the drink and the shop takes the player ashore: to
+# Junon dock while the player may enter Junon (query 37), or to the Costa del
+# Sol harbor while the player may enter Costa del Sol (query 38). A query
+# gives 1 when the key is owned or keys are off. Without the key he says why
+# and takes the player to the other port, where the player came aboard. The
+# spots are the arrival spots of the original crossings.
+
+.var choice: u8 at temp[0]
+.var costa_open: u8 at temp[2]
+.var junon_open: u8 at temp[3]
+
+entity TIFA2 {
+    entry init {
+        after model.visible(value=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity YUFI2 {
+    entry init {
+        after model.visible(value=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity EARITH2 {
+    entry init {
+        after model.visible(value=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity RED2 {
+    entry init {
+        after model.visible(value=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity BALLET2 {
+    entry init {
+        after model.visible(value=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity URIKO {
+    entry talk {
+        replace window.layout(width=215) {
+            window.layout(window=2, x=70, y=100, width=240, height=105)
+        }
+        replace dialog.choice(text=7) {
+            dialog.choice(window=2, text=uriko_menu, first=1, last=5, into=choice)
+            if choice == 4 {
+                host.query(query=37, into=junon_open)
+                if junon_open == 0 {
+                    window.layout(window=2, x=40, y=100, width=250, height=57)
+                    dialog.show(window=2, text=no_junon_key)
+                    field.enter(field=441, x=-205, y=815, triangle=224, facing_steps=64)
+                    return
+                }
+                field.enter(field=382, x=-210, y=825, triangle=13, facing_steps=120)
+                return
+            }
+            if choice == 5 {
+                host.query(query=38, into=costa_open)
+                if costa_open == 0 {
+                    window.layout(window=2, x=40, y=100, width=250, height=57)
+                    dialog.show(window=2, text=no_costa_key)
+                    field.enter(field=382, x=-210, y=825, triangle=13, facing_steps=120)
+                    return
+                }
+                field.enter(field=441, x=-205, y=815, triangle=224, facing_steps=64)
+                return
+            }
+        }
+    }
+}

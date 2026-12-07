@@ -1,0 +1,12 @@
+.language field_patch 1
+.field elmin4_1
+.accept atel 232c55a30ea66024 # ./ff7 en
+
+entity atel {
+    entry slot3 {
+        replace inventory.add(item=3) {
+            host.signal(id=2020)
+        }
+        reward dialog.show()
+    }
+}

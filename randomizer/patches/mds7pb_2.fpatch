@@ -1,0 +1,74 @@
+.language field_patch 1
+.field mds7pb_2
+.accept produce 4435f99c60989166 # ./ff7 en
+.accept ballet 9189b2643cc8e1ae # ./ff7 en
+.accept aval 5d62f0cf3b8de2ae # ./ff7 en
+.accept avas f96d7a4d24a88b18 # ./ff7 en
+.accept avaw e84b9f1398bda93e # ./ff7 en
+.accept marine 4da4041742710e26 # ./ff7 en
+
+# The basement of 7th Heaven is empty. The director (produce main) plays
+# none of the scenes and sets no music, so the song of the bar continues;
+# Barret (ballet), the Avalanche members (aval, avas, avaw) and Marlene
+# (marine) are hidden at the field start. Cloud arrives on the upper level;
+# the director still sends him down the lift (cloud slot 3), as the
+# original scenes do first, so that the lift is down for the way back up.
+
+entity ballet {
+    entry init {
+        after opcode.TALKR() {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity aval {
+    entry init {
+        after opcode.TALKR() {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity avas {
+    entry init {
+        after opcode.TALKR() {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity avaw {
+    entry init {
+        after opcode.TALKR() {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity marine {
+    entry init {
+        after opcode.TALKR() {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity produce {
+    entry main {
+        after opcode.VWOFT() {
+            request(cloud.slot3, priority=6)
+            return
+        }
+    }
+}

@@ -1,0 +1,15 @@
+.language field_patch 1
+.field qa
+.accept tre1 42ddaadd832366df # ./ff7 en
+
+# The upper deck of the sunken Gelnika. The Heaven's Cloud chest gives its
+# check; its original flag (Bank5U8[82] bit 0) marks it.
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=141) {
+            host.signal(id=2063)
+        }
+        reward dialog.show(nth=1)
+    }
+}

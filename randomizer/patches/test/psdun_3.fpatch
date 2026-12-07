@@ -1,0 +1,12 @@
+.language field_patch 1
+.field psdun_3
+.accept trBox 1a23cbd2e8eb770b # ./ff7 en
+
+entity trBox {
+    entry talk {
+        replace inventory.add(item=70) {
+            host.signal(id=1)
+        }
+        reward dialog.show()
+    }
+}

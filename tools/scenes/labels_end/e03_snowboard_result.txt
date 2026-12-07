@@ -1,0 +1,6 @@
+# Snowboard: the result rows, grade banner and result menu after a race.
+# args: --field games_2 --minigame snowboard-gs
+# ticks: 11100
+# capture: 10150,10200,10250,10300,10350,10400,10450,11000
+200 press start
+260 hold up

@@ -1,0 +1,47 @@
+.language field_patch 1
+.field ujunon1
+.accept prisl d51d74e1550acc38 # ./ff7 en
+
+# Shiva of randomizer games. After Bottomswell is defeated, Priscilla stands
+# in front of her house, where the original Shiva scene puts her. Talking to
+# her gives the Shiva check once; the original flag of the gift marks it.
+
+.flag bottomswell_defeated at bank1[129] bit 7
+.flag shiva_taken at bank1[134] bit 3
+
+entity prisl {
+    entry init {
+        after place() {
+            if bottomswell_defeated {
+                if not shiva_taken {
+                    # The spot of the original scene: triangle 71, z from its corners.
+                    place(x=-624, y=710, z=14, triangle=71)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+    # The original talk entry is empty.
+    entry talk {
+        start {
+            if bottomswell_defeated {
+                if not shiva_taken {
+                    player.enabled(value=false)
+                    menu.enabled(value=false)
+                    window.layout(window=0, x=100, y=8, width=217, height=41)
+                    dialog.show(window=0, text=35)
+                    host.signal(id=2033)
+                    set shiva_taken
+                    sound.play(sound=490)
+                    window.layout(window=0, x=61, y=160, width=181, height=25)
+                    dialog.show(window=0, text=69)
+                    player.enabled(value=true)
+                    menu.enabled(value=true)
+                }
+            }
+        }
+        reward dialog.show(nth=2)
+    }
+}

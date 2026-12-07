@@ -1,0 +1,40 @@
+.language field_patch 1
+.field jail2
+.accept dic cfaaefb4f35dccd8 # ./ff7 en
+.accept l1 53812984a781605a # ./ff7 en
+
+# The yard of the Corel Prison. The world map entrance in the desert
+# (destination 16) leads to the left edge of the yard, level with the door
+# of the Shin-Ra trailer (entrances.rs). The gate guard line by the trailer
+# door (l1) becomes the way out: it closes the pocket at the left edge of
+# the walkmesh (triangle 333) that the player reaches when walking left from
+# the trailer. Crossing it leaves for the world map at the entrance, and the
+# party leaves on what it came in on: the Buggy keeps its riding bit
+# (Bank1U8[127] bit 1) while the party is in the fields, so the world map
+# boards it again, and the world map puts a party that came on the gold
+# chocobo back on the chocobo (entrances.rs). The
+# init does not lock triangle 124, so all paths of the yard are open,
+# including the strip along the bottom edge.
+
+entity dic {
+    entry init {
+        replace triangle.lock(triangle=124) {
+        }
+    }
+}
+
+entity l1 {
+    entry init {
+        replace line.set() {
+            line.set(x1=-1145, y1=-835, z1=0, x2=-1168, y2=-989, z2=0)
+        }
+    }
+    entry enter {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            world.enter(arrival=16)
+            return
+        }
+    }
+}

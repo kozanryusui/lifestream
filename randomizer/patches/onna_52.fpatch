@@ -1,0 +1,103 @@
+.language field_patch 1
+.field onna_52
+.accept produce 6b38c0d1acbb7a9e # ./ff7 en
+.accept girl2 aff90d842a22da9a # ./ff7 en
+.accept muki1 072f3f6ccab6e0b0 # ./ff7 en
+
+# The "&" room of the Honey Bee Inn, entered from the lobby as the group room
+# (Bank2U8[220] bit 0). The randomizer plays none of the room scenes: the
+# girl (girl2) and Mukki (muki1) stand in the room. The girl gives check 1060
+# (the Lingerie of the original) and Mukki gives check 1061 (the Bikini
+# briefs), each once, with the flags Bank5U8[192] bits 6 and 7.
+
+.flag group_room at bank2[220] bit 0
+.flag lingerie_given at bank5[192] bit 6
+.flag briefs_given at bank5[192] bit 7
+
+entity produce {
+    entry init {
+        replace menu.enabled(value=1, nth=1) {
+        }
+    }
+    entry main {
+        # The room scenes lock the way out (walkmesh triangle 0); none of
+        # them plays, also when the "&" room door led here. The door
+        # picture opens (background state 1, bit 0), as after the scenes.
+        start {
+            if group_room {
+                camera.height(offset=128, easing=instant, frames=0)
+            }
+            background.hide(state=state1, bit=0)
+            return
+        }
+    }
+}
+
+entity girl2 {
+    entry init {
+        replace interaction.enabled(value=1) {
+        }
+        replace collision.enabled(value=1) {
+        }
+        replace model.visible(value=0) {
+            place(x=117, y=250, z=25, triangle=11)
+            face(angle=0)
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=10, direction=closest)
+            if not lingerie_given {
+                window.resize(window=0, x=8, y=160, width=209, height=57)
+                dialog.show(window=0, text=91)
+                host.signal(id=1060)
+                sound.play(sound=360)
+                window.resize(window=0, x=51, y=10, width=201, height=25)
+                dialog.show(window=0, text=92)
+                set lingerie_given
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity muki1 {
+    entry init {
+        replace interaction.enabled(value=1) {
+        }
+        replace collision.enabled(value=1) {
+        }
+        replace model.visible(value=0) {
+            place(x=-50, y=-114, z=25, triangle=37)
+            face(angle=0)
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=10, direction=closest)
+            if not briefs_given {
+                window.layout(window=3, x=8, y=8, width=271, height=57)
+                dialog.show(window=3, text=72)
+                host.signal(id=1061)
+                sound.play(sound=360)
+                window.layout(window=0, x=41, y=10, width=221, height=25)
+                dialog.show(window=0, text=74)
+                set briefs_given
+            } else {
+                window.layout(window=3, x=8, y=8, width=157, height=57)
+                dialog.show(window=3, text=73)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}

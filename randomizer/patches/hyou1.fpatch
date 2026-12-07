@@ -1,0 +1,49 @@
+.language field_patch 1
+.field hyou1
+.dialog hut_menu "Go to Holzoff's hut?\n\tYes\n\tNo"
+.dialog no_map "{Character_0}\n“If I had a map I would know where to go...”"
+
+# The first field of the Great Glacier. The sign on the left side of the
+# path is a part of the background; a new line along the path edge below it
+# (sign) reacts to the confirm button. With the Glacier Map key item
+# (Bank1U8[69] bit 4) it offers the way to Holzoff's hut and enters the hut
+# at its door (holu_1), where the party arrives from the cliff path. The
+# shortcut flag (Bank5U8[191] bit 0, a byte that no field script uses) tells
+# holu_1 to skip the wake-up of an arrival from the glacier. Without the map
+# the line shows a hint.
+
+.flag glacier_map at bank1[69] bit 4
+.flag hut_shortcut at bank5[191] bit 0
+.var choice: u8 at temp[30]
+
+entity sign new {
+    entry init {
+        start {
+            # Across the corner of walkmesh triangles 29 and 69 in front of
+            # the sign, where the path from the bottom exit reaches it.
+            line.set(x1=-75, y1=635, z1=0, x2=-175, y2=758, z2=0)
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            if glacier_map {
+                window.layout(window=0, x=16, y=16, width=170, height=57)
+                dialog.choice(window=0, text=hut_menu, first=1, last=2, into=choice)
+                if choice == 1 {
+                    set hut_shortcut
+                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                    fade.wait()
+                    field.enter(field=687, x=115, y=-151, triangle=1, facing_steps=128)
+                    return
+                }
+            } else {
+                window.layout(window=0, x=16, y=16, width=288, height=41)
+                dialog.show(window=0, text=no_map)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+    }
+}

@@ -1,0 +1,20 @@
+# T40: the Holy goal: a received Holy Materia fragment meets it, the credits start, Cancel asks to skip them, Up moves the hand to Yes, OK skips, and the statistics window opens over the title.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# args: --skip-intro --randomizer-start psdun_4:-170:-222:17 --randomizer-seed 0 --randomizer-option goal=holy --randomizer-option holy_total=1 --randomizer-option holy_needed=1 --randomizer-option find_huge_materia=0 --randomizer-receive holy_fragment
+# ticks: 760
+# capture: 520,700
+# expect: Randomizer Holy goal reached with 1 fragments
+# expect: Ending credits finished
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+480 press cancel
+500 press up
+540 press ok

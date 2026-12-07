@@ -1,0 +1,15 @@
+.language field_patch 1
+.field md8_3
+.accept p ae7166421a40fb53 # ./ff7 en
+
+# The Sector 8 street. The Potion (p) is check 1084 with the flag of the
+# original (Bank1U8[48] bit 0).
+
+entity p {
+    entry talk {
+        replace inventory.add(item=0) {
+            host.signal(id=1084)
+        }
+        reward dialog.show(nth=1)
+    }
+}

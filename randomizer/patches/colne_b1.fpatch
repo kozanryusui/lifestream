@@ -1,0 +1,80 @@
+.language field_patch 1
+.field colne_b1
+.accept cl 9ac01cddf93c54fe # ./ff7 en
+.accept po0 d782800bf350d145 # ./ff7 en
+.accept mtr 561c06e8d6b5f60f # ./ff7 en
+
+# The sewer under Don Corneo's mansion. After the fall through the trapdoor
+# of colne_6 (field 211), Cloud lands alone and the Aps fight starts at once
+# (formation 386, boss check), without the scene with Aerith and Tifa of the
+# original, which needs game moment 206 or less. The fight is done once
+# Bank5U8[193] bit 0 is set, a byte that no field script uses. The Potion
+# (po0) and the Steal Materia (mtr) are checks 1062 and 1063 with the flags of
+# the original (Bank5U8[32] bit 5, Bank5U8[35] bit 0).
+
+.flag aps_defeated at bank5[193] bit 0
+.var previous: u16 at temp[30]
+
+entity cl {
+    entry init {
+        after character.bind(character=0) {
+            field.previous(into=previous)
+            if previous == 211 {
+                if not aps_defeated {
+                    player.enabled(value=false)
+                    menu.enabled(value=false)
+                    camera.scroll(x=96, y=2, easing=instant)
+                    place(x=195, y=494, z=621, triangle=63)
+                    start(cl.slot7, priority=6)
+                }
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            wait(frames=39)
+            face(angle=0)
+            animation.loop(clip=3)
+            wait(frames=15)
+            sound.play(sound=62)
+            jump(x=305, y=534, triangle=20, frames=17)
+            wait(frames=20)
+            animation.loop(clip=0)
+            camera.center(entity=cl, easing=3, frames=30)
+            camera.wait()
+            camera.player()
+            music.battle(track=2)
+            wait(frames=10)
+            sound.play(sound=380)
+            animation.play(clip=5)
+            wait(frames=40)
+            battle.mode(escape=false)
+            battle.start(formation=386)
+            # Random battles of the field allow escape again.
+            battle.mode()
+            set aps_defeated
+            music.battle(track=1)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity po0 {
+    entry talk {
+        replace inventory.add(item=0) {
+            host.signal(id=1062)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity mtr {
+    entry talk {
+        replace materia.add(materia=36) {
+            host.signal(id=1063)
+        }
+        reward dialog.show(nth=1)
+    }
+}

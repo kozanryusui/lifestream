@@ -1,0 +1,197 @@
+.language field_patch 1
+.field southmk2
+.accept ballet 7b844825fef18ec2 # ./ff7 en
+.accept tifa f0cba2f0dfecfdb2 # ./ff7 en
+.accept heli ca080a8a2c00dd4b # ./ff7 en
+.accept cloud e22b5462d29f230c # ./ff7 en
+.accept hover eef6e4fbc29bd694 # ./ff7 en
+.accept bridge c83352b424a425ea # ./ff7 en
+
+# The bridge of the Air Buster fight, without the scenes of the original.
+# Air Buster (hover) stands at the crossing of the bridge (walkmesh
+# triangle 2); walking up to him starts his fight (formation 364, boss
+# check). After the fight he explodes, as in the original, and breaks the
+# bridge, while Cloud stands on the east arm. The walkmesh goes on over the
+# hole; a new line at the broken end of the bridge (x = -260) is the edge of
+# the hole. Walking into it or talking to it asks
+# "Going down?"; going down is the fall of the original, which here lands on
+# the crane hook of mds5_5, and "…nah." steps Cloud back from the edge, so
+# he never walks out over the hole. The fight is done once Bank5U8[193] bit
+# 5 is set.
+
+.dialog going_down "{Character_0}\n“Going down?”\n\t…sure.\n\t…nah."
+.flag air_buster_defeated at bank5[193] bit 5
+.var answer: u8 at temp[40]
+
+entity ballet {
+    entry init {
+        after model.bind(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            return
+        }
+    }
+}
+
+entity tifa {
+    entry init {
+        after model.bind(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            return
+        }
+    }
+}
+
+entity heli {
+    entry init {
+        after model.bind(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+            return
+        }
+    }
+}
+
+entity cloud {
+    entry main {
+        replace player.enabled(value=1, nth=1) {
+        }
+        replace menu.enabled(value=1, nth=1) {
+        }
+        replace place(triangle=2) {
+        }
+        replace face(nth=1) {
+        }
+    }
+    entry slot11 own {
+        start {
+            move(x=-200, y=-3008)
+            return
+        }
+    }
+    entry slot12 own {
+        start {
+            place(x=194, y=-3052, z=491, triangle=1)
+            face(angle=270)
+            animation.loop(clip=0)
+            return
+        }
+    }
+}
+
+entity hover {
+    entry main {
+        replace place(triangle=4) {
+            if air_buster_defeated {
+                return
+            }
+            place(x=8, y=-3038, z=491, triangle=2)
+            animation.loop(clip=0)
+            model.visible(value=true)
+        }
+        replace face(nth=1) {
+            face(angle=180)
+        }
+    }
+}
+
+entity bridge {
+    entry init {
+        after background.show(bit=0) {
+            if air_buster_defeated {
+                background.hide(state=state1, bit=0)
+                background.show(state=state1, bit=1)
+            }
+        }
+    }
+}
+
+entity air_buster new {
+    entry init {
+        start {
+            line.set(x1=-60, y1=-2960, z1=491, x2=55, y2=-2960, z2=491)
+        }
+    }
+    entry contact {
+        start {
+            if not air_buster_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                music.play(track=2)
+                battle.mode(escape=false)
+                battle.start(formation=364)
+                # Random battles of the field allow escape again.
+                battle.mode()
+                set air_buster_defeated
+                line.enabled(value=false)
+                fade.black()
+                call(cloud.slot12, priority=6)
+                call(hover.slot5, priority=6)
+                camera.scroll(x=32, y=-32, easing=instant)
+                fade(color=rgb8(0, 0, 0), mode=reveal, step=8, progress=255)
+                fade.wait()
+                movie.prepare(movie=25)
+                wait(frames=1)
+                movie.camera(value=false)
+                request(hover.slot6, priority=6)
+                movie.play()
+                camera.player()
+                music.play(track=0)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+        }
+    }
+}
+
+entity hole new {
+    entry init {
+        start {
+            line.set(x1=-260, y1=-2929, z1=491, x2=-260, y2=-3087, z2=491)
+        }
+    }
+    entry contact {
+        start {
+            if air_buster_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=8, y=8, width=120, height=73)
+                answer = 3
+                dialog.choice(window=0, text=going_down, first=2, last=3, into=answer)
+                if answer == 2 {
+                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                    fade.wait()
+                    field.enter(field=170, x=980, y=-2540, triangle=83, facing_steps=120)
+                    return
+                }
+                call(cloud.slot11, priority=6)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+        }
+    }
+    entry talk {
+        start {
+            if air_buster_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=8, y=8, width=120, height=73)
+                answer = 3
+                dialog.choice(window=0, text=going_down, first=2, last=3, into=answer)
+                if answer == 2 {
+                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                    fade.wait()
+                    field.enter(field=170, x=980, y=-2540, triangle=83, facing_steps=120)
+                    return
+                }
+                call(cloud.slot11, priority=6)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+.language field_patch 1
+.field gninn
+.accept tre 323e7aa2559d6e27 # ./ff7 en
+
+# The chest in the Gongaga inn gives its check; its original flag
+# (Bank5U8[84] bit 1) marks it.
+
+entity tre {
+    entry talk {
+        replace inventory.add(item=2) {
+            host.signal(id=3059)
+        }
+        reward dialog.show(nth=1)
+    }
+}

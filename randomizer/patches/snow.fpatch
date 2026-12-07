@@ -1,0 +1,80 @@
+.language field_patch 1
+.field snow
+.accept playgam dfb6f9da198c0c73 # ./ff7 en
+.accept man1 9e783662ab67dd05 # ./ff7 en
+.dialog no_board "“You won't make it without a snowboard!!”"
+.dialog no_glacier_key "Locked. The Great Glacier Key opens it."
+.dialog back_menu "Take the path behind the town?\n\tYes\n\tNo"
+
+# The streets of Icicle Inn.
+#
+# The cliff line (playgam) starts the snowboard ride to the Great Glacier
+# (hyou1). The original needs the taken flags of the Snowboard and the
+# Glacier Map pickups (Bank1U8[130] bits 1 and 6), which the checks of those
+# pickups set. Here the ride needs the Snowboard key item (Bank1U8[70] bit
+# 2) and, while the area is locked, the Great Glacier Key (query 49); the Glacier
+# Map is not needed, because the ride ends in the glacier. Without the board
+# the man at the cliff warns as in the original; without the key the line
+# shows the lock text. Only Cloud rides, as in the original: for another
+# leader the original code runs. The ride marks the glacier arrival as done
+# (Bank1U8[185] bit 0), so that the arrival scene of the glacier does not
+# play; the original clears the byte.
+#
+# The town has no field exit to the world map behind it, where world
+# entrance 47 arrives on the cliff. After his line, the man on the way up to
+# the cliff (man1) offers the way down behind the town, so that a party that
+# came in from behind can always go back.
+
+.flag snowboard at bank1[70] bit 2
+.var leader: u8 at bank2[9]
+.var ride_state: u8 at bank1[185]
+.var glacier_open: u8 at temp[30]
+.var choice: u8 at temp[31]
+
+entity playgam {
+    entry contact {
+        start {
+            if leader == 0 {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                call(man1.slot4, priority=6)
+                host.query(query=49, into=glacier_open)
+                if not snowboard {
+                    window.layout(window=0, x=16, y=8, width=250, height=25)
+                    dialog.show(window=0, text=no_board)
+                } else if glacier_open == 0 {
+                    window.layout(window=0, x=16, y=8, width=288, height=25)
+                    dialog.show(window=0, text=no_glacier_key)
+                } else {
+                    window.layout(window=0, x=100, y=8, width=97, height=25)
+                    dialog.show(window=0, text=38)
+                    # Bit 0 marks the glacier arrival as done: the party
+                    # lands in hyou1 without the arrival scene.
+                    ride_state = 1
+                    wait(frames=15)
+                    minigame.start(game=snowboard, return=(field=658, x=-201, y=3116, triangle=71, facing=90))
+                }
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+        }
+    }
+}
+
+entity man1 {
+    entry talk {
+        # His line of the late game moment, then the way down behind the
+        # town.
+        after dialog.show(nth=5) {
+            window.layout(window=0, x=8, y=8, width=200, height=57)
+            dialog.choice(window=0, text=back_menu, first=1, last=2, into=choice)
+            if choice == 1 {
+                fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                fade.wait()
+                world.enter(arrival=47)
+                return
+            }
+        }
+    }
+}

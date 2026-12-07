@@ -1,0 +1,807 @@
+.language field_patch 1
+.field fship_25
+.accept tifa f893c9f4cdf390e2 # ./ff7 en
+.accept ba e7d743c6461abe26 # ./ff7 en
+.accept red c98255653810bbd7 # ./ff7 en
+.accept ket f72c8ecf1c09e92a # ./ff7 en
+.accept cid fadfe47129ac01ab # ./ff7 en
+
+# The bridge of the Highwind. From game moment 1620 the field start places
+# the party members on the bridge (their script 3). Only the characters in
+# the roster stand there: the init of each character hides an absent
+# character, and every script of the entity ends at once while the
+# character is absent. Yuffie and Vincent show only while available in the
+# original already.
+
+entity tifa {
+    entry init {
+        after character.bind(character=2) {
+            if roster contains Tifa {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot9 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity ba {
+    entry init {
+        after character.bind(character=1) {
+            if roster contains Barret {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot9 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot23 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot24 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot25 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot26 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity red {
+    entry init {
+        after character.bind(character=4) {
+            if roster contains RedXIII {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot9 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity ket {
+    entry init {
+        after character.bind(character=6) {
+            if roster contains CaitSith {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot9 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity cid {
+    entry init {
+        after character.bind(character=8) {
+            if roster contains Cid {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry talk {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot6 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot7 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot8 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot9 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot10 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot11 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot12 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot13 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot14 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot15 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot16 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot17 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot18 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot19 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot20 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot21 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot22 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot23 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot24 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot25 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+}

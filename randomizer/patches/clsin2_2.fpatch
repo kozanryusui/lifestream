@@ -1,0 +1,154 @@
+.language field_patch 1
+.field clsin2_2
+.accept dio 5a94e9ee0e434140 # ./ff7 en
+.accept cloud b876dc6b2220440c # ./ff7 en
+.accept l1 673f905e1b376925 # ./ff7 en
+.dialog keystone_text "Received Key Item “Keystone”!"
+.dialog vest_text "Received “Protect Vest”!"
+.dialog feather_text "Received “Choco Feather”!"
+
+# Dio's museum. The field loads with game moment 570 until Dio's event is
+# complete, so Dio and his showcase stand there, and with 580 after his
+# fight in the arena (start.rs). His first talk sends the party to the arena
+# as in the original. After each fight he gives each reward that the run
+# reached and that he has not given yet: the Keystone always, the Protect
+# Vest from 5 won rounds (Bank1U8[116]), the Choco Feather at 8. Each is a
+# check, given once (Bank5U8[186] bits 4 to 6). He stays, and talking to him
+# again starts another fight. When all three are given, the event is complete
+# (Bank5U8[186] bit 3): Dio and his showcase stay without talk until the
+# player leaves, and the museum loads with the last game moment, without Dio
+# and the showcase.
+#
+# The scene before the first fight is shorter: Dio walks in and asks
+# "Entertain me!" at once, and a yes sends the party to the arena. The
+# showcase and Cloud lines before the question and Dio's lines after the
+# answer are removed. Talking to Dio again also goes from the question to the
+# arena. Edits remove the lines from the highest count down, so each count
+# refers to the original order.
+
+.flag dio_done at bank5[186] bit 3
+.flag keystone_given at bank5[186] bit 4
+.flag vest_given at bank5[186] bit 5
+.flag feather_given at bank5[186] bit 6
+.var rounds: u8 at bank1[116]
+.var answer: u8 at temp[0]
+.var moment: i16 at bank1[0]
+.flag asked at bank2[67] bit 7
+.var party_1: u8 at bank2[10]
+.var party_2: u8 at bank2[11]
+.var saved_party_1: u8 at bank2[83]
+.var saved_party_2: u8 at bank2[84]
+
+entity l1 {
+    # The showcase line starts Dio's question; after the event it does
+    # nothing, as Dio does.
+    entry talk {
+        start {
+            if dio_done {
+                return
+            }
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+}
+
+entity cloud {
+    entry slot3 {
+        replace dialog.show(nth=1) {
+        }
+    }
+}
+
+entity dio {
+    # Dio walks in, Cloud turns to him, and he asks at once.
+    entry slot3 {
+        start {
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+            move(x=1423, y=-2808)
+            move(x=1749, y=-2696)
+            animation.play(clip=8, completion=hold)
+            turn(entity=cloud, frames=15, direction=counterclockwise)
+            animation.wait()
+            call(cloud.slot3, priority=2)
+            animation.play(clip=10, completion=hold)
+            window.resize(window=1, x=11, y=0, width=205, height=57)
+            dialog.choice(window=1, text=19, first=0, last=1, into=answer)
+            set asked
+            if answer == 0 {
+                moment = 580
+                saved_party_1 = party_1
+                saved_party_2 = party_2
+                party.set(members=(Cloud, empty, empty))
+                fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                fade.wait()
+                field.enter(field=502, x=19, y=-814, triangle=3, facing_steps=128)
+            } else {
+                window.resize(window=1, x=18, y=0, width=191, height=73)
+                dialog.show(window=1, text=21)
+            }
+            return
+        }
+    }
+    # Lines in order: 20, 23 and 21 for a refusal.
+    entry talk {
+        replace dialog.show(nth=2) {
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+    entry slot4 {
+        start {
+            window.layout(window=1, x=10, y=0, width=208, height=73)
+            if rounds < 5 {
+                dialog.show(window=1, text=25)
+            } else if rounds < 8 {
+                dialog.show(window=1, text=26)
+            } else {
+                dialog.show(window=1, text=27)
+            }
+            window.layout(window=1, x=30, y=50, width=260, height=25)
+            if not keystone_given {
+                set keystone_given
+                host.signal(id=3004)
+                sound.play(sound=360)
+                dialog.show(window=1, text=keystone_text)
+            }
+            if rounds >= 5 {
+                if not vest_given {
+                    set vest_given
+                    host.signal(id=3005)
+                    sound.play(sound=360)
+                    dialog.show(window=1, text=vest_text)
+                }
+            }
+            if rounds == 8 {
+                if not feather_given {
+                    set feather_given
+                    host.signal(id=3006)
+                    sound.play(sound=360)
+                    dialog.show(window=1, text=feather_text)
+                }
+            }
+            window.layout(window=1, x=7, y=0, width=214, height=57)
+            dialog.show(window=1, text=31)
+            # Dio stays for another fight until all three rewards are given.
+            if keystone_given {
+                if vest_given {
+                    if feather_given {
+                        set dio_done
+                        interaction.enabled(value=false)
+                    }
+                }
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=4)
+        reward dialog.show(nth=5)
+        reward dialog.show(nth=6)
+    }
+}

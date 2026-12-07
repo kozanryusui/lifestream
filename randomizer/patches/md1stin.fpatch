@@ -1,0 +1,60 @@
+.language field_patch 1
+.field md1stin
+.accept gu0 1b69f79a8683ba67 # ./ff7 en
+.accept gu1 9e16dcb992cc2416 # ./ff7 en
+.accept guadd 37680cee1254aa61 # ./ff7 en
+
+# The train landing at Mako Reactor 1. The knocked-out guards (gu0, gu1,
+# guadd) give two Potions in turn, whichever guard the player talks to: the
+# first is check 1075 (flag Bank5U8[32] bit 0), the second check 1076 (bit
+# 1). The second gets its own reward dialog.
+
+.dialog second_potion "Received “Potion”!"
+
+entity gu0 {
+    entry talk {
+        replace inventory.add(item=0, nth=1) {
+            host.signal(id=1075)
+        }
+        replace inventory.add(item=0, nth=1) {
+            host.signal(id=1076)
+        }
+        replace dialog.show(nth=2) {
+            dialog.show(window=0, text=second_potion)
+        }
+        reward dialog.show(nth=1)
+        reward dialog.show(nth=2)
+    }
+}
+
+entity gu1 {
+    entry talk {
+        replace inventory.add(item=0, nth=1) {
+            host.signal(id=1075)
+        }
+        replace inventory.add(item=0, nth=1) {
+            host.signal(id=1076)
+        }
+        replace dialog.show(nth=2) {
+            dialog.show(window=0, text=second_potion)
+        }
+        reward dialog.show(nth=1)
+        reward dialog.show(nth=2)
+    }
+}
+
+entity guadd {
+    entry talk {
+        replace inventory.add(item=0, nth=1) {
+            host.signal(id=1075)
+        }
+        replace inventory.add(item=0, nth=1) {
+            host.signal(id=1076)
+        }
+        replace dialog.show(nth=2) {
+            dialog.show(window=0, text=second_potion)
+        }
+        reward dialog.show(nth=1)
+        reward dialog.show(nth=2)
+    }
+}

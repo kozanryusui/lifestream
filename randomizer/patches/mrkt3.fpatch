@@ -1,0 +1,25 @@
+.language field_patch 1
+.field mrkt3
+.accept stageDR 62acc33a81de81f8 # ./ff7 en
+.accept hei1 4e00bbde96a2d35b # ./ff7 en
+
+# The street in front of the Honey Bee Inn. From game moment 1008 the
+# original puts a Shinra soldier (hei1) in the door and keeps the door
+# (walkmesh triangle 27) locked. The randomizer leaves the soldier out and
+# opens the door to the lobby (onna_4).
+
+entity stageDR {
+    entry slot5 own {
+        start {
+            triangle.lock(triangle=27, value=false)
+        }
+    }
+}
+
+entity hei1 {
+    entry slot3 {
+        start {
+            return
+        }
+    }
+}

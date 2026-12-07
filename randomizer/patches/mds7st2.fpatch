@@ -1,0 +1,36 @@
+.language field_patch 1
+.field mds7st2
+.accept doram 6bd35b86ad7961d7 # ./ff7 en
+.accept fukuro 9692c2bd2503d0e9 # ./ff7 en
+.accept bin04 30dcbc6ee23e1fcd # ./ff7 en
+
+# The train yard of the Sector 7 station. Its three pickups are checks 1069
+# to 1071 with the flags of the original (Bank1U8[36] bits 3, 2 and 7).
+
+
+entity doram {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=1069)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity fukuro {
+    entry talk {
+        replace inventory.add(item=0) {
+            host.signal(id=1070)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity bin04 {
+    entry talk {
+        replace inventory.add(item=1) {
+            host.signal(id=1071)
+        }
+        reward dialog.show(nth=1)
+    }
+}

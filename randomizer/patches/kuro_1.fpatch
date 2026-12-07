@@ -1,0 +1,116 @@
+.language field_patch 1
+.field kuro_1
+.accept shop 093ecab4f3f32534 # ./ff7 en
+.accept box1 859a48f67f665463 # ./ff7 en
+.accept box2 141c393abb6ebd72 # ./ff7 en
+.accept takara1 eb2857438c990d9a # ./ff7 en
+.accept takara2 1be2186662030be9 # ./ff7 en
+.accept box3 ba7529840d31b9f7 # ./ff7 en
+.accept box4 7f817ad157e270ca # ./ff7 en
+.accept box2 24875695b6c384ed # Steam en
+.dialog leave_menu "Leave the temple?\n\tYes\n\tNo"
+
+# The stair maze of the Temple of the Ancients. The six pickups give their
+# checks; their original flags mark them: box1 Bank5U8[113] bit 2, box2
+# Bank5U8[112] bit 1, takara1 bit 2, takara2 bit 3, box3 Bank5U8[113] bit 3,
+# box4 bit 4.
+#
+# The Ancient (shop) stands beside the arrival corridor. The randomizer
+# start sets Bank2U8[234] bits 1, 3 and 6 (start.toml), so his chase and the
+# arrival scene do not run and his original init hides him; here he shows
+# again at walkmesh triangle 0, against the left wall of the corridor.
+# Talking to him asks whether to leave the temple: "Yes" puts the party at
+# the temple entrance (jtempl), where the altar room exit arrives.
+
+.var choice: u8 at temp[240]
+.var materia_result: u8 at bank4[31]
+
+entity shop {
+    # The main code of the original faces Cloud every frame; here it ends
+    # after the idle animation, so the Ancient keeps his facing.
+    entry main {
+        replace face(entity=20) {
+            return
+        }
+    }
+    entry init {
+        after model.visible(value=0) {
+            place(x=-65, y=330, z=1945, triangle=0)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=85, y=80, width=150, height=57)
+            dialog.choice(window=0, text=leave_menu, first=1, last=2, into=choice)
+            if choice == 1 {
+                fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                fade.wait()
+                field.enter(field=600, x=509, y=760, triangle=40, facing=0)
+                return
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity box1 {
+    entry talk {
+        replace inventory.add(item=203) {
+            host.signal(id=3132)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box2 {
+    entry talk {
+        replace materia.add(materia=4) {
+            host.signal(id=3133)
+            materia_result = 0
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity takara1 {
+    entry talk {
+        replace inventory.add(item=4) {
+            host.signal(id=3134)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity takara2 {
+    entry talk {
+        replace inventory.add(item=74) {
+            host.signal(id=3135)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box3 {
+    entry talk {
+        replace inventory.add(item=171) {
+            host.signal(id=3136)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box4 {
+    entry talk {
+        replace inventory.add(item=306) {
+            host.signal(id=3137)
+        }
+        reward dialog.show(nth=1)
+    }
+}

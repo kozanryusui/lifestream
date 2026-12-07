@@ -1,0 +1,12 @@
+.language field_patch 1
+.field junmin4
+.accept takara1 5ba87b763a3f092d # ./ff7 en
+
+entity takara1 {
+    entry talk {
+        replace inventory.add(item=75) {
+            host.signal(id=2012)
+        }
+        reward dialog.show()
+    }
+}

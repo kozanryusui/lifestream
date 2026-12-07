@@ -1,0 +1,86 @@
+.language field_patch 1
+.field colne_1
+.accept cloud 2ef873081ba9dd31 # ./ff7 en
+.accept AD 0909d9a0418cd4b2 # ./ff7 en
+.accept DOORMAN dce2ab2dab590d33 # ./ff7 en
+.dialog welcome "“Well, well, aren't you a pretty one!\n  Come in, come in!!”"
+
+# The courtyard of Don Corneo's mansion. The randomizer opens the mansion
+# without its scenes (start.toml), which also hides the doorman and opens the
+# door (walkmesh triangle 5). Here the door opens with a costume of a dress
+# (key items 0 to 2), a wig (3 to 5) and a tiara (6 to 8), whatever their
+# quality. With the costume the doorman lets Cloud in; without it the door
+# stays locked and the doorman refuses. The field runs at game moment 192
+# (start.rs), where the field shows Cloud dressed (CLOUD2) when the bits
+# dress_on and wig_on are set. The costume sets both bits and clears them
+# without it.
+
+.var costume_lo: u8 at bank1[64]
+.var costume_hi: u8 at bank1[65]
+.var costume: u8 at temp[30]
+.flag dress_on at bank2[162] bit 0
+.flag wig_on at bank2[162] bit 1
+
+entity cloud {
+    entry init {
+        start {
+            costume = 0
+            if costume_lo & 7 {
+                if costume_lo & 56 {
+                    if costume_lo & 192 {
+                        costume = 1
+                    }
+                    if costume_hi & 1 {
+                        costume = 1
+                    }
+                }
+            }
+            clear dress_on
+            clear wig_on
+            if costume == 1 {
+                set dress_on
+                set wig_on
+            }
+        }
+    }
+}
+
+entity AD {
+    entry init {
+        start {
+            if costume == 0 {
+                triangle.lock(triangle=5, value=true)
+            }
+        }
+    }
+}
+
+entity DOORMAN {
+    entry init {
+        replace interaction.enabled(value=1) {
+        }
+        replace collision.enabled(value=1) {
+        }
+        replace model.visible(value=0) {
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            if costume == 1 {
+                window.layout(window=2, x=80, y=150, width=220, height=41)
+                dialog.show(window=2, text=welcome)
+                fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                fade.wait()
+                field.enter(field=207, x=-44, y=-384, triangle=3, facing_steps=0)
+                return
+            }
+            window.layout(window=2, x=80, y=150, width=263, height=41)
+            dialog.show(window=2, text=2)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

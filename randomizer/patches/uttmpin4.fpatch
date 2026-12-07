@@ -1,0 +1,27 @@
+.language field_patch 1
+.field uttmpin4
+.accept TAKARAA 79743954488f2e42 # ./ff7 en
+.accept TAKARAB 8f3f1653d701306a # ./ff7 en
+
+# The hidden room behind the bell door. Both chests give their checks; their
+# original flags (Bank1U8[59] bits 2 and 3) mark them. The scene of the
+# Turks and Yuffie in the room does not play: the randomizer start sets
+# Bank2U8[191] bits 0 and 1 (start.toml).
+
+entity TAKARAA {
+    entry talk {
+        replace inventory.add(item=35) {
+            host.signal(id=3129)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity TAKARAB {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3130)
+        }
+        reward dialog.show(nth=1)
+    }
+}

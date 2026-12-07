@@ -1,0 +1,86 @@
+.language field_patch 1
+.field zz2
+.accept m 3d6de01716dc2b38 # ./ff7 en
+.dialog both_text "“Hey thanks!\n  All right you can help yourself\n  to both boxes.”"
+
+# The weapon seller's house. For the Mythril the seller opens his boxes
+# (Bank3U8[132] bit 4), and each box is a check: the left box (l1) the Great
+# Gospel, the right box (l2) the Gold Armlet. In the original the party
+# takes one box, which closes both, and the opened box clears the gift bit
+# of the sleeping man in the old man's house (Bank1U8[48] bit 7), who then
+# gives the Mythril again. Here the boxes stay open and each opens once
+# (Bank1U8[51] bit 1 for the left, bit 0 for the right box); the gift bit
+# stays, because the Mythril of the sleeping man is a check of its own. The
+# first-visit scene about the Keystone does not play: the randomizer start
+# sets Bank3U8[132] bit 0 (start.toml).
+
+.flag boxes_open at bank3[132] bit 4
+.flag gospel_taken at bank1[51] bit 1
+.flag armlet_taken at bank1[51] bit 0
+.flag mythril_gift at bank1[48] bit 7
+.var kept_gift: u8 at temp[240]
+
+entity m {
+    entry talk {
+        replace dialog.show(text=22, nth=1) {
+            dialog.show(window=1, text=both_text)
+        }
+        replace dialog.show(text=22, nth=1) {
+            dialog.show(window=1, text=both_text)
+        }
+    }
+    entry slot7 {
+        replace inventory.add(item=90) {
+            host.signal(id=3055)
+        }
+        reward dialog.show(nth=2)
+        before player.enabled(value=0) {
+            set boxes_open
+            if kept_gift == 1 {
+                set mythril_gift
+            }
+        }
+        start {
+            if gospel_taken {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=1, x=72, y=0, width=160, height=41)
+                dialog.show(window=1, text=16)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+            kept_gift = 0
+            if mythril_gift {
+                kept_gift = 1
+            }
+        }
+    }
+    entry slot8 {
+        replace inventory.add(item=262) {
+            host.signal(id=3056)
+        }
+        reward dialog.show(nth=2)
+        before player.enabled(value=0) {
+            set boxes_open
+            if kept_gift == 1 {
+                set mythril_gift
+            }
+        }
+        start {
+            if armlet_taken {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=1, x=72, y=0, width=160, height=41)
+                dialog.show(window=1, text=16)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+                return
+            }
+            kept_gift = 0
+            if mythril_gift {
+                kept_gift = 1
+            }
+        }
+    }
+}

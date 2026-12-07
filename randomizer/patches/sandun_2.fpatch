@@ -1,0 +1,15 @@
+.language field_patch 1
+.field sandun_2
+.accept box0 be617545152b0012 # ./ff7 en
+
+# The Corel Valley Cave exit. The Power Source chest gives its check; its
+# original flag (Bank5U8[37] bit 0) marks it.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=71) {
+            host.signal(id=3161)
+        }
+        reward dialog.show(nth=1)
+    }
+}

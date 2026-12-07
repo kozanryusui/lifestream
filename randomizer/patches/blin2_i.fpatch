@@ -1,0 +1,52 @@
+.language field_patch 1
+.field blin2_i
+.accept TAKARAA ec9af54e7932f825 # ./ff7 en
+.accept TAKARAB 1578794e4a3f623b # ./ff7 en
+.accept TV 749a4750b1af00ec # ./ff7 en
+.accept AD c43e0481b77bd865 # ./ff7 en
+
+# The shop on the 2nd floor of the Shinra Building. The two boxes are checks
+# 1017 and 1018 with the flags of the original (Bank1U8[59] bits 4 and 5);
+# they show from game moment 1008, which the randomizer moment exceeds.
+#
+# The TV plays the Shinra advertisement (movie 52 of disc 1) at every moment:
+# its line stays on after game moment 1008, and the advertisement keeps
+# running on its screen. The field loads with disc 1 (start.rs), so the
+# movie id selects the disc 1 movie.
+
+entity TV {
+    entry init {
+        # The first turn-off is the one of game moments after 1008.
+        replace line.enabled(value=0, nth=1) {
+        }
+    }
+}
+
+entity AD {
+    entry main {
+        # After game moment 1008 the main turns the screen off (request of
+        # switch slot 1 with priority 6, raw 0xc1); slot 2 runs the
+        # advertisement on the screen.
+        replace opcode.REQ(entity=2, priority=193) {
+            request(switch.slot2, priority=6)
+        }
+    }
+}
+
+entity TAKARAA {
+    entry talk {
+        replace inventory.add(item=173) {
+            host.signal(id=1017)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity TAKARAB {
+    entry talk {
+        replace inventory.add(item=157) {
+            host.signal(id=1018)
+        }
+        reward dialog.show(nth=1)
+    }
+}

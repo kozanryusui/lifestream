@@ -1,0 +1,1423 @@
+schema_version = 1
+
+[owner."battle/enemies/_0"]
+local_0 = "error_message_step"
+
+[owner."battle/enemies/_1st_ray"]
+local_0_bit0 = "laser_cannon_used"
+
+[owner."battle/enemies/_2"]
+battle_3 = "death_count"
+
+[owner."battle/enemies/_2_faced"]
+local_0w = "ordinal_peers"
+local_4w = "other_faces"
+
+[owner."battle/enemies/adamantaimai"]
+local_0w = "protection_attack"
+
+[owner."battle/enemies/aero_combatant"]
+local_0w = "alternate_form"
+
+[owner."battle/enemies/air_buster"]
+local_0w = "first_side_opponents"
+local_4w = "second_side_opponents"
+local_8w = "last_attacker_mask"
+local_12w = "remembered_target"
+local_16 = "big_bomber_remaining"
+local_20 = "opponent_sides_mask"
+local_24 = "bomber_message_step"
+local_28_bit0 = "initial_facing"
+local_32_bit0 = "current_facing"
+local_36_bit0 = "rear_hit_pending"
+local_40_bit0 = "followup_attack_blocked"
+local_44_bit0 = "turning_disabled"
+
+[owner."battle/enemies/allemagne"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+local_8_bit0 = "l3_flare_used"
+local_12_bit0 = "l4_death_used"
+
+[owner."battle/enemies/ancient_dragon"]
+local_0 = "action_step"
+
+[owner."battle/enemies/aps"]
+local_0_bit0 = "sewer_tsunami_used"
+local_4_bit0 = "low_hp_tsunami_triggered"
+local_8_bit0 = "tsunami_sequence_pending"
+local_12 = "action_step"
+local_16 = "base_hurt_action"
+
+[owner."battle/enemies/armored_golem"]
+local_4d = "previous_hp"
+local_8d = "damage_since_retreat"
+local_12w = "base_defense"
+local_16w = "base_magic_defense"
+local_20 = "base_strength"
+local_24 = "base_magic"
+local_28 = "distance_step"
+local_32_bit0 = "defending_state"
+local_36_bit0 = "defense_started_this_turn"
+local_40_bit0 = "golem_laser_pending"
+
+[owner."battle/enemies/attack_squad"]
+local_4_bit0 = "smoke_bullet_used"
+local_0_bit0 = "low_hp"
+
+[owner."battle/enemies/bad_rap"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/bad_rap_sample"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+local_8 = "base_hurt_action"
+
+[owner."battle/enemies/bagrisk"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+local_8_bit0 = "stone_strike_available"
+
+[owner."battle/enemies/bahba_velamyu"]
+local_0 = "action_step"
+local_4 = "extra_attack_chance_divisor"
+local_8w = "remembered_target"
+
+[owner."battle/enemies/bandersnatch"]
+local_0w = "chocobo_mask"
+local_4_bit0 = "chocobo_present"
+local_8w = "pack_mask"
+local_12 = "action_step"
+
+[owner."battle/enemies/bandit"]
+local_0 = "action_step"
+local_4w = "remembered_target"
+
+[owner."battle/enemies/beachplug"]
+local_0 = "action_step"
+
+[owner."battle/enemies/behemoth"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/bizarre_bug"]
+local_0 = "base_idle_pose"
+local_4 = "base_hurt_action"
+local_8 = "base_evasion"
+local_12w = "base_defense"
+local_16 = "bodyblow_remaining"
+local_20 = "evasive_turns_remaining"
+local_24_bit0 = "toxic_powder_used"
+
+[owner."battle/enemies/bizarro_sephiroth"]
+local_0w = "head_actor"
+local_4w = "body_actor"
+local_8w = "core_actor"
+local_12w = "magic_part_1"
+local_16w = "magic_part_2"
+local_20d = "calculated_max_hp"
+local_32 = "action_step"
+local_36 = "core_exposed_turn_count"
+local_40_bit0 = "action_selected"
+local_28d = "knights_of_round_hp_bonus"
+local_24d = "hp_scaling_factor"
+
+[owner."battle/enemies/bizarro_sephiroth_326"]
+local_0w = "head_actor"
+local_4w = "body_actor"
+local_8w = "core_actor"
+local_12w = "magic_part_1"
+local_16w = "magic_part_2"
+local_20d = "calculated_max_hp"
+local_28 = "action_step"
+local_32 = "core_exposed_turn_count"
+local_44_bit0 = "action_selected"
+local_24d = "hp_scaling_factor"
+
+[owner."battle/enemies/bizarro_sephiroth_327"]
+local_0w = "head_actor"
+local_4w = "body_actor"
+local_8w = "core_actor"
+local_12w = "magic_part_1"
+local_16w = "magic_part_2"
+local_20d = "calculated_max_hp"
+local_32 = "action_step"
+local_36 = "core_exposed_turn_count"
+local_48_bit0 = "action_selected"
+local_28d = "knights_of_round_hp_bonus"
+local_24d = "hp_scaling_factor"
+
+[owner."battle/enemies/bizarro_sephiroth_328"]
+local_0w = "head_actor"
+local_4w = "body_actor"
+local_8w = "core_actor"
+local_12w = "magic_part_1"
+local_16w = "magic_part_2"
+local_20d = "calculated_max_hp"
+local_32 = "action_step"
+local_36 = "core_exposed_turn_count"
+local_48_bit0 = "action_selected"
+local_28d = "knights_of_round_hp_bonus"
+local_40 = "left_core_dead"
+local_24d = "hp_scaling_factor"
+
+[owner."battle/enemies/bizarro_sephiroth_329"]
+local_0w = "head_actor"
+local_4w = "body_actor"
+local_8w = "core_actor"
+local_12w = "magic_part_1"
+local_16w = "magic_part_2"
+local_20d = "calculated_max_hp"
+local_28 = "action_step"
+local_32 = "core_exposed_turn_count"
+local_44_bit0 = "action_selected"
+local_36 = "first_magic_dead"
+local_24d = "hp_scaling_factor"
+
+[owner."battle/enemies/bizarro_sephiroth_330"]
+local_0w = "head_actor"
+local_4w = "body_actor"
+local_8w = "core_actor"
+local_12w = "magic_part_1"
+local_16w = "magic_part_2"
+local_20d = "calculated_max_hp"
+local_28 = "action_step"
+local_32 = "core_exposed_turn_count"
+local_44_bit0 = "action_selected"
+local_36 = "first_magic_dead"
+local_24d = "hp_scaling_factor"
+
+[owner."battle/enemies/black_bat"]
+local_0 = "base_hit_reaction"
+local_4 = "base_evasion"
+
+[owner."battle/enemies/bloatfloat"]
+local_0_bit0 = "spiky_hell_used"
+
+[owner."battle/enemies/blood_taste"]
+local_0w = "remembered_target"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/blue_dragon"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+local_8 = "hp_thresholds_remaining"
+
+[owner."battle/enemies/blugu"]
+local_0 = "action_step"
+
+[owner."battle/enemies/bomb"]
+local_0 = "growth_phase"
+
+[owner."battle/enemies/bottomswell"]
+local_0 = "action_step"
+local_4 = "hp_phase"
+local_8 = "fury_blast_remaining"
+local_24 = "waterball_candidates_mask"
+local_28 = "imprisoned_opponent_count"
+local_32 = "dead_opponent_count"
+local_36w = "waterpolo_mask"
+local_40w = "waterpolo_1"
+local_44w = "waterpolo_2"
+local_48w = "waterpolo_3"
+local_52w = "waterball_target"
+
+[owner."battle/enemies/boundfat"]
+local_0_bit0 = "last_action_flag_set"
+local_4 = "dark_needle_remaining"
+
+[owner."battle/enemies/cactuar"]
+local_0 = "action_step"
+local_4 = "base_evasion"
+kind15 = "disable_self"
+
+[owner."battle/enemies/cactuer"]
+local_0 = "action_step"
+local_4 = "base_hurt_action"
+local_8 = "base_evasion"
+
+[owner."battle/enemies/capparwire"]
+local_0w = "chocobo_mask"
+local_4_bit0 = "chocobo_present"
+
+[owner."battle/enemies/captain"]
+local_12 = "double_machine_gun_remaining"
+local_16_bit0 = "low_hp_volley_enabled"
+local_20_bit0 = "opening_message_seen"
+
+[owner."battle/enemies/carry_armor"]
+local_0w = "other_parts_mask"
+local_4w = "right_arm"
+local_8w = "left_arm"
+local_12w = "body_actor"
+local_28 = "action_step"
+local_32 = "lapis_laser_chance_divisor"
+
+[owner."battle/enemies/ceasar"]
+local_0 = "hp_phase"
+
+[owner."battle/enemies/chekhov"]
+local_0_bit0 = "opening_turn_done"
+
+[owner."battle/enemies/chocobo"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/chocobo_340"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/chocobo_341"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/chocobo_342"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/chocobo_343"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/chocobo_344"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/chocobo_347"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/chocobo_349"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/chocobo_350"]
+local_8 = "bait_turns_remaining"
+local_12 = "escape_chance_divisor"
+local_16 = "rampage_target_count"
+local_20_bit0 = "eating_bait"
+local_24_bit0 = "first_turn_done"
+local_28_bit0 = "chocobuckle_enabled"
+local_32_bit0 = "bait_item_used"
+local_36_bit0 = "escape_pending"
+local_0 = "sylkis_greens_count"
+local_4 = "mimett_greens_count"
+
+[owner."battle/enemies/christopher"]
+local_0w = "gighee_mask"
+local_4w = "remembered_target"
+local_8 = "action_step"
+local_12 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/cmd_grand_horn"]
+local_0 = "action_step"
+
+[owner."battle/enemies/cmd_grand_horn_283"]
+local_0 = "action_step"
+
+[owner."battle/enemies/cmd_grand_horn_284"]
+local_0w = "remembered_target"
+
+[owner."battle/enemies/cokatolis"]
+local_0 = "action_step"
+local_4 = "petrify_smog_turns_remaining"
+local_8 = "petrify_smog_remaining"
+
+[owner."battle/enemies/corneo_s_lackey"]
+local_0w = "starting_allies"
+
+[owner."battle/enemies/corvette"]
+local_0 = "action_step"
+local_4 = "extra_attack_chance_divisor"
+local_8w = "remembered_target"
+
+[owner."battle/enemies/crazy_saw"]
+local_0 = "action_step"
+
+[owner."battle/enemies/cripshay"]
+local_0_bit0 = "dual_spike_pending"
+local_4w = "dual_spike_target"
+
+[owner."battle/enemies/crown_lance"]
+local_0 = "row_turn_count"
+local_4 = "starting_row"
+
+[owner."battle/enemies/cuahl"]
+local_0_bit0 = "blaster_pending"
+local_4_bit0 = "light_shell_pending"
+local_8w = "blaster_target"
+local_12w = "light_shell_target"
+
+[owner."battle/enemies/dark_dragon"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+local_8_bit0 = "ultima_used"
+
+[owner."battle/enemies/dark_nation"]
+local_0w = "rufus_actor"
+
+[owner."battle/enemies/death_claw"]
+local_0 = "barrier_status_mask"
+local_4w = "selected_attack"
+local_8w = "selected_target"
+
+[owner."battle/enemies/death_dealer"]
+local_0 = "action_step"
+local_4 = "hp_phase"
+local_8_bit0 = "roulette_used"
+
+[owner."battle/enemies/death_machine"]
+local_0 = "action_step"
+local_4w = "last_attacker_mask"
+
+[owner."battle/enemies/deenglow"]
+local_0_bit0 = "spell_counter_pending"
+local_4w = "counter_target"
+local_8w = "selected_attack"
+local_12 = "hits_since_counter"
+
+[owner."battle/enemies/demons_gate"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+local_8_bit0 = "demon_rush_pending"
+
+[owner."battle/enemies/desert_sahagin"]
+local_0 = "previous_hurt_action"
+local_4w = "previous_defense"
+
+[owner."battle/enemies/diablo"]
+local_0w = "counter_target"
+local_4w = "counter_attack"
+local_8_bit0 = "counter_pending"
+
+[owner."battle/enemies/diamond_weapon"]
+local_0 = "action_step"
+local_4 = "qualifying_action_count"
+local_8 = "countdown_trigger_threshold"
+local_12 = "diamond_flash_charging"
+
+[owner."battle/enemies/diver_nest"]
+local_0 = "hp_phase"
+
+[owner."battle/enemies/doorbull"]
+local_0 = "action_step"
+
+[owner."battle/enemies/dorky_face"]
+local_0 = "action_step"
+local_4_bit0 = "funny_breath_next"
+local_20 = "silenced_party_mask"
+local_24 = "paralyzed_party_mask"
+local_28_bit0 = "ascend_used"
+
+[owner."battle/enemies/dragon_rider"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/dragon_zombie"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/dyne"]
+local_12w = "selected_attack"
+local_16 = "hp_phase"
+
+[owner."battle/enemies/elfadunk"]
+local_4w = "chocobo_mask"
+local_8_bit0 = "chocobo_present"
+
+[owner."battle/enemies/eligor"]
+local_0_bit0 = "opening_turn_done"
+local_4_bit0 = "low_hp_volley_enabled"
+
+[owner."battle/enemies/emerald_weapon"]
+local_0 = "action_step"
+local_12 = "eyes_open"
+local_16 = "aire_tam_storm_pending"
+local_20 = "revenge_stamp_count"
+local_24w = "eye_actor"
+local_28w = "leg_actor"
+
+[owner."battle/enemies/epiolnis"]
+local_0_bit0 = "bird_kick_used"
+
+[owner."battle/enemies/evilhead"]
+local_0 = "base_hit_reaction"
+local_4 = "base_evasion"
+
+[owner."battle/enemies/flapbeat"]
+local_0w = "ordinal_peers"
+local_4w = "chocobo_mask"
+local_8_bit0 = "chocobo_present"
+
+[owner."battle/enemies/flower_prong"]
+local_0w = "next_form"
+local_4 = "action_step"
+local_8_bit0 = "change_used"
+
+[owner."battle/enemies/flower_prong_122"]
+local_0w = "next_form"
+local_4_bit0 = "seed_bullet_used"
+local_8_bit0 = "change_used"
+
+[owner."battle/enemies/flower_prong_123"]
+local_0_bit0 = "pollen_used"
+
+[owner."battle/enemies/formula"]
+local_0 = "action_step"
+local_4 = "cross_impulse_enabled"
+
+[owner."battle/enemies/foulander"]
+local_0 = "action_step"
+local_4w = "remembered_target"
+
+[owner."battle/enemies/gagighandi"]
+local_0_bit0 = "opening_turn_done"
+
+[owner."battle/enemies/gargoyle"]
+local_0w = "active_form"
+local_4 = "action_step"
+
+[owner."battle/enemies/gas_ducter"]
+local_0 = "action_step"
+local_4 = "extra_attack_chance_divisor"
+
+[owner."battle/enemies/ghirofelgo"]
+local_0 = "failed_catches_remaining"
+local_4 = "guillotine_turns_remaining"
+
+[owner."battle/enemies/ghost"]
+local_0 = "action_step"
+
+[owner."battle/enemies/ghost_ship"]
+local_0 = "action_step"
+local_4 = "goannai_remaining"
+
+[owner."battle/enemies/gi_nattak"]
+local_0w = "soul_fire_1"
+local_4w = "soul_fire_2"
+local_8 = "action_step"
+
+[owner."battle/enemies/gi_spector"]
+local_0 = "action_step"
+
+[owner."battle/enemies/gigas"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/gighee"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/goblin"]
+local_0 = "action_step"
+
+[owner."battle/enemies/godo"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+local_8 = "current_form"
+local_12 = "next_form"
+local_16w = "selected_targets"
+local_20w = "remembered_target"
+local_24w = "form_change_attack"
+local_28w = "selected_attack"
+local_32 = "next_idle_pose"
+
+[owner."battle/enemies/golem"]
+local_4d = "previous_hp"
+local_8d = "damage_since_retreat"
+local_12w = "base_defense"
+local_16w = "base_magic_defense"
+local_20 = "base_strength"
+local_24 = "base_magic"
+local_28 = "distance_step"
+local_32_bit0 = "advance_enabled"
+
+[owner."battle/enemies/gorkii"]
+local_0 = "action_step"
+
+[owner."battle/enemies/grangalan"]
+local_4 = "action_and_hit_count"
+local_8_bit0 = "put_out_used"
+
+[owner."battle/enemies/grangalan_jr"]
+local_0w = "grangalan_jr_jr_mask"
+local_4w = "grangalan_jr_jr_1"
+local_8w = "grangalan_jr_jr_2"
+local_12w = "grangalan_jr_jr_3"
+local_16 = "action_and_hit_count"
+local_20_bit0 = "put_out_used"
+
+[owner."battle/enemies/gremlin"]
+local_0 = "action_step"
+local_4 = "fury_phase"
+
+[owner."battle/enemies/grenade"]
+local_0 = "growth_phase"
+
+[owner."battle/enemies/grenade_combatant"]
+local_0_bit0 = "low_hp_grenades_enabled"
+local_4 = "hand_grenade_turns_remaining"
+local_8 = "hand_grenade_remaining"
+
+[owner."battle/enemies/griffin"]
+local_0 = "base_evasion"
+local_4_bit0 = "takeoff_grace_turn"
+local_8_bit0 = "landing_grace_turn"
+
+[owner."battle/enemies/grimguard"]
+local_0w = "base_defense"
+local_4w = "base_magic_defense"
+local_8 = "action_step"
+
+[owner."battle/enemies/grosspanzer_mobile"]
+local_4 = "action_step"
+
+[owner."battle/enemies/grunt"]
+local_0 = "attack_chance_divisor"
+local_4 = "self_in_back_row"
+local_16w = "selected_attack"
+
+[owner."battle/enemies/guard_hound"]
+local_0 = "self_in_back_row"
+local_12w = "selected_attack"
+
+[owner."battle/enemies/guard_scorpion"]
+local_0w = "remembered_target"
+local_4w = "base_magic_defense"
+local_8w = "base_defense"
+local_12 = "action_step"
+local_16 = "base_idle_pose"
+local_20 = "base_hurt_action"
+local_24_bit0 = "tail_warning_seen"
+local_28_bit0 = "tail_raised"
+
+[owner."battle/enemies/guard_system"]
+local_0_bit0 = "opening_signal_sent"
+local_4w = "ordinal_parts_mask"
+
+[owner."battle/enemies/guardian"]
+local_0w = "right_guardian"
+local_4w = "left_guardian"
+local_8 = "action_step"
+local_12 = "extra_attack_chance_divisor"
+
+[owner."battle/enemies/gun_carrier"]
+local_0 = "action_step"
+
+
+[owner."battle/enemies/hammer_blaster"]
+local_0w = "death_linked_actor_mask"
+local_4 = "action_step"
+local_8 = "muyddle_mallet_chance_divisor"
+
+[owner."battle/enemies/harpy"]
+local_0 = "action_step"
+local_8_bit0 = "chocobo_present"
+
+[owner."battle/enemies/head_hunter"]
+local_0w = "chocobo_mask"
+local_4_bit0 = "chocobo_present"
+
+[owner."battle/enemies/headbomber"]
+local_0_bit0 = "dexterity_boost_done"
+
+[owner."battle/enemies/heavy_tank"]
+local_12 = "action_step"
+local_16 = "extra_attack_chance_divisor"
+local_20_bit0 = "attack_queued"
+
+[owner."battle/enemies/hedgehog_pie"]
+local_0 = "action_step"
+
+[owner."battle/enemies/heg"]
+local_0 = "action_step"
+
+[owner."battle/enemies/heli_gunner"]
+local_0 = "action_step"
+local_4_bit0 = "start_spin_used"
+
+[owner."battle/enemies/hell_house"]
+local_0w = "transformed_form_mask"
+
+[owner."battle/enemies/hell_rider_vr2"]
+local_0_bit0 = "electromag_used"
+
+[owner."battle/enemies/helletic_hojo"]
+local_0 = "action_step"
+local_12w = "right_arm_mask"
+local_16w = "left_arm_mask"
+local_8w = "linked_actors_mask"
+
+[owner."battle/enemies/hippogriff"]
+local_0 = "base_evasion"
+local_12 = "landing_hits_remaining"
+local_4 = "action_step"
+local_8_bit0 = "flight_started"
+
+[owner."battle/enemies/ho_chu"]
+local_0_bit0 = "big_pollen_used"
+
+[owner."battle/enemies/hojo"]
+local_0w = "samples_mask"
+local_4w = "poodler_sample_mask"
+local_8w = "bad_rap_sample_mask"
+
+[owner."battle/enemies/hundred_gunner"]
+local_0_bit0 = "opening_attack_used"
+local_12w = "selected_attack"
+local_4 = "action_step"
+local_8 = "damage_phase"
+
+[owner."battle/enemies/hungry"]
+local_0 = "action_step"
+local_4 = "eat_chance_divisor"
+local_8 = "opponent_count"
+
+[owner."battle/enemies/ice_golem"]
+local_0 = "action_step"
+
+[owner."battle/enemies/icicle"]
+local_0w = "evilhead_mask"
+
+[owner."battle/enemies/iron_man"]
+local_0 = "adrenaline_remaining"
+
+[owner."battle/enemies/ironite"]
+local_0 = "action_step"
+
+[owner."battle/enemies/jayjujayme"]
+local_0 = "action_step"
+local_4 = "living_opponent_count"
+
+[owner."battle/enemies/jemnezmy"]
+local_0_bit0 = "cold_breath_used"
+
+[owner."battle/enemies/jenova_birth"]
+local_12 = "action_step"
+
+[owner."battle/enemies/jenova_death"]
+local_12 = "action_step"
+local_16 = "red_light_chance_divisor"
+
+[owner."battle/enemies/jenova_life"]
+local_0 = "action_step"
+local_4 = "extra_action_chance_divisor"
+
+[owner."battle/enemies/jenova_synthesis"]
+local_0w = "body_mask"
+local_24 = "turn_count"
+local_28 = "ultima_turns_remaining"
+local_4w = "left_hand_mask"
+local_8w = "right_hand_mask"
+
+[owner."battle/enemies/jersey"]
+local_0 = "special_action_chance_divisor"
+
+[owner."battle/enemies/jumping"]
+local_0w = "chocobo_mask"
+local_12_bit0 = "chocobo_present"
+local_4 = "club_sword_chance_divisor"
+local_8 = "base_evasion"
+
+[owner."battle/enemies/kelzmelzer"]
+local_0w = "linked_allies_mask"
+
+[owner."battle/enemies/killbin"]
+local_0 = "action_step"
+
+[owner."battle/enemies/king_behemoth"]
+local_0 = "extra_attack_chance_divisor"
+
+[owner."battle/enemies/kyuvilduns"]
+local_0w = "chocobo_mask"
+local_4_bit0 = "chocobo_present"
+
+[owner."battle/enemies/laser_cannon"]
+local_0w = "warning_board_mask"
+local_4w = "machine_gun_mask"
+local_8 = "visible_parts_mask"
+
+[owner."battle/enemies/left_arm"]
+local_0w = "linked_actors_mask"
+local_12 = "arm_grab_chance_divisor"
+local_4w = "carry_armor_mask"
+local_8w = "right_arm_mask"
+
+[owner."battle/enemies/left_arm_308"]
+local_0w = "linked_actors_mask"
+local_4w = "helletic_hojo_mask"
+local_8w = "right_arm_mask"
+
+[owner."battle/enemies/lessaloploth"]
+local_0_bit0 = "opening_attack_used"
+local_4 = "action_step"
+
+[owner."battle/enemies/levrikon"]
+local_0_bit0 = "opening_flaming_peck_bias"
+local_4w = "chocobo_mask"
+local_8_bit0 = "chocobo_present"
+
+[owner."battle/enemies/lifeform_hojo_n"]
+local_0 = "action_step"
+local_4 = "hp_threshold_state"
+local_8w = "remembered_target"
+
+[owner."battle/enemies/lost_number"]
+local_0w = "all_forms_mask"
+local_12 = "action_step"
+local_16 = "extra_action_chance_divisor"
+local_4w = "physical_form_mask"
+local_8w = "magic_form_mask"
+
+[owner."battle/enemies/machine_gun"]
+local_0w = "warning_board_mask"
+local_4w = "laser_cannon_mask"
+local_8 = "visible_parts_mask"
+
+[owner."battle/enemies/magic_pot"]
+local_0_bit0 = "required_item_received"
+
+[owner."battle/enemies/magnade"]
+local_0 = "shield_actions_remaining"
+local_12 = "base_hurt_action"
+local_16 = "base_evasion"
+local_4 = "action_step"
+local_8 = "extra_action_chance_divisor"
+
+[owner."battle/enemies/malboro"]
+local_0 = "action_step"
+local_4 = "special_action_chance_divisor"
+local_8 = "bad_breath_remaining"
+
+[owner."battle/enemies/malldancer"]
+local_4 = "dance_used"
+
+[owner."battle/enemies/mandragora"]
+local_0w = "chocobo_mask"
+local_4_bit0 = "chocobo_present"
+
+[owner."battle/enemies/manhole"]
+local_4 = "action_step"
+
+[owner."battle/enemies/marine"]
+local_0_bit0 = "grenade_enabled"
+local_4 = "action_step"
+local_8 = "grenade_remaining"
+
+[owner."battle/enemies/master_tonberry"]
+local_0 = "approach_step"
+local_12 = "other_action_queued"
+local_4 = "lateral_position"
+local_8 = "hits_since_turn_count"
+
+[owner."battle/enemies/materia_keeper"]
+local_0 = "action_step"
+local_4 = "hell_combo_chance_divisor"
+
+[owner."battle/enemies/maximum_kimaira"]
+local_0 = "action_step"
+local_4 = "special_action_chance_divisor"
+local_8 = "freeze_remaining"
+
+[owner."battle/enemies/midgar_zolom"]
+local_0 = "action_step"
+local_4 = "hp_phase"
+local_8 = "blown_away_remaining"
+
+[owner."battle/enemies/mighty_grunt"]
+local_0w = "transformed_form_mask"
+
+[owner."battle/enemies/mono_drive"]
+local_0_bit0 = "warning_seen"
+local_12 = "ally_rows_mask"
+local_16w = "selected_attack"
+local_20_bit0 = "magic_attack_selected"
+local_24_bit0 = "attack_enabled"
+local_4 = "self_back_row"
+local_8 = "opponent_rows_mask"
+
+[owner."battle/enemies/motor_ball"]
+local_0_bit0 = "low_hp_sequence_started"
+local_4 = "action_step"
+
+[owner."battle/enemies/mover"]
+local_0w = "movers_mask"
+local_4 = "bodyblow_turns_remaining"
+
+[owner."battle/enemies/mp"]
+local_0 = "self_back_row"
+local_12 = "attack_chance_divisor"
+local_16w = "selected_attack"
+local_4 = "opponent_rows_mask"
+local_8 = "ally_rows_mask"
+
+[owner."battle/enemies/mu"]
+local_0w = "death_linked_actor_mask"
+
+[owner."battle/enemies/mystery_ninja"]
+kind15 = "disable_self"
+local_0 = "turn_count"
+local_4_bit0 = "fire_fang_used"
+
+[owner."battle/enemies/mystery_ninja_354"]
+kind15 = "disable_self"
+local_0 = "turn_count"
+local_4_bit0 = "fire_fang_used"
+
+[owner."battle/enemies/mystery_ninja_355"]
+kind15 = "disable_self"
+local_0 = "turn_count"
+local_4_bit0 = "fire_veil_used"
+
+[owner."battle/enemies/mystery_ninja_356"]
+kind15 = "disable_self"
+local_0 = "turn_count"
+local_4_bit0 = "fire_veil_used"
+
+[owner."battle/enemies/mystery_ninja_357"]
+kind15 = "disable_self"
+local_0 = "turn_count"
+local_4_bit0 = "fire_veil_used"
+
+[owner."battle/enemies/mystery_ninja_358"]
+kind15 = "disable_self"
+local_0 = "turn_count"
+local_4_bit0 = "fire_veil_used"
+
+[owner."battle/enemies/needle_kiss"]
+local_0 = "special_action_chance_divisor"
+
+[owner."battle/enemies/nerosuferoth"]
+local_0_bit0 = "beak_used"
+local_4w = "chocobo_mask"
+local_8_bit0 = "chocobo_present"
+
+[owner."battle/enemies/nibel_wolf"]
+local_0w = "other_wolves_mask"
+local_12d = "base_reward_gil"
+local_16 = "howling_remaining"
+local_4 = "action_step"
+local_8d = "base_reward_exp"
+
+[owner."battle/enemies/pollensalta"]
+local_0 = "hp_threshold_state"
+
+[owner."battle/enemies/poodler"]
+local_0 = "action_step"
+
+[owner."battle/enemies/poodler_sample"]
+local_0 = "action_step"
+local_16 = "base_hurt_action"
+
+[owner."battle/enemies/proto_machinegun"]
+local_0_bit0 = "machine_gun_used"
+
+[owner."battle/enemies/proud_clod"]
+local_0w = "linked_actors_mask"
+local_12 = "extra_action_chance_divisor"
+local_16w = "selected_attack"
+local_4w = "jamar_armor_mask"
+local_8 = "action_step"
+
+[owner."battle/enemies/prowler"]
+local_0 = "action_step"
+local_4w = "remembered_target"
+
+[owner."battle/enemies/quick_machine_gun"]
+local_0w = "guard_system_mask"
+local_20 = "visible_parts_mask"
+local_4w = "rocket_launcher_mask"
+
+[owner."battle/enemies/rapps"]
+local_0 = "action_step"
+local_4 = "extra_attack_chance_divisor"
+
+[owner."battle/enemies/razor_weed"]
+local_0w = "chocobo_mask"
+local_4_bit0 = "chocobo_present"
+local_8_bit0 = "skip_next_turn"
+
+[owner."battle/enemies/red_dragon"]
+local_0_bit0 = "opening_attack_used"
+
+[owner."battle/enemies/right_arm"]
+local_0w = "linked_actors_mask"
+local_12 = "arm_grab_chance_divisor"
+local_4w = "carry_armor_mask"
+local_8w = "left_arm_mask"
+
+[owner."battle/enemies/right_arm_307"]
+local_0w = "linked_actors_mask"
+local_4w = "helletic_hojo_mask"
+local_8w = "left_arm_mask"
+
+[owner."battle/enemies/rilfsak"]
+local_0 = "action_step"
+local_12 = "autumn_leaves_remaining"
+local_4 = "base_hit_reaction"
+local_8 = "base_evasion"
+
+[owner."battle/enemies/rocket_launcher"]
+local_0_bit0 = "rocket_launcher_ready"
+
+[owner."battle/enemies/rocket_launcher_245"]
+local_0w = "guard_system_mask"
+local_4w = "quick_machine_gun_mask"
+local_8 = "visible_parts_mask"
+
+[owner."battle/enemies/roulette_cannon"]
+local_0w = "pedestal_mask"
+local_16w = "roulette_target_mask"
+local_20 = "living_party_mask"
+
+[owner."battle/enemies/ruby_weapon"]
+local_0w = "tentacles_mask"
+local_12d = "previous_hp"
+local_24 = "base_idle_pose"
+local_28 = "base_hurt_action"
+local_32 = "turn_count"
+local_36_bit0 = "tentacles_exposed"
+local_40_bit0 = "normal_action_blocked"
+
+[owner."battle/enemies/rufus"]
+local_0w = "dark_nation_mask"
+local_4d = "previous_hp"
+local_8d = "last_hp_loss"
+
+
+[owner."battle/formations/formation780"]
+battle_50w = "arms_holding_characters_mask"
+
+[owner."battle/party-ai"]
+battle_3 = "previous_battle_affinity"
+local_0d = "hp_before_action"
+local_4d = "hp_after_action"
+local_12 = "battle_affinity_change"
+local_16 = "battle_affinity_saved_index"
+local_20_bit0 = "battle_affinity_increases"
+local_24_bit0 = "dead_before_action"
+local_8 = "earth_magic_skipped"
+
+[owner."battle/enemies/safer_sephiroth"]
+local_12d = "knights_of_round_hp_bonus"
+local_16 = "action_step"
+local_24_bit0 = "alternate_pose_active"
+local_28_bit0 = "wall_used"
+kind15 = "disable_self"
+
+[owner."battle/enemies/sahagin"]
+local_0_bit0 = "opening_turn_done"
+local_4 = "base_hurt_action"
+local_8w = "base_defense"
+
+[owner."battle/enemies/sample_h0512"]
+local_0_bit0 = "shady_breath_used"
+local_4w = "sample_h0512_opts_mask"
+
+[owner."battle/enemies/sample_h0512_opt"]
+local_0w = "sample_h0512_mask"
+
+[owner."battle/enemies/schizo_left"]
+local_0w = "linked_actors_mask"
+local_4w = "right_head_mask"
+local_20 = "action_step"
+local_24 = "tremor_reactions_remaining"
+local_28_bit0 = "hp_at_most_three_quarters"
+
+[owner."battle/enemies/schizo_right"]
+local_0w = "linked_actors_mask"
+local_4w = "left_head_mask"
+local_20 = "action_step"
+local_24 = "tremor_reactions_remaining"
+local_28_bit0 = "hp_at_most_three_quarters"
+
+[owner."battle/enemies/scissors"]
+local_0w = "split_parts_mask"
+local_4w = "upper_part_mask"
+local_8w = "lower_part_mask"
+
+[owner."battle/enemies/scissors_lower"]
+local_0w = "upper_part_mask"
+local_4w = "healing_target"
+local_8 = "action_step"
+local_12_bit0 = "heal_upper_next"
+
+[owner."battle/enemies/scissors_upper"]
+local_0w = "lower_part_mask"
+local_4 = "action_step"
+local_8_bit0 = "scissor_tornado_used"
+
+[owner."battle/enemies/scotch"]
+local_0w = "other_allies_mask"
+local_4w = "remembered_target"
+
+[owner."battle/enemies/screamer"]
+local_4 = "action_step"
+local_0_bit0 = "low_hp_reaction_done"
+
+[owner."battle/enemies/sculpture"]
+local_0 = "hp_phase"
+local_4 = "fire_shell_chance_divisor"
+
+[owner."battle/enemies/sea_worm"]
+local_0 = "action_step"
+local_4 = "sandstorm_uses_remaining"
+
+[owner."battle/enemies/senior_grunt"]
+local_0w = "chosen_attack"
+
+[owner."battle/enemies/sephiroth"]
+local_0w = "sephiroth_mask"
+local_4w = "duel_opponent_mask"
+
+[owner."battle/enemies/serpent"]
+local_0 = "special_attack_turns_remaining"
+local_16w = "living_party_average_hp"
+local_20 = "living_party_count"
+
+[owner."battle/enemies/shred"]
+local_0_bit0 = "cure3_used"
+local_4w = "chosen_attack"
+
+[owner."battle/enemies/slalom"]
+local_0 = "action_step"
+local_4 = "extra_attack_chance_divisor"
+
+[owner."battle/enemies/slaps"]
+local_0_bit0 = "paralyzer_needle_used"
+
+[owner."battle/enemies/smogger"]
+local_0 = "action_step"
+
+[owner."battle/enemies/snow"]
+local_0 = "action_step"
+local_4 = "ice2_counter_state"
+
+[owner."battle/enemies/soldier_1st"]
+local_0w = "remembered_target"
+local_4 = "action_step"
+local_8 = "fight_repeat_chance_divisor"
+
+[owner."battle/enemies/soldier_2nd"]
+local_0w = "remembered_target"
+local_4 = "action_step"
+local_8 = "fight_repeat_chance_divisor"
+
+[owner."battle/enemies/soldier_3rd"]
+local_0 = "action_step"
+local_4 = "extra_attack_chance_divisor"
+local_8 = "spell_chance_divisor"
+
+[owner."battle/enemies/sonic_speed"]
+local_0w = "remembered_target"
+
+[owner."battle/enemies/soul_fire"]
+local_0 = "possessed_fire2_count"
+
+[owner."battle/enemies/special_combatant"]
+local_0 = "action_step"
+local_4_bit0 = "beam_gun_cycle_done"
+
+[owner."battle/enemies/spencer"]
+local_0w = "chocobos_mask"
+local_4_bit0 = "chocobo_present"
+
+[owner."battle/enemies/spiral"]
+local_0w = "chocobos_mask"
+local_8_bit0 = "chocobo_present"
+local_4 = "stance_turn_count"
+local_12_bit0 = "spinning"
+local_16_bit0 = "end_spin_pending"
+
+[owner."battle/enemies/staniv"]
+local_4 = "action_step"
+local_0_bit0 = "low_hp_reaction_done"
+
+[owner."battle/enemies/stilva"]
+local_0 = "action_step"
+local_4 = "melee_action_step"
+
+[owner."battle/enemies/stinger"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/submarine_crew"]
+local_4_bit0 = "hp_at_most_three_quarters"
+local_8_bit0 = "opening_dialogue_seen"
+
+[owner."battle/enemies/sweeper"]
+local_0_bit0 = "action_step_initialized"
+local_4 = "action_step"
+local_8w = "chosen_attack"
+
+[owner."battle/enemies/sword_dance"]
+local_0 = "action_step"
+local_4 = "extra_attack_chance_divisor"
+local_8w = "remembered_target"
+
+[owner."battle/enemies/tail_vault"]
+local_12w = "chocobos_mask"
+local_16 = "somersault_hits_remaining"
+local_20_bit0 = "chocobo_present"
+local_24_bit0 = "skip_next_turn"
+
+[owner."battle/enemies/tonadu"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/tonberry"]
+local_0 = "advance_step"
+local_4 = "lateral_position_state"
+local_8 = "hits_since_turn_count"
+local_12 = "advance_skipped"
+local_16w = "right_lane_target_mask"
+local_20w = "center_lane_target_mask"
+local_24w = "left_lane_target_mask"
+
+[owner."battle/enemies/touch_me"]
+local_0 = "frog_song_turns_remaining"
+local_4 = "opening_frog_jabs_remaining"
+
+[owner."battle/enemies/toxic_frog"]
+local_0 = "frog_song_turns_remaining"
+local_4 = "opening_frog_jabs_remaining"
+
+[owner."battle/enemies/trickplay"]
+local_0w = "death_cleanup_actors_mask"
+
+[owner."battle/enemies/turks_elena"]
+local_0w = "retreat_actor_mask"
+local_4 = "action_step"
+local_8 = "row_change_hit_count"
+local_12 = "rear_row_active"
+
+[owner."battle/enemies/turks_reno"]
+local_0w = "pyramids_mask"
+local_4w = "party_slot_1_pyramid_mask"
+local_8w = "party_slot_2_pyramid_mask"
+local_12w = "party_slot_3_pyramid_mask"
+local_16w = "lightning_attacker_mask"
+local_20 = "turns_since_pyramid_count"
+local_24 = "unavailable_opponent_count"
+local_28 = "party_scan_index"
+local_32_bit0 = "pyramid_message_seen"
+local_36_bit0 = "electro_mag_rod_pending"
+local_40_bit0 = "pyramid_queued"
+
+[owner."battle/enemies/turks_reno_127"]
+local_0w = "lightning_attacker_mask"
+local_4w = "rude_mask"
+local_8_bit0 = "electroprod_pending"
+local_12_bit0 = "retreat_started"
+
+[owner."battle/enemies/turks_reno_274"]
+local_0w = "lightning_attacker_mask"
+local_4_bit0 = "electroprod_2_pending"
+
+[owner."battle/enemies/turks_reno_297"]
+local_0w = "retreat_actor_mask"
+local_4 = "action_step"
+
+[owner."battle/enemies/turks_rude"]
+local_0w = "reno_mask"
+local_4w = "tifa_mask"
+local_8 = "reno_low_hp_turn_count"
+local_12_bit0 = "special_action_queued"
+
+[owner."battle/enemies/turks_rude_275"]
+local_0w = "tifa_mask"
+local_8 = "low_hp_turn_count"
+local_12_bit0 = "special_action_queued"
+
+[owner."battle/enemies/turks_rude_281"]
+local_0w = "tifa_mask"
+local_4w = "remembered_target"
+local_8 = "grand_spark_attempt_count"
+local_12_bit0 = "special_action_queued"
+
+[owner."battle/enemies/turks_rude_298"]
+local_0w = "retreat_actor_mask"
+local_4 = "action_step"
+
+[owner."battle/enemies/twin_brain"]
+local_0 = "stare_down_used"
+
+[owner."battle/enemies/ultimate_weapon"]
+local_0d = "hp_high_byte"
+local_4d = "hp_middle_byte"
+local_8d = "hp_low_byte"
+local_12d = "hp_lost_total"
+local_16d = "previous_hp"
+local_20 = "action_step"
+kind15 = "disable_self"
+
+[owner."battle/enemies/ultimate_weapon_334"]
+local_0d = "hp_high_byte"
+local_4d = "hp_middle_byte"
+local_8d = "hp_low_byte"
+local_12d = "hp_lost_total"
+local_16d = "previous_hp"
+local_20 = "retreat_turns_remaining"
+kind15 = "disable_self"
+
+[owner."battle/enemies/ultimate_weapon_335"]
+local_0d = "hp_high_byte"
+local_4d = "hp_middle_byte"
+local_8d = "hp_low_byte"
+local_12d = "hp_lost_total"
+local_16d = "previous_hp"
+local_20 = "retreat_turns_remaining"
+kind15 = "disable_self"
+
+[owner."battle/enemies/ultimate_weapon_336"]
+local_0d = "hp_high_byte"
+local_4d = "hp_middle_byte"
+local_8d = "hp_low_byte"
+local_12 = "turn_count"
+
+[owner."battle/enemies/under_lizard"]
+local_0 = "action_step"
+
+[owner."battle/enemies/underwater_mp"]
+local_0 = "action_step"
+
+[owner."battle/enemies/unknown"]
+local_0 = "action_step"
+local_4_bit0 = "blaster_phase_active"
+
+[owner."battle/enemies/unknown_2"]
+local_0 = "abnormal_breath_used"
+
+[owner."battle/enemies/unknown_3"]
+local_0 = "attack_roll_range"
+
+[owner."battle/enemies/valron"]
+local_0 = "base_evasion"
+local_4 = "initial_idle_pose"
+local_8 = "initial_hurt_action"
+local_12_bit0 = "despell_selected"
+local_16w = "chosen_attack"
+local_20w = "chocobos_mask"
+local_24_bit0 = "chocobo_present"
+
+[owner."battle/enemies/vargid_police"]
+local_0w = "other_formation_actors_mask"
+
+[owner."battle/enemies/velcher_task"]
+local_0_bit0 = "opening_turn_done"
+local_4w = "chocobos_mask"
+local_8_bit0 = "chocobo_present"
+
+[owner."battle/enemies/vice"]
+local_0 = "action_step"
+local_4w = "remembered_target"
+
+[owner."battle/enemies/vlakorados"]
+local_0 = "action_step"
+local_4 = "violent_advance_chance_divisor"
+
+[owner."battle/enemies/warning_board"]
+local_0_bit0 = "warning_seen"
+local_4w = "linked_actors_mask"
+
+[owner."battle/enemies/whole_eater"]
+local_0w = "remembered_target"
+local_4 = "extra_sickle_chance_divisor"
+
+[owner."battle/enemies/wind_wing"]
+local_0 = "action_step"
+local_4 = "hp_phase"
+
+[owner."battle/enemies/wolfmeister"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+
+[owner."battle/enemies/xcannon"]
+local_0 = "action_step"
+
+[owner."battle/enemies/yang"]
+local_0w = "linked_actors_mask"
+local_4w = "ying_mask"
+local_8w = "ying_yang_body_mask"
+
+[owner."battle/enemies/ying"]
+local_0w = "linked_actors_mask"
+local_4w = "yang_mask"
+local_8w = "ying_yang_body_mask"
+
+[owner."battle/enemies/zemzelett"]
+local_0_bit0 = "flap_used"
+local_4_bit0 = "thunderbolt_used"
+local_8 = "base_evasion"
+local_12w = "base_defense"
+
+[owner."battle/enemies/zuu"]
+local_0 = "action_step"
+local_4 = "special_attack_chance_divisor"
+local_8_bit0 = "low_hp_message_seen"
+

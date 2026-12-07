@@ -1,0 +1,21 @@
+.language field_patch 1
+.field blin671b
+.accept mtr 1c83eceed60fdb2f # ./ff7 en
+
+# The 67th floor of the Shinra Building after the escape of Jenova. The
+# randomizer always leads here instead of blin67_1 (blin66_1.fpatch,
+# blin67_2.fpatch, blin68_1.fpatch). The Poison materia is check 1033 with
+# the flag of the original (Bank5U8[32] bit 4).
+
+.var materia_result: u8 at bank4[31]
+
+entity mtr {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=60) {
+            host.signal(id=1033)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

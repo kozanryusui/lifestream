@@ -1,0 +1,49 @@
+# Extended equipment: weapons, armor and accessories that the game data does
+# not have. Lifestream adds them to the item catalog.
+#
+# Fields:
+# - key: stable name, used by the randomizer item effect `equipment`.
+# - id: number of the item, unique in this file; never reuse a removed id.
+# - category: "weapon", "armor" or "accessory".
+# - base: optional kernel item of the same category (weapon 0..=127,
+#   armor 0..=31, accessory 0..=31) whose definition the item copies.
+# - stand_in: kernel item of the same category that native saves hold in
+#   place of the item. Weapons and armor need one; an accessory without one
+#   leaves the native slot empty.
+# - name, description: English text.
+# - equip: characters that can equip the item; without it, the base item's.
+# - defense, magic_defense, defense_percent, magic_defense_percent: armor
+#   comparison values.
+# - stats: stat bonuses in stat points.
+# - status_immunities: statuses that the item blocks.
+# - nullify: elements whose damage the item nullifies.
+# - materia_groups: linked groups of materia slot positions. A support
+#   materia applies to every other materia of its group.
+# - growth: materia growth, "none", "normal", "double", "triple" or
+#   "quadruple" (four times the AP); without it, the base item's growth.
+
+[[equipment]]
+key = "black_materia"
+id = 1
+category = "accessory"
+name = "Black Materia"
+description = "Raises all stats; blocks lethal statuses and 3 elements"
+equip = ["sephiroth"]
+stats = { strength = 25, vitality = 25, magic = 25, spirit = 25, dexterity = 25, luck = 25 }
+status_immunities = ["poison", "slow", "confusion", "death", "petrify", "slow_numb"]
+nullify = ["Fire", "Ice", "Lightning"]
+
+[[equipment]]
+key = "four_slots_neo"
+id = 2
+category = "armor"
+base = 21
+stand_in = 21
+name = "Four Slots Neo"
+description = "Nullifies Poison and Water"
+defense = 52
+magic_defense = 50
+stats = { magic = 30 }
+nullify = ["Poison", "Water"]
+materia_groups = [[0, 1, 2, 3]]
+growth = "quadruple"

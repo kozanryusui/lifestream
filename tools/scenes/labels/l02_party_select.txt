@@ -1,0 +1,12 @@
+# Party select: the labels of the party selection screen. Loads an autosave before the screen opens.
+# args: --load-save debug/session10/1793474800376_las2_1.las
+# requires: debug/session10/1793474800376_las2_1.las
+# ticks: 1350
+# capture: 1300
+400 press ok
+520 press ok
+640 press ok
+760 press ok
+880 press ok
+1000 press ok
+1120 press ok

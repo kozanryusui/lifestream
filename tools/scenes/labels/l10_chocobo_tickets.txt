@@ -1,0 +1,4 @@
+# Chocobo race: the ticket screen with the runner and prize names of the language.
+# args: --field crcin_1 --minigame chocobo
+# ticks: 240
+# capture: 200

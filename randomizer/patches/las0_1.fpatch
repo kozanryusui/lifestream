@@ -1,0 +1,26 @@
+.language field_patch 1
+.field las0_1
+.accept init 6c600b8e976873d4 # ./ff7 en
+
+# The Highwind deck at the Northern Cave. The original makes every
+# character available here; in the randomizer the roster keeps the
+# characters the player has found.
+
+entity init {
+    entry init {
+        replace roster.available(nth=1) {
+        }
+        replace roster.available(nth=1) {
+        }
+        replace roster.available(nth=1) {
+        }
+        replace roster.available(nth=1) {
+        }
+        replace roster.available(nth=1) {
+        }
+        replace roster.available(nth=1) {
+        }
+        replace roster.available(nth=1) {
+        }
+    }
+}

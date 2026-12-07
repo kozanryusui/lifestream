@@ -1,0 +1,77 @@
+.language field_patch 1
+.field nivl_3
+.accept mant ebb0c4d45b28c4bf # ./ff7 en
+.accept mant2 41d329b279199e60 # ./ff7 en
+
+# The Nibelheim square. The two cloaked men walk their rounds as from game
+# moment 385; the original hides them from game moment 678 on. The man in
+# the north (mant2) gives his check once. In the original he tests and sets
+# the flag of the inn man (Bank2U8[25] bit 1), so only one of the two gives
+# its item; here he has his own flag, bit 6, which no field uses.
+
+.flag mind_taken at bank2[25] bit 6
+
+entity mant {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=262, y=1527, z=206, triangle=101)
+            turn(angle=180, easing=linear, frames=1, direction=closest)
+            move.speed(per_256_frames=80)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+            loop {
+                move(x=370, y=1391)
+                wait(frames=60)
+                move(x=472, y=1508)
+                wait(frames=60)
+                move(x=571, y=1388)
+                wait(frames=60)
+                move(x=442, y=1281)
+                wait(frames=60)
+                move(x=262, y=1527)
+                wait(frames=60)
+            }
+        }
+    }
+}
+
+entity mant2 {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=-641, y=620, z=208, triangle=116)
+            turn(angle=180, easing=linear, frames=1, direction=closest)
+            move.speed(per_256_frames=80)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+            loop {
+                move(x=-461, y=718)
+                wait(frames=120)
+                move(x=-641, y=620)
+                wait(frames=120)
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=1, x=150, y=10, width=193, height=57)
+            dialog.show(window=1, text=26)
+            if not mind_taken {
+                sound.play(sound=360)
+                window.layout(window=1, x=89, y=10, width=125, height=25)
+                dialog.show(window=1, text=27)
+                host.signal(id=3080)
+                set mind_taken
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}

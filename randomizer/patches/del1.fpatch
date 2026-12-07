@@ -1,0 +1,60 @@
+.language field_patch 1
+.field del1
+.accept crew1 e04d54b707f394b5 # ./ff7 en
+.accept produce ea6fd45d8ac155f9 # ./ff7 en
+
+# The sailor at the Costa del Sol harbor sells the passage to Junon at every
+# game moment, for the 100 gil of the original, and the cargo ship at the
+# pier always shows. The original sells the passage and shows the ship only
+# before game moment 1008. A paid passage enters the under deck of the cargo
+# ship at the spot of the first boarding in the story. The Junon Key is
+# checked on the deck, where the sailor takes the player ashore.
+
+.var answer: u8 at temp[11]
+.var gil: u32 at (temp[24], temp[26])
+.var gil_low: u16 at temp[24]
+.var gil_high: u16 at temp[26]
+
+entity produce {
+    entry init {
+        after music.play(track=0) {
+            background.show(state=3, bit=0)
+        }
+    }
+}
+
+entity crew1 {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.resize(window=0, x=8, y=8, width=218, height=57)
+            dialog.show(window=0, text=56)
+            answer = 0
+            window.resize(window=0, x=8, y=8, width=294, height=57)
+            dialog.choice(window=0, text=57, first=1, last=2, into=answer)
+            if answer == 1 {
+                gil.read(into=gil)
+                if gil_high == 0 {
+                    if gil_low < 100 {
+                        window.resize(window=0, x=8, y=8, width=226, height=57)
+                        dialog.show(window=0, text=59)
+                        player.enabled(value=true)
+                        menu.enabled(value=true)
+                        return
+                    }
+                }
+                gil.remove(amount=100)
+                window.resize(window=0, x=8, y=8, width=156, height=41)
+                dialog.show(window=0, text=60)
+                field.enter(field=439, x=13, y=-640, triangle=24, facing_steps=128)
+                return
+            }
+            window.resize(window=0, x=8, y=8, width=246, height=41)
+            dialog.show(window=0, text=58)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

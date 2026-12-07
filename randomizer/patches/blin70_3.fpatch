@@ -1,0 +1,42 @@
+.language field_patch 1
+.field blin70_3
+.accept lu a915c9c48d95ea64 # ./ff7 en
+
+# The roof of the Shinra Building. Rufus (lu) stands where the original
+# places him at game moment 314 until he is defeated. Talking to him starts
+# his fight with Dark Nation (formation 464, boss check 1206) with the boss
+# music of the field, without the scenes before and after it; then he
+# leaves the roof. The fight is done once Bank5U8[192] bit 2 is set.
+
+.flag rufus_defeated at bank5[192] bit 2
+
+entity lu {
+    entry init {
+        after model.visible(value=0, nth=1) {
+            if not rufus_defeated {
+                place(x=203, y=2149, z=182, triangle=17)
+                face(angle=0)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry talk own {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            battle.mode(escape=false)
+            battle.start(formation=464)
+            # Random battles of the field allow escape again.
+            battle.mode()
+            set rufus_defeated
+            model.visible(value=false)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}

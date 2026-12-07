@@ -1,0 +1,204 @@
+.language field_patch 1
+.field tower5
+.accept entity16 7bd6383b61056333 # ./ff7 en
+.accept goriki 211fd06d11ce4741 # ./ff7 en
+.accept shake 7a2b188deb492cde # ./ff7 en
+.accept tiehofu c4285626d5ed5858 # ./ff7 en
+.accept sutanif c8f37620a478d7fa # ./ff7 en
+.accept godoh 3bc7cf0661c53818 # ./ff7 en
+
+# Godo's pagoda. The floor (Bank5U8[138], 0 to 4) selects the fighter of the
+# room: Gorky (goriki, formation 623), Shake (624), Chekhov (tiehofu, 625),
+# Staniv (sutanif, 626) and Godo (godoh, 628). The original asks Yuffie in
+# the party; here Yuffie in the roster is enough. Talking to the fighter of
+# the floor starts the fight at once: Yuffie fights alone (init slot 4 stores
+# the party), and the party comes back after the fight (init slot 5). A won
+# fight sets the bit of the fighter (Bank5U8[139] bits 0 to 4) and opens the
+# stairs up (walkmesh triangle 29), which the init keeps locked on each floor
+# until the fight of the floor is won, so the fights stay in their order. A
+# lost fight can be tried again. The fights end without a game over, as in
+# the original. After the Godo fight, Godo gives the Leviathan check
+# (Bank5U8[142] bit 1). After each fight the restored party stays where it
+# stood; the original loads the floor again for its scene after the fight.
+# The questions, the lines at the floor entrances and the scenes after the
+# fights are not used. Without
+# Yuffie in the roster, the guard sends the party out at the entrance of the
+# first floor (entity16, one of two entities named exit).
+
+.var pagoda_floor: u8 at bank5[138]
+.flag gorky_won at bank5[139] bit 0
+.flag shake_won at bank5[139] bit 1
+.flag chekhov_won at bank5[139] bit 2
+.flag staniv_won at bank5[139] bit 3
+.flag godo_won at bank5[139] bit 4
+.flag leviathan_taken at bank5[142] bit 1
+.var fight_result: u16 at temp[20]
+
+entity entity16 {
+    entry contact {
+        start {
+            if pagoda_floor == 0 {
+                if roster contains Yuffie {
+                } else {
+                    player.enabled(value=false)
+                    menu.enabled(value=false)
+                    window.layout(window=0, x=16, y=16, width=315, height=25)
+                    dialog.show(window=0, text=104)
+                    field.enter(field=587, x=-55, y=-1880, triangle=90, facing=0)
+                }
+            }
+            return
+        }
+    }
+}
+
+entity goriki {
+    entry talk {
+        start {
+            if pagoda_floor == 0 {
+                if not gorky_won {
+                    if roster contains Yuffie {
+                        player.enabled(value=false)
+                        menu.enabled(value=false)
+                        call(init.slot4, priority=6)
+                        battle.mode(escape=false, game_over=false)
+                        battle.start(formation=623)
+                        battle.result(into=fight_result)
+                        call(init.slot5, priority=6)
+                        if fight_result & 1 {
+                        } else {
+                            set gorky_won
+                            triangle.lock(triangle=29, value=false)
+                        }
+                        player.enabled(value=true)
+                        menu.enabled(value=true)
+                        return
+                    }
+                }
+            }
+        }
+    }
+}
+
+entity shake {
+    entry talk {
+        start {
+            if pagoda_floor == 1 {
+                if not shake_won {
+                    if roster contains Yuffie {
+                        player.enabled(value=false)
+                        menu.enabled(value=false)
+                        call(init.slot4, priority=6)
+                        battle.mode(escape=false, game_over=false)
+                        battle.start(formation=624)
+                        battle.result(into=fight_result)
+                        call(init.slot5, priority=6)
+                        if fight_result & 1 {
+                        } else {
+                            set shake_won
+                            triangle.lock(triangle=29, value=false)
+                        }
+                        player.enabled(value=true)
+                        menu.enabled(value=true)
+                        return
+                    }
+                }
+            }
+        }
+    }
+}
+
+entity tiehofu {
+    entry talk {
+        start {
+            if pagoda_floor == 2 {
+                if not chekhov_won {
+                    if roster contains Yuffie {
+                        player.enabled(value=false)
+                        menu.enabled(value=false)
+                        call(init.slot4, priority=6)
+                        battle.mode(escape=false, game_over=false)
+                        battle.start(formation=625)
+                        battle.result(into=fight_result)
+                        call(init.slot5, priority=6)
+                        if fight_result & 1 {
+                        } else {
+                            set chekhov_won
+                            triangle.lock(triangle=29, value=false)
+                        }
+                        player.enabled(value=true)
+                        menu.enabled(value=true)
+                        return
+                    }
+                }
+            }
+        }
+    }
+}
+
+entity sutanif {
+    entry talk {
+        start {
+            if pagoda_floor == 3 {
+                if not staniv_won {
+                    if roster contains Yuffie {
+                        player.enabled(value=false)
+                        menu.enabled(value=false)
+                        call(init.slot4, priority=6)
+                        battle.mode(escape=false, game_over=false)
+                        battle.start(formation=626)
+                        battle.result(into=fight_result)
+                        call(init.slot5, priority=6)
+                        if fight_result & 1 {
+                        } else {
+                            set staniv_won
+                            triangle.lock(triangle=29, value=false)
+                        }
+                        player.enabled(value=true)
+                        menu.enabled(value=true)
+                        return
+                    }
+                }
+            }
+        }
+    }
+}
+
+entity godoh {
+    entry talk {
+        start {
+            if not godo_won {
+                if roster contains Yuffie {
+                    player.enabled(value=false)
+                    menu.enabled(value=false)
+                    call(init.slot4, priority=6)
+                    battle.mode(escape=false, victory_music=false, victory_pose=false, game_over=false)
+                    battle.start(formation=628)
+                    battle.result(into=fight_result)
+                    call(init.slot5, priority=6)
+                    if fight_result & 1 {
+                        player.enabled(value=true)
+                        menu.enabled(value=true)
+                        return
+                    }
+                    set godo_won
+                }
+            }
+            if godo_won {
+                if not leviathan_taken {
+                    player.enabled(value=false)
+                    menu.enabled(value=false)
+                    host.signal(id=3122)
+                    set leviathan_taken
+                    sound.play(sound=490)
+                    window.layout(window=0, x=48, y=10, width=208, height=25)
+                    dialog.show(window=0, text=251)
+                    player.enabled(value=true)
+                    menu.enabled(value=true)
+                    return
+                }
+            }
+        }
+        reward dialog.show(nth=1)
+    }
+}

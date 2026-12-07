@@ -1,0 +1,15 @@
+.language field_patch 1
+.field nvdun4
+.accept box0 81e6571b00b1b1fb # ./ff7 en
+
+# The Mt. Nibel cave with the Sniper CR chest. The chest gives its check;
+# its original flag (Bank5U8[36] bit 3) marks it.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=251) {
+            host.signal(id=3101)
+        }
+        reward dialog.show(nth=1)
+    }
+}

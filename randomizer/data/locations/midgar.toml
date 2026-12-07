@@ -1,0 +1,1091 @@
+# Midgar. Field ids are maplist indices.
+
+# The Midgar Raid from md8_b1 to the Sister Ray (canon_2): boxes with the
+# flags of the original, the W-Item materia at the dead end of the tunnels
+# and the three fights on the way.
+[[location]]
+key = "md8_b1_aegis_armlet"
+id = 1001
+name = "Midgar Raid: Aegis Armlet"
+region = "midgar_raid"
+kind = "original"
+vanilla = "aegis_armlet"
+binding = { site = { field = "md8_b1", entity = "box_1", patch = "md8_b1" } }
+
+[[location]]
+key = "md8_b1_max_ray"
+id = 1002
+name = "Midgar Raid: Max Ray"
+region = "midgar_raid"
+kind = "original"
+vanilla = "max_ray"
+binding = { site = { field = "md8_b1", entity = "box_2", patch = "md8_b1" } }
+
+[[location]]
+key = "md8_b1_megalixir"
+id = 1003
+name = "Midgar Raid: Megalixir"
+region = "midgar_raid"
+kind = "original"
+vanilla = "megalixir"
+binding = { site = { field = "md8_b1", entity = "box_3", patch = "md8_b1" } }
+
+[[location]]
+key = "md8_b1_elixir"
+id = 1004
+name = "Midgar Raid: Elixir (Sector 8 Underground)"
+region = "midgar_raid"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "md8_b1", entity = "box_4", patch = "md8_b1" } }
+
+[[location]]
+key = "md8_b2_elixir"
+id = 1005
+name = "Midgar Raid: Elixir (Underground Bridge)"
+region = "midgar_raid"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "md8_b2", entity = "box_1", patch = "md8_b2" } }
+
+[[location]]
+key = "md8_b2_starlight_phone"
+id = 1006
+name = "Midgar Raid: Starlight Phone"
+region = "midgar_raid"
+kind = "original"
+vanilla = "starlight_phone"
+binding = { site = { field = "md8_b2", entity = "box_2", patch = "md8_b2" } }
+
+[[location]]
+key = "tunnel_4_w_item"
+id = 1007
+name = "Midgar Raid: W-Item Materia"
+region = "midgar_raid"
+kind = "original"
+vanilla = "w_item"
+binding = { site = { field = "tunnel_4", entity = "materia", patch = "tunnel_4" } }
+
+[[location]]
+key = "tunnel_5_guard_source"
+id = 1008
+name = "Midgar Raid: Guard Source"
+region = "midgar_raid"
+kind = "original"
+vanilla = "guard_source"
+binding = { site = { field = "tunnel_5", entity = "box", patch = "tunnel_5" } }
+
+[[location]]
+key = "tunnel_5_power_source"
+id = 1009
+name = "Midgar Raid: Power Source"
+region = "midgar_raid"
+kind = "original"
+vanilla = "power_source"
+binding = { site = { field = "tunnel_5", entity = "box_2", patch = "tunnel_5" } }
+
+[[location]]
+key = "tunnel_5_magic_source"
+id = 1010
+name = "Midgar Raid: Magic Source"
+region = "midgar_raid"
+kind = "original"
+vanilla = "magic_source"
+binding = { site = { field = "tunnel_5", entity = "box_3", patch = "tunnel_5" } }
+
+[[location]]
+key = "tunnel_5_mind_source"
+id = 1011
+name = "Midgar Raid: Mind Source"
+region = "midgar_raid"
+kind = "original"
+vanilla = "mind_source"
+binding = { site = { field = "tunnel_5", entity = "box_4", patch = "tunnel_5" } }
+
+[[location]]
+key = "md8_32_mystile"
+id = 1012
+name = "Midgar Raid: Mystile"
+region = "midgar_raid"
+kind = "original"
+vanilla = "mystile"
+binding = { site = { field = "md8_32", entity = "box_1", patch = "md8_32" } }
+
+[[location]]
+key = "md8_32_elixir"
+id = 1013
+name = "Midgar Raid: Elixir (Sector 8)"
+region = "midgar_raid"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "md8_32", entity = "box_2", patch = "md8_32" } }
+
+[[location]]
+key = "canon_1_missing_score"
+id = 1014
+name = "Midgar Raid: Missing Score"
+region = "midgar_raid"
+kind = "original"
+vanilla = "missing_score"
+requires = "character_barret"
+pool = "option.character_barret"
+binding = { site = { field = "canon_1", entity = "box", patch = "canon_1" } }
+
+# The shop of the 2nd floor of the Shinra Building (blin2_i) is shop 10.
+
+[[location]]
+key = "shop_shinra_building_10_0"
+id = 1325
+name = "Shinra Building Shop: Check 1"
+region = "shinra_building"
+kind = "shop"
+binding = { shop = { shop = 10, slot = 0 } }
+
+[[location]]
+key = "shop_shinra_building_10_1"
+id = 1326
+name = "Shinra Building Shop: Check 2"
+region = "shinra_building"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 10, slot = 1 } }
+
+[[location]]
+key = "shop_shinra_building_10_2"
+id = 1327
+name = "Shinra Building Shop: Check 3"
+region = "shinra_building"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 10, slot = 2 } }
+
+# The Shinra Building: the stairs, the 2nd floor shop and the floors from the
+# 59th up, with Domino's password and the coupon maze. The floors above the 59th need the Shinra Keycard copies of their
+# access level: 1 for the 60th, 2 for the 61st and 62nd, 3 for the 63rd to
+# 65th, 4 for the 66th to 68th, 5 for the 69th and the roof. The outside
+# elevator stops at the 61st floor only from access level 61, and the walk up
+# from the 60th floor stays closed, so the repairman there needs 2 copies.
+[[location]]
+key = "blinst_2_elixir"
+id = 1015
+name = "Shinra Building: Elixir (Stairs)"
+region = "shinra_building"
+kind = "original"
+vanilla = "elixir"
+binding = { site = { field = "blinst_2", entity = "TAKARA", patch = "blinst_2" } }
+
+[[location]]
+key = "blinst_2_behemoth_horn"
+id = 1016
+name = "Shinra Building: Behemoth Horn"
+region = "shinra_building"
+kind = "original"
+vanilla = "behemoth_horn"
+binding = { site = { field = "blinst_2", entity = "TAKARB", patch = "blinst_2" } }
+
+[[location]]
+key = "blin2_i_pile_banger"
+id = 1017
+name = "Shinra Building: Pile Banger"
+region = "shinra_building"
+kind = "original"
+vanilla = "pile_banger"
+binding = { site = { field = "blin2_i", entity = "TAKARAA", patch = "blin2_i" } }
+
+[[location]]
+key = "blin2_i_master_fist"
+id = 1018
+name = "Shinra Building: Master Fist"
+region = "shinra_building"
+kind = "original"
+vanilla = "master_fist"
+binding = { site = { field = "blin2_i", entity = "TAKARAB", patch = "blin2_i" } }
+
+[[location]]
+key = "blin59_keycard_60"
+id = 1019
+name = "Shinra Building: Keycard 60"
+region = "shinra_building"
+kind = "original"
+vanilla = "shinra_keycard"
+binding = { site = { field = "blin59", entity = "CLOUD", patch = "blin59" } }
+
+[[location]]
+key = "blin61_keycard_62"
+id = 1020
+name = "Shinra Building: Keycard 62"
+region = "shinra_building"
+kind = "original"
+vanilla = "shinra_keycard"
+requires = "shinra_keycard >= 2"
+binding = { site = { field = "blin61", entity = "ZAKOA", patch = "blin61" } }
+
+[[location]]
+key = "blin64_phoenix_down"
+id = 1021
+name = "Shinra Building: Phoenix Down"
+region = "shinra_building"
+kind = "original"
+vanilla = "phoenix_down"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin64", entity = "RLINA", patch = "blin64" } }
+
+[[location]]
+key = "blin64_ether"
+id = 1022
+name = "Shinra Building: Ether"
+region = "shinra_building"
+kind = "original"
+vanilla = "ether"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin64", entity = "RLINB", patch = "blin64" } }
+
+[[location]]
+key = "blin64_hp_shout"
+id = 1023
+name = "Shinra Building: HP Shout"
+region = "shinra_building"
+kind = "original"
+vanilla = "hp_shout"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin64", entity = "RLINC", patch = "blin64" } }
+
+[[location]]
+key = "blin64_mind_source"
+id = 1024
+name = "Shinra Building: Mind Source"
+region = "shinra_building"
+kind = "original"
+vanilla = "mind_source"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin64", entity = "VLINE", patch = "blin64" } }
+
+[[location]]
+key = "blin64_speed_source"
+id = 1025
+name = "Shinra Building: Speed Source"
+region = "shinra_building"
+kind = "original"
+vanilla = "speed_source"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin64", entity = "VLINE", reward = 1, patch = "blin64" } }
+
+[[location]]
+key = "blin65_1_keycard_66"
+id = 1031
+name = "Shinra Building: Keycard 66"
+region = "shinra_building"
+kind = "original"
+vanilla = "shinra_keycard"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin65_1", entity = "TAKARA", patch = "blin65_1" } }
+
+[[location]]
+key = "blin68_1_keycard_68"
+id = 1032
+name = "Shinra Building: Keycard 68"
+region = "shinra_building"
+kind = "original"
+vanilla = "shinra_keycard"
+requires = "shinra_keycard >= 4"
+binding = { site = { field = "blin68_1", entity = "entity7", patch = "blin68_1" } }
+
+[[location]]
+key = "blin671b_poison"
+id = 1033
+name = "Shinra Building: Poison Materia"
+region = "shinra_building"
+kind = "original"
+vanilla = "poison"
+requires = "shinra_keycard >= 4"
+binding = { site = { field = "blin671b", entity = "mtr", patch = "blin671b" } }
+
+[[location]]
+key = "blin68_1_potion_1"
+id = 1034
+name = "Shinra Building: Potion 1"
+region = "shinra_building"
+kind = "original"
+vanilla = "potion"
+requires = "shinra_keycard >= 4"
+binding = { site = { field = "blin68_1", entity = "po0", patch = "blin68_1" } }
+
+[[location]]
+key = "blin68_1_potion_2"
+id = 1035
+name = "Shinra Building: Potion 2"
+region = "shinra_building"
+kind = "original"
+vanilla = "potion"
+requires = "shinra_keycard >= 4"
+binding = { site = { field = "blin68_1", entity = "po1", patch = "blin68_1" } }
+
+[[location]]
+key = "blin68_1_potion_3"
+id = 1036
+name = "Shinra Building: Potion 3"
+region = "shinra_building"
+kind = "original"
+vanilla = "potion"
+requires = "shinra_keycard >= 4"
+binding = { site = { field = "blin68_1", entity = "po2", patch = "blin68_1" } }
+
+[[location]]
+key = "blin68_1_potion_4"
+id = 1037
+name = "Shinra Building: Potion 4"
+region = "shinra_building"
+kind = "original"
+vanilla = "potion"
+requires = "shinra_keycard >= 4"
+binding = { site = { field = "blin68_1", entity = "po3", patch = "blin68_1" } }
+
+
+[[location]]
+key = "blin62_1_keycard_65"
+id = 1038
+name = "Shinra Building: Keycard 65"
+region = "shinra_building"
+kind = "original"
+vanilla = "shinra_keycard"
+requires = "shinra_keycard >= 2"
+binding = { site = { field = "blin62_1", entity = "DOMINO", patch = "blin62_1" } }
+
+[[location]]
+key = "blin62_1_elemental"
+id = 1039
+name = "Shinra Building: Elemental Materia"
+region = "shinra_building"
+kind = "original"
+vanilla = "elemental"
+requires = "shinra_keycard >= 2"
+binding = { site = { field = "blin62_1", entity = "DOMINO", reward = 1, patch = "blin62_1" } }
+
+[[location]]
+key = "blin63_1_chest_a"
+id = 1040
+name = "Shinra Building: A Coupon Chest"
+region = "shinra_building"
+kind = "original"
+vanilla = "hourglass"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin63_1", entity = "TAKARA1", patch = "blin63_1" } }
+
+[[location]]
+key = "blin63_1_chest_c"
+id = 1041
+name = "Shinra Building: C Coupon Chest"
+region = "shinra_building"
+kind = "original"
+vanilla = "megalixir"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin63_1", entity = "TAKARA2", patch = "blin63_1" } }
+
+[[location]]
+key = "blin63_1_chest_b"
+id = 1042
+name = "Shinra Building: B Coupon Chest"
+region = "shinra_building"
+kind = "original"
+vanilla = "grow_lance"
+requires = "shinra_keycard >= 3"
+binding = { site = { field = "blin63_1", entity = "TAKARA3", patch = "blin63_1" } }
+
+[[location]]
+key = "blin63_1_star_pendant"
+id = 1043
+name = "Shinra Building: A Coupon Prize"
+region = "shinra_building"
+kind = "original"
+vanilla = "star_pendant"
+requires = "shinra_keycard >= 3 & coupon_a"
+binding = { site = { field = "blin63_1", entity = "MLINE", patch = "blin63_1" } }
+
+[[location]]
+key = "blin63_1_four_slots"
+id = 1044
+name = "Shinra Building: B Coupon Prize"
+region = "shinra_building"
+kind = "original"
+vanilla = "four_slots"
+requires = "shinra_keycard >= 3 & coupon_b"
+binding = { site = { field = "blin63_1", entity = "MLINE", reward = 1, patch = "blin63_1" } }
+
+[[location]]
+key = "blin63_1_all"
+id = 1045
+name = "Shinra Building: C Coupon Prize"
+region = "shinra_building"
+kind = "original"
+vanilla = "all"
+requires = "shinra_keycard >= 3 & coupon_c"
+binding = { site = { field = "blin63_1", entity = "MLINE", reward = 2, patch = "blin63_1" } }
+
+[[location]]
+key = "blin68_2_enemy_skill"
+id = 1046
+name = "Shinra Building: Enemy Skill Materia"
+region = "shinra_building"
+kind = "original"
+vanilla = "enemy_skill"
+requires = "shinra_keycard >= 4"
+binding = { site = { field = "blin68_2", entity = "mtr", patch = "blin68_2" } }
+
+# Sector 5, Sector 6 and the streets of Wall Market, entered from the world
+# map with the Midgar Key and the Key to Sector 5.
+[[location]]
+key = "min51_2_turbo_ether"
+id = 1047
+name = "Sector 5: Turbo Ether (Kid)"
+region = "sector5"
+kind = "original"
+vanilla = "turbo_ether"
+binding = { site = { field = "min51_2", entity = "Kid", patch = "min51_2" } }
+
+[[location]]
+key = "eals_1_ether"
+id = 1048
+name = "Aerith's House: Ether"
+region = "sector5"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "eals_1", entity = "p", patch = "eals_1" } }
+
+[[location]]
+key = "eals_1_cover"
+id = 1049
+name = "Aerith's House: Cover Materia"
+region = "sector5"
+kind = "original"
+vanilla = "cover"
+binding = { site = { field = "eals_1", entity = "mp", patch = "eals_1" } }
+
+[[location]]
+key = "ealin_2_potion"
+id = 1050
+name = "Aerith's House: Potion"
+region = "sector5"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "ealin_2", entity = "zu", patch = "ealin_2" } }
+
+[[location]]
+key = "ealin_2_phoenix_down"
+id = 1051
+name = "Aerith's House: Phoenix Down"
+region = "sector5"
+kind = "original"
+vanilla = "phoenix_down"
+binding = { site = { field = "ealin_2", entity = "zu", reward = 1, patch = "ealin_2" } }
+
+[[location]]
+key = "mds6_22_sense"
+id = 1052
+name = "Sector 6: Sense Materia"
+region = "sector5"
+kind = "original"
+vanilla = "sense"
+binding = { site = { field = "mds6_22", entity = "mat", patch = "mds6_22" } }
+
+[[location]]
+key = "mkt_ia_premium_heart"
+id = 1053
+name = "Wall Market: Premium Heart"
+region = "sector5"
+kind = "original"
+vanilla = "premium_heart"
+binding = { site = { field = "mkt_ia", entity = "line00", variants = ["event"], patch = "mkt_ia" } }
+
+[[location]]
+key = "mkt_w_sneak_glove"
+id = 1054
+name = "Wall Market: Sneak Glove"
+region = "sector5"
+kind = "original"
+vanilla = "sneak_glove"
+binding = { site = { field = "mkt_w", entity = "event", patch = "mkt_w" } }
+
+[[location]]
+key = "mkt_mens_squats"
+id = 1059
+name = "Wall Market: Squats Contest"
+region = "sector5"
+kind = "original"
+vanilla = "blonde_wig"
+binding = { site = { field = "mkt_mens", entity = "event", patch = "mkt_mens" } }
+
+[[location]]
+key = "onna_52_lingerie"
+id = 1060
+name = "Honey Bee Inn: Lingerie"
+region = "honey_bee_inn"
+kind = "original"
+vanilla = "lingerie"
+binding = { site = { field = "onna_52", entity = "girl2", patch = "onna_52" } }
+
+[[location]]
+key = "onna_52_bikini_briefs"
+id = 1061
+name = "Honey Bee Inn: Bikini briefs"
+region = "honey_bee_inn"
+kind = "original"
+vanilla = "bikini_briefs"
+binding = { site = { field = "onna_52", entity = "muki1", patch = "onna_52" } }
+
+[[location]]
+key = "colne_b1_potion"
+id = 1062
+name = "Sewer: Potion"
+region = "sector7"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "colne_b1", entity = "po0", patch = "colne_b1" } }
+
+[[location]]
+key = "colne_b1_steal"
+id = 1063
+name = "Sewer: Steal Materia"
+region = "sector7"
+kind = "original"
+vanilla = "steal"
+binding = { site = { field = "colne_b1", entity = "mtr", patch = "colne_b1" } }
+
+[[location]]
+key = "mds7st1_doram"
+id = 1064
+name = "Sector 7 Station: Hi-Potion"
+region = "sector7"
+kind = "original"
+vanilla = "hi_potion"
+binding = { site = { field = "mds7st1", entity = "doram", patch = "mds7st1" } }
+
+[[location]]
+key = "mds7st1_fukuro"
+id = 1065
+name = "Sector 7 Station: Echo Screen"
+region = "sector7"
+kind = "original"
+vanilla = "echo_screen"
+binding = { site = { field = "mds7st1", entity = "fukuro", patch = "mds7st1" } }
+
+[[location]]
+key = "mds7st1_bin01"
+id = 1066
+name = "Sector 7 Station: Hi-Potion 2"
+region = "sector7"
+kind = "original"
+vanilla = "hi_potion"
+binding = { site = { field = "mds7st1", entity = "bin01", patch = "mds7st1" } }
+
+[[location]]
+key = "mds7st1_bin02"
+id = 1067
+name = "Sector 7 Station: Potion"
+region = "sector7"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "mds7st1", entity = "bin02", patch = "mds7st1" } }
+
+[[location]]
+key = "mds7st1_bin03"
+id = 1068
+name = "Sector 7 Station: Potion 2"
+region = "sector7"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "mds7st1", entity = "bin03", patch = "mds7st1" } }
+
+[[location]]
+key = "mds7st2_doram"
+id = 1069
+name = "Sector 7 Train Yard: Ether"
+region = "sector7"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "mds7st2", entity = "doram", patch = "mds7st2" } }
+
+[[location]]
+key = "mds7st2_fukuro"
+id = 1070
+name = "Sector 7 Train Yard: Potion"
+region = "sector7"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "mds7st2", entity = "fukuro", patch = "mds7st2" } }
+
+[[location]]
+key = "mds7st2_bin04"
+id = 1071
+name = "Sector 7 Train Yard: Hi-Potion"
+region = "sector7"
+kind = "original"
+vanilla = "hi_potion"
+binding = { site = { field = "mds7st2", entity = "bin04", patch = "mds7st2" } }
+
+[[location]]
+key = "mds7_w2_all"
+id = 1072
+name = "Sector 7 Beginner's Hall: All Materia"
+region = "sector7"
+kind = "original"
+vanilla = "all"
+binding = { site = { field = "mds7_w2", entity = "mtra", patch = "mds7_w2" } }
+
+[[location]]
+key = "mds7_w2_ether"
+id = 1073
+name = "Sector 7 Beginner's Hall: Ether"
+region = "sector7"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "mds7_w2", entity = "takara", patch = "mds7_w2" } }
+
+[[location]]
+key = "mds7_w2_potion"
+id = 1074
+name = "Sector 7 Beginner's Hall: Potion"
+region = "sector7"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "mds7_w2", entity = "man1", patch = "mds7_w2" } }
+
+[[location]]
+key = "md1stin_potion"
+id = 1075
+name = "Mako Reactor 1 Platform: Potion"
+region = "reactor1"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "md1stin", entity = "gu0", variants = ["gu1", "guadd"], patch = "md1stin" } }
+
+[[location]]
+key = "md1stin_potion_2"
+id = 1076
+name = "Mako Reactor 1 Platform: Potion 2"
+region = "reactor1"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "md1stin", entity = "gu0", variants = ["gu1", "guadd"], reward = 1, patch = "md1stin" } }
+
+[[location]]
+key = "nmkin_1_phoenix_down"
+id = 1077
+name = "Mako Reactor 1: Phoenix Down"
+region = "reactor1"
+kind = "original"
+vanilla = "phoenix_down"
+binding = { site = { field = "nmkin_1", entity = "fe0", patch = "nmkin_1" } }
+
+[[location]]
+key = "nmkin_3_potion"
+id = 1078
+name = "Mako Reactor 1: Potion"
+region = "reactor1"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "nmkin_3", entity = "po0", patch = "nmkin_3" } }
+
+[[location]]
+key = "nmkin_5_restore"
+id = 1079
+name = "Mako Reactor 1: Restore Materia"
+region = "reactor1"
+kind = "original"
+vanilla = "restore"
+binding = { site = { field = "nmkin_5", entity = "cl", patch = "nmkin_5" } }
+
+[[location]]
+key = "md8_3_potion"
+id = 1084
+name = "Sector 8: Potion"
+region = "reactor1"
+kind = "original"
+vanilla = "potion"
+binding = { site = { field = "md8_3", entity = "p", patch = "md8_3" } }
+
+[[location]]
+key = "sbwy4_1_ether"
+id = 1080
+name = "Sector 4 Plate: Ether"
+region = "reactor5"
+kind = "original"
+vanilla = "ether"
+pool = "option.character_barret"
+binding = { site = { field = "sbwy4_1", entity = "item3", patch = "sbwy4_1" } }
+
+[[location]]
+key = "sbwy4_3_potion"
+id = 1081
+name = "Sector 4 Plate: Potion"
+region = "reactor5"
+kind = "original"
+vanilla = "potion"
+pool = "option.character_barret"
+binding = { site = { field = "sbwy4_3", entity = "item2", patch = "sbwy4_3" } }
+
+[[location]]
+key = "sbwy4_6_tent"
+id = 1082
+name = "Sector 4 Plate: Tent"
+region = "reactor5"
+kind = "original"
+vanilla = "tent"
+pool = "option.character_barret"
+binding = { site = { field = "sbwy4_6", entity = "item1", patch = "sbwy4_6" } }
+
+[[location]]
+key = "smkin_1_ether"
+id = 1083
+name = "Mako Reactor 5: Ether"
+region = "reactor5"
+kind = "original"
+vanilla = "ether"
+pool = "option.character_barret"
+binding = { site = { field = "smkin_1", entity = "box0", patch = "smkin_1" } }
+
+[[location]]
+key = "wcrimb_2_ether"
+id = 1055
+name = "Wall Market Climb: Ether"
+region = "sector5"
+kind = "original"
+vanilla = "ether"
+requires = "batteries"
+binding = { site = { field = "wcrimb_2", entity = "cloud", patch = "wcrimb_2" } }
+
+[[location]]
+key = "colne_3_phoenix_down"
+id = 1056
+name = "Corneo Mansion: Phoenix Down"
+region = "corneo_mansion"
+kind = "original"
+vanilla = "phoenix_down"
+binding = { site = { field = "colne_3", entity = "TAKARA", patch = "colne_3" } }
+
+[[location]]
+key = "colne_4_ether"
+id = 1057
+name = "Corneo Mansion: Ether"
+region = "corneo_mansion"
+kind = "original"
+vanilla = "ether"
+binding = { site = { field = "colne_4", entity = "TAKARA", patch = "colne_4" } }
+
+[[location]]
+key = "colne_6_hyper"
+id = 1058
+name = "Corneo Mansion: Hyper"
+region = "corneo_mansion"
+kind = "original"
+vanilla = "hyper"
+binding = { site = { field = "colne_6", entity = "TAKARA", patch = "colne_6" } }
+
+[[location]]
+key = "shop_midgar_3_0"
+id = 1301
+name = "Sector 5 Weapon Shop: Check 1"
+region = "sector5"
+kind = "shop"
+binding = { shop = { shop = 3, slot = 0 } }
+
+[[location]]
+key = "shop_midgar_3_1"
+id = 1302
+name = "Sector 5 Weapon Shop: Check 2"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 3, slot = 1 } }
+
+[[location]]
+key = "shop_midgar_3_2"
+id = 1303
+name = "Sector 5 Weapon Shop: Check 3"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 3, slot = 2 } }
+
+[[location]]
+key = "shop_midgar_4_0"
+id = 1304
+name = "Sector 5 Item Shop: Check 1"
+region = "sector5"
+kind = "shop"
+binding = { shop = { shop = 4, slot = 0 } }
+
+[[location]]
+key = "shop_midgar_4_1"
+id = 1305
+name = "Sector 5 Item Shop: Check 2"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 4, slot = 1 } }
+
+[[location]]
+key = "shop_midgar_4_2"
+id = 1306
+name = "Sector 5 Item Shop: Check 3"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 4, slot = 2 } }
+
+[[location]]
+key = "shop_midgar_5_0"
+id = 1307
+name = "Sector 5 Materia Shop: Check 1"
+region = "sector5"
+kind = "shop"
+binding = { shop = { shop = 5, slot = 0 } }
+
+[[location]]
+key = "shop_midgar_5_1"
+id = 1308
+name = "Sector 5 Materia Shop: Check 2"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 5, slot = 1 } }
+
+[[location]]
+key = "shop_midgar_5_2"
+id = 1309
+name = "Sector 5 Materia Shop: Check 3"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 5, slot = 2 } }
+
+[[location]]
+key = "shop_midgar_6_0"
+id = 1310
+name = "Wall Market Weapon Shop: Check 1"
+region = "sector5"
+kind = "shop"
+binding = { shop = { shop = 6, slot = 0 } }
+
+[[location]]
+key = "shop_midgar_6_1"
+id = 1311
+name = "Wall Market Weapon Shop: Check 2"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 6, slot = 1 } }
+
+[[location]]
+key = "shop_midgar_6_2"
+id = 1312
+name = "Wall Market Weapon Shop: Check 3"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 6, slot = 2 } }
+
+[[location]]
+key = "shop_midgar_7_0"
+id = 1313
+name = "Wall Market Materia Shop: Check 1"
+region = "sector5"
+kind = "shop"
+binding = { shop = { shop = 7, slot = 0 } }
+
+[[location]]
+key = "shop_midgar_7_1"
+id = 1314
+name = "Wall Market Materia Shop: Check 2"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 7, slot = 1 } }
+
+[[location]]
+key = "shop_midgar_7_2"
+id = 1315
+name = "Wall Market Materia Shop: Check 3"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 7, slot = 2 } }
+
+[[location]]
+key = "shop_midgar_8_0"
+id = 1316
+name = "Wall Market Pharmacy: Check 1"
+region = "sector5"
+kind = "shop"
+binding = { shop = { shop = 8, slot = 0 } }
+
+[[location]]
+key = "shop_midgar_8_1"
+id = 1317
+name = "Wall Market Pharmacy: Check 2"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 8, slot = 1 } }
+
+[[location]]
+key = "shop_midgar_8_2"
+id = 1318
+name = "Wall Market Pharmacy: Check 3"
+region = "sector5"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 8, slot = 2 } }
+
+[[location]]
+key = "shop_midgar_0_0"
+id = 1319
+name = "Sector 7 Weapon Shop: Check 1"
+region = "sector7"
+kind = "shop"
+binding = { shop = { shop = 0, slot = 0 } }
+
+[[location]]
+key = "shop_midgar_0_1"
+id = 1320
+name = "Sector 7 Weapon Shop: Check 2"
+region = "sector7"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 0, slot = 1 } }
+
+[[location]]
+key = "shop_midgar_0_2"
+id = 1321
+name = "Sector 7 Weapon Shop: Check 3"
+region = "sector7"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 0, slot = 2 } }
+
+[[location]]
+key = "shop_midgar_2_0"
+id = 1322
+name = "Sector 7 Item Shop: Check 1"
+region = "sector7"
+kind = "shop"
+binding = { shop = { shop = 2, slot = 0 } }
+
+[[location]]
+key = "shop_midgar_2_1"
+id = 1323
+name = "Sector 7 Item Shop: Check 2"
+region = "sector7"
+kind = "shop"
+pool = "option.shop_slots >= 2"
+binding = { shop = { shop = 2, slot = 1 } }
+
+[[location]]
+key = "shop_midgar_2_2"
+id = 1324
+name = "Sector 7 Item Shop: Check 3"
+region = "sector7"
+kind = "shop"
+pool = "option.shop_slots >= 3"
+binding = { shop = { shop = 2, slot = 2 } }
+
+[[location]]
+key = "boss_turks_midgar_raid"
+id = 1201
+name = "Boss: Turks (Midgar Raid)"
+region = "midgar_raid"
+kind = "boss"
+vanilla = "elixir"
+binding = { battle = { formation = 840, context = "tunnel_6" } }
+
+[[location]]
+key = "boss_proud_clod"
+id = 1202
+name = "Boss: Proud Clod"
+region = "midgar_raid"
+kind = "boss"
+vanilla = "ragnarok"
+binding = { battle = { formation = 844, context = "md8brdg2" } }
+
+[[location]]
+key = "boss_hojo"
+id = 1203
+name = "Boss: Hojo"
+region = "midgar_raid"
+kind = "boss"
+binding = { battle = { formation = 856, alternates = [860, 864], context = "canon_2" } }
+
+[[location]]
+key = "boss_hundred_gunner"
+id = 1204
+name = "Boss: Hundred Gunner"
+region = "shinra_building"
+kind = "boss"
+vanilla = "mythril_armlet"
+# The boss shuffle keeps it here: Hundred Gunner interacts with its stage.
+binding = { battle = { formation = 460, alternates = [461], context = "eleout", fixed = true } }
+
+[[location]]
+key = "boss_sample"
+id = 1205
+name = "Boss: Sample"
+region = "shinra_building"
+kind = "boss"
+vanilla = "talisman"
+requires = "shinra_keycard >= 4"
+binding = { battle = { formation = 456, context = "blin68_2" } }
+
+[[location]]
+key = "boss_rufus"
+id = 1206
+name = "Boss: Rufus"
+region = "shinra_building"
+kind = "boss"
+vanilla = "protect_vest"
+requires = "shinra_keycard >= 5"
+binding = { battle = { formation = 464, context = "blin70_3" } }
+
+[[location]]
+key = "boss_motor_ball"
+id = 1207
+name = "Boss: Motor Ball"
+region = "shinra_building"
+kind = "boss"
+vanilla = "star_pendant"
+binding = { battle = { formation = 468, context = "blin1" } }
+
+[[location]]
+key = "boss_aps"
+id = 1208
+name = "Boss: Aps"
+region = "sector7"
+kind = "boss"
+vanilla = "phoenix_down"
+binding = { battle = { formation = 386, context = "colne_b1" } }
+
+[[location]]
+key = "boss_reno"
+id = 1209
+name = "Boss: Reno"
+region = "sector7"
+kind = "boss"
+vanilla = "ether"
+binding = { battle = { formation = 412, context = "pillar_3" } }
+
+[[location]]
+key = "boss_guard_scorpion"
+id = 1210
+name = "Boss: Guard Scorpion"
+region = "reactor1"
+kind = "boss"
+vanilla = "assault_gun"
+binding = { battle = { formation = 324, context = "nmkin_5" } }
+
+[[location]]
+key = "boss_air_buster"
+id = 1211
+name = "Boss: Air Buster"
+region = "reactor5"
+kind = "boss"
+vanilla = "titan_bangle"
+pool = "option.character_barret"
+binding = { battle = { formation = 364, context = "southmk2" } }

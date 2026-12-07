@@ -1,0 +1,15 @@
+.language field_patch 1
+.field sango1
+.accept box0 9b0bc6a01a368169 # ./ff7 en
+
+# Corel Valley. The Water Ring chest gives its check; its original flag
+# (Bank5U8[37] bit 1) marks it.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=317) {
+            host.signal(id=3155)
+        }
+        reward dialog.show(nth=1)
+    }
+}

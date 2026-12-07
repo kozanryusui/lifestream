@@ -1,0 +1,96 @@
+.language field_patch 1
+.field farm
+.accept choko1 a2614aa67181828b # ./ff7 en
+.accept choko2 ae4a292f6c1aafc3 # ./ff7 en
+.accept choko3 e722a56e89da39c9 # ./ff7 en
+.accept choko4 c95e131a07528f03 # ./ff7 en
+.accept mat 1d2998e4e061186b # ./ff7 en
+.accept dancer 3e250e5a5b2d76e3 # ./ff7 en
+
+# The Chocobo Lure on the ground and the Choco/Mog Materia of the dancing
+# chocobo give their checks. The scripts show the received message when the
+# materia result byte is 0.
+#
+# The four chocobos of the farm graze before game moment 1008. From then on
+# each one shows only while its pen holds a caught chocobo, and randomizer
+# games keep the pens empty. The patch fills the pen of each chocobo for its
+# visibility check and restores it on the next instruction, so the chocobo
+# grazes and the farm boy finds the pens as they were.
+
+.var pen_1: u8 at bank1[85]
+.var pen_2: u8 at bank1[86]
+.var pen_3: u8 at bank1[87]
+.var pen_4: u8 at bank1[88]
+.var kept_1: u8 at temp[240]
+.var kept_2: u8 at temp[241]
+.var kept_3: u8 at temp[242]
+.var kept_4: u8 at temp[243]
+.var bank4_31: u8 at bank4[31]
+
+entity choko1 {
+    entry init {
+        after interaction.radius() {
+            kept_1 = pen_1
+            pen_1 = 1
+        }
+        after collision.radius() {
+            pen_1 = kept_1
+        }
+    }
+}
+
+entity choko2 {
+    entry init {
+        after interaction.radius() {
+            kept_2 = pen_2
+            pen_2 = 1
+        }
+        after collision.radius() {
+            pen_2 = kept_2
+        }
+    }
+}
+
+entity choko3 {
+    entry init {
+        after face() {
+            kept_3 = pen_3
+            pen_3 = 1
+        }
+        after random.byte(nth=1) {
+            pen_3 = kept_3
+        }
+    }
+}
+
+entity choko4 {
+    entry init {
+        after face() {
+            kept_4 = pen_4
+            pen_4 = 1
+        }
+        after collision.radius() {
+            pen_4 = kept_4
+        }
+    }
+}
+
+entity mat {
+    entry talk {
+        replace materia.add(materia=9) {
+            host.signal(id=2026)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity dancer {
+    entry slot1 {
+        replace materia.add(materia=74) {
+            host.signal(id=2078)
+            bank4_31 = 0
+        }
+        reward dialog.show(nth=2)
+    }
+}

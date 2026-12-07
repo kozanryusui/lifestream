@@ -1,0 +1,63 @@
+.language field_patch 1
+.field mds7st3
+.accept border1 13820536005b4b4f # ./ff7 en
+.accept guard 9038a5a4915f3317 # ./ff7 en
+
+# The Sector 7 station. The train door stays closed: its line (border1) is
+# off, and walkmesh triangle 64 in front of the door is locked. The guard
+# next to the door is the conductor: talking to him asks "Going on a
+# mission?", and yes plays the train sound and enters the first mission at
+# the train landing spot of md1stin. The station plays the song of the
+# market (song 36), like the other Sector 7 fields; in the original it sets
+# no music at this moment.
+#
+# md1stin plays no script music, as the original only starts its song from
+# the opening movie. The conductor starts the song of md1stin and md1_1
+# (song 2) before the jump, so that it plays at the landing spot.
+
+.dialog mission "Going on a mission?\n\tYes\n\tNo"
+.var answer: u8 at temp[20]
+.song market 36
+.song reactor 2
+
+entity border1 {
+    entry main {
+        replace line.enabled(value=1) {
+            triangle.lock(triangle=64, value=true)
+        }
+    }
+}
+
+entity guard {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            turn(entity=cloud, frames=10, direction=closest)
+            window.layout(window=0, x=8, y=8, width=140, height=57)
+            answer = 2
+            dialog.choice(window=0, text=mission, first=1, last=2, into=answer)
+            if answer == 1 {
+                sound.play(sound=400, channel=2)
+                wait(frames=60)
+                fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                fade.wait()
+                music.play(track=reactor)
+                field.enter(field=116, x=3655, y=27432, triangle=25, facing=180)
+                return
+            }
+            turn(steps=176, easing=linear, frames=10, direction=closest)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity station_music new {
+    entry init {
+        start {
+            music.play(track=market)
+        }
+    }
+}

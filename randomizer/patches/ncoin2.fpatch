@@ -1,0 +1,20 @@
+.language field_patch 1
+.field ncoin2
+.accept boy1 90bca3740bcfd27b # ./ff7 en
+
+# The boy in the North Corel house gives the Ultima check after the Corel
+# train (Bank5U8[145] bit 3), until he has given it (Bank1U8[128] bit 7), as
+# in the original. The thanks scene of the original (ncorel3), the other
+# Ultima giver, does not run in randomizer games.
+
+.var materia_result: u8 at bank4[31]
+
+entity boy1 {
+    entry talk {
+        replace materia.add(materia=72) {
+            host.signal(id=2058)
+            materia_result = 0
+        }
+        reward dialog.show(nth=4)
+    }
+}

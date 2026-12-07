@@ -1,0 +1,27 @@
+# T56: the sailor at the Costa del Sol harbor of a randomizer game sells the passage to Junon for 100 gil; it enters the under deck of the cargo ship (shpin_2).
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Keys are off with the default options. Cloud starts next to the sailor and talks to him; OK on "Pay up" pays.
+# args: --skip-intro --randomizer-start del1:150:660:132 --randomizer-seed 0
+# ticks: 800
+# capture: 520, 560, 760
+# expect: Field loaded: del1
+# expect: Field loaded: shpin_2
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+340 hold left
+344 release left
+350 press ok
+390 press ok
+430 press ok
+470 press ok
+510 press ok
+550 press ok
+590 press ok

@@ -1,0 +1,12 @@
+# T2: New Game loads md1stin and starts the opening movie.
+# args: --skip-intro
+# The title cursor starts on Continue while saves exist.
+# ticks: 500
+# expect: Main-screen option selected: NewGame
+# expect: Field loaded: md1stin
+# expect: Started field movie: movie_name=opening.avi
+# expect: Scene changed to Title over []
+# expect: Scene changed to Field over []
+# expect: Title screen shown
+90 press up
+110 press ok

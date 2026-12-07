@@ -1,0 +1,15 @@
+.language field_patch 1
+.field cosmin6
+.accept TAKARA 064cdfee980a75ae # ./ff7 en
+
+# The chest in the Shildra Inn gives its check; its original flag
+# (Bank1U8[58] bit 4) marks it.
+
+entity TAKARA {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3067)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,106 @@
+.language field_patch 1
+.field blin64
+.accept RLINA e8ccdfd4f1bbc995 # ./ff7 en
+.accept RLINB 52fb7f42b42e4aba # ./ff7 en
+.accept RLINC 298bc2188e624d43 # ./ff7 en
+.accept VLINE fdec3a4933dfb058 # ./ff7 en
+
+# The 64th floor of the Shinra Building, the gym and nap room floor. It runs
+# at game moment 285 (lifestream-randomizer start.rs), so its door obeys the
+# access level.
+#
+# - The lockers (RLINA, RLINB, RLINC) are checks 1021 to 1023 with the flags
+#   of the original (Bank2U8[172] bits 0 to 2). The original gives the
+#   Megaphone (HP Shout) of the third locker only from game moment 1008, and
+#   below shows Cloud's remark on it; here the locker gives its check at
+#   every moment.
+# - The vending machine (VLINE) gives checks 1024 and 1025 for 250 gil at
+#   once. The original takes the gil before moment 1008 and gives the Mind
+#   Source and the Speed Source only after a bang on the machine from moment
+#   1008. Its flag (Bank2U8[179] bit 1) marks both checks.
+
+.flag megaphone_taken at bank2[172] bit 2
+.flag vended at bank2[179] bit 1
+.var choice: u8 at temp[10]
+
+entity RLINA {
+    entry slot4 {
+        replace inventory.add(item=7) {
+            host.signal(id=1021)
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity RLINB {
+    entry slot4 {
+        replace inventory.add(item=3) {
+            host.signal(id=1022)
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity RLINC {
+    entry slot4 {
+        start {
+            if key (confirm, alternate) pressed {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                request(entity0.slot25, priority=6)
+                if megaphone_taken {
+                    window.layout(window=1, x=80, y=130, width=154, height=25)
+                    dialog.show(window=1, text=12)
+                } else {
+                    host.signal(id=1023)
+                    sound.play(sound=360, channel=1)
+                    window.layout(window=0, x=61, y=10, width=182, height=25)
+                    dialog.show(window=0, text=9)
+                    set megaphone_taken
+                }
+                request(entity0.slot26, priority=6)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
+entity VLINE {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            if vended {
+                window.layout(window=1, x=80, y=135, width=137, height=41)
+                dialog.show(window=1, text=15)
+            } else {
+                choice = 0
+                window.layout(window=1, x=80, y=145, width=225, height=57)
+                dialog.choice(window=1, text=14, first=1, last=2, into=choice)
+                if choice == 1 {
+                    gil.remove(amount=250)
+                    sound.play(sound=253, channel=1)
+                    wait(frames=45)
+                    sound.play(sound=259, channel=1)
+                    wait(frames=30)
+                    host.signal(id=1024)
+                    sound.play(sound=360, channel=1)
+                    window.layout(window=0, x=61, y=10, width=182, height=25)
+                    dialog.show(window=0, text=18)
+                    host.signal(id=1025)
+                    sound.play(sound=360, channel=1)
+                    dialog.show(window=0, text=19)
+                    set vended
+                }
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+        reward dialog.show(nth=3)
+    }
+}

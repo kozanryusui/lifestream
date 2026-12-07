@@ -1,0 +1,25 @@
+.language field_patch 1
+.field semkin_6
+.accept box 41f32f6b0c9aa86c # ./ff7 en
+.accept init 777ff696c31ada60 # ./ff7 en
+
+.song battle_song 7
+
+# The battles play the normal battle song (song 7) instead of the escape
+# song of the reactor.
+entity init {
+    entry init {
+        replace music.battle(track=0) {
+            music.battle(track=battle_song)
+        }
+    }
+}
+
+entity box {
+    entry talk {
+        replace inventory.add(item=239) {
+            host.signal(id=2036)
+        }
+        reward dialog.show()
+    }
+}

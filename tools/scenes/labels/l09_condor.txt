@@ -1,0 +1,13 @@
+# Fort Condor: the unit labels of the language during the battle.
+# args: --field convil_2 --minigame condor
+# ticks: 1000
+# capture: 960
+200 hold left
+240 release left
+245 hold down
+300 release down
+320 press ok
+350 press ok
+400 press cancel
+430 press up
+460 press ok

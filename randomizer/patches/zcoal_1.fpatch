@@ -1,0 +1,52 @@
+.language field_patch 1
+.field zcoal_1
+.accept cid d2f60e03ea89c1b8 # ./ff7 en
+.accept tm_out 31674958002398cc # ./ff7 en
+
+# The cart of the Corel train event. The lines of the original scene do not
+# show; the timer and the cart work as in the original. When the timer runs
+# out, the game is over instead of the failed story path to North Corel.
+
+entity cid {
+    entry main {
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        replace dialog.show(nth=1) {
+        }
+    }
+    entry talk {
+        replace dialog.show(nth=1) {
+        }
+    }
+}
+
+entity tm_out {
+    entry main {
+        replace dialog.show(nth=1) {
+            game.over()
+            return
+        }
+    }
+}

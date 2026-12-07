@@ -1,0 +1,65 @@
+.language field_patch 1
+.field snmin2
+.accept pohero 3a75658c1a5f0693 # ./ff7 en
+.accept powaku 1bc543bdd308e7b2 # ./ff7 en
+.accept dscvmap b4d64be512c2e17a # ./ff7 en
+
+# A house of Icicle Inn. The Hero Drink and the Vaccine pickups give their
+# checks; their original flags (Bank5U8[1] bits 2 and 3) mark them.
+#
+# Taking the Glacier Map from the wall (dscvmap, the "take" choice) gives
+# its check (Bank1U8[130] bit 6, the original flag). The original also
+# sets the Glacier Map key item (Bank1U8[69] bit 4); the patch clears it
+# again unless the player owned it before, and sends the check after that,
+# so that a Glacier Map from this check stays. After the map is taken, the
+# line at the wall sends the check again; a checked location ignores it.
+
+.flag map_taken at bank1[130] bit 6
+.flag glacier_map at bank1[69] bit 4
+.var had_map: u8 at temp[30]
+.var took_map: u8 at temp[31]
+
+entity pohero {
+    entry talk {
+        replace inventory.add(item=18) {
+            host.signal(id=3169)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity powaku {
+    entry talk {
+        replace inventory.add(item=19) {
+            host.signal(id=3170)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity dscvmap {
+    entry slot4 {
+        start {
+            took_map = 0
+            if map_taken {
+                host.signal(id=3173)
+            }
+        }
+        before dialog.show(nth=1) {
+            took_map = 1
+            had_map = 0
+            if glacier_map {
+                had_map = 1
+            }
+        }
+        before player.enabled(value=0) {
+            if took_map == 1 {
+                if had_map == 0 {
+                    clear glacier_map
+                }
+                host.signal(id=3173)
+            }
+        }
+        reward dialog.show(nth=1)
+    }
+}

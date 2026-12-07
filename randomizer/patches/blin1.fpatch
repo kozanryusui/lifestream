@@ -1,0 +1,120 @@
+.language field_patch 1
+.field blin1
+.accept TLINEU d19c34f170dba69e # ./ff7 en
+.accept TLINED d14899ca81c1f59b # ./ff7 en
+.accept KEIBIA 6292a566830c718a # ./ff7 en
+
+# The lobby of the Shinra Building. A guard of the lobby (KEIBIA, hidden in
+# the late game) stands by the car display (walkmesh triangle 237) while the
+# Motor Ball fight is not done. Talking to him starts the
+# fight (formation 468, boss check 1207) without the bike ride of the
+# original; after the win he leaves. The lines of the lobby (LINEKYA,
+# LINEHYA, LINEGYA) and the message entity (MES) request his run and
+# placement scripts (slots 5, 7, 8 and 9) when the player walks over them;
+# those scripts do nothing, so he stays at the car display and stays hidden
+# after the fight. The fight is done once Bank5U8[192]
+# bit 3 is set. The fight plays the boss song (10, as
+# Carry Armor); afterwards battles play the normal battle song (7) again.
+#
+# The tube elevators (TLINEU, TLINED) take the player up only after the
+# fight of the 59th floor (Bank2U8[168] bit 1), which is also the flag of
+# check 1019. Each ride sets the flag for the test and restores it after the
+# test, so the tubes always work; the stops of the elevator (eleout) follow
+# the access level.
+
+.song boss 10
+.song battle_song 7
+
+.flag guard_done at bank2[168] bit 1
+.var guard_was_done: u8 at temp[50]
+.flag motor_ball_defeated at bank5[192] bit 3
+
+entity KEIBIA {
+    entry init {
+        # The third hide is the one of the late game.
+        after model.visible(value=0, nth=3) {
+            if not motor_ball_defeated {
+                place(x=-12, y=-440, z=0, triangle=237)
+                face(angle=180)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            return
+        }
+    }
+    entry slot7 {
+        start {
+            return
+        }
+    }
+    entry slot8 {
+        start {
+            return
+        }
+    }
+    entry slot9 {
+        start {
+            return
+        }
+    }
+    entry talk own {
+        start {
+            if not motor_ball_defeated {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                music.battle(track=boss)
+                battle.mode(escape=false)
+                battle.start(formation=468)
+                # Random battles of the field allow escape again.
+                battle.mode()
+                music.battle(track=battle_song)
+                set motor_ball_defeated
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+                player.enabled(value=true)
+                menu.enabled(value=true)
+            }
+            return
+        }
+    }
+}
+
+entity TLINEU {
+    entry slot4 {
+        after player.enabled(value=1) {
+            guard_was_done = 0
+            if guard_done {
+                guard_was_done = 1
+            }
+            set guard_done
+        }
+        after triangle.lock(triangle=138, value=0) {
+            if guard_was_done == 0 {
+                clear guard_done
+            }
+        }
+    }
+}
+
+entity TLINED {
+    entry slot4 {
+        after player.enabled(value=1) {
+            guard_was_done = 0
+            if guard_done {
+                guard_was_done = 1
+            }
+            set guard_done
+        }
+        after triangle.lock(triangle=140, value=0) {
+            if guard_was_done == 0 {
+                clear guard_done
+            }
+        }
+    }
+}

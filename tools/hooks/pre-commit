@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Rejects commits that would publish personal data or private notes.
+# Install with: git config core.hooksPath tools/hooks
+exec "$(git rev-parse --show-toplevel)/tools/check-public.sh"

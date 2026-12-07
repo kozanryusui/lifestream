@@ -1,0 +1,21 @@
+# T53: the cockpit door of the submarine (subin_2b to subin_1b) in a randomizer game takes the player in front of the reactor door in the tube (spipe_2), so the reactor can be repeated.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts on the lower deck in front of the door and walks up through it; the capture shows the tube.
+# args: --skip-intro --randomizer-start subin_2b:68:470:6 --randomizer-seed 0
+# ticks: 800
+# capture: 760
+# expect: Field loaded: subin_2b
+# expect: Field loaded: subin_1b
+# expect: Field loaded: spipe_2
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+400 hold up
+520 release up

@@ -1,0 +1,125 @@
+.language field_patch 1
+.field games_2
+.accept dic 23eab1c8e513de70 # ./ff7 en
+.accept kabe 4ab29d7afd1da106 # ./ff7 en
+.accept dic 8c1524a6bf44a4d0 # Steam en
+.dialog mog_prize "Received “30 GP”!"
+
+# The Wonder Square arcade. The first prizes of the G-Bike, the snowboard
+# courses and the submarine wins, and the 30 GP of the man next to the Mog
+# House, are checks while the option of their game is on (queries 41 to
+# 45). With the option off they give a Potion; their items are in the item
+# pool. The original flags keep each prize to its first win, and the GP of
+# the games stay as in the original.
+
+.var prize_checks: u8 at temp[250]
+.var materia_result: u8 at bank4[31]
+.flag mog_prize_given at bank3[138] bit 3
+
+entity dic {
+    entry main {
+        replace inventory.add(item=75) {
+            host.query(query=41, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3010)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=311) {
+            host.query(query=42, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3011)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace materia.add(materia=23) {
+            host.query(query=42, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3012)
+                materia_result = 0
+            } else {
+                inventory.add(item=0, count=1)
+                materia_result = 0
+            }
+        }
+        replace inventory.add(item=264) {
+            host.query(query=42, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3013)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=58) {
+            host.query(query=43, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3014)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=57) {
+            host.query(query=43, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3015)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=60) {
+            host.query(query=43, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3016)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=49) {
+            host.query(query=43, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3017)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        replace inventory.add(item=61) {
+            host.query(query=43, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3018)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+        }
+        reward dialog.show(text=42)
+        reward dialog.show(text=34)
+        reward dialog.show(text=36)
+        reward dialog.show(text=35)
+        reward dialog.show(text=37)
+        reward dialog.show(text=38)
+        reward dialog.show(text=39)
+        reward dialog.show(text=40)
+        reward dialog.show(text=41)
+    }
+}
+
+entity kabe {
+    entry talk {
+        replace dialog.show(text=7) {
+            host.query(query=45, into=prize_checks)
+            if prize_checks == 1 {
+                host.signal(id=3024)
+            } else {
+                inventory.add(item=0, count=1)
+            }
+            set mog_prize_given
+            window.layout(window=0, x=40, y=99, width=240, height=25)
+            dialog.show(window=0, text=mog_prize)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2) "Received “{item}”!"
+    }
+}

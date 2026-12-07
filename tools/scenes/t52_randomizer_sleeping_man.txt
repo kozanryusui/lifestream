@@ -1,0 +1,25 @@
+# T52: the sleeping man in the old man's house (zz1, m1) of a randomizer game gives the Mythril check when the last two digits of the battle count are 00 or an odd pair; a new game has the battle count 0.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts in front of the bed, Up turns him to the man, and OK presses wake him and close his lines; the capture shows the reward text.
+# args: --skip-intro --randomizer-start zz1:245:440:69 --randomizer-seed 0
+# ticks: 900
+# capture: 640
+# expect: Field loaded: zz1
+# expect: Randomizer location 2034 is checked
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+400 hold up
+403 release up
+420 press ok
+500 press ok
+580 press ok
+660 press ok
+740 press ok

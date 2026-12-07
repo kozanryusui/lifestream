@@ -1,0 +1,66 @@
+.language field_patch 1
+.field mds7st1
+.accept doram 943df5d932fb2b33 # ./ff7 en
+.accept fukuro ce71b8c5dda8ab3b # ./ff7 en
+.accept bin01 a0ed8b6397e12503 # ./ff7 en
+.accept bin02 759096049128f3f3 # ./ff7 en
+.accept bin03 418faa370200047d # ./ff7 en
+
+# The Sector 7 train station by the sewer ladder. Its five pickups are checks
+# 1064 to 1068 with the flags of the original (Bank1U8[36] bits 0, 1, 4, 5
+# and 6). The second Hi-Potion and the second Potion get their own reward
+# dialogs, as the original shares them.
+
+.dialog bin01_reward "Received “Hi-Potion”!"
+.dialog bin03_reward "Received “Potion”!"
+
+entity doram {
+    entry talk {
+        replace inventory.add(item=1) {
+            host.signal(id=1064)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity fukuro {
+    entry talk {
+        replace inventory.add(item=12) {
+            host.signal(id=1065)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity bin01 {
+    entry talk {
+        replace dialog.show(window=1) {
+            dialog.show(window=1, text=bin01_reward)
+        }
+        replace inventory.add(item=1) {
+            host.signal(id=1066)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity bin02 {
+    entry talk {
+        replace inventory.add(item=0) {
+            host.signal(id=1067)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity bin03 {
+    entry talk {
+        replace dialog.show(window=1) {
+            dialog.show(window=1, text=bin03_reward)
+        }
+        replace inventory.add(item=0) {
+            host.signal(id=1068)
+        }
+        reward dialog.show(nth=1)
+    }
+}

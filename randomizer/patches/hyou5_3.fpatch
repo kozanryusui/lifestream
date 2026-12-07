@@ -1,0 +1,15 @@
+.language field_patch 1
+.field hyou5_3
+.accept trbox 28e10b326de4e04e # ./ff7 en
+
+# A cave of the Great Glacier. The Safety Bit chest gives its check; its
+# original flag (Bank1U8[37] bit 2) marks it.
+
+entity trbox {
+    entry talk {
+        replace inventory.add(item=311) {
+            host.signal(id=3176)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,210 @@
+.language field_patch 1
+.field las4_1
+.accept hako1 14a15b1fc87f4273 # ./ff7 en
+.accept ballet 5fa355bf4b350e7e # ./ff7 en
+.accept tifa 221ec58d0075318d # ./ff7 en
+.accept red c085038abfbad217 # ./ff7 en
+.accept cid 8cb9a4e72c7f362d # ./ff7 en
+.accept cait 0aa0dcf383281ddf # ./ff7 en
+
+# Northern Cave (Bottom). The pickups are checks with the flags of the original.
+#
+# From game moment 1998 the party waits here before the reunion in las4_0.
+# Only the characters in the roster stand here: the init of each character
+# hides an absent character after the original shows it, and every other
+# script of the entity ends at once. Yuffie and Vincent show only while
+# available in the original already.
+
+entity hako1 {
+    entry talk {
+        replace inventory.add(item=76) {
+            host.signal(id=3238)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity ballet {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains Barret {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains Barret {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity tifa {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains Tifa {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains Tifa {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity red {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains RedXIII {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains RedXIII {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity cid {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains Cid {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains Cid {
+            } else {
+                return
+            }
+        }
+    }
+}
+
+entity cait {
+    entry init {
+        after model.visible(value=1) {
+            if roster contains CaitSith {
+            } else {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry slot3 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+    entry slot5 {
+        start {
+            if roster contains CaitSith {
+            } else {
+                return
+            }
+        }
+    }
+}

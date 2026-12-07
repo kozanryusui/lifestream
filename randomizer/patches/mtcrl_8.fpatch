@@ -1,0 +1,33 @@
+.language field_patch 1
+.field mtcrl_8
+.accept direct a55b9850d9b26683 # ./ff7 en
+.accept cloud 03d3c7bf5a5b13d9 # ./ff7 en
+
+# The bird's nest of Mt. Corel. The field loads with game moment 426
+# (start.rs), so the nest event runs. Taking the treasure starts the
+# Cokatolis fight (formation 512) and gives the check. The original marks
+# the nest as done (Bank2U8[222] bit 4) also when the treasure stays; a new
+# flag marks the taken treasure, and the nest opens again until then.
+
+.flag nest_done at bank2[222] bit 4
+.flag nest_taken at bank5[180] bit 4
+
+entity direct {
+    entry init {
+        start {
+            if not nest_taken {
+                clear nest_done
+            }
+        }
+    }
+}
+
+entity cloud {
+    entry slot7 {
+        replace inventory.add(item=7, count=10) {
+            host.signal(id=2054)
+            set nest_taken
+        }
+        reward dialog.show(nth=2)
+    }
+}

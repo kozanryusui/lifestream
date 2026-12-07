@@ -1,0 +1,34 @@
+.language field_patch 1
+.field las3_1
+.accept hako1 8b8b39e97ec13b5c # ./ff7 en
+.accept hako2 3ee0a778b6ca5360 # ./ff7 en
+.accept hako3 fc27a2d12a4b6bcc # ./ff7 en
+
+# Northern Cave (Right Path). The pickups are checks with the flags of the original.
+
+entity hako1 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3228)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity hako2 {
+    entry talk {
+        replace inventory.add(item=2) {
+            host.signal(id=3229)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity hako3 {
+    entry talk {
+        replace inventory.add(item=15) {
+            host.signal(id=3230)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,38 @@
+.language field_patch 1
+.field eleout
+.accept lin0 83eb6b62e1984d5e # ./ff7 en
+
+# The outside elevator of the Shinra Building. Its panel (lin0) starts the
+# Hundred Gunner fight (formation 460, then the Heli Gunner, 461; boss check
+# 1204) on its first use, from any floor; the original fights at game
+# moment 311 and then leaves for the roof. After the win the floor menu of
+# the panel follows. The fight is done once Bank5U8[192] bit 0 is set, a
+# byte that no field script uses. The menu leaves the elevator on the side
+# the party came in from (Bank2U8[167] bits 2 and 3); without a side it
+# would not leave at all, so the panel sets the left side then.
+
+.flag gunner_defeated at bank5[192] bit 0
+.flag left_side at bank2[167] bit 2
+.flag right_side at bank2[167] bit 3
+
+entity lin0 {
+    entry slot4 {
+        after player.enabled(value=1, nth=1) {
+            # The floor menu leaves on the side the party came in from; an
+            # entry without a side, such as a loaded save, takes the left
+            # side, or the menu would not leave at all.
+            if not left_side {
+                if not right_side {
+                    set left_side
+                }
+            }
+            if not gunner_defeated {
+                battle.mode(escape=false)
+                battle.start(formation=460)
+                # Random battles of the field allow escape again.
+                battle.mode()
+                set gunner_defeated
+            }
+        }
+    }
+}

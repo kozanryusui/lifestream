@@ -1,0 +1,82 @@
+.language field_patch 1
+.field pillar_2
+.accept bal da0ffe8fc0252b9d # ./ff7 en
+.accept dir c919de6366be7a28 # ./ff7 en
+.accept je 014155219494d5da # ./ff7 en
+.accept he0 c978c22d582ba41c # ./ff7 en
+
+# The middle of the Sector 7 pillar. The original goes on to the top
+# (pillar_3) only with Barret's talk and its scene, which also sets the party.
+# Barret is hidden, and a new line where the stairs meet the platform (the
+# edge of walkmesh triangles 38 and 39) enters pillar_3 at the arrival point
+# of the original, next to Reno; the line down of pillar_3 leads back. The hidden Barret's
+# shots are silent, Jessie (je) and the soldier (he0) are hidden, the field
+# plays the Sector 7 music (song 33) instead of the battle theme of the
+# plate fall, and its battles play the victory music, which the original
+# turns off.
+
+.song sector7 33
+
+entity bal {
+    entry main {
+        replace sound.play(sound=272, nth=1) {
+        }
+        replace sound.play(sound=272, nth=1) {
+        }
+    }
+    entry init {
+        replace interaction.enabled(value=0) {
+            interaction.enabled(value=false)
+        }
+        replace collision.enabled(value=0) {
+            collision.enabled(value=false)
+        }
+        replace model.visible(value=1) {
+            model.visible(value=false)
+        }
+    }
+}
+
+entity dir {
+    entry init {
+        replace music.play(track=0) {
+            music.play(track=sector7)
+        }
+        replace battle.mode(nth=1) {
+            battle.mode()
+        }
+    }
+}
+
+entity je {
+    entry init {
+        after place() {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity he0 {
+    entry init {
+        after place() {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity stairs_up new {
+    entry init {
+        start {
+            line.set(x1=-132, y1=-846, z1=6228, x2=169, y2=-898, z2=6228)
+        }
+    }
+    entry contact {
+        start {
+            field.enter(field=160, x=-443, y=-272, triangle=31, facing=225)
+        }
+    }
+}

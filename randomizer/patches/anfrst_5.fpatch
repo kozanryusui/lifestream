@@ -1,0 +1,25 @@
+.language field_patch 1
+.field anfrst_5
+.accept box0 0a4c0e3519fcbc68 # ./ff7 en
+.accept box1 76e6c2d1f156cff6 # ./ff7 en
+
+# The two chests at the forest exit give their checks; their original
+# flags (Bank5U8[37] bits 6 and 7) mark them.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=140) {
+            host.signal(id=3114)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity box1 {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3115)
+        }
+        reward dialog.show(nth=1)
+    }
+}

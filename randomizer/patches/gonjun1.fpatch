@@ -1,0 +1,18 @@
+.language field_patch 1
+.field gonjun1
+.accept mate 972938f25b041e8e # ./ff7 en
+
+# The Deathblow materia in the Gongaga jungle gives its check; its original
+# flag (Bank5U8[81] bit 2) marks it.
+
+.var materia_result: u8 at bank4[31]
+
+entity mate {
+    entry talk {
+        replace materia.add(materia=41) {
+            host.signal(id=3057)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

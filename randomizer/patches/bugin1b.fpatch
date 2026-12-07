@@ -1,0 +1,263 @@
+.language field_patch 1
+.field bugin1b
+.accept HUGEA 43609bd2aeba837d # ./ff7 en
+.accept HUGEB 03f03ddd163b37f6 # ./ff7 en
+.accept HUGEC 412a679b00771b11 # ./ff7 en
+.accept HUGED 440d7c686a7e5194 # ./ff7 en
+.dialog command_blend "All command Materia resonate.\nThe Materia stay with you."
+.dialog magic_blend "All magic Materia resonate.\nThe Materia stay with you."
+.dialog summon_blend "All summon Materia resonate.\nThe Materia stay with you."
+.dialog command_reward "Received “Master Command” Materia!"
+.dialog magic_reward "Received “Master Magic” Materia!"
+.dialog summon_reward "Received “Master Summon” Materia!"
+
+# The Huge Materia room of the observatory. The four Huge Materia show by
+# the count of Huge Materia items that the player owns (query 46): one the
+# Corel materia (HUGEB), two the Fort Condor materia (HUGEA), three the
+# Junon materia (HUGEC), four the Rocket materia (HUGED). Once the player
+# owns every placed Huge Materia, also fewer than four, the query answers 4. The original flags of the
+# room (Bank4U8[82] bits 0, 4 and 7, Bank5U8[145] bit 3) are not read, so
+# the other fields that read them keep their own meaning.
+#
+# With the option huge_materia_merges (query 47) the three master merges
+# are checks: they need every materia of the set at any AP (the host counts
+# them so while the option is on), take nothing and give their check once
+# (Bank5U8[189] bit 6 Command, bit 7 Magic, Bank5U8[190] bit 0 Summon).
+# After the check the materia shows only its glow line. With the option off
+# the merges stay as in the original. Bahamut ZERO is always a check, once
+# (its original flag Bank2U8[193] bit 3); Bahamut and Neo Bahamut stay.
+# The set counts when the player ever received both materia (query 52), so
+# selling them does not block the merge.
+# The scenes with Bugenhagen do not play: the randomizer start sets
+# Bank2U8[188] bit 3 (start.toml), so each merge ends in the elevator room.
+
+.var room: u8 at temp[250]
+.var merge_checks: u8 at temp[251]
+.var set_result: u8 at bank5[111]
+.flag command_merged at bank5[189] bit 6
+.flag magic_merged at bank5[189] bit 7
+.flag summon_merged at bank5[190] bit 0
+
+entity HUGEA {
+    entry init {
+        start {
+            host.query(query=46, into=room)
+        }
+        # The original hides the materia without its flag.
+        after model.visible(value=0) {
+            if room >= 2 {
+                place(x=-2027, y=-4246, z=-1792, triangle=21)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+                offset(x=0, y=0, z=768, easing=instant, frames=0)
+                collision.radius(value=1)
+            }
+        }
+        # The original shows the materia with its flag.
+        after model.visible(value=1, nth=1) {
+            if room < 2 {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry contact {
+        replace materia.check_mastered(category=2) {
+            host.query(query=47, into=merge_checks)
+            if merge_checks == 1 {
+                if not command_merged {
+                    materia.check_mastered(category=command)
+                }
+            } else {
+                materia.check_mastered(category=command)
+            }
+        }
+        replace dialog.show(text=14) {
+            if merge_checks == 1 {
+                dialog.show(window=0, text=command_blend)
+            } else {
+                dialog.show(window=0, text=14)
+            }
+        }
+        replace dialog.show(text=19) {
+            if merge_checks == 1 {
+                dialog.show(window=3, text=command_reward)
+            } else {
+                dialog.show(window=3, text=19)
+            }
+        }
+        replace materia.give_master(category=2) {
+            if merge_checks == 1 {
+                host.signal(id=3061)
+                set command_merged
+            } else {
+                materia.give_master(category=command)
+            }
+        }
+        reward dialog.show(nth=6)
+    }
+}
+
+entity HUGEB {
+    entry init {
+        start {
+            host.query(query=46, into=room)
+        }
+        # The original hides the materia without its flag.
+        after model.visible(value=0) {
+            if room >= 1 {
+                place(x=-2219, y=-1593, z=-1792, triangle=61)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+                offset(x=0, y=0, z=768, easing=instant, frames=0)
+                collision.radius(value=1)
+            }
+        }
+        # The original shows the materia with its flag.
+        after model.visible(value=1, nth=1) {
+            if room < 1 {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry contact {
+        replace materia.check_mastered(category=0) {
+            host.query(query=47, into=merge_checks)
+            if merge_checks == 1 {
+                if not magic_merged {
+                    materia.check_mastered(category=magic)
+                }
+            } else {
+                materia.check_mastered(category=magic)
+            }
+        }
+        replace dialog.show(text=16) {
+            if merge_checks == 1 {
+                dialog.show(window=0, text=magic_blend)
+            } else {
+                dialog.show(window=0, text=16)
+            }
+        }
+        replace dialog.show(text=20) {
+            if merge_checks == 1 {
+                dialog.show(window=3, text=magic_reward)
+            } else {
+                dialog.show(window=3, text=20)
+            }
+        }
+        replace materia.give_master(category=0) {
+            if merge_checks == 1 {
+                host.signal(id=3062)
+                set magic_merged
+            } else {
+                materia.give_master(category=magic)
+            }
+        }
+        reward dialog.show(nth=6)
+    }
+}
+
+entity HUGEC {
+    entry init {
+        start {
+            host.query(query=46, into=room)
+        }
+        # The original hides the materia without its flag.
+        after model.visible(value=0) {
+            if room >= 3 {
+                place(x=-449, y=-1593, z=-1792, triangle=32)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+                offset(x=0, y=0, z=768, easing=instant, frames=0)
+                collision.radius(value=1)
+            }
+        }
+        # The original shows the materia with its flag.
+        after model.visible(value=1, nth=1) {
+            if room < 3 {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry contact {
+        replace materia.check_mastered(category=1) {
+            host.query(query=47, into=merge_checks)
+            if merge_checks == 1 {
+                if not summon_merged {
+                    materia.check_mastered(category=summon)
+                }
+            } else {
+                materia.check_mastered(category=summon)
+            }
+        }
+        replace dialog.show(text=17) {
+            if merge_checks == 1 {
+                dialog.show(window=0, text=summon_blend)
+            } else {
+                dialog.show(window=0, text=17)
+            }
+        }
+        replace dialog.show(text=21) {
+            if merge_checks == 1 {
+                dialog.show(window=3, text=summon_reward)
+            } else {
+                dialog.show(window=3, text=21)
+            }
+        }
+        replace materia.give_master(category=1) {
+            if merge_checks == 1 {
+                host.signal(id=3063)
+                set summon_merged
+            } else {
+                materia.give_master(category=summon)
+            }
+        }
+        reward dialog.show(nth=6)
+    }
+}
+
+entity HUGED {
+    entry init {
+        start {
+            host.query(query=46, into=room)
+        }
+        # The original hides the materia without its flag.
+        after model.visible(value=0) {
+            if room >= 4 {
+                place(x=-537, y=-4246, z=-1792, triangle=81)
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+                offset(x=0, y=0, z=768, easing=instant, frames=0)
+                collision.radius(value=1)
+            }
+        }
+        # The original shows the materia with its flag.
+        after model.visible(value=1, nth=1) {
+            if room < 4 {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+    entry contact {
+        # The result byte of the set test, after the test: 1 when the set is
+        # complete.
+        after wait(frames=1, nth=3) {
+            host.query(query=52, into=set_result)
+        }
+        replace materia.give_master(category=3) {
+            host.signal(id=3064)
+        }
+        reward dialog.show(text=22)
+    }
+}

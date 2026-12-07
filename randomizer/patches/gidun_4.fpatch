@@ -1,0 +1,36 @@
+.language field_patch 1
+.field gidun_4
+.accept TAKARAA 212201f54ec43c96 # ./ff7 en
+.accept TAKARAB 0f1a92b3349383d5 # ./ff7 en
+.accept TAKARAC c2bac39e5afb1458 # ./ff7 en
+
+# The three chests in the spider room of the Cave of the Gi give their
+# checks; their original flags (Bank1U8[57] bit 7, Bank1U8[58] bit 0,
+# Bank2U8[193] bit 4) mark them.
+
+entity TAKARAA {
+    entry talk {
+        replace inventory.add(item=301) {
+            host.signal(id=3074)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity TAKARAB {
+    entry talk {
+        replace inventory.add(item=2) {
+            host.signal(id=3075)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity TAKARAC {
+    entry talk {
+        replace inventory.add(item=4) {
+            host.signal(id=3076)
+        }
+        reward dialog.show(nth=1)
+    }
+}

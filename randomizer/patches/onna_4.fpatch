@@ -1,0 +1,82 @@
+.language field_patch 1
+.field onna_4
+.accept produce 4b509adcd77668da # ./ff7 en
+.accept direct 70b0995e8d0a3ba3 # ./ff7 en
+.accept border5 d64ac4113e5cd344 # ./ff7 en
+.accept border6 eef3db02fd2a2fdf # ./ff7 en
+.accept border7 8798fb9784dc3b29 # ./ff7 en
+.accept border8 441c9a399b7eaaf8 # ./ff7 en
+.accept door3 7fa510281235447b # ./ff7 en
+.accept door4 3303892c1b63ee7a # ./ff7 en
+
+# The lobby of the Honey Bee Inn. The randomizer plays none of the lobby
+# scenes. The two left doors to the "&" room (walkmesh triangles 19 and 28)
+# are open, and their closed door pictures (background state 1, bits 3 and
+# 4) are off; the right doors (triangles 30 and 4) stay locked. The talk lines in front of the doors (border5 to border8), which
+# choose a room and close the others, say nothing. The line of the "&" room
+# door (triangle 19) enters onna_52 as the group room (Bank2U8[220] bit 0);
+# the lines of the Lover's room and the Queen's room play their scenes in
+# onna_5, which return to the lobby.
+
+entity produce {
+    entry init {
+        replace triangle.lock(triangle=19, value=1) {
+        }
+        replace triangle.lock(triangle=28, value=1) {
+        }
+    }
+}
+
+entity door3 {
+    entry init {
+        replace background.show(bit=3) {
+        }
+    }
+}
+
+entity door4 {
+    entry init {
+        replace background.show(bit=4) {
+        }
+    }
+}
+
+entity direct {
+    entry main {
+        start {
+            return
+        }
+    }
+}
+
+entity border5 {
+    entry talk {
+        start {
+            return
+        }
+    }
+}
+
+entity border6 {
+    entry talk {
+        start {
+            return
+        }
+    }
+}
+
+entity border7 {
+    entry talk {
+        start {
+            return
+        }
+    }
+}
+
+entity border8 {
+    entry talk {
+        start {
+            return
+        }
+    }
+}

@@ -1,0 +1,102 @@
+.language field_patch 1
+.field gidun_3
+.dialog comb_text "Received “Seraph Comb”!"
+.accept LINEE 986dec04e9f3e616 # ./ff7 en
+.accept MATE 00a65a40308f4f8f # ./ff7 en
+
+# The face of the Gi in the Cave of the Gi. Stepping on the line before the
+# face (LINEE) shows the face move (the background animations of MOGU and
+# KAMU) and starts the Gi Nattak fight (formation 555, a boss check) once
+# (its original flag Bank2U8[173] bit 7). The lines of the scene, Bugenhagen,
+# the party moves and the game moment write of the original (514) are not
+# used. After the won fight the way behind the face opens and the Gravity
+# materia shows; it gives its check once (Bank5U8[189] bit 4). The original
+# has no taken flag and hides the materia on every entry. A lost fight ends
+# the game.
+#
+# The way north to the Cet Wall (seto1, exit 1) is not used: walkmesh
+# triangles 42 and 45 of the corridor are locked, and after the fight LINEE
+# moves to the corridor start (y 1150, before the locked triangles). Its
+# first crossing gives the Seraph Comb check of the Seto scene
+# (Bank5U8[189] bit 5); every crossing puts the party in front of the Gate of
+# Naught (cosin2), where the cosin5 exit to cosin2 arrives.
+
+.flag gi_nattak_done at bank2[173] bit 7
+.flag gravity_taken at bank5[189] bit 4
+.flag comb_given at bank5[189] bit 5
+.var materia_result: u8 at bank4[31]
+
+entity LINEE {
+    entry init {
+        start {
+            triangle.lock(triangle=42, value=true)
+            triangle.lock(triangle=45, value=true)
+        }
+        # The original turns the line off after the fight.
+        after line.enabled(value=0) {
+            line.set(x1=-100, y1=1150, z1=-19, x2=105, y2=1150, z2=-19)
+            line.enabled(value=true)
+        }
+    }
+    entry enter {
+        start {
+            if gi_nattak_done {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                if not comb_given {
+                    host.signal(id=3077)
+                    set comb_given
+                    sound.play(sound=360)
+                    window.layout(window=0, x=70, y=10, width=180, height=25)
+                    dialog.show(window=0, text=comb_text)
+                }
+                field.enter(field=531, x=-2, y=585, triangle=41, facing_steps=0)
+                return
+            }
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            line.enabled(value=false)
+            sound.play(sound=380)
+            wait(frames=10)
+            request(MOGU.slot1, priority=2)
+            wait(frames=60)
+            music.battle(track=2)
+            music.after_battle(track=3)
+            battle.start(formation=555)
+            set gi_nattak_done
+            fade.black()
+            call(MATE.slot3, priority=6)
+            background.show(state=3, bit=0)
+            fade(color=rgb8(0, 0, 0), mode=reveal, step=8, progress=255)
+            fade.wait()
+            music.battle(track=1)
+            line.set(x1=-100, y1=1150, z1=-19, x2=105, y2=1150, z2=-19)
+            line.enabled(value=true)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity MATE {
+    entry init {
+        after model.visible(value=0) {
+            if gi_nattak_done {
+                if not gravity_taken {
+                    interaction.enabled(value=true)
+                    model.visible(value=true)
+                }
+            }
+        }
+    }
+    entry talk {
+        replace materia.add(materia=61) {
+            host.signal(id=3066)
+            set gravity_taken
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,32 @@
+.language field_patch 1
+.field canon_1
+.accept box 39406fb02ffe8fdf # ./ff7 en
+
+# The way up the Sister Ray. The box with the Missing Score is check 1014
+# with the flag of the original (Bank5U8[146] bit 4). The original shows it
+# only with Barret in the party; here Barret in the roster is enough.
+# Barret's lines before and after the gift are not used, so the box shows
+# only the received message of the check.
+
+entity box {
+    entry init {
+        after model.visible(value=0) {
+            if roster contains Barret {
+                interaction.enabled(value=true)
+                collision.enabled(value=true)
+                model.visible(value=true)
+            }
+        }
+    }
+    entry talk {
+        replace inventory.add(item=175) {
+            host.signal(id=1014)
+        }
+        # Barret's lines: the third message, then the first one.
+        replace dialog.show(nth=3) {
+        }
+        replace dialog.show(nth=1) {
+        }
+        reward dialog.show(nth=1)
+    }
+}

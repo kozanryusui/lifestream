@@ -1,0 +1,100 @@
+.language field_patch 1
+.field tunnel_3
+.accept gard1 702455266eb575ed # ./ff7 en
+.accept gard2 2eff7b4814c00680 # ./ff7 en
+.accept line1 1f034e7660c0dd24 # ./ff7 en
+.accept line2 3630d6f309216057 # ./ff7 en
+.accept cloud 1336c9844178f21d # ./ff7 en
+
+# The train tunnel at the Sector 4 gate, the door of the Sector 5 mission.
+# The two guards at the door and their fight (formation 367, which repeats on
+# every crossing of line2) are gone, and Cloud's thought at line1 is silent.
+# A new line across the way into the door asks "Going down?": Sure. leads
+# back to mds5_5, onto the crane hook; Nah. steps Cloud back from the line.
+# Cloud keeps the arrival point of the field he comes from: the original
+# places him at the north end on every entry, which is the arrival from
+# tunnel_1 anyway.
+
+.dialog going_down "{Character_0}\n“Going down?”\n\tSure.\n\tNah."
+.var previous: u16 at temp[30]
+.var answer: u8 at temp[31]
+
+entity gard1 {
+    entry init {
+        after face(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity gard2 {
+    entry init {
+        after face(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity line1 {
+    entry talk {
+        replace dialog.show(nth=1) {
+        }
+    }
+}
+
+entity line2 {
+    entry contact {
+        start {
+            return
+        }
+    }
+}
+
+entity cloud {
+    entry main {
+        replace place(triangle=23) {
+            field.previous(into=previous)
+            # 170 is mds5_5, the crane hook.
+            if previous != 170 {
+                place(x=-43, y=1011, z=0, triangle=23)
+                face(angle=0)
+            }
+        }
+        replace face(nth=2) {
+        }
+    }
+    entry slot4 own {
+        start {
+            move(x=-260, y=160)
+            return
+        }
+    }
+}
+
+entity door new {
+    entry init {
+        start {
+            line.set(x1=-330, y1=70, z1=0, x2=-330, y2=320, z2=0)
+        }
+    }
+    entry contact {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=8, y=8, width=120, height=73)
+            answer = 3
+            dialog.choice(window=0, text=going_down, first=2, last=3, into=answer)
+            if answer == 2 {
+                field.enter(field=170, x=980, y=-2540, triangle=83, facing_steps=120)
+                return
+            }
+            call(cloud.slot4, priority=6)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+    }
+}

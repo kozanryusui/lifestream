@@ -1,0 +1,15 @@
+.language field_patch 1
+.field sango3
+.accept box0 3430931afb8e746f # ./ff7 en
+
+# The cave mouth below the Forgotten Capital. The Viper Halberd chest gives
+# its check; its original flag (Bank5U8[35] bit 7) marks it.
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=206) {
+            host.signal(id=3156)
+        }
+        reward dialog.show(nth=1)
+    }
+}

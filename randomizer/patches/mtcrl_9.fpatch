@@ -1,0 +1,26 @@
+.language field_patch 1
+.field mtcrl_9
+.accept border1 15eb9d1889c09013 # ./ff7 en
+.dialog locked "Locked. The North Corel Key opens it."
+
+# The way from Mt. Corel into North Corel. While the area is locked and the North
+# Corel Key is missing (query 39), the line shows the lock text of the area
+# keys and puts the player back at the arrival spot from North Corel.
+
+.var north_corel_open: u8 at temp[30]
+
+entity border1 {
+    entry slot2 {
+        start {
+            host.query(query=39, into=north_corel_open)
+            if north_corel_open == 0 {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                window.layout(window=0, x=16, y=16, width=288, height=25)
+                dialog.show(window=0, text=locked)
+                field.enter(field=467, x=-1, y=-6763, triangle=4, facing_steps=128)
+                return
+            }
+        }
+    }
+}

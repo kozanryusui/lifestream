@@ -1,0 +1,26 @@
+.language field_patch 1
+.field gaiin_1
+.accept tbox1 8f6a7f1705aa28a2 # ./ff7 en
+.accept tbox2 9ff930648419e39e # ./ff7 en
+
+# A cave of Gaea's Cliff. The Javelin chest and the Ribbon chest give their
+# checks; their original flags (Bank5U8[0] bit 5 and Bank5U8[0] bit 7) mark
+# them.
+
+entity tbox1 {
+    entry talk {
+        replace inventory.add(item=207) {
+            host.signal(id=3181)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tbox2 {
+    entry talk {
+        replace inventory.add(item=306) {
+            host.signal(id=3182)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,78 @@
+.language field_patch 1
+.field itown1a
+.accept entity17 593bf600079481d9 # ./ff7 en
+.accept entity18 9199eb9fbeed22fd # ./ff7 en
+.model cloud from itown1b 0
+.dialog key_reward "Beat-up Old Key"
+
+# The streets of Mideel before the Lifestream eruption.
+#
+# The intact town has no Cloud: the original keeps him in the clinic. A copy
+# of the Cloud model of the destroyed town (itown1b) and a new entity that
+# binds it to Cloud let him walk as the leader.
+#
+# The old key in the grass (entity 17) is a check (2074). The original gives
+# it only after the party tried the painted door in the weapon store
+# (Bank5U8[178] bit 0) and marks it taken with Bank5U8[177] bit 6. Here the
+# Beat-up Old Key item sets that bit, so the check has its own flag
+# (Bank5U8[191] bit 6, a bit that no field script uses) and the line stays
+# on while the key item is owned: the field start turns the line off
+# (entity 17 script 7) when the key item is owned, here only after the
+# check. The line of the key sound (entity 18) follows the same flag, and
+# the check turns it off, as the pickup of the original does. The lines of
+# the party are left out.
+
+.flag key_checked at bank5[191] bit 6
+
+entity cloud new {
+    entry init {
+        start {
+            model.bind(model=cloud)
+            character.bind(character=Cloud)
+        }
+    }
+}
+
+entity entity17 {
+    entry init {
+        replace line.enabled(value=0) {
+        }
+    }
+    entry slot7 {
+        start {
+            if not key_checked {
+                return
+            }
+        }
+    }
+    entry slot4 {
+        start {
+            if not key_checked {
+                if key (confirm, alternate) pressed {
+                    player.enabled(value=false)
+                    menu.enabled(value=false)
+                    host.signal(id=2074)
+                    sound.play(sound=360, channel=1)
+                    window.layout(window=0, x=35, y=140, width=249, height=25)
+                    dialog.show(window=0, text=key_reward)
+                    set key_checked
+                    call(entity18.slot7, priority=1)
+                    player.enabled(value=true)
+                    menu.enabled(value=true)
+                }
+            }
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity entity18 {
+    entry init {
+        replace line.enabled(value=0) {
+            if key_checked {
+                line.enabled(value=false)
+            }
+        }
+    }
+}

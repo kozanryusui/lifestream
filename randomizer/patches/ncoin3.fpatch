@@ -1,0 +1,16 @@
+.language field_patch 1
+.field ncoin3
+.accept wman2 0d1797f04eb2451f # ./ff7 en
+
+# The widow in the North Corel house gives the Catastrophe check after the
+# Corel train (Bank5U8[145] bit 5), once (Bank5U8[1] bit 1), as in the
+# original.
+
+entity wman2 {
+    entry talk {
+        replace inventory.add(item=88) {
+            host.signal(id=2059)
+        }
+        reward dialog.show(nth=3)
+    }
+}

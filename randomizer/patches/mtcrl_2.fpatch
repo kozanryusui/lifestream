@@ -1,0 +1,94 @@
+.language field_patch 1
+.field mtcrl_2
+.accept g_sol_1 e6de04402e182f62 # ./ff7 en
+.accept g_sol_2 e3904ebade2ccb5b # ./ff7 en
+.accept event 58c2ee2ab9755138 # ./ff7 en
+.accept cid c5b8d93d4380917c # ./ff7 en
+
+# The start of the Corel train event at the Corel reactor.
+#
+# The guards and their line show only while the train party can form
+# (query 40: Cid and two more characters are available). Crossing the line
+# starts the guard fight (formation 813, its own boss check) without the
+# lines of the original scene. Then the party is stored (Bank5U8[181..183]),
+# and the party select screen opens with Cid fixed in front and every
+# available character to choose; it closes only with three members. The
+# leader byte that the train fields test (Bank2U8[9], 8 for Cid) is set; its
+# old value is stored for the end of the event (zcoal_3).
+
+.flag train_started at bank5[144] bit 3
+.flag train_done at bank5[144] bit 0
+.var party_1: u8 at bank5[181]
+.var party_2: u8 at bank5[182]
+.var party_3: u8 at bank5[183]
+.var leader_kept: u8 at bank5[185]
+.var leader: u8 at bank2[9]
+.var train_party: u8 at temp[30]
+
+entity g_sol_1 {
+    entry init {
+        after model.visible(value=1) {
+            host.query(query=40, into=train_party)
+            if train_party == 0 {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+}
+
+entity g_sol_2 {
+    entry init {
+        after model.visible(value=1) {
+            host.query(query=40, into=train_party)
+            if train_party == 0 {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+            }
+        }
+    }
+}
+
+entity event {
+    entry slot2 {
+        start {
+            host.query(query=40, into=train_party)
+            if train_party == 0 {
+                return
+            }
+        }
+    }
+}
+
+entity cid {
+    entry slot3 {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            call(g_sol_1.slot3, priority=6)
+            call(g_sol_2.slot3, priority=6)
+            # The battle keeps the battle song of the field start; the
+            # original's song after the battle (track 2, silence) belongs to
+            # its scene, which does not play.
+            battle.mode(escape=false)
+            battle.start(formation=813)
+            call(g_sol_1.slot4, priority=6)
+            call(g_sol_2.slot4, priority=6)
+            party.read(into=(party_1, party_2, party_3))
+            leader_kept = leader
+            # The menu keeps the slots of remaining members; clearing the party
+            # first puts Cid in the first menu slot as well.
+            party.set(members=(empty, empty, empty))
+            party.set(members=(Cid, empty, empty))
+            roster.lock(character=Cid)
+            menu.open(screen=party_select)
+            leader = 8
+            set train_started
+            set train_done
+            field.enter(field=728, x=-17, y=147, triangle=16, facing_steps=0)
+            return
+        }
+    }
+}

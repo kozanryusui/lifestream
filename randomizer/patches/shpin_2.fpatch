@@ -1,0 +1,74 @@
+.language field_patch 1
+.field shpin_2
+.accept HEI 7ef599fa1594e006 # ./ff7 en
+.accept CREWA 1ee93e8ceefa7769 # ./ff7 en
+.accept CREWB d73c8a4827f59c69 # ./ff7 en
+.accept TAKARAA 3c0a880c21ce1ad5 # ./ff7 en
+.accept TAKARAB ba69b36300871fdc # ./ff7 en
+.accept directr 79d20f0397bfbfdf # ./ff7 en
+
+# The under deck of the cargo ship in the state before the Jenova fight:
+# battles are on and the disguised party is gone at the randomizer game
+# moment, and the three crew members that lie on the floor after the
+# original fight are not placed. The All Materia and the Ether give their
+# checks; their original flags mark them. The entry stops channel 2, where
+# the heartbeat loop of the engine room plays.
+
+.var materia_result: u8 at bank4[31]
+
+entity directr {
+    entry init {
+        after sound.play_group(nth=1) {
+            sound.play(sound=0, channel=2)
+        }
+    }
+}
+
+entity HEI {
+    entry init {
+        after face(angle=96) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity CREWA {
+    entry init {
+        after face(angle=224) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity CREWB {
+    entry init {
+        after face(angle=192) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity TAKARAA {
+    entry talk {
+        replace materia.add(materia=23) {
+            host.signal(id=2040)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity TAKARAB {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=2041)
+        }
+        reward dialog.show()
+    }
+}

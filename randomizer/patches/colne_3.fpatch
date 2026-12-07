@@ -1,0 +1,73 @@
+.language field_patch 1
+.field colne_3
+.accept TAKARA 531afedb4175b957 # ./ff7 en
+.accept SOTCH 1de6373de76b6e95 # ./ff7 en
+
+# The ground floor of Don Corneo's mansion. Scotch (SOTCH) stands in the hall
+# until he is defeated (Bank5U8[192] bit 4, a byte that no field script
+# uses). Talking to him starts the fights with Corneo's lackeys (formation
+# 384) and with him (385) at once, without his scene; they are no boss
+# checks. The chest (TAKARA) is check 1056 with the flag of the original
+# (Bank1U8[56] bit 2).
+
+.flag scotch_defeated at bank5[192] bit 4
+
+entity SOTCH {
+    entry init {
+        # The scene flags hide him (Bank2U8[163] bits 1 and 3); he stays until
+        # his defeat instead.
+        replace interaction.enabled(value=1, nth=1) {
+        }
+        replace collision.enabled(value=1, nth=1) {
+        }
+        replace model.visible(value=0, nth=1) {
+        }
+        replace interaction.enabled(value=1, nth=1) {
+        }
+        replace collision.enabled(value=1, nth=1) {
+        }
+        replace model.visible(value=0, nth=1) {
+        }
+        replace interaction.enabled(value=1, nth=1) {
+        }
+        replace collision.enabled(value=1, nth=1) {
+        }
+        replace model.visible(value=0, nth=1) {
+        }
+        after model.bind(model=4) {
+            if scotch_defeated {
+                interaction.enabled(value=false)
+                collision.enabled(value=false)
+                model.visible(value=false)
+                return
+            }
+        }
+    }
+    entry talk own {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            battle.mode(escape=false)
+            battle.start(formation=384)
+            battle.start(formation=385)
+            # Random battles of the field allow escape again.
+            battle.mode()
+            set scotch_defeated
+            model.visible(value=false)
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+    }
+}
+
+entity TAKARA {
+    entry talk {
+        replace inventory.add(item=7) {
+            host.signal(id=1056)
+        }
+        reward dialog.show(nth=1)
+    }
+}

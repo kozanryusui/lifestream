@@ -1,0 +1,32 @@
+.language field_patch 1
+.field itmin2
+.accept elics 61ac52599bab67ce # ./ff7 en
+.model cloud from itown1b 0
+
+# The house with the Elixir in Mideel before the Lifestream eruption.
+#
+# The intact town has no Cloud: a copy of the Cloud model of the destroyed
+# town (itown1b) and a new entity that binds it to Cloud let him walk as the
+# leader.
+#
+# The Elixir (elics) is a check (2076) with the flag of the original
+# (Bank5U8[178] bit 3). The scene of the old man and Cid when the party
+# leaves after taking it does not play (Bank5U8[178] bit 7, start.toml).
+
+entity cloud new {
+    entry init {
+        start {
+            model.bind(model=cloud)
+            character.bind(character=Cloud)
+        }
+    }
+}
+
+entity elics {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=2076)
+        }
+        reward dialog.show(nth=1)
+    }
+}

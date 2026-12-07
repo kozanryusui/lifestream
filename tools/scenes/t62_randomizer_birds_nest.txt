@@ -1,0 +1,32 @@
+# T62: the bird's nest of Mt. Corel in a randomizer game runs its event (mtcrl_8 loads with game moment 426); taking the treasure starts the Cokatolis fight (formation 512).
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# Cloud starts at the nest as after the climb; OK presses go through the lines, and the first answer takes the treasure.
+# args: --skip-intro --randomizer-start mtcrl_8:-16:-352:0 --randomizer-seed 0
+# ticks: 1300
+# capture: 600, 1250
+# expect: Field loaded: mtcrl_8
+# expect: formation 512
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+450 press ok
+490 press ok
+530 press ok
+570 press ok
+610 press ok
+650 press ok
+690 press ok
+730 press ok
+770 press ok
+810 press ok
+850 press ok
+890 press ok
+930 press ok
+970 press ok

@@ -1,0 +1,34 @@
+.language field_patch 1
+.field las1_2
+.accept item 20cdf741523d27f4 # ./ff7 en
+.accept tre1 5cbfd80935c77d6e # ./ff7 en
+.accept tre2 6349fe18739ff07a # ./ff7 en
+
+# Northern Cave (Left Path). The pickups are checks with the flags of the original.
+
+entity item {
+    entry talk {
+        replace inventory.add(item=5) {
+            host.signal(id=3214)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre1 {
+    entry talk {
+        replace inventory.add(item=284) {
+            host.signal(id=3215)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity tre2 {
+    entry talk {
+        replace inventory.add(item=75) {
+            host.signal(id=3216)
+        }
+        reward dialog.show(nth=1)
+    }
+}

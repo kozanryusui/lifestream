@@ -1,0 +1,20 @@
+.language field_patch 1
+.field move_d
+.accept mt c8207d0b960faa98 # ./ff7 en
+
+# A corridor of the Great Glacier. The Added Cut materia gives its check;
+# its original flag (Bank1U8[199] bit 5) marks it. It shows only on the
+# second pass of the way from hyou9 (line03) to hyou10, as in the original.
+
+.var materia_result: u8 at bank4[31]
+
+entity mt {
+    entry talk {
+        # The received message shows when the materia result byte is 0.
+        replace materia.add(materia=33) {
+            host.signal(id=3178)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}

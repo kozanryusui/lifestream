@@ -1,0 +1,25 @@
+.language field_patch 1
+.field gidun_2
+.accept TAKARAA 1a96701ed126b555 # ./ff7 en
+.accept TAKARAB 487dc371a283c9f7 # ./ff7 en
+
+# The two chests in the second room of the Cave of the Gi give their checks;
+# their original flags (Bank1U8[58] bits 2 and 3) mark them.
+
+entity TAKARAA {
+    entry talk {
+        replace inventory.add(item=235) {
+            host.signal(id=3072)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity TAKARAB {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=3073)
+        }
+        reward dialog.show(nth=1)
+    }
+}

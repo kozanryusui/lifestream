@@ -1,0 +1,27 @@
+.language field_patch 1
+.field gidun_1
+.accept TAKARAA 5651a673fe734397 # ./ff7 en
+.accept directr 7afe960c2781471a # ./ff7 en
+
+# The materia in the first room of the Cave of the Gi gives its check; its
+# original flag (Bank1U8[58] bit 1) marks it. The field keeps the party of
+# the player: the original sets it to Cloud and Red XIII.
+
+.var materia_result: u8 at bank4[31]
+
+entity TAKARAA {
+    entry talk {
+        replace materia.add(materia=30) {
+            host.signal(id=3071)
+            materia_result = 0
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity directr {
+    entry init {
+        replace party.set() {
+        }
+    }
+}

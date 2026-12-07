@@ -1,0 +1,26 @@
+# T59: the realtor of the Costa del Sol villa of a randomizer game names the placed item of the villa check and sells it for 300,000 gil.
+# The cursor starts on Continue; Up selects NEW GAME, Right three times reaches ARCHIPELAGO, the last variant, whether NEW GAME+ is offered or not, and Left returns to RANDOMIZER.
+# Page previous wraps from the goals page to the seed page; Up wraps from the seed row to Start.
+# F4 of --debug sets the gil to one million. Cloud starts next to the realtor and talks to him; OK on the first row buys.
+# args: --skip-intro --debug --randomizer-start delmin1:200:329:82 --randomizer-seed 0
+# ticks: 800
+# capture: 380
+# expect: Field loaded: delmin1
+# expect: Randomizer location 2047 is checked
+90 press up
+100 press right
+106 press right
+112 press right
+118 press left
+130 press ok
+160 press page_previous
+175 press up
+200 press ok
+290 press key:F4
+320 hold right
+324 release right
+330 press ok
+400 press ok
+440 press ok
+500 press ok
+560 press ok

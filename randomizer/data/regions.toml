@@ -1,0 +1,636 @@
+# Regions of the logic and their connections inside towns and dungeons. The
+# other regions of the survey follow with their locations (phase R9).
+#
+# The world map regions, the exits between the world map and these regions,
+# the start region and the rules of the world map entrances (area keys) come
+# from world.generated.toml, which `tools randomizer world` writes from
+# world.toml. Rules of connections inside a town, such as a key for the
+# cargo ship, stay here.
+#
+# `fields` lists the fields with random encounters that a region reaches;
+# `tools randomizer world` writes their enemies to enemies.generated.toml.
+# The field encounter tables at game moment 1999:
+# - Junon: junair switches battles off only before moment 1008, junin2 only
+#   before moment 1008; both select table 1 only before moment 1022 (see
+#   world.toml). junin3 switches battles off at init and on again in its main
+#   script from moment 1253; junin4 switches them on from moment 1256.
+# - Cargo Ship: shpin_2 switches battles off only before moment 415.
+# - Mt. Corel: mtcrl_2 switches battles off while bank5[130] is 1, which no
+#   field script sets. mtcrl_6 is in both Mt. Corel regions.
+
+[[region]]
+key = "kalm"
+name = "Kalm"
+group = "Kalm"
+
+# The enemy checks: each check rule tests the event of its enemy, which
+# follows the formations of the enemy shuffle.
+[[region.exit]]
+to = "random_encounters"
+
+[[region]]
+key = "random_encounters"
+name = "Random Encounters"
+group = "Random Encounters"
+
+[[region]]
+key = "chocobo_farm"
+name = "Chocobo Farm"
+group = "Chocobo Farm"
+
+[[region]]
+key = "mythril_mine"
+name = "Mythril Mine"
+group = "Mythril Mine"
+fields = ["psdun_1", "psdun_2", "psdun_3", "psdun_4"]
+
+[[region]]
+key = "fort_condor"
+name = "Fort Condor"
+group = "Fort Condor"
+
+[[region]]
+key = "junon"
+name = "Junon"
+group = "Junon"
+fields = ["junair", "junin2", "junin3", "junin4", "junin5", "junin6"]
+
+# Through Upper Junon and the elevators.
+[[region.exit]]
+to = "underwater_reactor"
+
+# Walking aboard the cargo ship from the dock.
+[[region.exit]]
+to = "cargo_ship"
+
+[[region]]
+key = "cargo_ship"
+name = "Cargo Ship"
+group = "Cargo Ship"
+fields = ["shpin_2", "shpin_3"]
+
+# Going ashore in Junon needs its key while the area is locked; without it
+# the sailor returns the player to Costa del Sol.
+[[region.exit]]
+to = "junon"
+requires = "key_junon"
+
+# Going ashore in Costa del Sol needs its key while the area is locked; without it
+# the sailor returns the player to Junon.
+[[region.exit]]
+to = "costa_del_sol"
+requires = "key_costa_del_sol"
+
+# Costa del Sol with its harbor, where the cargo ship docks. The sailor
+# sells the passage at all times; the cargo ship checks the Junon Key.
+[[region]]
+key = "costa_del_sol"
+name = "Costa del Sol"
+group = "Costa del Sol"
+
+[[region.exit]]
+to = "cargo_ship"
+
+[[region]]
+key = "underwater_reactor"
+name = "Underwater Reactor"
+group = "Junon"
+fields = ["spipe_1", "spipe_2", "semkin_2", "semkin_8", "semkin_4"]
+
+[[region.exit]]
+to = "junon"
+
+# The Northern Cave, the final dungeon, from the Highwind deck (las0_1) down
+# to the gathering place of the party (las4_0). The crater barrier holds
+# while "Find Huge Materia" is unmet.
+[[region]]
+key = "northern_cave"
+name = "Northern Cave"
+group = "Northern Cave"
+fields = ["las0_1", "las0_2", "las0_3", "las0_4", "las0_5", "las0_6", "las0_7", "las0_8", "las1_1",
+    "las1_2", "las1_3", "las1_4", "las2_1", "las2_2", "las2_3", "las2_4", "las3_1", "las3_2",
+    "las3_3", "las4_1", "las4_0"]
+
+[[region]]
+key = "old_mans_house"
+name = "Old Man's House"
+group = "Old Man's House"
+
+# The weapon seller's house (zz2).
+[[region]]
+key = "weapon_seller"
+name = "Weapon Seller"
+group = "Weapon Seller"
+
+# Mt. Corel from the world map entrance (mtcrl_0) to the end of the rails
+# (mtcrl_0 to mtcrl_5), the shack with the bridge switch and the climb to
+# the bird's nest (upper mtcrl_6, mtcrl_8), and the Corel reactor with the
+# train event.
+[[region]]
+key = "mt_corel_front"
+name = "Mt. Corel"
+group = "Mt. Corel"
+fields = ["mtcrl_0", "mtcrl_1", "mtcrl_2", "mtcrl_3", "mtcrl_4", "mtcrl_6"]
+
+# Over the bridge, which the shack switch lowers.
+[[region.exit]]
+to = "mt_corel_back"
+
+# The way to North Corel (lower mtcrl_6, the cave mtcrl_7, mtcrl_9). The
+# front stays out of reach from here until the bridge is down.
+[[region]]
+key = "mt_corel_back"
+name = "Mt. Corel Back"
+group = "Mt. Corel"
+fields = ["mtcrl_6", "mtcrl_9"]
+
+[[region.exit]]
+to = "north_corel"
+requires = "key_north_corel"
+
+# North Corel, a town at the foot of Mt. Corel.
+[[region]]
+key = "north_corel"
+name = "North Corel"
+group = "North Corel"
+
+# The ropeway to the Gold Saucer; its gate needs the Gold Ticket.
+[[region.exit]]
+to = "gold_saucer"
+requires = "gold_ticket"
+
+[[region.exit]]
+to = "mt_corel_back"
+requires = "key_mt_corel"
+
+# The Gold Saucer.
+[[region]]
+key = "gold_saucer"
+name = "Gold Saucer"
+group = "Gold Saucer"
+
+[[region.exit]]
+to = "north_corel"
+
+# The Corel Prison: the yard and its buildings, the desert and Dyne's place
+# (jail1 to jail4, jailin1 to jailin4, jailpb, desert1, desert2, dyne). The
+# desert leads only back into the prison.
+[[region]]
+key = "corel_prison"
+name = "Corel Prison"
+group = "Corel Prison"
+fields = ["jail1", "jailin1", "jail2", "jail3", "jail4", "desert1"]
+
+# Gongaga: the jungle (gonjun1, gonjun2), the village with its houses and
+# shops, and the meltdown reactor (gnmkf, gnmk).
+[[region]]
+key = "gongaga"
+name = "Gongaga"
+group = "Gongaga"
+fields = ["gonjun1", "gonjun2", "gnmkf", "gnmk", "gongaga", "gon_i", "gon_wa1", "gon_wa2", "goson", "gninn"]
+
+# Cosmo Canyon: the canyon with its houses, shops and the Gate of Naught
+# (cos_btm, cos_btm2, cosmo, cosin1 to cosin5, cosin1_1, cosmin2 to
+# cosmin7), and the observatory below the Huge Materia room (cos_top,
+# bugin1a, bugin1c, bugin2). bugin2 is reached by the ladder of cosin2 to
+# cos_top. Red XIII opens the Gate of Naught (cosin2.fpatch) to the Cave of
+# the Gi. The elevator of bugin1a goes up to the Huge Materia room while the
+# room shows a Huge Materia (bugin1a.fpatch).
+[[region]]
+key = "cosmo_canyon"
+name = "Cosmo Canyon"
+group = "Cosmo Canyon"
+fields = ["cos_btm", "cos_btm2", "cosmo", "cosin1", "cosin1_1", "cosin2", "cosin3", "cosin4", "cosin5", "cosmin2", "cosmin3", "cosmin4", "cosmin6", "cosmin7", "cos_top", "bugin1a", "bugin1c", "bugin2"]
+
+[[region.exit]]
+to = "cave_of_the_gi"
+requires = "character_red_xiii"
+
+[[region.exit]]
+to = "huge_materia_room"
+requires = 'huge_materia >= 1 | !option.find_huge_materia | option.goal != "sephiroth"'
+
+# The Huge Materia room of the observatory (bugin1b). Its materia show by
+# the Huge Materia items owned, or all four without Huge Materia items
+# (bugin1b.fpatch).
+[[region]]
+key = "huge_materia_room"
+name = "Huge Materia Room"
+group = "Cosmo Canyon"
+fields = ["bugin1b"]
+
+# The Cave of the Gi behind the Gate of Naught (gidun_1 to gidun_4). The way
+# from gidun_3 to the Cet Wall (seto1) leads out to the Sealed Cave instead
+# (gidun_3.fpatch), so seto1 is not reached.
+[[region]]
+key = "cave_of_the_gi"
+name = "Cave of the Gi"
+group = "Cosmo Canyon"
+fields = ["gidun_1", "gidun_2", "gidun_4", "gidun_3"]
+
+# Nibelheim: the town with its houses, inn and item store (nivl_3, niv_w,
+# niv_cl, niv_ti1, niv_ti2, nivinn_1, nivinn_2, nvmin1_1, nvmin1_2), and the
+# Shinra Mansion with its basement (sinin1_1 to sinin3, sininb1, sininb2,
+# sininb32, sininb42, sininb52). The coffin room of sininb2 opens with the
+# Key to the Basement (sininb2.fpatch). The town leads to the world map on
+# both sides; Mt. Nibel is a region of its own behind the world map.
+[[region]]
+key = "nibelheim"
+name = "Nibelheim"
+group = "Nibelheim"
+fields = ["nivl_3", "niv_w", "niv_cl", "niv_ti1", "niv_ti2", "nivinn_1", "nivinn_2", "nvmin1_1", "nvmin1_2", "sinin1_1", "sinin1_2", "sinin2_1", "sinin2_2", "sinin3", "sininb1", "sininb2", "sininb32", "sininb42", "sininb52"]
+
+# Mt. Nibel between world entrances 44 (mtnvl2) and 46 (mtnvl4), with the
+# Nibel Reactor. Below game moment 385 the fields select encounter table 1
+# (world.toml).
+[[region]]
+key = "mt_nibel"
+name = "Mt. Nibel"
+group = "Mt. Nibel"
+fields = ["mtnvl2", "mtnvl3", "mtnvl4", "mtnvl5", "mtnvl6", "mtnvl6b", "nvdun1", "nvdun2", "nvdun3", "nvdun4", "nvmkin1", "nvmkin21"]
+
+# Rocket Town before the launch (rckt) at world entrance 20, with its houses,
+# shops, the inn and Cid's house with its backyard (rckt32), and the
+# Rocket Launching Pad (rcktbas1, rcktbas2). The randomizer enters rckt at
+# every game moment; the town after the launch (rckt2) is not used. The
+# hatch of the rocket opens after the soldiers of the launching pad, whom
+# only Cid in the roster calls up (rcktbas1.fpatch, rcktbas2.fpatch).
+[[region]]
+key = "rocket_town"
+name = "Rocket Town"
+group = "Rocket Town"
+fields = ["rckt", "rkt_i", "rkt_w", "rktinn1", "rktinn2", "rktmin1", "rktmin2", "rktsid", "rckt32", "rcktbas1", "rcktbas2"]
+
+[[region.exit]]
+to = "rocket"
+requires = "character_cid"
+
+# The rocket: the ship hallway, the cockpit, the duct and the Huge Materia
+# room (rcktin2, rcktin5, rcktin1, rcktin4). The ladder to the engine room
+# is closed (rcktin2.fpatch), so rcktin3 and rcktin6 to rcktin8 are not
+# reached.
+[[region]]
+key = "rocket"
+name = "Rocket"
+group = "Rocket Town"
+fields = ["rcktin1", "rcktin2", "rcktin4", "rcktin5"]
+
+# The Ancient Forest (anfrst_1 to anfrst_5) at world entrance 55, the rock
+# below the Temple of the Ancients plateau. No scene of the forest runs at the
+# randomizer moment.
+[[region]]
+key = "ancient_forest"
+name = "Ancient Forest"
+group = "Ancient Forest"
+fields = ["anfrst_1", "anfrst_2", "anfrst_3", "anfrst_4", "anfrst_5"]
+
+# Lucrecia's Cave (zz4) behind the waterfall at world entrance 21. The start
+# sets its scene counter after Lucrecia's scene, so neither the flashback nor
+# her scene runs; with Vincent in the roster the crystal scene gives both
+# checks (zz4.fpatch).
+[[region]]
+key = "lucrecias_cave"
+name = "Lucrecia's Cave"
+group = "Lucrecia's Cave"
+fields = ["zz4"]
+
+# The four materia caves.
+
+[[region]]
+key = "materia_cave_wutai"
+name = "Materia Cave (Wutai)"
+group = "Materia Caves"
+fields = ["zz5"]
+
+[[region]]
+key = "materia_cave_corel"
+name = "Materia Cave (Corel)"
+group = "Materia Caves"
+fields = ["zz6"]
+
+[[region]]
+key = "materia_cave_east"
+name = "Materia Cave (East)"
+group = "Materia Caves"
+fields = ["zz7"]
+
+[[region]]
+key = "materia_cave_north"
+name = "Materia Cave (North)"
+group = "Materia Caves"
+fields = ["zz8"]
+
+# Wutai at world entrance 23 (uutai1), with the pagoda (uutai2, tower5), the
+# houses and shops, the bell and the hidden room behind it (uttmpin1 to
+# uttmpin4), the hidden passages below the cat's house (hideway1 to
+# hideway3) and the Da-chao statue (datiao_1 to datiao_8). The randomizer
+# start sets the flags of the materia quest that keep its scenes off
+# (start.toml). The door of Yuffie's house (yufy1, its basement yufy2) is
+# open (uutai1.fpatch); its scenes do not play (start.toml).
+[[region]]
+key = "wutai"
+name = "Wutai"
+group = "Wutai"
+fields = ["uutai1", "uutai2", "tower5", "utapb", "uta_wa", "uta_im", "utmin1", "utmin2", "uttmpin1", "uttmpin2", "uttmpin3", "uttmpin4", "hideway1", "hideway2", "hideway3", "datiao_1", "datiao_2", "datiao_3", "datiao_4", "datiao_5", "datiao_6", "datiao_7", "datiao_8", "yufy1", "yufy2"]
+
+# The Temple of the Ancients at world entrance 8: the entrance (jtempl),
+# which loads before the collapse (lifestream-randomizer start.rs), and the
+# altar room (jtmpin1).
+[[region]]
+key = "temple_of_the_ancients"
+name = "Temple of the Ancients"
+group = "Temple of the Ancients"
+
+# The altar takes the Keystone and drops the party into the temple
+# (jtmpin1.fpatch).
+[[region.exit]]
+to = "temple_of_the_ancients_inside"
+requires = "keystone"
+
+# The temple behind the altar: the descent (jtmpin2), the stair maze
+# (kuro_1), the vendor (kuro_2), the rolling rocks (kuro_3), the clock
+# (kuro_4) with its number rooms (kuro_6, kuro_10, kuro_11) and the room
+# below it (kuro_5), the key guard (kuro_7), the mural room with the Red
+# Dragon (kuro_82, at game moment 627) and the Demon Wall (kuro_12). The
+# randomizer start sets the flags of the temple scenes (start.toml). The
+# mural room before the Red Dragon (kuro_8), the miniature temple room
+# (kuro_9) and the collapse fields (jtemplb, jtemplc) are not reached.
+[[region]]
+key = "temple_of_the_ancients_inside"
+name = "Temple of the Ancients Inside"
+group = "Temple of the Ancients"
+fields = ["kuro_1", "kuro_82"]
+
+# The Ancient in the stair maze and the Demon Wall door lead out to the
+# temple entrance.
+[[region.exit]]
+to = "temple_of_the_ancients"
+
+# Bone Village at world entrance 25: the village (bonevil) with its shop and
+# the dig field (bonevil2).
+[[region]]
+key = "bone_village"
+name = "Bone Village"
+group = "Bone Village"
+
+[[region.exit]]
+to = "sleeping_forest"
+
+# The Sleeping Forest (slfrst_1, slfrst_2) with the Kujata materia. Its exits
+# to Bone Village need the Bone Village Key (a gateway of the key), so that a
+# party from Corel Valley can come back. The north line leads to Corel
+# Valley with the Lunar Harp and the Forgotten Capital Key (slfrst_2.fpatch).
+[[region]]
+key = "sleeping_forest"
+name = "Sleeping Forest"
+group = "Bone Village"
+
+[[region.exit]]
+to = "bone_village"
+requires = "key_bone_village"
+
+[[region.exit]]
+to = "corel_valley"
+requires = "lunar_harp & key_forgotten_capital"
+
+# Corel Valley (sango1, sango2) at world entrance 57, between the Sleeping
+# Forest and the world map; no field leads from it to the Forgotten Capital.
+# The way into the Sleeping Forest needs the Lunar Harp (a gateway of the
+# harp), so that the party can come back through the north line.
+[[region]]
+key = "corel_valley"
+name = "Corel Valley"
+group = "Forgotten Capital"
+fields = ["sango1", "sango2"]
+
+[[region.exit]]
+to = "sleeping_forest"
+requires = "lunar_harp"
+
+# The Forgotten Capital at world entrance 58 with the Corel Valley Cave at
+# world entrance 26, which leads into the city through the cave mouth
+# (sandun_2, sandun_1, sango3, lost2). The spiral house opens the way down to
+# the altar with Aerith in the roster (losin1.fpatch); the altar holds the
+# Jenova·LIFE fight (ancnt4.fpatch).
+[[region]]
+key = "forgotten_capital"
+name = "Forgotten Capital"
+group = "Forgotten Capital"
+fields = ["sango3", "sandun_1", "sandun_2"]
+
+[[region.exit]]
+to = "forgotten_capital_altar"
+requires = "character_aerith"
+
+# The crystal stairs (whitein), the pillars (ancnt1) and the altar (ancnt4).
+[[region]]
+key = "forgotten_capital_altar"
+name = "Forgotten Capital Altar"
+group = "Forgotten Capital"
+
+[[region.exit]]
+to = "forgotten_capital"
+
+# Icicle Inn at world entrances 27 (the town entrance) and 47 (the cliff
+# behind the town): the streets (snow), the inn (sninn_1, sninn_2, sninn_b1),
+# the houses (snmin1, snmin2), the house of Gast (snmayor) and the shop
+# (snw_w). The man on the way up to the cliff leads back to the world map
+# behind the town (snow.fpatch).
+[[region]]
+key = "icicle_inn"
+name = "Icicle Inn"
+group = "Icicle Inn"
+
+# The snowboard ride from the cliff (snow.fpatch).
+[[region.exit]]
+to = "great_glacier"
+requires = "snowboard & key_great_glacier"
+
+# The Great Glacier at world entrance 48, up to Holzoff's hut: the glacier
+# fields (hyou1 to hyou13_2), the ice caves (icedun_1, icedun_2), the
+# corridors (move_*), the map view (hyoumap), the hut (holu_1, holu_2) and
+# the glacier world map, whose arrivals 61 to 64 need no key. The cliff path
+# outside the hut (gaiafoot, glacier world arrival 60) is part of the
+# glacier; the climb from there leads into Gaea's Cliff. All glacier fields
+# connect through script lines; the bottom line of hyou1 and the slide of
+# icedun_2 lead to world destination 48.
+[[region]]
+key = "great_glacier"
+name = "Great Glacier"
+group = "Great Glacier"
+fields = ["hyou1", "hyou2", "hyou3", "icedun_1", "icedun_2", "hyou4", "hyou5_1",
+    "hyou5_3", "hyou5_4", "hyou6", "move_s", "move_i", "move_f", "move_r", "move_u",
+    "move_d", "hyou7", "hyou8_1", "hyou8_2", "hyou9", "hyou11", "hyou12",
+    "hyou13_1", "hyou13_2"]
+
+# The climb from the foot of the cliff (gaiafoot.fpatch).
+[[region.exit]]
+to = "gaeas_cliff"
+requires = "key_gaeas_cliff"
+
+# Gaea's Cliff from gaia_1, where the climb from gaiafoot arrives, up to the
+# top (gaia_32): the outdoor fields (gaia_1, gaia_2, gaia_31) with the cold,
+# the caves (gaiin_1 to gaiin_7) with the boulder, the ice floes and the
+# Icicle fights, and Schizo in gaiin_6. The way back down ends at the
+# gaia_1 line to gaiafoot.
+[[region]]
+key = "gaeas_cliff"
+name = "Gaea's Cliff"
+group = "Gaea's Cliff"
+fields = ["gaia_1", "gaiin_1", "gaiin_2", "gaia_2", "gaiin_3", "gaia_31", "gaiin_4",
+    "gaiin_6", "gaiin_7"]
+
+# The lines on to the Northern Crater (gaia_32.fpatch).
+[[region.exit]]
+to = "whirlwind_maze"
+requires = "key_whirlwind_maze"
+
+[[region.exit]]
+to = "great_glacier"
+
+# The Whirlwind Maze, the Northern Crater of the first visit, from crater_1
+# (the lines at the top of Gaea's Cliff) to woa_3: crater_1, crater_2, the
+# tornado fields (trnad_2, trnad_3, trnad_4 with Jenova·DEATH) and the wind
+# fields (woa_1 to woa_3). The start presets turn off the scenes; the exit of
+# woa_3 leads to the door of Holzoff's hut instead of the scene with Rufus
+# (woa_3.fpatch). The Black Materia scene (trnad_1) and the end of the maze
+# (trnad_51 to trnad_53) are not reached.
+[[region]]
+key = "whirlwind_maze"
+name = "Whirlwind Maze"
+group = "Whirlwind Maze"
+fields = ["crater_1", "trnad_3", "trnad_4"]
+
+[[region.exit]]
+to = "gaeas_cliff"
+
+[[region.exit]]
+to = "great_glacier"
+
+# The sunken Gelnika on the underwater map: the submarine enters its upper
+# deck (qa) at world destination 31, and the ladder there leads back. The
+# start presets turn off the remarks of Cloud on the decks; the Turks fight
+# in qb starts at their line (qb.fpatch).
+[[region]]
+key = "gelnika"
+name = "Gelnika"
+group = "Gelnika"
+fields = ["qb", "qc", "qd"]
+
+# The house of the Chocobo Sage at world entrance 28 (zz3).
+[[region]]
+key = "chocobo_sage"
+name = "Chocobo Sage"
+group = "Chocobo Sage"
+
+# Mideel before the Lifestream eruption at world entrance 11 (itown1a); the
+# entrance and the terrain of the town stay intact in randomizer games.
+[[region]]
+key = "mideel"
+name = "Mideel"
+group = "Mideel"
+fields = ["itown1a", "ithos", "itown_w", "itown_i", "itown_m", "itmin1", "itmin2"]
+
+# The Midgar Raid: the Sector 8 underground from md8_b1, which the jump from
+# the Highwind deck (fship_12) reaches, and the tunnels to the Sister Ray.
+[[region]]
+key = "midgar_raid"
+name = "Midgar Raid"
+group = "Midgar"
+fields = ["md8_b1", "md8_b2", "sbwy4_22", "tunnel_4", "tunnel_5", "tunnel_6",
+    "md8brdg2", "md8_32", "canon_1", "canon_2"]
+
+# Sector 0 in front of the Shinra Building (md0) and the way up to it
+# (sinbil_1, sinbil_2), between the tunnels of the raid, the wire climb from
+# Sector 6 and the Shinra Building.
+[[region]]
+key = "sector0"
+name = "Sector 0"
+group = "Midgar"
+fields = ["md0", "sinbil_1", "sinbil_2"]
+
+# The Shinra Building above the lobby, reached from Sector 0 (md0, sinbil_1).
+# The floors above the 59th need the Shinra Keycard copies of their access
+# level (lifestream-randomizer shinra.rs).
+[[region]]
+key = "shinra_building"
+name = "Shinra Building"
+group = "Midgar"
+fields = ["blinst_1", "blinst_2", "blinst_3", "blinele", "eleout", "blin1", "blin2",
+    "blin2_i", "blin3_1", "blin59", "blin60_1", "blin61", "blin62_1", "blin63_1",
+    "blin64", "blin65_1", "blin65_2", "blin66_1", "blin671b", "blin67_2", "blin673b",
+    "blin68_1", "blin68_2", "blin69_1", "blin70_1", "blin70_3"]
+
+# The outskirts of the Sector 5 slums (mds5_5), entered from the world map
+# (destination 1) with the Midgar Key. The crane hook of the Sector 5
+# mission stands here, outside the gate to the slums.
+[[region]]
+key = "sector5_outskirts"
+name = "Sector 5 Outskirts"
+group = "Midgar"
+fields = ["mds5_5"]
+
+# Sector 5, Sector 6 and the streets of Wall Market, behind the gate in
+# mds5_5 that opens with the Key to Sector 5 (mds5_5.fpatch).
+[[region]]
+key = "sector5"
+name = "Sector 5"
+group = "Midgar"
+fields = ["church", "chrin_1a", "mds5_1", "mds5_2", "mds5_3", "mds5_w", "mds5_i",
+    "mds5_m", "min51_1", "min51_2", "mds5_dk", "eals_1", "ealin_1", "ealin_2", "mds6_1",
+    "mds6_22", "mds6_3", "mrkt1", "mrkt2", "mrkt3", "mrkt4", "mkt_w", "mkt_m", "mkt_ia",
+    "mkt_s1", "mkt_s2", "mkt_s3", "mktinn", "mktpb", "mkt_mens", "colne_1", "wcrimb_1",
+    "wcrimb_2", "mds6_2"]
+
+# The lobby and the rooms of the Honey Bee Inn, behind the door in mrkt3
+# that opens with the Member's Card.
+[[region]]
+key = "honey_bee_inn"
+name = "Honey Bee Inn"
+group = "Midgar"
+fields = ["onna_4", "onna_52"]
+
+# Don Corneo's mansion behind the doorman in colne_1, which a dress, a wig
+# and a tiara open (colne_1.fpatch). The start flags open it without its
+# scenes.
+[[region]]
+key = "corneo_mansion"
+name = "Corneo Mansion"
+group = "Midgar"
+fields = ["colne_2", "colne_3", "colne_4", "colne_5", "colne_6"]
+
+# The sewer under Don Corneo's mansion, the Sector 7 station and the pillar,
+# entered through the trapdoor in colne_6 (colne_6.fpatch), with the slums
+# town, its shops, the Beginner's Hall and 7th Heaven. The pillar square
+# leads south to the Sector 6 park (mds6_2).
+[[region]]
+key = "sector7"
+name = "Sector 7"
+group = "Midgar"
+fields = ["colne_b1", "colne_b3", "mds7st1", "mds7st2", "mds7st3", "mds7plr1", "pillar_1",
+    "pillar_2", "pillar_3", "mds7", "mds7_w1", "mds7_w2", "mds7_w3", "mds7_im", "min71",
+    "mds7pb_1", "mds7pb_2"]
+
+# The bombing mission of Mako Reactor 1, entered with the conductor at the
+# Sector 7 station (mds7st3.fpatch). The reactor fields run at game moment
+# 14, md8_1 at 36 and md8brdg at 39 (start.rs). The escape line on the
+# bridge (nrthmk) leads to Sector 8, and the cornering scene on the Sector 8
+# bridge returns the player to the station.
+[[region]]
+key = "reactor1"
+name = "Mako Reactor 1"
+group = "Midgar"
+fields = ["md1stin", "md1_1", "md1_2", "nrthmk", "nmkin_1", "nmkin_2", "nmkin_3", "nmkin_4",
+    "nmkin_5", "elevtr1", "md8_1", "md8_2", "md8_3", "md8brdg"]
+
+# The Sector 5 mission from the train tunnel to the bridge of the Air Buster
+# fight, entered over the crane hook of mds5_5, where Barret throws Cloud up
+# (mds5_5.fpatch). The door of tunnel_3 and the hole in the broken bridge
+# (southmk2) lead back to mds5_5, outside the gate to the slums.
+[[region]]
+key = "reactor5"
+name = "Mako Reactor 5"
+group = "Midgar"
+fields = ["tunnel_1", "tunnel_2", "tunnel_3", "sbwy4_1", "sbwy4_2", "sbwy4_3", "sbwy4_4",
+    "sbwy4_5", "sbwy4_6", "smkin_1", "smkin_2", "smkin_3", "smkin_4", "smkin_5", "southmk1",
+    "southmk2"]

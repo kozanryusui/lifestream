@@ -1,0 +1,52 @@
+.language field_patch 1
+.field colne_6
+.accept TAKARA e0494a5f43442369 # ./ff7 en
+
+# Don Corneo's bedroom. The chest (TAKARA) is check 1058 with the flag of the
+# original (Bank1U8[56] bit 1). A new line across the trapdoor (walkmesh
+# triangles 28 and 29) asks "Drop down?" when the player presses OK there. Yes
+# plays the fall of the original without Corneo and the party: Cloud steps
+# onto the trapdoor, it opens and he falls into the sewer (colne_b1), where
+# the Aps fight starts.
+
+.dialog drop_down "Drop down?\n\tYes\n\tNo"
+.var answer: u8 at temp[20]
+
+entity TAKARA {
+    entry talk {
+        replace inventory.add(item=13) {
+            host.signal(id=1058)
+        }
+        reward dialog.show(nth=1)
+    }
+}
+
+entity trapdoor new {
+    entry init {
+        start {
+            line.set(x1=0, y1=42, z1=-237, x2=61, y2=42, z2=-237)
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=100, y=80, width=110, height=57)
+            answer = 2
+            dialog.choice(window=0, text=drop_down, first=1, last=2, into=answer)
+            if answer == 1 {
+                call(cloud.slot8, priority=6)
+                wait(frames=12)
+                sound.play(sound=196)
+                call(hole.talk, priority=6)
+                call(cloud.slot9, priority=6)
+                wait(frames=45)
+                sound.play(sound=0)
+                field.enter(field=212, x=309, y=409, triangle=18, facing=270)
+                return
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+        }
+    }
+}

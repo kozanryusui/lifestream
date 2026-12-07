@@ -1,0 +1,25 @@
+.language field_patch 1
+.field mkt_w
+.accept event a2d675674c9e81bd # ./ff7 en
+
+# The weapon store of Wall Market. The Sneak Glove that the owner sells for
+# 129000 gil from game moment 999 is check 1054 with the flag of the
+# original (Bank1U8[37] bit 4). His offer names the placed item, in a window
+# of two lines. The batteries he sells at disc 1 moments are not used: the
+# Batteries item gives them.
+
+entity event {
+    entry talk {
+        replace inventory.add(item=318, nth=1) {
+            host.signal(id=1054)
+        }
+        replace inventory.add(item=318, nth=1) {
+            host.signal(id=1054)
+        }
+        replace window.resize(window=1, x=30, y=20, width=209, height=25) {
+            window.resize(window=1, x=30, y=20, width=240, height=41)
+        }
+        reward dialog.show(nth=4) "“How 'bout 129,000 gil for\n  “{item}”?”"
+        reward dialog.show(nth=6)
+    }
+}

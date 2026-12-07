@@ -1,0 +1,35 @@
+.language field_patch 1
+.field blin61
+.accept ZAKOA 1911468622ed86fb # ./ff7 en
+
+# The 61st floor of the Shinra Building. Talking to the repairman (ZAKOA)
+# gives check 1020 once, without his question, as he gives Keycard 62 in
+# the original. The original refuses once the access level reaches 62,
+# which the Shinra Keycard item can give first; here only his own flag
+# (Bank1U8[59] bit 0) ends the gift. He gives no key card and no access
+# level: the Shinra Keycard item gives both.
+
+.flag card_given at bank1[59] bit 0
+
+entity ZAKOA {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            if not card_given {
+                host.signal(id=1020)
+                sound.play(sound=360, channel=1)
+                window.layout(window=0, x=42, y=10, width=220, height=25)
+                dialog.show(window=0, text=4)
+                set card_given
+            } else {
+                window.layout(window=1, x=70, y=16, width=193, height=41)
+                dialog.show(window=1, text=5)
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,15 @@
+.language field_patch 1
+.field gaiin_4
+.accept tbox1 a81c25944016da15 # ./ff7 en
+
+# A cave of Gaea's Cliff. The Enhance Sword chest gives its check; its
+# original flag (Bank5U8[0] bit 1) marks it.
+
+entity tbox1 {
+    entry talk {
+        replace inventory.add(item=132) {
+            host.signal(id=3185)
+        }
+        reward dialog.show(nth=1)
+    }
+}

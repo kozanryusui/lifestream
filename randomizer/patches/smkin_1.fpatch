@@ -1,0 +1,15 @@
+.language field_patch 1
+.field smkin_1
+.accept box0 a4de74c8a88b56ff # ./ff7 en
+
+# The entrance of Reactor 5. The chest (box0) is check 1083 with the flag
+# of the original (Bank5U8[33] bit 6).
+
+entity box0 {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=1083)
+        }
+        reward dialog.show(nth=1)
+    }
+}

@@ -1,0 +1,40 @@
+.language field_patch 1
+.field jtmpin1
+.accept cloud c829e44604e77d8a # ./ff7 en
+.accept tuon b4a1af462c28445b # ./ff7 en
+
+# The altar room of the Temple of the Ancients. The altar (border1, OK at
+# the line) takes the Keystone and sends the party down to jtmpin2 whenever
+# the Keystone key item (Bank1U8[69] bit 2) is owned; the original allows it
+# only at game moment 604, which randomizer games do not have. Without the
+# Keystone Cloud only looks at the altar, as in the original.
+#
+# The descent in jtmpin2 returns to this field, which then loads with game
+# moment 609 (lifestream-randomizer start.rs) and starts the fall into the
+# temple (kuro_1). Tseng lies at the altar in that branch of the original;
+# here he stays hidden. The Tseng scene of game moment 604 does not run.
+
+.flag keystone at bank1[69] bit 2
+
+entity cloud {
+    entry slot6 {
+        after camera.shake.stop() {
+            if keystone {
+                window.layout(window=0, x=8, y=8, width=188, height=41)
+                dialog.show(window=0, text=16)
+                wait(frames=4)
+                field.enter(field=603, x=0, y=0, triangle=0, facing=0)
+                return
+            }
+        }
+    }
+}
+
+# Tseng lying at the altar, from the branch of game moment 609 on.
+entity tuon {
+    entry slot10 {
+        start {
+            return
+        }
+    }
+}

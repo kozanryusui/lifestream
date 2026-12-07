@@ -1,0 +1,54 @@
+.language field_patch 1
+.field uta_im
+.accept TAKARA 42f86ee0ec056d76 # ./ff7 en
+.accept OYAJI2 5d46f7f156447c38 # ./ff7 en
+
+# The item store. The chest behind the counter gives the MP Absorb check
+# once (Bank1U8[59] bit 1). The original opens it only during the materia
+# quest (Bank2U8[189] bit 1), shows the received text without a materia, and
+# then Yuffie steals the materia (Bank2U8[190] bit 0). Here the chest opens
+# without the quest flag and Yuffie does not appear.
+
+.flag mp_absorb_taken at bank1[59] bit 1
+
+# The second shopkeeper stands in front of the chest unless the materia of
+# the original quest is stolen (Bank2U8[189] bit 1); he always stands at his
+# place of the quest instead, so the chest can be opened.
+entity OYAJI2 {
+    entry init {
+        replace place(x=146, y=158) {
+            place(x=-151, y=243, z=0, triangle=5)
+        }
+        replace face(angle=64) {
+            face(angle=270)
+        }
+    }
+}
+
+entity TAKARA {
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            if mp_absorb_taken {
+            } else {
+                sound.play(sound=256)
+                shine.reset()
+                wait(frames=1)
+                lighting.ambient(offset=(0, 0, 0))
+                wait(frames=1)
+                lighting.ambient(offset=(0, 0, 0))
+                animation.play(clip=0, first=0, last=29, completion=hold, wait=false)
+                host.signal(id=3131)
+                sound.play(sound=490)
+                window.layout(window=0, x=46, y=10, width=212, height=25)
+                dialog.show(window=0, text=2)
+                set mp_absorb_taken
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=1)
+    }
+}

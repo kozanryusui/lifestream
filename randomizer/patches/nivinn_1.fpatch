@@ -1,0 +1,28 @@
+.language field_patch 1
+.field nivinn_1
+.accept mant 37f200cd98872a94 # ./ff7 en
+
+# The Nibelheim inn. The cloaked man stands at his place as from game moment
+# 385; the original hides him from game moment 678 on. He gives his check
+# once; his original flag (Bank2U8[25] bit 1) marks it. The cloaked man in
+# the square has his own flag (nivl_3.fpatch).
+
+entity mant {
+    entry init {
+        # The first hide is the branch of the game moment from 678 on.
+        after model.visible(value=0, nth=1) {
+            place(x=-26, y=293, z=0, triangle=77)
+            turn(angle=0, easing=linear, frames=1, direction=closest)
+            animation.loop(clip=1)
+            interaction.enabled(value=true)
+            collision.enabled(value=true)
+            model.visible(value=true)
+        }
+    }
+    entry talk {
+        replace inventory.add(item=76) {
+            host.signal(id=3079)
+        }
+        reward dialog.show(nth=3)
+    }
+}

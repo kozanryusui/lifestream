@@ -1,0 +1,15 @@
+.language field_patch 1
+.field colne_4
+.accept TAKARA 45a1b3a9c30dcd76 # ./ff7 en
+
+# The torture room of Don Corneo's mansion. The chest (TAKARA) is check 1057
+# with the flag of the original (Bank1U8[56] bit 0).
+
+entity TAKARA {
+    entry talk {
+        replace inventory.add(item=3) {
+            host.signal(id=1057)
+        }
+        reward dialog.show(nth=1)
+    }
+}

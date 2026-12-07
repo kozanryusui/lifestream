@@ -1,0 +1,27 @@
+.language field_patch 1
+.field nmkin_3
+.accept av_j a3e88552f3c74ce8 # ./ff7 en
+.accept po0 11439e612378a980 # ./ff7 en
+
+# The ladders of Mako Reactor 1, at game moment 14 (start.rs). Jessie, who
+# waits here in the original, is hidden. The Potion (po0) is check 1078 with
+# the flag of the original (Bank5U8[32] bit 2).
+
+entity av_j {
+    entry init {
+        after model.bind(nth=1) {
+            interaction.enabled(value=false)
+            collision.enabled(value=false)
+            model.visible(value=false)
+        }
+    }
+}
+
+entity po0 {
+    entry talk {
+        replace inventory.add(item=0) {
+            host.signal(id=1078)
+        }
+        reward dialog.show(nth=1)
+    }
+}
