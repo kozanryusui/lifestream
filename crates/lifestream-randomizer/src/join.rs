@@ -135,7 +135,8 @@ pub(crate) struct JoinRules {
     materia_ap: bool,
     /// Number of Enemy Skills that a granted Enemy Skill materia knows.
     enemy_skills: u32,
-    /// Seed of the game; [`join_rng`] derives the draws of each join from it.
+    /// Game seed ([`SaveState::game_seed`]); [`join_rng`] derives the draws of
+    /// each join from it.
     seed: u64,
 }
 
@@ -171,7 +172,7 @@ impl JoinRules {
             extended_items: number("extended_items") == 1,
             materia_ap: number("materia_ap") == 1,
             enemy_skills: u32::try_from(number("enemy_skills")).unwrap_or(0).min(24),
-            seed: state.seed,
+            seed: state.game_seed(),
         }
     }
 
