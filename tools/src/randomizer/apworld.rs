@@ -15,7 +15,7 @@ use zip::write::SimpleFileOptions;
 use zip::ZipWriter;
 
 /// Version of the world; Archipelago shows it next to the game name.
-const WORLD_VERSION: &str = "0.1.0";
+const WORLD_VERSION: &str = "0.1.1";
 /// Oldest Archipelago version with the Rule Builder that the world uses.
 const MINIMUM_AP_VERSION: &str = "0.6.8";
 /// Container format of `.apworld` archives that Archipelago 0.6.8 writes and
