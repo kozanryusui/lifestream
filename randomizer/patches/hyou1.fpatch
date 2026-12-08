@@ -4,7 +4,7 @@
 .dialog no_map "{Character_0}\n“If I had a map I would know where to go...”"
 
 # The first field of the Great Glacier. The sign on the left side of the
-# path is a part of the background; a new line along the path edge below it
+# path is a part of the background; a new line in front of its posts
 # (sign) reacts to the confirm button. With the Glacier Map key item
 # (Bank1U8[69] bit 4) it offers the way to Holzoff's hut and enters the hut
 # at its door (holu_1), where the party arrives from the cliff path. The
@@ -19,9 +19,9 @@
 entity sign new {
     entry init {
         start {
-            # Across the corner of walkmesh triangles 29 and 69 in front of
-            # the sign, where the path from the bottom exit reaches it.
-            line.set(x1=-75, y1=635, z1=0, x2=-175, y2=758, z2=0)
+            # Along the wall of walkmesh triangles 42, 37, 31 and 24, just in
+            # front of the sign's posts and across the width of the sign.
+            line.set(x1=-70, y1=505, z1=0, x2=-280, y2=505, z2=0)
         }
     }
     entry talk {
