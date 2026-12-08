@@ -148,9 +148,9 @@ pub(crate) fn advance(
         });
         return;
     };
-    // The source already released the action, so a later pose change, such as
-    // the escape pose that a held escape input starts, may replace its
-    // invocation; the action then waits for its visuals, such as a death fade.
+    // The source already released the action, so a later stream may replace
+    // its invocation; the action then waits for its visuals, such as a death
+    // fade.
     let replaced = program.id != *expected;
     if !replaced
         && (program.release == ReleaseLevel::Bound

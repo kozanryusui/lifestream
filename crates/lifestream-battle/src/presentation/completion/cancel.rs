@@ -82,9 +82,9 @@ pub(crate) fn cancel(world: &mut World) {
         .map_or_else(|| source, |reaction| reaction.program);
     let program = world.get::<ActorProgram>(expected.actor);
     let replaced = program.is_none_or(|program| program.id != expected);
-    // A source that released the action may start another stream, such as
-    // the escape pose of held escape buttons. The action keeps its visuals,
-    // such as a death fade, and its completion waits for them.
+    // A source that released the action may start another stream, such as a
+    // closing stream. The action keeps its visuals, such as a death fade, and
+    // its completion waits for them.
     let released = program.is_some() && world.get::<SourceReleased>(scope).is_some();
     if owns_command && (!replaced || released) {
         return;

@@ -44,15 +44,18 @@ pub(crate) struct HurtAction {
 
 /// Shows changed idle selectors on battle frames in [`FixedUpdate`], after the party pose selection.
 ///
-/// An actor is ready when it has no program, or when its program returned to
-/// idle, holds its last instruction, or ended its stream at an effect wait and
-/// its playback scope no longer binds it. A ready actor whose current stream
-/// differs from [`IdlePose::selector`] restarts at the first instruction of the
-/// selected stream on this battle frame and stays ready, so pressing or
-/// releasing the escape buttons, low HP or Death changes the pose without
-/// waiting for the current idle cycle. Actors in an action or reaction keep
-/// their stream until it returns to idle; that return reads the new selector.
-/// Faulted programs stay with their recovery owner.
+/// An actor is ready when no playback scope binds it and it has no program, or
+/// its program returned to idle, holds its last instruction or ended its stream
+/// at an effect wait. A ready actor whose current stream differs from
+/// [`IdlePose::selector`] restarts at the first instruction of the selected
+/// stream on this battle frame and stays ready, so pressing or releasing the
+/// escape buttons, low HP or Death changes the pose without waiting for the
+/// current idle cycle. Actors in an action or reaction keep their stream until
+/// it returns to idle; that return reads the new selector. An actor that a
+/// playing action still binds, such as a caster whose spell effect still plays,
+/// keeps its program until the action retires: the action's completion and
+/// cancellation follow that program. Faulted programs stay with their recovery
+/// owner.
 pub(crate) fn switch(world: &mut World) {
     let mut actors = world.query_filtered::<(
         Entity,
@@ -64,10 +67,12 @@ pub(crate) fn switch(world: &mut World) {
     let changed: Vec<(Entity, u8)> = actors
         .iter(world)
         .filter(|(_, idle, program, state, bound)| {
-            // A stream that ended at its effect wait is ready once its scope lets go.
-            let ended = !bound && matches!(state, Some(ProgramState::Ended));
-            let ready = program
-                .is_none_or(|program| program.release == ReleaseLevel::Completed || ended)
+            // A restart replaces the program, which the binding action reads as
+            // a cancelled or failed source; bound actors wait until it retires.
+            let ended = matches!(state, Some(ProgramState::Ended));
+            let ready = !bound
+                && program
+                    .is_none_or(|program| program.release == ReleaseLevel::Completed || ended)
                 && !matches!(state, Some(ProgramState::Fault { .. }));
             // Actors without a program show the startup idle stream 0.
             let current = program.map_or(0, |program| program.cursor.stream);
