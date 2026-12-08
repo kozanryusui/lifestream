@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds a release and publishes it as a draft on GitHub.
 #
-# Usage: tools/release.sh <version> [--notes <file>] [--yes]
+# Usage: tools/release.sh <version> [--notes <file>] [--no-changes] [--yes]
 #
 # The version is the workspace version in Cargo.toml; the apworld takes it as
 # its world version. The script:
@@ -15,25 +15,31 @@
 #      a draft release with both zips. Publish the draft on GitHub.
 #
 # --notes puts the text of a file above the generated change list.
+# --no-changes leaves the change list out of the release notes.
 # --yes skips the confirmation. LIFESTREAM_LEAK_PATTERNS adds space-separated
 # strings to the executable scan; LIFESTREAM_REPO overrides the owner/name
 # that the script reads from the origin URL.
 set -euo pipefail
 
 usage() {
-    echo "usage: tools/release.sh <version> [--notes <file>] [--yes]" >&2
+    echo "usage: tools/release.sh <version> [--notes <file>] [--no-changes] [--yes]" >&2
     exit 1
 }
 
 version=""
 notes_file=""
 confirmed=false
+changes=true
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --notes)
             [[ $# -ge 2 ]] || usage
             notes_file="$2"
             shift 2
+            ;;
+        --no-changes)
+            changes=false
+            shift
             ;;
         --yes)
             confirmed=true
@@ -135,7 +141,7 @@ trap 'rm -f "${notes}"' EXIT
         echo
     fi
     echo "For Archipelago games, use \`$(basename "${apworld_zip}")\` from this release."
-    if [[ -n "${previous_tag}" ]]; then
+    if [[ "${changes}" == true && -n "${previous_tag}" ]]; then
         echo
         echo "## Changes since ${previous_tag}"
         echo
