@@ -147,6 +147,15 @@ cargo run -p lifestream -- ./ff7 --field blackbgb --minigame bike
 ./release-lgp-windows.sh
 ```
 
+### Releases
+
+`tools/release.sh <version>` builds a release: it sets the workspace version,
+which is also the version of the apworld, builds the Windows executable and
+the apworld, packs both into `target/dist` and, after a confirmation, pushes
+the release commit and tag and creates a draft release on GitHub with the
+[GitHub CLI](https://cli.github.com). The header of the script lists the
+steps and options.
+
 ### Control channel
 
 `--control <PORT>` (development builds) opens a line-based text protocol on

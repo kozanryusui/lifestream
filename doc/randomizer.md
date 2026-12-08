@@ -131,8 +131,9 @@ Some ways and conditions differ from the original game in a randomizer game:
 
 1. Download `lifestream-<version>-archipelago-apworld.zip` from the
    [releases page](../../../releases), extract it and copy
-   `lifestream.apworld` into the `custom_worlds` folder of Archipelago. Use
-   the apworld that the release notes name for your Lifestream version. To build it from source instead, run
+   `lifestream.apworld` into the `custom_worlds` folder of Archipelago. The
+   apworld of a release belongs to the game of the same release. To build it
+   from source instead, run
    `cargo run -p tools -- randomizer apworld`; the command writes
    `randomizer/generated/lifestream.apworld`.
 2. Generate the multiworld with Archipelago. The option names of the player
