@@ -158,8 +158,11 @@ impl GlacierScene {
         else {
             return;
         };
+        // The pole lands in the same screen direction from the player at every
+        // camera yaw, as ground movement does. A negative rotation about the Y
+        // axis is a positive X/Z planar rotation.
         let forward =
-            Mat2::from_angle(-simulation.camera.current.yaw) * Vec2::new(0.0, POLE_DISTANCE);
+            Mat2::from_angle(simulation.camera.current.yaw) * Vec2::new(0.0, POLE_DISTANCE);
         let candidate = coordinates::canonical(&Vec3::new(
             player.position.x + forward.x,
             player.position.y,
