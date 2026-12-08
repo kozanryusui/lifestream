@@ -135,11 +135,16 @@ pub struct ScalingExemption {
 ///
 /// | Stat | Weaken (`T < L`) | Strengthen (`T > L`) |
 /// | --- | --- | --- |
-/// | HP, MP, Strength, Dexterity | `(T / L)^b` with `b` 2.2, 1.1, 1.0, 0.25 | the same |
-/// | Magic, Defense, Magic Defense | `(T / L)^b` with `b` 1.3, 1.0, 0.9 | plus `(T - L)` times 1.79, 1.07, 1.49 |
+/// | HP | `c(T) / c(L)` with `c(x) = 35 + 0.1 * x^2.85` | the same |
+/// | MP | `c(T) / c(L)` with `c(x) = 40 + 0.16 * x^1.95` | the same |
+/// | Dexterity | `(T / L)^0.25` | the same |
+/// | Strength, Magic, Defense, Magic Defense | `(T / L)^b` with `b` 1.0, 1.3, 1.0, 0.9 | plus `(T - L)` times 2.13, 1.79, 1.07, 1.49 |
 ///
-/// The growth per level when strengthening keeps early enemies with high
-/// Defense, such as Blugu, within the range of the enemies of the target
+/// The curves `c` give the typical HP and MP of the enemies of a level. Their
+/// offsets keep the factors of levels 1 to 4 small, so early enemies get the
+/// HP and MP of the enemies of the target level. The growth per level when
+/// strengthening keeps early enemies with high Strength or Defense, such as
+/// Rocket Launcher and Blugu, within the range of the enemies of the target
 /// level. A stat of 0 stays 0. Luck and Evade keep their values. The caps
 /// are those of [`EnemyStatParameters::percent`]. Enemies of level 0 do not
 /// change.

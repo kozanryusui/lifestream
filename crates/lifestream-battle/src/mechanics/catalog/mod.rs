@@ -154,6 +154,22 @@ const DEFENSE_PER_LEVEL: f32 = 1.07;
 const MAGIC_DEFENSE_PER_LEVEL: f32 = 1.49;
 /// Magic growth per level when strengthening, as [`DEFENSE_PER_LEVEL`].
 const MAGIC_PER_LEVEL: f32 = 1.79;
+/// Strength growth per level when strengthening, as [`DEFENSE_PER_LEVEL`].
+const STRENGTH_PER_LEVEL: f32 = 2.13;
+
+/// Returns the typical HP of an enemy of `level`: `35 + 0.1 * level^2.85`,
+/// fitted to the enemies of the scene data with levels 1 to 70. The offset 35
+/// is the HP of the enemies of levels 1 to 4, so their scaling factors stay
+/// near the HP growth of the enemies.
+fn typical_hp(level: f32) -> f32 {
+    35.0 + 0.1 * level.powf(2.85)
+}
+
+/// Returns the typical MP of an enemy of `level` with MP:
+/// `40 + 0.16 * level^1.95`, fitted as [`typical_hp`].
+fn typical_mp(level: f32) -> f32 {
+    40.0 + 0.16 * level.powf(1.95)
+}
 
 /// Moves an enemy toward the anchor level of [`LevelScaling`] and scales its stats.
 ///
@@ -185,13 +201,16 @@ fn scale_to_level(
     let strengthens = target > f32::from(level);
     let levels = target - f32::from(level);
     // A value above 0 stays at least 1; the cap keeps each value in its type.
-    let scale = |value: u32, exponent: f32, cap: u32| {
+    let multiply = |value: u32, factor: f32, cap: u32| {
         if value == 0 {
             return 0;
         }
-        let scaled = (value as f32 * ratio.powf(exponent)).round();
-        (scaled as u32).clamp(1, cap)
+        ((value as f32 * factor).round() as u32).clamp(1, cap)
     };
+    let scale = |value: u32, exponent: f32, cap: u32| multiply(value, ratio.powf(exponent), cap);
+    // HP and MP follow the typical values of the two levels, so an enemy
+    // keeps its distance to the enemies of its level.
+    let typical = |curve: fn(f32) -> f32| curve(target) / curve(f32::from(level));
     let byte = |value: u16, exponent: f32| {
         u16::try_from(scale(u32::from(value), exponent, 255)).unwrap_or(255)
     };
@@ -207,13 +226,17 @@ fn scale_to_level(
     // The target lies between 1 and 99, so the cast keeps it.
     combat.stats.level = target as u8;
     let vitals = &mut combat.vitals.0;
-    vitals.hp_max = scale(vitals.hp_max, 2.2, u32::MAX);
+    vitals.hp_max = multiply(vitals.hp_max, typical(typical_hp), u32::MAX);
     vitals.hp = vitals.hp_max;
-    vitals.mp_max = u16::try_from(scale(u32::from(vitals.mp_max), 1.1, u32::from(u16::MAX)))
-        .unwrap_or(u16::MAX);
+    vitals.mp_max = u16::try_from(multiply(
+        u32::from(vitals.mp_max),
+        typical(typical_mp),
+        u32::from(u16::MAX),
+    ))
+    .unwrap_or(u16::MAX);
     vitals.mp = vitals.mp_max;
     let stats = &mut combat.stats;
-    stats.attack = byte(stats.attack, 1.0);
+    stats.attack = grown(stats.attack, 1.0, STRENGTH_PER_LEVEL);
     stats.magic = grown(stats.magic, 1.3, MAGIC_PER_LEVEL);
     stats.dexterity = byte(stats.dexterity, 0.25);
     // Construction doubles the Defense bytes; the byte scales first.
