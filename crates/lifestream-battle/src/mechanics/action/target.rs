@@ -292,7 +292,12 @@ pub(super) fn normalize(
     } else {
         matches!(selection.scope, TargetScope::Group)
     };
-    if group && !selected.is_empty() {
+    // A group scope without toggle also expands an empty selection. The empty
+    // selection names no party actor and no outer group, so the expansion
+    // selects the center group of the enemy side, whoever acts. A berserk
+    // enemy has no requested recipient, so its group attack, such as
+    // Earthquake of Land Worm, hits its own side.
+    if group && (!selected.is_empty() || !selection.toggle_scope) {
         selected = group_members(&selected, &eligible);
     }
     if selected.is_empty() {
