@@ -64,9 +64,27 @@ Lifestream runs on Windows 10 and later.
 
    Lifestream remembers the folder for the next start.
 
-### Linux
+### Linux and Steam Deck
 
-Lifestream for Linux is built from source.
+Lifestream runs on x86_64 Linux distributions with glibc 2.31 or later and on
+SteamOS. It needs a Vulkan driver for your graphics card.
+
+1. Download `lifestream-<version>-linux-x86_64.tar.gz` from the
+   [releases page](../../releases) and extract it into a folder of your
+   choice.
+2. Start `lifestream`. Lifestream finds the game in the default Steam library,
+   also in the Flatpak Steam installation. For another folder, such as a
+   library on an SD card, give the path once:
+
+   ```bash
+   ./lifestream "/path/to/FINAL FANTASY VII"
+   ```
+
+   Lifestream remembers the folder for the next start. On the Steam Deck,
+   add `lifestream` to Steam with "Add a Non-Steam Game" to start it in Game
+   Mode.
+
+### Building on Linux
 
 1. Install Rust with [rustup](https://rustup.rs). `rust-toolchain.toml`
    selects Rust 1.97.1 at the first build.
@@ -150,11 +168,12 @@ cargo run -p lifestream -- ./ff7 --field blackbgb --minigame bike
 ### Releases
 
 `tools/release.sh <version>` builds a release: it sets the workspace version,
-which is also the version of the apworld, builds the Windows executable and
-the apworld, packs both into `target/dist` and, after a confirmation, pushes
-the release commit and tag and creates a draft release on GitHub with the
-[GitHub CLI](https://cli.github.com). The header of the script lists the
-steps and options.
+which is also the version of the apworld, builds the Windows executable, the
+Linux executable and the apworld, packs them into `target/dist` and, after a
+confirmation, pushes the release commit and tag and creates a draft release
+on GitHub with the [GitHub CLI](https://cli.github.com). The Linux build runs
+in the Steam Runtime 3 SDK container and needs docker or podman. The header
+of the script lists the steps and options.
 
 ### Control channel
 

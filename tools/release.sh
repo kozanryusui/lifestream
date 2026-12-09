@@ -9,10 +9,12 @@
 #   2. sets the version and commits "Release <version>" when it changes;
 #   3. checks that the committed definition JSON is current;
 #   4. builds the Windows executable and scans it for host paths and names;
-#   5. builds the apworld;
-#   6. packs both into target/dist with LICENSE;
-#   7. after confirmation, pushes the commit and the tag to main and creates
-#      a draft release with both zips. Publish the draft on GitHub.
+#   5. builds the Linux executable in the Steam Runtime SDK container, scans
+#      it and checks that it needs no glibc newer than LINUX_GLIBC;
+#   6. builds the apworld;
+#   7. packs the executables and the apworld into target/dist with LICENSE;
+#   8. after confirmation, pushes the commit and the tag to main and creates
+#      a draft release with the three packages. Publish the draft on GitHub.
 #
 # --notes puts the text of a file above the generated change list.
 # --no-changes leaves the change list out of the release notes.
@@ -59,6 +61,9 @@ if [[ -n "${notes_file}" ]]; then
     [[ -f "${notes_file}" ]] || { echo "notes file ${notes_file} is missing" >&2; exit 1; }
 fi
 
+# Newest glibc symbol version that the Linux executable may need.
+LINUX_GLIBC=2.31
+
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${workspace_root}"
 
@@ -74,6 +79,8 @@ step() {
 # 1. Checks
 step "Checks"
 command -v gh > /dev/null || fail "gh is not installed"
+command -v objdump > /dev/null || fail "objdump is not installed"
+command -v docker > /dev/null || command -v podman > /dev/null || fail "docker or podman is not installed"
 gh auth status > /dev/null 2>&1 || fail "gh is not logged in; run gh auth login"
 repo="${LIFESTREAM_REPO:-$(git remote get-url origin | sed -E 's#\.git$##; s#.*[:/]([^/:]+/[^/:]+)$#\1#')}"
 [[ "${repo}" =~ ^[^/]+/[^/]+$ ]] || fail "cannot read the repository from the origin URL; set LIFESTREAM_REPO"
@@ -101,38 +108,62 @@ cargo run --quiet -p tools -- randomizer build
 [[ -z "$(git status --porcelain)" ]] ||
     fail "randomizer build changed files; review and commit them, then run the script again"
 
-# 4. Windows executable
-step "Windows executable"
-./release-lifestream-windows.sh
-exe="target/x86_64-pc-windows-gnu/release/lifestream.exe"
 patterns=("${HOME}" "${USER:-$(id -un)}" "$(hostname)")
 if [[ -n "${LIFESTREAM_LEAK_PATTERNS:-}" ]]; then
     read -r -a extra_patterns <<< "${LIFESTREAM_LEAK_PATTERNS}"
     patterns+=("${extra_patterns[@]}")
 fi
-for pattern in "${patterns[@]}"; do
-    [[ -n "${pattern}" ]] || continue
-    if grep -a -q -F -- "${pattern}" "${exe}"; then
-        fail "${exe} contains \"${pattern}\""
-    fi
-done
 
-# 5. Apworld
+# Fails when an executable contains a host path or name.
+scan() {
+    local pattern
+    for pattern in "${patterns[@]}"; do
+        [[ -n "${pattern}" ]] || continue
+        if grep -a -q -F -- "${pattern}" "$1"; then
+            fail "$1 contains \"${pattern}\""
+        fi
+    done
+}
+
+# 4. Windows executable
+step "Windows executable"
+./release-lifestream-windows.sh
+exe="target/x86_64-pc-windows-gnu/release/lifestream.exe"
+scan "${exe}"
+
+# 5. Linux executable
+step "Linux executable"
+./release-lifestream-linux.sh
+linux_exe="target/steamrt/release/lifestream"
+scan "${linux_exe}"
+# The Steam Runtime 3 SDK provides glibc 2.31. A newer symbol version means
+# that the build did not use the container.
+glibc="$(objdump -T "${linux_exe}" | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -V | tail -n 1)"
+[[ -n "${glibc}" ]] || fail "cannot read the glibc symbol versions of ${linux_exe}"
+[[ "$(printf '%s\n%s\n' "${glibc}" "${LINUX_GLIBC}" | sort -V | tail -n 1)" == "${LINUX_GLIBC}" ]] ||
+    fail "${linux_exe} needs glibc ${glibc}, newer than ${LINUX_GLIBC}"
+echo "${linux_exe} needs glibc ${glibc}"
+
+# 6. Apworld
 step "Apworld"
 cargo run --quiet -p tools -- randomizer apworld
 
-# 6. Zips
+# 7. Packages
 step "Packages"
 dist="target/dist"
 mkdir -p "${dist}"
 windows_zip="${dist}/lifestream-${version}-windows-x86_64.zip"
 apworld_zip="${dist}/lifestream-${version}-archipelago-apworld.zip"
-rm -f "${windows_zip}" "${apworld_zip}"
+linux_tar="${dist}/lifestream-${version}-linux-x86_64.tar.gz"
+rm -f "${windows_zip}" "${linux_tar}" "${apworld_zip}"
 zip -q -j "${windows_zip}" "${exe}" LICENSE
+# The archive keeps the executable bit and names no host user.
+tar -czf "${linux_tar}" --owner=0 --group=0 --numeric-owner \
+    -C "$(dirname "${linux_exe}")" lifestream -C "${workspace_root}" LICENSE
 zip -q -j "${apworld_zip}" randomizer/generated/lifestream.apworld LICENSE
-sha256sum "${windows_zip}" "${apworld_zip}"
+sha256sum "${windows_zip}" "${linux_tar}" "${apworld_zip}"
 
-# 7. Publication
+# 8. Publication
 notes="$(mktemp)"
 trap 'rm -f "${notes}"' EXIT
 {
@@ -159,4 +190,4 @@ step "Push and draft release"
 git tag "${version}" "${commit}"
 git push --quiet origin "${commit}:refs/heads/main" "refs/tags/${version}"
 gh release create "${version}" --repo "${repo}" --draft --verify-tag \
-    --title "${version}" --notes-file "${notes}" "${windows_zip}" "${apworld_zip}"
+    --title "${version}" --notes-file "${notes}" "${windows_zip}" "${linux_tar}" "${apworld_zip}"

@@ -18,6 +18,7 @@
 !/randomizer/
 !/release-build.sh
 !/release-lgp-windows.sh
+!/release-lifestream-linux.sh
 !/release-lifestream-windows.sh
 !/release-lifestream.sh
 !/rust-toolchain.toml
