@@ -52,7 +52,8 @@ pub(crate) fn rent_stables(memory: &mut FF7Memory) {
 
 /// Keeps caught chocobos out of the farm while a session exists.
 ///
-/// Runs every frame. Only the chocobo items fill the stables, so the stable
+/// Runs every frame in `Last`, after the session follows the memory and before
+/// the world map accepts an arrival. Only the chocobo items fill the stables, so the stable
 /// chocobos stay in the logic: a chocobo caught in battle can be ridden and
 /// stays on the map when the player dismounts it, so the player is never
 /// stranded. A stable chocobo out on the map removes it.

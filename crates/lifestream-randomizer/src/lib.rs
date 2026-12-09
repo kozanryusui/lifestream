@@ -96,7 +96,7 @@ use lifestream_menu::option_list::OptionListSystems;
 use lifestream_menu::title::{NewGameVariant, NewGameVariants};
 use lifestream_randomizer_logic::definition::Definition;
 use lifestream_randomizer_logic::validate::validate;
-use lifestream_worldmap::WorldAcceptSystems;
+use lifestream_worldmap::{WorldAcceptSystems, WorldArrival};
 use log::error;
 use std::sync::Arc;
 
@@ -190,12 +190,29 @@ impl Plugin for RandomizerPlugin {
                     .after(archipelago::poll_archipelago)
                     .run_if(resource_exists::<GameMemory>),
             )
-            .add_systems(Last, music::sync_world_music.before(WorldAcceptSystems))
+            // A save that loads onto the world map installs its memory and
+            // its arrival in the same frame, and the world map starts before
+            // the next Update. The session and the settings that the world
+            // map reads only at its start therefore follow the memory here.
+            .add_systems(
+                Last,
+                (
+                    session::sync_session.run_if(resource_exists::<GameMemory>),
+                    music::sync_world_music,
+                    stables::sync_chocobo_catch,
+                    diamond::sync_ultimate_weapon.run_if(resource_exists::<GameMemory>),
+                    (session::repair_vehicles, diamond::repair_diamond_weapon)
+                        .chain()
+                        .run_if(resource_exists::<RandomizerSession>)
+                        .run_if(resource_exists::<WorldArrival>),
+                )
+                    .chain()
+                    .before(WorldAcceptSystems),
+            )
             .add_systems(
                 Update,
                 (
                     diamond::sync_diamond_weapon,
-                    diamond::sync_ultimate_weapon,
                     shinra::sync_keycards,
                     battle::sync_formation_swaps,
                     battle::sync_level_scaling,
@@ -222,7 +239,6 @@ impl Plugin for RandomizerPlugin {
                     key_items::sync_key_items,
                     keys::sync_entrance_locks,
                     entrances::sync_world_entrances,
-                    stables::sync_chocobo_catch,
                     tracker::sync_tracker_action,
                     ending::sync_credits_skip,
                     ending::show_statistics,

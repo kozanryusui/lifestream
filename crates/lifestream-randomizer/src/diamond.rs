@@ -116,9 +116,36 @@ pub(crate) fn sync_diamond_weapon(
     info!("Diamond WEAPON spawned with {owned} of {placed} Huge Materia");
 }
 
+/// Places a spawned Diamond WEAPON without a world map position in front of
+/// Midgar.
+///
+/// Runs in `Last` before the world map accepts an arrival. Saves of version
+/// 0.1.2 and earlier can hold him at the world origin; [`sync_diamond_weapon`]
+/// places him only once.
+pub(crate) fn repair_diamond_weapon(mut memory: ResMut<GameMemory>) {
+    let memory = &mut memory.memory;
+    let spawned = memory.read_u8(&BankId::Bank4U8, 82) & 0x08 != 0
+        && memory.read_u8(&BankId::Bank5U8, 191) & 0x20 != 0;
+    if !spawned {
+        return;
+    }
+    match memory.has_world_position(DIAMOND_WEAPON_MODEL) {
+        Ok(true) => {}
+        Ok(false) => {
+            match memory.place_extra_world_model(DIAMOND_WEAPON_MODEL, &DIAMOND_WEAPON_END) {
+                Ok(()) => info!("Diamond WEAPON had no world position; placed at Midgar"),
+                Err(failure) => error!("Diamond WEAPON placement: {failure:#}"),
+            }
+        }
+        Err(failure) => error!("Diamond WEAPON position: {failure:#}"),
+    }
+}
+
 /// Holds Ultimate WEAPON back on the world map until Diamond WEAPON is won.
 ///
-/// Runs every frame. The world map reads the list at its next entry, so a
+/// Runs every frame in `Last`, after the session follows the memory and
+/// before the world map accepts an arrival, so a save that loads onto the
+/// world map also holds it back. The world map reads the list at its next entry, so a
 /// win shows Ultimate WEAPON from the next world map start. Games without a
 /// session spawn it as the original does.
 pub(crate) fn sync_ultimate_weapon(

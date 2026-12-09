@@ -113,7 +113,8 @@ pub struct ItemReceived {
 
 /// Inserts, replaces or removes the session to match the game memory.
 ///
-/// Runs every update before the other randomizer systems. The session is read
+/// Runs every update before the other randomizer systems, and in `Last`
+/// before the world map accepts an arrival. The session is read
 /// again from the save section when [`GameMemory::replace_memory`] installed
 /// other memory, such as an older save after a game over. Its queued items are
 /// dropped then; Archipelago items follow the received index of the loaded
@@ -484,6 +485,41 @@ fn vehicle_placement(vehicle: &Vehicle) -> VehiclePlacement {
         y: 0,
         z: mesh_z * MESH + local_z,
         heading,
+    }
+}
+
+/// Places the owned vehicles that have no world map position at their start
+/// positions.
+///
+/// Runs in `Last` before the world map accepts an arrival, which reads the
+/// positions. Saves of version 0.1.2 and earlier can hold an owned vehicle at
+/// the world origin, where the player cannot reach it.
+pub(crate) fn repair_vehicles(
+    session: Res<RandomizerSession>,
+    definition: Res<RandomizerDefinition>,
+    mut memory: ResMut<GameMemory>,
+) {
+    for item in &definition.0.items {
+        let Effect::Vehicle(vehicle) = &item.effect else {
+            continue;
+        };
+        if session.state.owned.get(&item.id).copied().unwrap_or(0) == 0 {
+            continue;
+        }
+        let world = world_vehicle(vehicle);
+        match memory.memory.has_world_position(world.model()) {
+            Ok(true) => {}
+            Ok(false) => {
+                match memory
+                    .memory
+                    .place_vehicle(&world, &vehicle_placement(vehicle))
+                {
+                    Ok(()) => info!("{} had no world position; placed at its start", item.name),
+                    Err(failure) => error!("{} placement: {failure:#}", item.name),
+                }
+            }
+            Err(failure) => error!("{} position: {failure:#}", item.name),
+        }
     }
 }
 
