@@ -96,7 +96,8 @@ fn prepare_and_publish(
                 simulation.active && simulation.menu != WorldMenuPhase::Closed,
                 "world is not paused for Save"
             );
-            let snapshot = capture_world(runtime, simulation, Some(terrain), navigation)?;
+            let snapshot =
+                capture_world(runtime, simulation, Some(terrain), navigation, &candidate)?;
             candidate.capture_native_world(&snapshot)?;
         }
         other => bail!("{other:?} owns gameplay; saving is unavailable"),

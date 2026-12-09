@@ -102,7 +102,13 @@ pub(super) fn write_world_autosave(
         return;
     }
     let Some(folder) = folder else { return };
-    let snapshot = match capture_world(&runtime, &simulation, Some(&terrain), &navigation) {
+    let snapshot = match capture_world(
+        &runtime,
+        &simulation,
+        Some(&terrain),
+        &navigation,
+        &memory.memory,
+    ) {
         Ok(snapshot) => snapshot,
         Err(error) => {
             warn!("Could not capture the loaded world for autosave: {error:#}");

@@ -19,7 +19,13 @@ pub fn capture(
     navigation: &NavigationMode,
     memory: &mut GameMemory,
 ) -> Result<()> {
-    let snapshot = persistence::capture(runtime, simulation, Some(terrain), navigation)?;
+    let snapshot = persistence::capture(
+        runtime,
+        simulation,
+        Some(terrain),
+        navigation,
+        &memory.memory,
+    )?;
     memory.memory.apply_world_menu_exit_policy();
     memory.memory.write_world_snapshot(&snapshot)?;
     Ok(())

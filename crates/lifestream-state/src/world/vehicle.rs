@@ -8,9 +8,6 @@ use crate::{BankId, FF7Memory, WorldPlacementSlot};
 use anyhow::Result;
 use lifestream_formats::world::snapshot::WorldEntityPosition;
 
-/// World model id of the ridden chocobo, which shares the Tiny Bronco's slot.
-const RIDDEN_CHOCOBO_MODEL: u8 = 19;
-
 /// Lists the vehicles that the world map can show.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WorldVehicle {
@@ -26,7 +23,7 @@ pub enum WorldVehicle {
 
 impl WorldVehicle {
     /// Returns the world model id of the vehicle.
-    fn model(&self) -> u8 {
+    pub fn model(&self) -> u8 {
         match self {
             Self::Highwind => 3,
             Self::Buggy => 6,
@@ -63,7 +60,9 @@ impl FF7Memory {
     ///
     /// The position goes to the vehicle's placement slot, unless the slot holds
     /// another vehicle that the player owns; then it goes to the extra
-    /// positions of the save extension.
+    /// positions of the save extension. The Tiny Bronco takes its slot only
+    /// when the slot already holds it, because the slot also belongs to the
+    /// ridden chocobo.
     pub fn place_vehicle(
         &mut self,
         vehicle: &WorldVehicle,
@@ -86,7 +85,9 @@ impl FF7Memory {
             WorldVehicle::Buggy => {
                 holder == WorldVehicle::Highwind.model() && self.owns_vehicle_bit(0x10)
             }
-            WorldVehicle::TinyBronco => holder == RIDDEN_CHOCOBO_MODEL,
+            // A chocobo that is out on the running world map takes the slot
+            // when the map saves, also when the slot does not hold it yet.
+            WorldVehicle::TinyBronco => holder != position.model,
             WorldVehicle::Submarine => false,
         };
         snapshot
@@ -98,6 +99,20 @@ impl FF7Memory {
             snapshot.entities[index] = position;
         }
         self.write_world_snapshot(&snapshot)
+    }
+
+    /// Returns whether the save holds a world map position for `model`.
+    ///
+    /// The world map creates a model without a saved position at the origin
+    /// and saves it there, so a position at X 0 and Z 0 counts as absent.
+    pub fn has_world_position(&self, model: u8) -> Result<bool> {
+        let snapshot = self.world_snapshot()?;
+        Ok(snapshot
+            .entities
+            .iter()
+            .chain(&snapshot.extra_entities)
+            .find(|position| position.model == model)
+            .is_some_and(|position| position.x != 0 || position.z != 0))
     }
 
     /// Returns whether bank 1 byte 127 has the vehicle ownership bits of `mask`.
@@ -147,26 +162,35 @@ impl FF7Memory {
         self.write_world_snapshot(&snapshot)
     }
 
-    /// Sets the saved world map position of a surface model in the extra
-    /// positions of the save extension, such as Diamond WEAPON next to the
-    /// Weapon of the Weapon slot.
+    /// Sets the saved world map position of a surface model, such as Diamond
+    /// WEAPON next to the Weapon of the Weapon slot.
     ///
-    /// The world map finds the position there when no placement slot holds
-    /// the model, and saves it back on leaving while the model exists.
+    /// A placement slot that holds the model takes the position, because the
+    /// world map reads the slots first. Otherwise it goes to the extra
+    /// positions of the save extension. The world map saves it back on
+    /// leaving while the model exists.
     pub fn place_extra_world_model(
         &mut self,
         model: u8,
         placement: &VehiclePlacement,
     ) -> Result<()> {
         let mut snapshot = self.world_snapshot()?;
-        snapshot.extra_entities.retain(|extra| extra.model != model);
-        snapshot.extra_entities.push(WorldEntityPosition {
+        let position = WorldEntityPosition {
             model,
             x: placement.x,
             y: placement.y,
             z: placement.z,
             heading: placement.heading,
-        });
+        };
+        snapshot.extra_entities.retain(|extra| extra.model != model);
+        match snapshot
+            .entities
+            .iter_mut()
+            .find(|entity| entity.model == model)
+        {
+            Some(entity) => *entity = position,
+            None => snapshot.extra_entities.push(position),
+        }
         self.write_world_snapshot(&snapshot)
     }
 

@@ -2,6 +2,8 @@
 //!
 //! The memory crate encodes bytes. This module selects native category slots
 //! from live actors and preserves slots whose category is absent in this scene.
+//! Preserved positions come from the game memory, so a model that another
+//! owner places while the scene runs keeps its position.
 //! When two live actors share a slot category, the second goes to the extra
 //! positions of the snapshot.
 //! Glacier updates marker fields when poles change, so capture retains them
@@ -19,16 +21,25 @@ use crate::{
 };
 
 use anyhow::{Context, Result};
-use lifestream_state::{WorldEntityPosition, WorldPlacementSlot, WorldSnapshot};
+use lifestream_state::{FF7Memory, WorldEntityPosition, WorldPlacementSlot, WorldSnapshot};
 
 /// Captures the world-owned fields at the frozen exit boundary.
+///
+/// `memory` supplies the positions of models without a live actor. Live
+/// actors replace the positions of their own models.
 pub fn capture(
     runtime: &WorldRuntime,
     simulation: &WorldSimulation,
     terrain: Option<&WorldTerrain>,
     navigation: &NavigationMode,
+    memory: &FF7Memory,
 ) -> Result<WorldSnapshot> {
     let mut snapshot = runtime.state.saved.clone();
+    // The session copy dates from scene entry. A vehicle that the player
+    // receives on the world map has its position only in the memory.
+    let placed = memory.world_snapshot()?;
+    snapshot.entities = placed.entities;
+    snapshot.extra_entities = placed.extra_entities;
     let mut written = [false; 6];
     for actor in simulation.actors.values() {
         let Some(model) = actor.model.as_ref() else {
