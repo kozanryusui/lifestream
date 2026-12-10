@@ -3325,7 +3325,7 @@ dependencies = [
 
 [[package]]
 name = "lgp"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -3379,7 +3379,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3416,7 +3416,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-app"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3433,7 +3433,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-battle"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3457,7 +3457,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-battle-visuals"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3471,7 +3471,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-credits"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3487,7 +3487,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-field"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3508,14 +3508,14 @@ dependencies = [
 
 [[package]]
 name = "lifestream-fixed"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "glam",
 ]
 
 [[package]]
 name = "lifestream-formats"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "binrw",
@@ -3528,7 +3528,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-lang"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "lifestream-formats",
@@ -3537,7 +3537,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-localization"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "bevy",
  "lifestream-vfs",
@@ -3545,7 +3545,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-media"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3561,7 +3561,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-menu"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3583,7 +3583,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-minigame-bike"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3603,7 +3603,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-minigame-chocobo"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3624,7 +3624,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-minigame-coaster"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3644,7 +3644,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-minigame-condor"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3664,7 +3664,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-minigame-kit"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "bevy",
  "lifestream-app",
@@ -3673,7 +3673,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-minigame-snowboard"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3694,7 +3694,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-minigame-submarine"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3714,7 +3714,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-randomizer"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "archipelago_rs",
@@ -3744,7 +3744,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-randomizer-logic"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "nom",
@@ -3755,7 +3755,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-render"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3768,7 +3768,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-state"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "binrw",
@@ -3782,7 +3782,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-types"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "lifestream-formats",
  "log",
@@ -3790,7 +3790,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-ui"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -3807,7 +3807,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-vfs"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "lifestream-formats",
@@ -3818,7 +3818,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-vm-battle"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "binrw",
@@ -3827,7 +3827,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-vm-field"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "binrw",
@@ -3840,7 +3840,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-vm-world"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "lifestream-formats",
@@ -3849,7 +3849,7 @@ dependencies = [
 
 [[package]]
 name = "lifestream-worldmap"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "bevy",
@@ -5686,7 +5686,7 @@ checksum = "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
 
 [[package]]
 name = "test2"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -5903,7 +5903,7 @@ checksum = "06bdbd8cfc056b8d2e2e85f29b56a3bdbecb527cef81eb39e3e7b98af4652770"
 
 [[package]]
 name = "tools"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "binrw",
