@@ -89,6 +89,12 @@ party members.
 
 - Traps: a share of the items are traps that play sounds, cause Sadness or
   Fury, cut the party's HP or reset the limit gauges.
+- Shuffle music: each song plays another song. A song that repeats plays
+  another song that repeats, and a song that plays once plays another song
+  that plays once.
+- Shuffle sounds: each sound plays another sound, also in the menus. Looping
+  sounds, long sounds and short sounds each change among themselves.
+- The music and sound shuffles do not change the items or the logic.
 - Hints: some townspeople name a progression item and its location. A share
   of the hints are jokes. Hints do not work yet.
 

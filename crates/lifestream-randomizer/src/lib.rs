@@ -37,6 +37,7 @@
 //! | [`ending`] | Holy goal, credits skip and statistics |
 //! | [`patches`] | Embedded field patches and reward texts |
 //! | [`music`] | Early game music in Kalm and on the world map |
+//! | [`audio_shuffle`] | Shuffled music and sounds |
 //! | [`diamond`] | Diamond WEAPON spawn after the Huge Materia |
 //! | [`shinra`] | Shinra Building key cards of the progressive key card item |
 //! | [`session`] | Session resource, checks and item grants |
@@ -52,6 +53,7 @@
 //! | [`stables`] | Progressive chocobos placed in the stables |
 
 mod archipelago;
+mod audio_shuffle;
 mod battle;
 mod connection;
 mod diamond;
@@ -198,6 +200,7 @@ impl Plugin for RandomizerPlugin {
                 Last,
                 (
                     session::sync_session.run_if(resource_exists::<GameMemory>),
+                    audio_shuffle::sync_audio_shuffle,
                     music::sync_world_music,
                     stables::sync_chocobo_catch,
                     diamond::sync_ultimate_weapon.run_if(resource_exists::<GameMemory>),

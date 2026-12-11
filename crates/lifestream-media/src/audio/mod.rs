@@ -42,9 +42,10 @@ pub use commands::AudioCommandMessage;
 pub use effect_writers::SoundEffectWriters;
 pub use movie_clip::{MovieAudioClip, MovieAudioClock, MovieAudioPlayback};
 pub use pause::PauseAudio;
-pub use sfx_cache::SoundEffectCache;
+pub use sfx_cache::{SoundEffectCache, SoundKind};
 pub use sfx_clip::SfxClip;
 pub use sfx_commands::{PlaySound, RepeatSound, SoundEffect, StopSound};
+pub use track_cache::AudioTrackCache;
 
 use bgm::{apply_bgm_volume_transitions, cleanup_finished_bgm};
 use channel::{
@@ -62,7 +63,7 @@ use sfx_commands::{
     cleanup_finished_sfx, handle_sfx_commands, handle_sfx_repeat_commands,
     handle_sfx_stop_commands, spawn_sound_pan_listener,
 };
-use track_cache::{initialize_audio_track_cache, AudioTrackCache};
+use track_cache::initialize_audio_track_cache;
 
 /// Shared snapshot of engine-visible audio playback state.
 #[derive(Resource, Debug, Default)]

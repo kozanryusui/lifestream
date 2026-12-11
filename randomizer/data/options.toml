@@ -1,6 +1,8 @@
 # Options of a randomizer game. `page` selects the page of the options window;
 # `visible` hides an option while its rule fails, `indent` shows it under the
 # option above, and `value_help` gives a help text per value of a choice.
+# `cosmetic` options change only the presentation; the seed generation leaves
+# them out, so they keep the placement of a seed.
 
 # Goals
 
@@ -912,6 +914,24 @@ kind = "range"
 min = 0
 max = 20
 default = 5
+
+[[option]]
+key = "music_shuffle"
+name = "Shuffle music"
+page = "extras"
+help = "Each song plays another song."
+cosmetic = true
+kind = "toggle"
+default = false
+
+[[option]]
+key = "sound_shuffle"
+name = "Shuffle sounds"
+page = "extras"
+help = "Each sound plays another sound."
+cosmetic = true
+kind = "toggle"
+default = false
 
 [[option]]
 key = "hints"

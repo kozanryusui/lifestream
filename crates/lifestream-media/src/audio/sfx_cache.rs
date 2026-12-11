@@ -4,6 +4,10 @@
 //! keeps the raw `audio.dat` bytes in memory. Individual sound clips are
 //! built on demand via [`resolve`](SoundEffectCache::resolve) and cached as
 //! Bevy asset handles.
+//!
+//! [`SoundEffectCache::substitutes`] replaces sounds by other sounds of the
+//! atlas. The callers keep the requested sound ID; the cache builds the clip
+//! and reports the stream behaviour of the replacement.
 
 use std::collections::HashMap;
 use std::io::Cursor;
@@ -39,6 +43,25 @@ pub struct SoundEffectCache {
     clip_handles: HashMap<u16, Handle<SfxClip>>,
     /// Set after the first init attempt to avoid retrying on failure.
     load_attempted: bool,
+    /// Replacement sound ID per requested 1-based sound ID; a sound without
+    /// an entry plays itself.
+    ///
+    /// The randomizer writes it. A replacement must have the same
+    /// [`SoundKind`] as the requested sound, so that the loop and stream
+    /// behaviour that the scripts expect stays the same.
+    pub substitutes: HashMap<u16, u16>,
+}
+
+/// Playback behaviour of a sound that its replacement must keep.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum SoundKind {
+    /// Plays its loop until a stop.
+    Repeating,
+    /// Plays once through the streaming buffer of channel 1; see
+    /// [`SoundEffectCache::streams`].
+    Streamed,
+    /// Plays once on the addressed channel.
+    Short,
 }
 
 /// Loads `audio.fmt` and `audio.dat` once the VFS becomes available.
@@ -74,12 +97,36 @@ impl SoundEffectCache {
     /// A sound without the loop flag and with more than [`STREAMED_LENGTH`]
     /// atlas data bytes streams. A channel request for such a sound ends the
     /// playback of channel 1 and plays there, whatever channel it addresses.
-    /// Unknown sounds report false.
+    /// Unknown sounds report false. The report is for the sound of
+    /// [`Self::substitutes`] for the ID.
     pub fn streams(&self, id: u16) -> bool {
+        let id = self.substitutes.get(&id).copied().unwrap_or(id);
         self.atlas
             .as_ref()
             .and_then(|atlas| atlas.get(id))
             .is_some_and(|entry| !entry.loops && entry.data_length > STREAMED_LENGTH)
+    }
+
+    /// Returns the [`SoundKind`] of every sound with audio data, in sound ID
+    /// order, or an empty list while the atlas is not loaded.
+    pub fn sound_kinds(&self) -> Vec<(u16, SoundKind)> {
+        let Some(atlas) = &self.atlas else {
+            return Vec::new();
+        };
+        atlas
+            .entries()
+            .filter(|(_, entry)| entry.data_length > 0)
+            .map(|(id, entry)| {
+                let kind = if entry.loops {
+                    SoundKind::Repeating
+                } else if entry.data_length > STREAMED_LENGTH {
+                    SoundKind::Streamed
+                } else {
+                    SoundKind::Short
+                };
+                (id, kind)
+            })
+            .collect()
     }
 
     /// Returns true if the atlas has been loaded.
@@ -89,10 +136,12 @@ impl SoundEffectCache {
 
     /// Resolves a 1-based sound ID to a cached [`SfxClip`] handle.
     ///
+    /// The clip holds the sound of [`Self::substitutes`] for the ID.
     /// On first access, constructs a WAV blob from `audio.dat`, wraps it in
     /// an [`SfxClip`] with the entry's loop metadata, and caches the handle.
     /// Subsequent calls return the cached handle directly.
     pub fn resolve(&mut self, id: u16, clips: &mut Assets<SfxClip>) -> Option<Handle<SfxClip>> {
+        let id = self.substitutes.get(&id).copied().unwrap_or(id);
         // Return cached handle if available.
         if let Some(handle) = self.clip_handles.get(&id) {
             return Some(handle.clone());

@@ -864,6 +864,11 @@ pub struct OptionDef {
     /// Indent steps in the options window, for options that belong to the option above.
     #[serde(default)]
     pub indent: u8,
+    /// Whether the option changes only the presentation of the game, such as
+    /// the music. The seed generation leaves it out, so its value does not
+    /// change the placement of a seed.
+    #[serde(default)]
+    pub cosmetic: bool,
     /// Value kind and default.
     #[serde(flatten)]
     pub kind: OptionKind,

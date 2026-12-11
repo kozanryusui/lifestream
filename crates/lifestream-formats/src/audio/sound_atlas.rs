@@ -143,6 +143,17 @@ impl SoundAtlas {
         self.entries.get((id - 1) as usize).and_then(Option::as_ref)
     }
 
+    /// Iterates the populated entries with their 1-based sound IDs, in ID order.
+    pub fn entries(&self) -> impl Iterator<Item = (u16, &SoundEntry)> {
+        self.entries
+            .iter()
+            .enumerate()
+            .filter_map(|(index, entry)| {
+                let id = u16::try_from(index + 1).ok()?;
+                Some((id, entry.as_ref()?))
+            })
+    }
+
     /// Returns the number of populated (non-empty) entries.
     pub fn len(&self) -> usize {
         self.entries.iter().filter(|e| e.is_some()).count()

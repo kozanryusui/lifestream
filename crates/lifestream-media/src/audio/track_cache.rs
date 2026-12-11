@@ -21,6 +21,12 @@ pub struct AudioTrackCache {
     track_list: Option<TrackList>,
     clip_handles: HashMap<u16, Handle<BgmClip>>,
     load_attempted: bool,
+    /// Replacement music ID per requested music ID; a track without an entry
+    /// plays itself.
+    ///
+    /// The randomizer writes it. The playback state keeps the requested ID,
+    /// and the clip cache keeps the clips by the replacement ID.
+    pub substitutes: HashMap<u16, u16>,
 }
 
 /// Loads `music.idx` once the VFS becomes available.

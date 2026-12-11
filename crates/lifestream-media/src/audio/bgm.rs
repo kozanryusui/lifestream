@@ -613,13 +613,24 @@ fn spawn_music_entity(commands: &mut Commands, handle: Handle<BgmClip>, volume: 
         .id()
 }
 
-/// Resolves and validates a clip without changing active playback.
+/// Resolves and validates the clip of the track that
+/// [`AudioTrackCache::substitutes`] names for a track, without changing active
+/// playback.
 fn resolve_clip_handle(
     vfs: &VFS,
     clips: &mut Assets<BgmClip>,
     track_cache: &mut AudioTrackCache,
     track: u16,
 ) -> Result<Handle<BgmClip>> {
+    let requested = track;
+    let track = track_cache
+        .substitutes
+        .get(&track)
+        .copied()
+        .unwrap_or(track);
+    if track != requested {
+        debug!("BGM track {requested} plays track {track}");
+    }
     if let Some(handle) = track_cache.clip_handle(track) {
         debug!("Using cached decoded BGM clip for track {}", track);
         return Ok(handle.clone());

@@ -21,13 +21,13 @@
 - [`channel.rs`](./channel.rs): `SoundChannels` resource with separate field and battle banks, `SoundChannelPlayback` metadata for active SFX entities, typed channel configuration accessors for all sound channels, immediate channel-volume, pan, and tempo application, timed channel-volume, pan, and tempo transitions, and zero-volume transition stop behavior.
 - [`commands.rs`](./commands.rs): Shared audio command message and dispatch into BGM operations.
 - [`bgm.rs`](./bgm.rs): BGM control state, playback operations, pause and resume behavior, and volume transitions.
-- [`track_cache.rs`](./track_cache.rs): One-time track list initialization, music id resolution, VFS path lookup, and decoded clip handle cache.
+- [`track_cache.rs`](./track_cache.rs): One-time track list initialization, music id resolution, VFS path lookup, decoded clip handle cache, and the music substitutes of the randomizer.
 - [`clip.rs`](./clip.rs): Encoded BGM clip asset, source format enum, and clip construction from encoded bytes.
 - [`audio_stream.rs`](./audio_stream.rs): Shared Symphonia runtime stream opening for both BGM and SFX decoders.
 - [`decoder.rs`](./decoder.rs): Custom Bevy audio decoder for BGM with Symphonia packet streaming, exact internal loop handling, and sample-accurate seek discard.
 - [`movie_clip.rs`](./movie_clip.rs): Movie WebM audio clip asset, Symphonia reader, decoder, audio-owned movie playback state and the movie audio hold.
 - [`sfx_clip.rs`](./sfx_clip.rs): Sound effect clip asset with loop start + loop end support, startup ramping, and a custom Symphonia decoder.
-- [`sfx_cache.rs`](./sfx_cache.rs): `SoundEffectCache` resource — loads `audio.fmt`/`audio.dat` at init, builds and caches `SfxClip` handles on demand.
+- [`sfx_cache.rs`](./sfx_cache.rs): `SoundEffectCache` resource — loads `audio.fmt`/`audio.dat` at init, builds and caches `SfxClip` handles on demand, lists the playback kind of every sound, and applies the sound substitutes of the randomizer.
 - [`sfx_commands.rs`](./sfx_commands.rs): `PlaySound` and `StopSound` for channel-owned SFX control, typed menu-sound construction, fixed Bevy spatial listener setup for script-authored pan, and the SFX dispatch systems that record which sound channel owns each active SFX entity and preserve already-playing loops on repeated same-channel requests.
 
 - [`pause.rs`](./pause.rs): `PauseAudio` requests that pause and resume every active music and sound sink.

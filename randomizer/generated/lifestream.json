@@ -75012,6 +75012,20 @@
       "name": "Limit Reset Trap weight"
     },
     {
+      "default": false,
+      "help": "Each song plays another song.",
+      "key": "music_shuffle",
+      "kind": "toggle",
+      "name": "Shuffle music"
+    },
+    {
+      "default": false,
+      "help": "Each sound plays another sound.",
+      "key": "sound_shuffle",
+      "kind": "toggle",
+      "name": "Shuffle sounds"
+    },
+    {
       "default": true,
       "help": "Some townspeople give hints.",
       "key": "hints",
@@ -80477,5 +80491,5 @@
       "start_key": null
     }
   ],
-  "version": "99d57faf9bf34347"
+  "version": "eb97402f105b0739"
 }
