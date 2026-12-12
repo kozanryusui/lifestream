@@ -928,6 +928,15 @@ max = 20
 default = 5
 
 [[option]]
+key = "death_link"
+name = "Death Link"
+page = "extras"
+help = "Archipelago: your game over ends the games of linked players, and theirs yours."
+placement = false
+kind = "toggle"
+default = false
+
+[[option]]
 key = "music_shuffle"
 name = "Shuffle music"
 page = "extras"

@@ -21,13 +21,14 @@
 //! | [`GameRequest::Leader`] | game memory exists | saved world placement of the party leader |
 //! | [`GameRequest::Chocobo`] | game memory exists | saved world placement of the ridden chocobo |
 //! | [`GameRequest::Win`] | battle is the active scene | Death on every enemy, so the battle ends as won |
+//! | [`GameRequest::Lose`] | battle is the active scene | Death on every party member, so the battle ends as lost |
 
 use lifestream_app::{
     game::GameMemory,
     resource::ItemCatalog,
     scene::{FieldEntry, FieldSpawn, Scene, SceneStack},
 };
-use lifestream_battle::BattleWinRequest;
+use lifestream_battle::{BattleDefeatRequest, BattleWinRequest};
 use lifestream_field::{
     map::{
         jump::{
@@ -114,6 +115,8 @@ pub(super) enum GameRequest {
     World(u16),
     /// Ends the running battle as a won battle.
     Win,
+    /// Ends the running battle as a lost battle.
+    Lose,
     /// Saves the world placement of the party leader, which a world entry at
     /// the leader's saved position, such as arrival 53, restores.
     Leader(VehiclePlacement),
@@ -170,9 +173,10 @@ pub(super) fn parse(command: &str, args: &[&str]) -> Option<Result<GameRequest>>
         ("leader", [x, y, z]) => placement(x, y, z).map(GameRequest::Leader),
         ("chocobo", [x, y, z]) => placement(x, y, z).map(GameRequest::Chocobo),
         ("win", []) => Ok(GameRequest::Win),
+        ("lose", []) => Ok(GameRequest::Lose),
         (
             "field" | "give" | "item" | "materia" | "gil" | "bit" | "byte" | "max" | "party"
-            | "world" | "vehicle" | "leader" | "chocobo" | "win",
+            | "world" | "vehicle" | "leader" | "chocobo" | "win" | "lose",
             _,
         ) => Err(anyhow!("wrong argument count for {command}")),
         _ => return None,
@@ -373,6 +377,7 @@ pub(super) struct GameAccess<'w, 's> {
     external_items: Option<ResMut<'w, Messages<ExternalItem>>>,
     jumps: MessageWriter<'w, FieldMapJumpMessage>,
     wins: MessageWriter<'w, BattleWinRequest>,
+    defeats: MessageWriter<'w, BattleDefeatRequest>,
     entries: MessageWriter<'w, FieldEntry>,
     placement: FieldPlayerPlacement<'w, 's>,
 }
@@ -514,6 +519,14 @@ impl GameAccess<'_, '_> {
                     "win needs a running battle"
                 );
                 self.wins.write(BattleWinRequest);
+                Ok(String::new())
+            }
+            GameRequest::Lose => {
+                ensure!(
+                    self.active_scene() == Some(&Scene::Battle),
+                    "lose needs a running battle"
+                );
+                self.defeats.write(BattleDefeatRequest);
                 Ok(String::new())
             }
             GameRequest::Leader(placement) => {

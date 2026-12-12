@@ -102803,6 +102803,13 @@
     },
     {
       "default": false,
+      "help": "Archipelago: your game over ends the games of linked players, and theirs yours.",
+      "key": "death_link",
+      "kind": "toggle",
+      "name": "Death Link"
+    },
+    {
+      "default": false,
       "help": "Each song plays another song.",
       "key": "music_shuffle",
       "kind": "toggle",
@@ -108317,5 +108324,5 @@
       "start_key": null
     }
   ],
-  "version": "79541ea97938e409"
+  "version": "934ca852d9de7753"
 }

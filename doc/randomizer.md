@@ -92,6 +92,10 @@ party members.
 
 - Traps: a share of the items are traps that play sounds, cause Sadness or
   Fury, cut the party's HP or reset the limit gauges.
+- Death Link (Archipelago games only): a game over of yours ends the games of
+  the linked players, and their game overs end yours. In a battle the party
+  dies; elsewhere the game over screen opens. A death that arrives on the
+  title or the game over screen has no effect.
 - Shuffle music: each song plays another song. A song that repeats plays
   another song that repeats, and a song that plays once plays another song
   that plays once.

@@ -29,6 +29,7 @@
 //! | --- | --- |
 //! | [`start`] | Main screen variant and start profile |
 //! | [`archipelago`] | Archipelago connection, checks and received items |
+//! | [`death_link`] | Death Link: game overs sent to and received from other players |
 //! | [`status`] | Connection status materia |
 //! | [`tracker`] | Tracker screen on the party menu |
 //! | [`traps`] | Trap effects |
@@ -56,6 +57,7 @@ mod archipelago;
 mod audio_shuffle;
 mod battle;
 mod connection;
+mod death_link;
 mod diamond;
 mod ending;
 mod entrances;
@@ -92,6 +94,7 @@ pub use start::RandomizerStartOverride;
 use bevy::prelude::*;
 use bevy_clipboard::Clipboard;
 use lifestream_app::game::GameMemory;
+use lifestream_app::scene::Scene;
 use lifestream_field::data::FieldDataTransforms;
 use lifestream_field::{FieldDataLoadedSystems, FieldPhase};
 use lifestream_menu::option_list::OptionListSystems;
@@ -172,6 +175,19 @@ impl Plugin for RandomizerPlugin {
             .add_message::<ConnectArchipelago>()
             .add_message::<GoalReached>()
             .add_message::<hints::HintShown>()
+            .add_message::<death_link::DeathLinkReceived>()
+            .add_message::<death_link::PartyDied>()
+            .init_resource::<death_link::DeathLinkState>()
+            .add_systems(OnEnter(Scene::GameOver), death_link::report_game_over)
+            .add_systems(
+                Update,
+                (
+                    death_link::apply_death_link
+                        .after(archipelago::poll_archipelago)
+                        .run_if(resource_exists::<RandomizerSession>),
+                    death_link::clear_caused_death,
+                ),
+            )
             .init_resource::<ArchipelagoStatus>()
             // Share codes go through the system clipboard.
             .init_resource::<Clipboard>()

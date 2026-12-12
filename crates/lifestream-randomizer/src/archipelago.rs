@@ -19,20 +19,24 @@
 //!   received index on; delivery advances the index, so a reloaded older save
 //!   receives the newer items again;
 //! - sends the goal status after [`GoalReached`];
-//! - records the hints that townspeople show ([`HintShown`]).
+//! - records the hints that townspeople show ([`HintShown`]);
+//! - with the `death_link` option on, takes part in the Death Link: it sends
+//!   [`PartyDied`] and writes [`DeathLinkReceived`] for the deaths of the
+//!   other players.
 //!
 //! [`ArchipelagoStatus`] reports the state for the connection window and the
 //! status materia.
 
 use crate::connection::CONNECTION_OWNER;
+use crate::death_link::{death_link_on, DeathLinkReceived, PartyDied};
 use crate::hints::HintShown;
 use crate::session::{ExternalItem, RandomizerSession, ReceivedIndex};
 use crate::start::{start_game, RandomizerStartOverride};
 use crate::RandomizerDefinition;
 
 use archipelago_rs::{
-    ClientStatus, Connection, ConnectionOptions, CreateAsHint, Error as ApError, Event,
-    ItemHandling, LocatedItem,
+    ClientStatus, Connection, ConnectionOptions, CreateAsHint, DeathLinkOptions, Error as ApError,
+    Event, ItemHandling, LocatedItem,
 };
 use bevy::prelude::{
     Commands, Message, MessageReader, MessageWriter, NonSendMut, Res, ResMut, Resource,
@@ -52,6 +56,8 @@ use std::time::{Duration, Instant};
 
 /// Game name of the world.
 const GAME: &str = "Lifestream";
+/// Connection tag of the Death Link.
+const DEATH_LINK_TAG: &str = "DeathLink";
 /// Pause before the first retry after a lost connection.
 const FIRST_RETRY: Duration = Duration::from_secs(2);
 /// Longest pause between retries.
@@ -193,6 +199,8 @@ struct Link {
     /// Whether the slot was refused, for example for another seed; the link
     /// stops polling and no retry follows.
     refused: bool,
+    /// Whether the connection carries the Death Link tag.
+    death_link: bool,
 }
 
 impl Link {
@@ -208,6 +216,7 @@ impl Link {
             retry: None,
             goal_pending: false,
             refused: false,
+            death_link: false,
         }
     }
 }
@@ -307,6 +316,8 @@ pub(crate) fn poll_archipelago(
     mut requests: MessageReader<ConnectArchipelago>,
     mut goals: MessageReader<GoalReached>,
     mut hints: MessageReader<HintShown>,
+    mut party_deaths: MessageReader<PartyDied>,
+    mut linked_deaths: MessageWriter<DeathLinkReceived>,
     session: Option<Res<RandomizerSession>>,
     definition: Res<RandomizerDefinition>,
     start_override: Option<Res<RandomizerStartOverride>>,
@@ -400,6 +411,7 @@ pub(crate) fn poll_archipelago(
                 link.retry = Some((next, now + next));
                 link.connection = connect(&link.login);
                 link.sent.clear();
+                link.death_link = false;
             }
             Some(_) => {}
         }
@@ -407,8 +419,12 @@ pub(crate) fn poll_archipelago(
         return;
     }
 
+    let mut deaths = Vec::new();
     for event in link.connection.update() {
         match event {
+            Event::DeathLink { source, cause, .. } => {
+                deaths.push(DeathLinkReceived { source, cause })
+            }
             Event::Connected => {
                 link.retry = None;
                 status.message.clear();
@@ -476,6 +492,26 @@ pub(crate) fn poll_archipelago(
     let Some(ap) = link.connection.client_mut() else {
         return;
     };
+    let death_link = death_link_on(&session, &definition);
+    if link.death_link != death_link {
+        let tags: &[&str] = if death_link { &[DEATH_LINK_TAG] } else { &[] };
+        match ap.update_connection(None, Some(tags.iter().copied())) {
+            Ok(()) => link.death_link = death_link,
+            Err(failure) => error!("Archipelago Death Link tag: {failure}"),
+        }
+    }
+    if link.death_link {
+        // The server sends a death to every linked client, the sender too.
+        let own = ap.this_player().alias().to_string();
+        linked_deaths.write_batch(deaths.into_iter().filter(|death| death.source != own));
+        if party_deaths.read().count() > 0 {
+            let options = DeathLinkOptions::new().cause(format!("{own}'s party fell."));
+            match ap.death_link(options) {
+                Ok(()) => info!("Archipelago Death Link sent"),
+                Err(failure) => error!("Archipelago Death Link: {failure}"),
+            }
+        }
+    }
     let unsent: Vec<i64> = session
         .state
         .checked

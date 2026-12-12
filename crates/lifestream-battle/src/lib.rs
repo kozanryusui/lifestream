@@ -60,7 +60,7 @@ use lifestream_app::scene::{run_scene_schedule, Scene, SceneRequest};
 use lifestream_ui::{gauge::ui_update_gauge_fills, text::mutable::ui_update_mutable_text};
 #[cfg(feature = "dev-tools")]
 pub use mechanics::inspect;
-pub use mechanics::win::BattleWinRequest;
+pub use mechanics::win::{BattleDefeatRequest, BattleWinRequest};
 use mechanics::{action, ai, catalog, chain, combatant, outcome, square, status, turn, wave};
 
 use lifestream_app::state::{AppLoadSystems, AppState};
@@ -118,7 +118,14 @@ impl Plugin for BattlePlugin {
             // The swirl pops the battle scene after a failed encounter.
             .add_message::<SceneRequest>()
             .add_message::<mechanics::win::BattleWinRequest>()
-            .add_systems(Update, mechanics::win::apply_win_requests)
+            .add_message::<mechanics::win::BattleDefeatRequest>()
+            .add_systems(
+                Update,
+                (
+                    mechanics::win::apply_win_requests,
+                    mechanics::win::apply_defeat_requests,
+                ),
+            )
             .add_plugins(effect::capture::history::StageHistoryPlugin)
             .init_resource::<effect::capture::CaptureLayers>()
             .init_resource::<state::BattleSessions>()

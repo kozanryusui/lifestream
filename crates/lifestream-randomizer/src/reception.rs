@@ -1,7 +1,8 @@
 //! Shows items that arrive from outside the game in the top right corner.
 //!
 //! Each [`ItemReceived`] becomes a line such as `Received "Highwind" from
-//! Alice`. A window on the overlay UI plane shows
+//! Alice`, and each [`DeathLinkReceived`] the cause of the death, such as
+//! `Alice's party fell.`. A window on the overlay UI plane shows
 //! one line at a time for [`SHOW_SECONDS`] and then the next one, so it stays
 //! visible in every scene and menu. The window keeps its distance to the
 //! right window edge. Items that the player picks up in the game do not show here; the field
@@ -10,6 +11,7 @@
 //! Each line plays [`ITEM_SOUND`] when it shows, as the field plays before
 //! the message of a received item.
 
+use crate::death_link::DeathLinkReceived;
 use crate::ItemReceived;
 
 use bevy::camera::visibility::RenderLayers;
@@ -61,13 +63,15 @@ pub(crate) struct ReceptionOverlay {
 #[derive(Component)]
 pub(crate) struct ReceptionWindow;
 
-/// Queues the received items and shows them one after another, each with [`ITEM_SOUND`].
+/// Queues the received items and deaths and shows them one after another,
+/// each with [`ITEM_SOUND`].
 ///
 /// Runs every update, also without a session, so a line that is on screen
 /// when the game returns to the title still closes.
 pub(crate) fn show_receptions(
     mut commands: Commands,
     mut received: MessageReader<ItemReceived>,
+    mut deaths: MessageReader<DeathLinkReceived>,
     mut overlay: ResMut<ReceptionOverlay>,
     mut ui: LifestreamUi,
     time: Res<Time>,
@@ -78,6 +82,13 @@ pub(crate) fn show_receptions(
         overlay
             .queue
             .push_back(format!("Received “{}” from {}", item.name, item.sender));
+    }
+    for death in deaths.read() {
+        let line = match &death.cause {
+            Some(cause) => cause.clone(),
+            None => format!("{} died.", death.source),
+        };
+        overlay.queue.push_back(line);
     }
     if let Some(remaining) = &mut overlay.shown {
         *remaining -= time.delta_secs();
