@@ -1288,6 +1288,76 @@ name = "Limit Reset Trap"
 categories = ["trap"]
 effect = { trap = "limit_reset" }
 
+[[item]]
+key = "trap_frog"
+id = 9006
+name = "Frog Trap"
+categories = ["trap"]
+effect = { trap = "frog" }
+
+[[item]]
+key = "trap_mini"
+id = 9007
+name = "Mini Trap"
+categories = ["trap"]
+effect = { trap = "mini" }
+
+[[item]]
+key = "trap_poison"
+id = 9008
+name = "Poison Trap"
+categories = ["trap"]
+effect = { trap = "poison" }
+
+[[item]]
+key = "trap_slow"
+id = 9009
+name = "Slow Trap"
+categories = ["trap"]
+effect = { trap = "slow" }
+
+[[item]]
+key = "trap_confusion"
+id = 9010
+name = "Confusion Trap"
+categories = ["trap"]
+effect = { trap = "confusion" }
+
+[[item]]
+key = "trap_gil_tax"
+id = 9011
+name = "Gil Tax Trap"
+categories = ["trap"]
+effect = { trap = "gil_tax" }
+
+[[item]]
+key = "trap_ap_drain"
+id = 9012
+name = "AP Drain Trap"
+categories = ["trap"]
+effect = { trap = "ap_drain" }
+
+[[item]]
+key = "trap_reverse_controls"
+id = 9013
+name = "Reverse Controls Trap"
+categories = ["trap"]
+effect = { trap = "reverse_controls" }
+
+[[item]]
+key = "trap_encounter"
+id = 9014
+name = "Encounter Trap"
+categories = ["trap"]
+effect = { trap = "encounter" }
+
+[[item]]
+key = "trap_tonberry"
+id = 9015
+name = "Tonberry Trap"
+categories = ["trap"]
+effect = { trap = "tonberry" }
+
 # The Gold Saucer. The Gold Ticket opens the entrance gate (key item 41).
 [[item]]
 key = "gold_ticket"

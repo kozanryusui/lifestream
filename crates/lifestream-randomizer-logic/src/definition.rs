@@ -198,7 +198,7 @@ impl Character {
 }
 
 /// Lists the traps.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Trap {
     /// Plays a loud or long sound.
@@ -211,6 +211,26 @@ pub enum Trap {
     Damage,
     /// Empties the limit gauge of every character.
     LimitReset,
+    /// Gives the party Frog in the current or the next battle.
+    Frog,
+    /// Gives the party Mini in the current or the next battle.
+    Mini,
+    /// Gives the party Poison in the current or the next battle.
+    Poison,
+    /// Gives the party Slow in the current or the next battle.
+    Slow,
+    /// Gives the party Confusion in the current or the next battle.
+    Confusion,
+    /// Takes half of the gil.
+    GilTax,
+    /// Takes a quarter of the AP of every materia's current level.
+    ApDrain,
+    /// Swaps the movement directions for a time.
+    ReverseControls,
+    /// Starts a battle from the encounter table of the place.
+    Encounter,
+    /// Starts a Master Tonberry battle without escape.
+    Tonberry,
 }
 
 impl Trap {
@@ -222,6 +242,16 @@ impl Trap {
             Self::Aggression => "aggression",
             Self::Damage => "damage",
             Self::LimitReset => "limit_reset",
+            Self::Frog => "frog",
+            Self::Mini => "mini",
+            Self::Poison => "poison",
+            Self::Slow => "slow",
+            Self::Confusion => "confusion",
+            Self::GilTax => "gil_tax",
+            Self::ApDrain => "ap_drain",
+            Self::ReverseControls => "reverse_controls",
+            Self::Encounter => "encounter",
+            Self::Tonberry => "tonberry",
         }
     }
 }

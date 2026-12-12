@@ -78,6 +78,8 @@ pub(super) fn prepare(
             Ok(FormationMode::BattleSquare {
                 camera: 0x60 + (random.rng.random::<u8>() & 3),
             })
+        } else if let Some(stage) = encounter.rules.stage {
+            Ok(FormationMode::Stage { stage })
         } else if swap.is_some() {
             // A swap fights on the stage of the requested formation.
             battle

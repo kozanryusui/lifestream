@@ -303,8 +303,8 @@ pub(super) fn field_movement_update_ladder_animation(
         let is_manual = field_entity.player_controlled && input_status.player_movement_allowed();
         let (forward_held, backward_held) = if is_manual {
             (
-                input.is_held(ladder_key_to_input_button(&controller.forward_key)),
-                input.is_held(ladder_key_to_input_button(&controller.backward_key)),
+                input.is_movement_held(ladder_key_to_input_button(&controller.forward_key)),
+                input.is_movement_held(ladder_key_to_input_button(&controller.backward_key)),
             )
         } else {
             (false, false)

@@ -156,7 +156,8 @@ pub(super) fn field_movement_input(
         field_entity.default_run_speed / 4.0 * movie
     };
 
-    let stick_direction = input.stick.as_ref().and_then(|stick| {
+    let stick = input.movement_stick();
+    let stick_direction = stick.as_ref().and_then(|stick| {
         let camera = field_camera.as_ref()?;
         Some((stick_ground_direction(camera, stick)?, stick))
     });
@@ -182,16 +183,16 @@ pub(super) fn field_movement_input(
     }
 
     let (mut target_x, mut target_y): (f32, f32) = (0.0, 0.0);
-    if input.is_held(InputButton::Up) {
+    if input.is_movement_held(InputButton::Up) {
         target_x += 1.0;
     }
-    if input.is_held(InputButton::Down) {
+    if input.is_movement_held(InputButton::Down) {
         target_x -= 1.0;
     }
-    if input.is_held(InputButton::Left) {
+    if input.is_movement_held(InputButton::Left) {
         target_y += 1.0;
     }
-    if input.is_held(InputButton::Right) {
+    if input.is_movement_held(InputButton::Right) {
         target_y -= 1.0;
     }
 

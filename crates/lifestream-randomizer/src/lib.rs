@@ -14,6 +14,8 @@
 //! | `GrowthParameters` | EXP, AP and gil percentages of the gain options |
 //! | `LimitLearning` | Battles teach no limits while limits are items |
 //! | `BattleStatusRequest` | Traps during battles |
+//! | `ForcedEncounter`, `ForcedEncounterStarted` | Encounter and Tonberry traps |
+//! | `MovementReversal` | Reverse Controls trap |
 //! | `CreditsSkip`, `CreditsFinished` | Credits skip and statistics |
 //! | `PartyMenuActions` | Assist opens the tracker |
 //! | `ShopExtensions`, `ShopOfferBought` | Shuffled stock and shop checks |
@@ -93,7 +95,9 @@ pub use start::RandomizerStartOverride;
 
 use bevy::prelude::*;
 use bevy_clipboard::Clipboard;
+use lifestream_app::game::encounter::{ForcedEncounter, ForcedEncounterStarted};
 use lifestream_app::game::GameMemory;
+use lifestream_app::player_input::MovementReversal;
 use lifestream_app::scene::Scene;
 use lifestream_field::data::FieldDataTransforms;
 use lifestream_field::{FieldDataLoadedSystems, FieldPhase};
@@ -194,6 +198,15 @@ impl Plugin for RandomizerPlugin {
             .init_non_send::<archipelago::ArchipelagoClient>()
             .init_resource::<reception::ReceptionOverlay>()
             .init_resource::<traps::TrapSiren>()
+            .init_resource::<traps::ReverseControls>()
+            .init_resource::<ForcedEncounter>()
+            .init_resource::<MovementReversal>()
+            .add_message::<ForcedEncounterStarted>()
+            .add_systems(
+                Update,
+                (traps::release_waiting_traps, traps::run_reverse_controls)
+                    .after(session::deliver_items),
+            )
             .add_systems(
                 Update,
                 (

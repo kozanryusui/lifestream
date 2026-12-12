@@ -10,7 +10,7 @@ use crate::join::{
     grant_limit, grant_progressive_limit, granted_materia, join_character, JoinRules,
 };
 use crate::start;
-use crate::traps::{spring, TrapSiren};
+use crate::traps::{spring, ReverseControls, TrapSiren};
 use crate::{RandomizerDefinition, SAVE_SECTION};
 
 use anyhow::{Context, Result};
@@ -340,10 +340,11 @@ pub(crate) fn deliver_items(
     definition: Res<RandomizerDefinition>,
     mut received: MessageWriter<ItemReceived>,
     mut joining: Joining,
-    (mut sounds, mut siren, mut battle): (
+    (mut sounds, mut siren, mut battle, mut reverse): (
         MessageWriter<PlaySound>,
         ResMut<TrapSiren>,
         MessageWriter<BattleStatusRequest>,
+        ResMut<ReverseControls>,
     ),
 ) {
     if session.pending.is_empty() {
@@ -402,6 +403,7 @@ pub(crate) fn deliver_items(
                 &mut sounds,
                 &mut siren,
                 &mut battle,
+                (&mut session.state.waiting_traps, &mut reverse),
             );
         } else if let Err(failure) = grant(
             &mut memory.memory,

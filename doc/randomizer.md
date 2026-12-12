@@ -91,7 +91,20 @@ party members.
 ### Extras
 
 - Traps: a share of the items are traps that play sounds, cause Sadness or
-  Fury, cut the party's HP or reset the limit gauges.
+  Fury, cut the party's HP or reset the limit gauges. Each trap has its own
+  weight. The traps that are off by default:
+  - Frog, Mini, Poison, Slow and Confusion act on the party in the current
+    battle, or in the next battle if none runs.
+  - Gil Tax takes half of your gil.
+  - AP Drain takes a quarter of the AP of every materia's current level, but
+    no materia loses a level.
+  - Reverse Controls swaps the movement directions on the field and the world
+    map for 30 seconds.
+  - Encounter starts a random battle at the next place with random battles.
+  - Tonberry starts a Master Tonberry battle that you cannot escape from, at
+    the next place with random battles.
+
+  Traps that wait for their moment are kept in your save.
 - Death Link (Archipelago games only): a game over of yours ends the games of
   the linked players, and their game overs end yours. In a battle the party
   dies; elsewhere the game over screen opens. A death that arrives on the

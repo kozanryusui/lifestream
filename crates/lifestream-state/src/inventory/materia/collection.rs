@@ -1,11 +1,13 @@
-//! Ownership queries and removals over the materia of the whole party live here.
+//! Ownership queries and changes over the materia of the whole party live here.
 //!
 //! Field scripts ask whether the party owns a set of materia and exchange a
 //! set for a reward. The party covers the weapon and armor sockets of every
-//! PHS-available character and the party stock.
+//! PHS-available character and the party stock. The AP drain of the
+//! randomizer covers every materia that the game holds.
 
 use super::theft::record_characters;
 use super::MateriaInstance;
+use crate::catalog::ItemCatalog;
 use crate::FF7Memory;
 use lifestream_formats::MateriaId;
 
@@ -56,6 +58,49 @@ impl FF7Memory {
         {
             *slot = None;
         }
+    }
+
+    /// Removes a share of the AP span of each materia's current level.
+    ///
+    /// Covers the sockets of every character record, the party stock and the
+    /// materia that Yuffie stole. Each materia loses `percent` of the AP from
+    /// the start of its current level to the next level, but never drops
+    /// below the start of the level, so no ability goes. Mastered materia and
+    /// materia without a next level stay unchanged.
+    pub fn drain_materia_ap(&mut self, catalog: &ItemCatalog, percent: u32) {
+        let drain = |socket: &mut Option<MateriaInstance>| {
+            let Some(MateriaInstance::Unmastered { id, ap }) = socket else {
+                return;
+            };
+            let Some(definition) = catalog.materia(id) else {
+                return;
+            };
+            let current = u64::from(*ap);
+            let thresholds = definition.ap_thresholds.iter().copied();
+            let level_start = thresholds
+                .clone()
+                .filter(|threshold| current >= *threshold)
+                .max()
+                .unwrap_or(0);
+            let Some(next_level) = thresholds.filter(|threshold| current < *threshold).min() else {
+                return;
+            };
+            let cut = (next_level - level_start) * u64::from(percent.min(100)) / 100;
+            let drained = current.saturating_sub(cut).max(level_start);
+            *ap = u32::try_from(drained).unwrap_or(*ap);
+        };
+        for record in &mut self.savemap.character_records {
+            record
+                .materia_weapon
+                .iter_mut()
+                .chain(record.materia_armor.iter_mut())
+                .for_each(drain);
+        }
+        self.savemap
+            .party_materia
+            .iter_mut()
+            .chain(self.savemap.yuffie_stolen_materia.iter_mut())
+            .for_each(drain);
     }
 
     /// Iterates the socketed materia of PHS-available characters and the party stock.

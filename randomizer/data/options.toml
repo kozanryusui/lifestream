@@ -871,7 +871,7 @@ default = 0
 key = "trap_weight_sound"
 name = "Sound Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never."
+help = "How often this trap appears; 0 is never. How often this trap appears;"
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -883,7 +883,7 @@ default = 10
 key = "trap_weight_depression"
 name = "Depression Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never."
+help = "How often this trap appears; 0 is never. How often this trap appears;"
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -895,7 +895,7 @@ default = 5
 key = "trap_weight_aggression"
 name = "Aggression Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never."
+help = "How often this trap appears; 0 is never. How often this trap appears;"
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -907,7 +907,7 @@ default = 5
 key = "trap_weight_damage"
 name = "Damage Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never."
+help = "How often this trap appears; 0 is never. How often this trap appears;"
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -919,13 +919,133 @@ default = 1
 key = "trap_weight_limit_reset"
 name = "Limit Reset Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never."
+help = "How often this trap appears; 0 is never. How often this trap appears;"
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
 min = 0
 max = 20
 default = 5
+
+[[option]]
+key = "trap_weight_frog"
+name = "Frog Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. Frog on the party in the current or the next battle."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_mini"
+name = "Mini Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. Mini on the party in the current or the next battle."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_poison"
+name = "Poison Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. Poison on the party in the current or the next battle."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_slow"
+name = "Slow Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. Slow on the party in the current or the next battle."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_confusion"
+name = "Confusion Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. Confusion on the party in the current or the next battle."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_gil_tax"
+name = "Gil Tax Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. Takes half of the gil."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_ap_drain"
+name = "AP Drain Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. Every materia loses a quarter of the AP of its current level."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_reverse_controls"
+name = "Reverse Controls Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. Movement directions swap for 30 seconds."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_encounter"
+name = "Encounter Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. A random battle at the next place with random battles."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
+
+[[option]]
+key = "trap_weight_tonberry"
+name = "Tonberry Trap weight"
+page = "extras"
+help = "How often this trap appears; 0 is never. A Master Tonberry battle without escape at the next place with random battles."
+visible = "option.trap_percent >= 1"
+indent = 1
+kind = "range"
+min = 0
+max = 20
+default = 0
 
 [[option]]
 key = "death_link"

@@ -27,7 +27,8 @@ use lifestream_app::resource::ItemCatalog;
 
 use bevy::{ecs::system::SystemParam, prelude::*};
 use lifestream_app::game::encounter::{
-    EncounterMode, EncounterRate, EncounterRules, StartEncounter,
+    EncounterMode, EncounterRate, EncounterRules, ForcedBattle, ForcedEncounter,
+    ForcedEncounterStarted, StartEncounter,
 };
 use lifestream_app::scene::Scene;
 use lifestream_formats::fld::EncounterTable;
@@ -60,6 +61,7 @@ pub fn start_encounter(formation: u16, flags: &BattleModeFlags) -> StartEncounte
                 EncounterMode::Ordinary
             },
             random: false,
+            stage: None,
         },
         defeat_ends_game: !flags.disable_game_over,
         countdown: None,
@@ -146,6 +148,8 @@ impl Plugin for FieldEncounterPlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<StartEncounter>()
             .init_resource::<EncounterRate>()
+            .init_resource::<ForcedEncounter>()
+            .add_message::<ForcedEncounterStarted>()
             .add_message::<FieldGameOverRequest>()
             .add_message::<FieldBattleFinished>()
             .add_message::<FieldPlayerStep>()
@@ -184,6 +188,10 @@ fn reset(mut settings: ResMut<FieldEncounterSettings>, mut state: ResMut<FieldEn
 /// Every eighth moving frame also advances the field step counter in the
 /// game memory. [`EncounterRate`] scales the battle threshold. While a map jump is pending, steps count for nothing, as in
 /// the original, where the exit line suppresses the encounter check.
+///
+/// A [`ForcedEncounter`] starts at the first check with random battles on:
+/// a table battle skips the threshold roll, an inescapable battle starts its
+/// formation without the table.
 #[allow(clippy::too_many_arguments)]
 fn roll(
     departure: Option<Res<FieldDeparture>>,
@@ -196,6 +204,8 @@ fn roll(
     mut random: ResMut<GameRandom>,
     mut requests: MessageWriter<StartEncounter>,
     rate: Res<EncounterRate>,
+    mut forced: ResMut<ForcedEncounter>,
+    mut started: MessageWriter<ForcedEncounterStarted>,
 ) {
     let Some(field) = field.filter(|_| departure.is_none()) else {
         steps.clear();
@@ -217,6 +227,21 @@ fn roll(
         if settings.random_disabled || !table.enabled || table.rate == 0 {
             continue;
         }
+        if let Some(ForcedBattle::Inescapable { formation, stage }) = forced.pending {
+            forced.pending = None;
+            state.danger = 0;
+            state.frame_phase = 0;
+            info!("Forced inescapable encounter formation {formation} on stage {stage}");
+            let mut request = start_encounter(formation, &settings.flags);
+            request.rules.disable_escape = true;
+            request.rules.stage = Some(stage);
+            requests.write(request);
+            started.write(ForcedEncounterStarted {
+                battle: ForcedBattle::Inescapable { formation, stage },
+            });
+            steps.clear();
+            return;
+        }
         // Field units per second to raw fp8 units per frame: speed * 256 / 30.
         let raw_speed = (step.speed * 256.0 / 30.0).clamp(0.0, f32::from(u16::MAX)) as u16;
         state.danger = state.danger.wrapping_add(raw_speed / u16::from(table.rate));
@@ -233,7 +258,8 @@ fn roll(
         let threshold = ((u32::from(state.danger) * u32::from(modifiers.rate_factor)) >> 12)
             * u32::from(rate.percent)
             / 100;
-        if u32::from(rng.random::<u8>()) >= threshold {
+        let forced_table = forced.pending == Some(ForcedBattle::Table);
+        if u32::from(rng.random::<u8>()) >= threshold && !forced_table {
             continue;
         }
         let (formation, keeps_preemptive) = select(
@@ -250,6 +276,12 @@ fn roll(
         let mut request = start_encounter(formation, &flags);
         request.rules.random = true;
         requests.write(request);
+        if forced_table {
+            forced.pending = None;
+            started.write(ForcedEncounterStarted {
+                battle: ForcedBattle::Table,
+            });
+        }
         steps.clear();
         return;
     }

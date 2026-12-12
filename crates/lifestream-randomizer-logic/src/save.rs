@@ -8,7 +8,7 @@
 //! (R4) reads it when a save loads and writes it when the game saves.
 //! Archipelago games also keep their slot in [`RemoteGame`].
 
-use crate::definition::{Character, Definition, OptionKind};
+use crate::definition::{Character, Definition, OptionKind, Trap};
 use crate::rule::OptionValue;
 
 use serde::{Deserialize, Serialize};
@@ -51,6 +51,11 @@ pub struct SaveState {
     /// found; the starting inventory does not count.
     #[serde(default)]
     pub received_checks: u32,
+    /// Received traps that wait for their moment, in arrival order: status
+    /// traps for a battle, the Gil Tax and AP Drain traps for the field or
+    /// the world map, and battle traps for a place with random battles.
+    #[serde(default)]
+    pub waiting_traps: Vec<Trap>,
     /// Owned extension items: item id to count.
     #[serde(default)]
     pub owned: BTreeMap<u32, u32>,

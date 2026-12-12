@@ -49,7 +49,8 @@ use crate::{
     WorldFrameSystems, WorldMapKind, WorldPhase, WorldSimulation, WorldTerrain,
 };
 use lifestream_app::game::encounter::{
-    EncounterMode, EncounterRate, EncounterRules, StartEncounter,
+    EncounterMode, EncounterRate, EncounterRules, ForcedBattle, ForcedEncounter,
+    ForcedEncounterStarted, StartEncounter,
 };
 use lifestream_app::game::{GameMemory, GameRandom};
 use lifestream_app::scene::{Scene, SceneReentry};
@@ -94,6 +95,10 @@ struct WorldBattle {
     yuffie: bool,
     /// Whether the random encounter roll selected the battle.
     random: bool,
+    /// Whether the battle forbids escape regardless of the formation.
+    inescapable: bool,
+    /// Battle stage that replaces the formation's stage; `None` keeps it.
+    stage: Option<u16>,
     /// Countdown in seconds that the battle runs against, from the script battle-timer
     /// request; absent for ordinary battles. A countdown that reaches zero ends the game
     /// unless the party escapes.
@@ -213,6 +218,8 @@ struct PendingBattle {
 pub(crate) fn register(app: &mut App) {
     app.add_message::<StartEncounter>()
         .init_resource::<EncounterRate>()
+        .init_resource::<ForcedEncounter>()
+        .add_message::<ForcedEncounterStarted>()
         .add_message::<WorldBattleFinished>()
         .init_resource::<WorldEncounterGate>()
         .init_resource::<WorldYuffieEncounters>()
@@ -267,6 +274,8 @@ fn open_scripted(
             preemptive: battle.preemptive,
             yuffie: battle.yuffie,
             random: false,
+            inescapable: false,
+            stage: None,
             countdown: runtime.state.battle_countdown.take(),
         },
         BATTLE_MUSIC_STATE,
@@ -276,6 +285,11 @@ fn open_scripted(
 /// Advances the step counter and opens a random battle when the meter roll succeeds.
 ///
 /// [`EncounterRate`] scales the meter increment.
+///
+/// A [`ForcedEncounter`] starts at the first moving frame on encounter
+/// terrain whose area table is enabled: a table battle skips the step
+/// counter, the meter roll and the Yuffie branch; an inescapable battle
+/// starts its formation without the table.
 fn roll(
     mut runtime: ResMut<WorldRuntime>,
     mut state: ResMut<WorldEncounterState>,
@@ -288,6 +302,10 @@ fn roll(
     gate: Res<WorldEncounterGate>,
     yuffie: Res<WorldYuffieEncounters>,
     encounter_rate: Res<EncounterRate>,
+    (mut forced, mut started): (
+        ResMut<ForcedEncounter>,
+        MessageWriter<ForcedEncounterStarted>,
+    ),
 ) {
     if gate.field_disabled
         || state.pending.is_some()
@@ -320,7 +338,41 @@ fn roll(
     if terrain.attributes.special != TriangleSpecial::EncounterEligible || !moved {
         return;
     }
-    let attempt = state.counter > 15;
+    let table_enabled = state.tables.as_ref().is_some_and(|tables| {
+        tables
+            .table(
+                terrain.attributes.encounter_area,
+                terrain.attributes.terrain,
+            )
+            .enabled()
+    });
+    let forced_battle = forced.pending.filter(|_| table_enabled);
+    if let Some(ForcedBattle::Inescapable { formation, stage }) = forced_battle {
+        forced.pending = None;
+        state.counter = 0;
+        info!("World forced inescapable encounter formation {formation} on stage {stage}");
+        open(
+            &mut state,
+            &mut audio,
+            &mut requests,
+            WorldBattle {
+                formation,
+                preemptive: false,
+                yuffie: false,
+                random: false,
+                inescapable: true,
+                stage: Some(stage),
+                countdown: runtime.state.battle_countdown.take(),
+            },
+            BATTLE_MUSIC_STATE,
+        );
+        started.write(ForcedEncounterStarted {
+            battle: ForcedBattle::Inescapable { formation, stage },
+        });
+        return;
+    }
+    let forced_table = forced_battle == Some(ForcedBattle::Table);
+    let attempt = state.counter > 15 || forced_table;
     state.counter += 1;
     if !attempt {
         return;
@@ -336,7 +388,7 @@ fn roll(
     // Factors above 16 double: rate = r * (1 + (r > 16)).
     let doubled = |value: u8| u32::from(value) * (1 + u32::from(value > 16));
     let rate = doubled(modifiers.rate_factor);
-    if rate == 0 {
+    if rate == 0 && !forced_table {
         return;
     }
     let Some(tables) = state.tables.as_ref() else {
@@ -357,12 +409,13 @@ fn roll(
     // The rate option scales the meter increment; 0 % adds nothing.
     let increment = i32::try_from(i64::from(increment) * i64::from(encounter_rate.percent) / 100)
         .unwrap_or(i32::MAX);
-    if increment == 0 {
+    if increment == 0 && !forced_table {
         return;
     }
     state.meter = state.meter.saturating_add(increment);
     let rng = &mut random.rng;
-    if state.meter >> 8 <= i32::from(rng.random::<u8>()) || !table.enabled() {
+    let meter_failed = state.meter >> 8 <= i32::from(rng.random::<u8>());
+    if (meter_failed && !forced_table) || !table.enabled() {
         return;
     }
     // The Yuffie branch draws its chance byte before the other tables and keeps the meter.
@@ -376,7 +429,7 @@ fn roll(
     };
     let yuffie_terrain = jungle || terrain.attributes.terrain == TerrainType::Forest;
     let chance = WorldEncounters::yuffie_chance(terrain.attributes.encounter_area);
-    if yuffie_roll < chance && yuffie_terrain && yuffie_enabled {
+    if yuffie_roll < chance && yuffie_terrain && yuffie_enabled && !forced_table {
         let level = memory
             .memory
             .savemap()
@@ -402,6 +455,8 @@ fn roll(
                     // A fight without the field transition returns as other battles do.
                     yuffie: original,
                     random: true,
+                    inescapable: false,
+                    stage: None,
                     countdown: runtime.state.battle_countdown.take(),
                 },
                 BATTLE_MUSIC_STATE,
@@ -431,6 +486,12 @@ fn roll(
         return;
     };
     info!("World random encounter formation {formation}");
+    if forced_table {
+        forced.pending = None;
+        started.write(ForcedEncounterStarted {
+            battle: ForcedBattle::Table,
+        });
+    }
     open(
         &mut state,
         &mut audio,
@@ -440,6 +501,8 @@ fn roll(
             preemptive,
             yuffie: false,
             random: true,
+            inescapable: false,
+            stage: None,
             countdown: runtime.state.battle_countdown.take(),
         },
         BATTLE_MUSIC_STATE + i32::from(chocobo),
@@ -559,6 +622,8 @@ fn open(
                 EncounterMode::Ordinary
             },
             random: battle.random,
+            disable_escape: battle.inescapable,
+            stage: battle.stage,
             ..default()
         },
         defeat_ends_game: true,

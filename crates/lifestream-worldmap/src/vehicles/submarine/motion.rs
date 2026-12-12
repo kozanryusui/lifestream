@@ -49,8 +49,8 @@ impl WorldSimulation {
         if actor.model.as_ref() != Some(&WorldModel::Submarine) {
             return;
         }
-        let up = input.is_held(InputButton::Up);
-        let down = input.is_held(InputButton::Down);
+        let up = input.is_movement_held(InputButton::Up);
+        let down = input.is_movement_held(InputButton::Down);
         // Both checks read the depth before either step, so each can overshoot
         // its bound by one step, and Up and Down held together both apply.
         let depth = actor.position.y;
@@ -70,7 +70,7 @@ impl WorldSimulation {
         // halves the rate, and a side whose shoulder is not held halves it again.
         let turn = |button: InputButton, shoulder: InputButton| {
             let shoulder = input.is_held(shoulder);
-            let count = i32::from(input.is_held(button)) + i32::from(shoulder);
+            let count = i32::from(input.is_movement_held(button)) + i32::from(shoulder);
             let rate = YAW_STEP * count * if up || down { 1 } else { 2 };
             if shoulder {
                 rate

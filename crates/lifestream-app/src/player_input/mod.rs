@@ -411,6 +411,20 @@ pub struct FixedPlayerInput {
     gameplay: ButtonState<InputButton>,
     /// Left stick tilt from the latest physical sample, or `None` inside the dead zone.
     pub stick: Option<AnalogStick>,
+    /// Whether movement reads opposite directions; copied from [`MovementReversal`].
+    movement_reversed: bool,
+}
+
+/// Swaps the movement directions of the field and the world map while `active`.
+///
+/// The owner sets it, for example a randomizer trap. Movement systems read
+/// the directions through [`FixedPlayerInput::is_movement_held`] and
+/// [`FixedPlayerInput::movement_stick`]; menus, battles and scripts keep the
+/// original directions.
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct MovementReversal {
+    /// Whether movement directions are swapped: Up with Down, Left with Right.
+    pub active: bool,
 }
 
 impl FixedPlayerInput {
@@ -427,7 +441,37 @@ impl FixedPlayerInput {
                 ..default()
             },
             stick: None,
+            movement_reversed: false,
         }
+    }
+
+    /// Returns whether a movement direction is held, after [`MovementReversal`].
+    ///
+    /// While the reversal is active, Up reads Down, Left reads Right and the
+    /// other way round. Other buttons read as [`Self::is_held`].
+    pub fn is_movement_held(&self, button: InputButton) -> bool {
+        let button = match (self.movement_reversed, button) {
+            (false, button) => button,
+            (true, InputButton::Up) => InputButton::Down,
+            (true, InputButton::Down) => InputButton::Up,
+            (true, InputButton::Left) => InputButton::Right,
+            (true, InputButton::Right) => InputButton::Left,
+            (true, button) => button,
+        };
+        self.is_held(button)
+    }
+
+    /// Returns the stick tilt for movement, pointing the other way while
+    /// [`MovementReversal`] is active.
+    pub fn movement_stick(&self) -> Option<AnalogStick> {
+        self.stick.as_ref().map(|stick| AnalogStick {
+            direction: if self.movement_reversed {
+                -stick.direction
+            } else {
+                stick.direction
+            },
+            magnitude: stick.magnitude,
+        })
     }
 
     /// Returns whether the semantic gameplay button is held.
@@ -520,6 +564,7 @@ impl Plugin for PlayerInputPlugin {
             .init_resource::<PlayerInput>()
             .init_resource::<FixedPlayerInput>()
             .init_resource::<FixedPlayerInputAccumulator>()
+            .init_resource::<MovementReversal>()
             .add_systems(
                 PreUpdate,
                 (customize::apply, player_input_sample, clear_handoff_edges)
@@ -761,9 +806,11 @@ fn update_repeats(
 fn player_input_latch_fixed(
     mut input: ResMut<FixedPlayerInput>,
     mut accumulator: ResMut<FixedPlayerInputAccumulator>,
+    reversal: Res<MovementReversal>,
 ) {
     input.gameplay.latch(&mut accumulator.gameplay);
     input.stick.clone_from(&accumulator.stick);
+    input.movement_reversed = reversal.active;
 }
 
 /// Returns whether a physical input source is active in the latest Bevy input sample.

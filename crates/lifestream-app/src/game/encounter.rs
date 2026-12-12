@@ -6,7 +6,8 @@
 //! formation and the [`EncounterRules`] after the swirl.
 //!
 //! [`EncounterRate`] scales how often the random battles of both sources
-//! start.
+//! start. [`ForcedEncounter`] starts a battle at the next step where a random
+//! battle could start; the source reports it with [`ForcedEncounterStarted`].
 
 use crate::scene::Scene;
 
@@ -27,6 +28,47 @@ impl Default for EncounterRate {
     fn default() -> Self {
         Self { percent: 100 }
     }
+}
+
+/// Battle that [`ForcedEncounter`] requests.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ForcedBattle {
+    /// A formation from the encounter table of the place, selected as a
+    /// random battle would; it counts as a random battle.
+    Table,
+    /// A fixed formation without escape on a given stage; it does not count
+    /// as a random battle.
+    Inescapable {
+        /// Scene battle formation ID, from 0 through 1023.
+        formation: u16,
+        /// Battle stage, from 0 through 89.
+        stage: u16,
+    },
+}
+
+/// Requests a battle at the next step where a random battle could start.
+///
+/// The owner sets it, for example a randomizer trap. The field and the
+/// world map random battle rolls check it at each roll point where random
+/// battles are on and the place has an encounter table: on the field every
+/// eighth moving frame under player control, on the world map every moving
+/// frame on encounter terrain. They start the battle without the rate roll,
+/// clear the request and write [`ForcedEncounterStarted`]. [`EncounterRate`]
+/// does not apply.
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct ForcedEncounter {
+    /// Battle that waits for a roll point; `None` requests nothing.
+    pub pending: Option<ForcedBattle>,
+}
+
+/// Reports that a roll point started the battle of [`ForcedEncounter`].
+///
+/// The field or the world map writes it in [`FixedUpdate`] together with the
+/// [`StartEncounter`].
+#[derive(Message, Debug, Clone, Copy)]
+pub struct ForcedEncounterStarted {
+    /// Battle that started.
+    pub battle: ForcedBattle,
 }
 
 /// Requests a battle over the field or the world map.
@@ -72,6 +114,10 @@ pub struct EncounterRules {
     /// Marks a random encounter of the field or world map roll; scripted
     /// battles leave it clear.
     pub random: bool,
+    /// Battle stage, from 0 through 89, that replaces the formation's stage;
+    /// `None` keeps it. Cameras, layout and enemies stay as the formation
+    /// defines them.
+    pub stage: Option<u16>,
 }
 
 /// Lists the special modes that a source can request with an encounter.

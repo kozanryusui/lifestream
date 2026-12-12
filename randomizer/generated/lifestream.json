@@ -72681,6 +72681,276 @@
     },
     {
       "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "frog",
+      "id": 9006,
+      "key": "trap_frog",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Frog Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "mini",
+      "id": 9007,
+      "key": "trap_mini",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Mini Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "poison",
+      "id": 9008,
+      "key": "trap_poison",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Poison Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "slow",
+      "id": 9009,
+      "key": "trap_slow",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Slow Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "confusion",
+      "id": 9010,
+      "key": "trap_confusion",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Confusion Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "gil_tax",
+      "id": 9011,
+      "key": "trap_gil_tax",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Gil Tax Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "ap_drain",
+      "id": 9012,
+      "key": "trap_ap_drain",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "AP Drain Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "reverse_controls",
+      "id": 9013,
+      "key": "trap_reverse_controls",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Reverse Controls Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "encounter",
+      "id": 9014,
+      "key": "trap_encounter",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Encounter Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "trap"
+      ],
+      "character": false,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": "tonberry",
+      "id": 9015,
+      "key": "trap_tonberry",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Tonberry Trap",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "start": null
+    },
+    {
+      "categories": [
         "progression"
       ],
       "character": false,
@@ -102758,7 +103028,7 @@
     },
     {
       "default": 10,
-      "help": "How often this trap appears; 0 is never.",
+      "help": "How often this trap appears; 0 is never. How often this trap appears;",
       "key": "trap_weight_sound",
       "kind": "range",
       "max": 20,
@@ -102767,7 +103037,7 @@
     },
     {
       "default": 5,
-      "help": "How often this trap appears; 0 is never.",
+      "help": "How often this trap appears; 0 is never. How often this trap appears;",
       "key": "trap_weight_depression",
       "kind": "range",
       "max": 20,
@@ -102776,7 +103046,7 @@
     },
     {
       "default": 5,
-      "help": "How often this trap appears; 0 is never.",
+      "help": "How often this trap appears; 0 is never. How often this trap appears;",
       "key": "trap_weight_aggression",
       "kind": "range",
       "max": 20,
@@ -102785,7 +103055,7 @@
     },
     {
       "default": 1,
-      "help": "How often this trap appears; 0 is never.",
+      "help": "How often this trap appears; 0 is never. How often this trap appears;",
       "key": "trap_weight_damage",
       "kind": "range",
       "max": 20,
@@ -102794,12 +103064,102 @@
     },
     {
       "default": 5,
-      "help": "How often this trap appears; 0 is never.",
+      "help": "How often this trap appears; 0 is never. How often this trap appears;",
       "key": "trap_weight_limit_reset",
       "kind": "range",
       "max": 20,
       "min": 0,
       "name": "Limit Reset Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. Frog on the party in the current or the next battle.",
+      "key": "trap_weight_frog",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Frog Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. Mini on the party in the current or the next battle.",
+      "key": "trap_weight_mini",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Mini Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. Poison on the party in the current or the next battle.",
+      "key": "trap_weight_poison",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Poison Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. Slow on the party in the current or the next battle.",
+      "key": "trap_weight_slow",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Slow Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. Confusion on the party in the current or the next battle.",
+      "key": "trap_weight_confusion",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Confusion Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. Takes half of the gil.",
+      "key": "trap_weight_gil_tax",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Gil Tax Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. Every materia loses a quarter of the AP of its current level.",
+      "key": "trap_weight_ap_drain",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "AP Drain Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. Movement directions swap for 30 seconds.",
+      "key": "trap_weight_reverse_controls",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Reverse Controls Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. A random battle at the next place with random battles.",
+      "key": "trap_weight_encounter",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Encounter Trap weight"
+    },
+    {
+      "default": 0,
+      "help": "How often this trap appears; 0 is never. A Master Tonberry battle without escape at the next place with random battles.",
+      "key": "trap_weight_tonberry",
+      "kind": "range",
+      "max": 20,
+      "min": 0,
+      "name": "Tonberry Trap weight"
     },
     {
       "default": false,
@@ -108324,5 +108684,5 @@
       "start_key": null
     }
   ],
-  "version": "934ca852d9de7753"
+  "version": "556f9d1860040ba0"
 }

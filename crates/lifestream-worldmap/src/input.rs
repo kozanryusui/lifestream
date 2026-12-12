@@ -40,15 +40,14 @@ impl WorldIntent {
     pub fn read(input: &FixedPlayerInput) -> Self {
         Self {
             direction: IVec2::new(
-                i32::from(input.is_held(InputButton::Right))
-                    - i32::from(input.is_held(InputButton::Left)),
-                i32::from(input.is_held(InputButton::Down))
-                    - i32::from(input.is_held(InputButton::Up)),
+                i32::from(input.is_movement_held(InputButton::Right))
+                    - i32::from(input.is_movement_held(InputButton::Left)),
+                i32::from(input.is_movement_held(InputButton::Down))
+                    - i32::from(input.is_movement_held(InputButton::Up)),
             ),
             // Stick Y points up on screen; world Up is negative Z.
             stick: input
-                .stick
-                .as_ref()
+                .movement_stick()
                 .map(|stick| Vec2::new(stick.direction.x, -stick.direction.y) * stick.magnitude),
             orbit: i32::from(input.is_held(InputButton::PageNext))
                 - i32::from(input.is_held(InputButton::PagePrevious)),

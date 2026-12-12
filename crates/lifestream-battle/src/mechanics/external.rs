@@ -3,12 +3,15 @@
 //! [`BattleStatusRequest`] arrives in [`Update`]; [`queue`] keeps it until
 //! the next settled action boundary of the fixed battle schedule, where
 //! [`apply`] changes every living party member: a status (Sadness and Fury
-//! cancel each other as an action's would), the HP divided with at least 1
-//! left, and the limit gauge emptied. The settle systems that follow publish
+//! cancel each other and Slow and Haste replace each other as an action's
+//! would; a protected status, such as from a Ribbon, stays off, as with the
+//! Battle Square handicaps), the HP divided with at least 1 left, and the
+//! limit gauge emptied. The settle systems that follow publish
 //! the HP and settle the statuses in the same frame, and the battle writeback
 //! saves them as usual.
 
 use crate::checks::BattleStatusRequest;
+use crate::mechanics::combatant::affinities::Affinities;
 use crate::mechanics::combatant::limit::LimitGauge;
 use crate::mechanics::combatant::party::PartyMember;
 use crate::mechanics::combatant::state::LiveVitals;
@@ -43,6 +46,7 @@ pub(crate) fn apply(
         (
             &mut StatusState,
             &mut LiveVitals,
+            &Affinities,
             Option<&mut LimitGauge>,
             Option<&mut AtbState>,
             Option<&mut DisplayedActor>,
@@ -51,20 +55,32 @@ pub(crate) fn apply(
     >,
 ) {
     for request in pending.0.drain(..) {
-        for (mut statuses, mut vitals, limit, atb, displayed) in &mut actors {
+        for (mut statuses, mut vitals, affinities, limit, atb, displayed) in &mut actors {
             if statuses.current.contains(&StatusEffect::Death) {
                 continue;
             }
             let before = statuses.current;
-            if let Some(status) = &request.add_status {
-                let opposite = match status {
-                    StatusEffect::Sadness => Some(StatusEffect::Fury),
-                    StatusEffect::Fury => Some(StatusEffect::Sadness),
-                    _ => None,
-                };
-                match opposite {
-                    Some(opposite) if statuses.current.contains(&opposite) => {
-                        statuses.current.remove(&opposite);
+            if let Some(status) = request
+                .add_status
+                .as_ref()
+                .filter(|status| !affinities.protection.contains(status))
+            {
+                match status {
+                    StatusEffect::Sadness | StatusEffect::Fury => {
+                        let opposite = if *status == StatusEffect::Sadness {
+                            StatusEffect::Fury
+                        } else {
+                            StatusEffect::Sadness
+                        };
+                        if statuses.current.contains(&opposite) {
+                            statuses.current.remove(&opposite);
+                        } else {
+                            statuses.current.insert(status);
+                        }
+                    }
+                    StatusEffect::Slow => {
+                        statuses.current.remove(&StatusEffect::Haste);
+                        statuses.current.insert(status);
                     }
                     _ => statuses.current.insert(status),
                 }
