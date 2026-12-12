@@ -102409,6 +102409,13 @@
     },
     {
       "default": false,
+      "help": "World map entrances lead into other towns and dungeons; you leave where you came in. Midgar, the Chocobo Farm, Junon, Costa del Sol, the Temple of the Ancients and the vehicle entrances stay.",
+      "key": "entrance_shuffle",
+      "kind": "toggle",
+      "name": "Entrance shuffle"
+    },
+    {
+      "default": false,
       "help": "Random enemy encounters are shuffled with each other.",
       "key": "enemy_shuffle",
       "kind": "toggle",
@@ -103210,15 +103217,6 @@
             "rule": "True_"
           },
           "to": "Random Encounters"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Kalm Area"
         }
       ],
       "group": "Kalm",
@@ -103302,26 +103300,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Mythril Mine Area"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Mythril Mine Condor Side Area"
-        }
-      ],
+      "exits": [],
       "group": "Mythril Mine",
       "key": "mythril_mine",
       "name": "Mythril Mine",
@@ -103329,17 +103308,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Mythril Mine Condor Side Area"
-        }
-      ],
+      "exits": [],
       "group": "Fort Condor",
       "key": "fort_condor",
       "name": "Fort Condor",
@@ -103548,17 +103517,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Old Man's House Area"
-        }
-      ],
+      "exits": [],
       "group": "Old Man's House",
       "key": "old_mans_house",
       "name": "Old Man's House",
@@ -103566,17 +103525,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Weapon Seller Area"
-        }
-      ],
+      "exits": [],
       "group": "Weapon Seller",
       "key": "weapon_seller",
       "name": "Weapon Seller",
@@ -103593,15 +103542,6 @@
             "rule": "True_"
           },
           "to": "Mt. Corel Back"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Costa del Sol Area"
         }
       ],
       "group": "Mt. Corel",
@@ -103656,15 +103596,6 @@
             "rule": "Has"
           },
           "to": "Mt. Corel Back"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "North Corel Area"
         }
       ],
       "group": "North Corel",
@@ -103756,17 +103687,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Weapon Seller Area"
-        }
-      ],
+      "exits": [],
       "group": "Gongaga",
       "key": "gongaga",
       "name": "Gongaga",
@@ -103827,15 +103748,6 @@
             "rule": "Or"
           },
           "to": "Huge Materia Room"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Cosmo Canyon Area"
         }
       ],
       "group": "Cosmo Canyon",
@@ -103861,26 +103773,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Nibelheim Area"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Nibelheim Back Area"
-        }
-      ],
+      "exits": [],
       "group": "Nibelheim",
       "key": "nibelheim",
       "name": "Nibelheim",
@@ -103888,26 +103781,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Nibelheim Back Area"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Rocket Town Area"
-        }
-      ],
+      "exits": [],
       "group": "Mt. Nibel",
       "key": "mt_nibel",
       "name": "Mt. Nibel",
@@ -103927,15 +103801,6 @@
             "rule": "Has"
           },
           "to": "Rocket"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Rocket Town Area"
         }
       ],
       "group": "Rocket Town",
@@ -103953,17 +103818,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Ancient Forest Area"
-        }
-      ],
+      "exits": [],
       "group": "Ancient Forest",
       "key": "ancient_forest",
       "name": "Ancient Forest",
@@ -103971,17 +103826,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Lucrecia's Cave Area"
-        }
-      ],
+      "exits": [],
       "group": "Lucrecia's Cave",
       "key": "lucrecias_cave",
       "name": "Lucrecia's Cave",
@@ -103989,17 +103834,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Materia Cave Wutai Area"
-        }
-      ],
+      "exits": [],
       "group": "Materia Caves",
       "key": "materia_cave_wutai",
       "name": "Materia Cave (Wutai)",
@@ -104007,17 +103842,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Materia Cave Corel Area"
-        }
-      ],
+      "exits": [],
       "group": "Materia Caves",
       "key": "materia_cave_corel",
       "name": "Materia Cave (Corel)",
@@ -104025,17 +103850,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Materia Cave East Area"
-        }
-      ],
+      "exits": [],
       "group": "Materia Caves",
       "key": "materia_cave_east",
       "name": "Materia Cave (East)",
@@ -104043,17 +103858,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Materia Cave North Area"
-        }
-      ],
+      "exits": [],
       "group": "Materia Caves",
       "key": "materia_cave_north",
       "name": "Materia Cave (North)",
@@ -104061,17 +103866,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Wutai Area"
-        }
-      ],
+      "exits": [],
       "group": "Wutai",
       "key": "wutai",
       "name": "Wutai",
@@ -104136,15 +103931,6 @@
             "rule": "True_"
           },
           "to": "Sleeping Forest"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Bone Village Area"
         }
       ],
       "group": "Bone Village",
@@ -104215,15 +104001,6 @@
             "rule": "Has"
           },
           "to": "Sleeping Forest"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Forgotten Capital Area"
         }
       ],
       "group": "Forgotten Capital",
@@ -104245,24 +104022,6 @@
             "rule": "Has"
           },
           "to": "Forgotten Capital Altar"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Corel Valley Cave Area"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Forgotten Capital Area"
         }
       ],
       "group": "Forgotten Capital",
@@ -104318,15 +104077,6 @@
             "rule": "And"
           },
           "to": "Great Glacier"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Corel Valley Cave Area"
         },
         {
           "rule": {
@@ -104450,17 +104200,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Chocobo Sage Area"
-        }
-      ],
+      "exits": [],
       "group": "Chocobo Sage",
       "key": "chocobo_sage",
       "name": "Chocobo Sage",
@@ -104468,17 +104208,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Mideel Area"
-        }
-      ],
+      "exits": [],
       "group": "Mideel",
       "key": "mideel",
       "name": "Mideel",
@@ -104863,18 +104593,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Ancient Forest Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Ancient Forest"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Ultimate WEAPON Defeated"
             },
             "filtered_resolution": false,
@@ -104892,18 +104610,6 @@
     },
     {
       "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Bone Village Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Bone Village"
-        },
         {
           "rule": {
             "args": {
@@ -104941,18 +104647,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Chocobo Sage Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Chocobo Sage"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Highwind Ready"
             },
             "filtered_resolution": false,
@@ -104974,30 +104668,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Forgotten Capital Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Forgotten Capital"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Icicle Inn Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Icicle Inn"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Highwind Ready"
             },
             "filtered_resolution": false,
@@ -105015,18 +104685,6 @@
     },
     {
       "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Cosmo Canyon Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Cosmo Canyon"
-        },
         {
           "rule": {
             "args": {
@@ -105100,18 +104758,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Mt. Corel Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Mt. Corel"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Buggy Ready"
             },
             "filtered_resolution": false,
@@ -105141,30 +104787,6 @@
     },
     {
       "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Forgotten Capital Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Corel Valley"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Forgotten Capital Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Forgotten Capital"
-        },
         {
           "rule": {
             "args": {
@@ -105277,18 +104899,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Kalm Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Kalm"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Midgar Key"
             },
             "filtered_resolution": false,
@@ -105364,18 +104974,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Lucrecia's Cave Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Lucrecia's Cave"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Submarine Ready"
             },
             "filtered_resolution": false,
@@ -105392,17 +104990,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Materia Cave (Corel)"
-        }
-      ],
+      "exits": [],
       "group": "World Map",
       "key": "world_materia_cave_corel",
       "name": "Materia Cave Corel Area",
@@ -105410,17 +104998,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Materia Cave (East)"
-        }
-      ],
+      "exits": [],
       "group": "World Map",
       "key": "world_materia_cave_east",
       "name": "Materia Cave East Area",
@@ -105428,17 +105006,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Materia Cave (North)"
-        }
-      ],
+      "exits": [],
       "group": "World Map",
       "key": "world_materia_cave_north",
       "name": "Materia Cave North Area",
@@ -105446,17 +105014,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Materia Cave (Wutai)"
-        }
-      ],
+      "exits": [],
       "group": "World Map",
       "key": "world_materia_cave_wutai",
       "name": "Materia Cave Wutai Area",
@@ -105465,18 +105023,6 @@
     },
     {
       "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Mideel Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Mideel"
-        },
         {
           "rule": {
             "args": {
@@ -105502,18 +105048,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Mythril Mine Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Mythril Mine"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Highwind Ready"
             },
             "filtered_resolution": false,
@@ -105531,30 +105065,6 @@
     },
     {
       "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Fort Condor Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Fort Condor"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Mythril Mine Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Mythril Mine"
-        },
         {
           "rule": {
             "args": {
@@ -105622,18 +105132,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Nibelheim Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Nibelheim"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Buggy Ready"
             },
             "filtered_resolution": false,
@@ -105674,32 +105172,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Mt. Nibel Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Mt. Nibel"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Nibelheim Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Nibelheim"
-        }
-      ],
+      "exits": [],
       "group": "World Map",
       "key": "world_nibelheim_back",
       "name": "Nibelheim Back Area",
@@ -105708,18 +105181,6 @@
     },
     {
       "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "North Corel Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "North Corel"
-        },
         {
           "rule": {
             "args": {
@@ -105779,15 +105240,6 @@
       "exits": [
         {
           "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Old Man's House"
-        },
-        {
-          "rule": {
             "args": {
               "count": 1,
               "item_name": "Highwind Ready"
@@ -105807,30 +105259,6 @@
     },
     {
       "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Mt. Nibel Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Mt. Nibel"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Rocket Town Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Rocket Town"
-        },
         {
           "rule": {
             "args": {
@@ -105913,27 +105341,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Gongaga Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Gongaga"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Weapon Seller"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Buggy Ready"
             },
             "filtered_resolution": false,
@@ -105998,18 +105405,6 @@
             "rule": "Has"
           },
           "to": "Tiny Bronco"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Wutai Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Wutai"
         }
       ],
       "group": "World Map",
@@ -108684,5 +108079,512 @@
       "start_key": null
     }
   ],
-  "version": "556f9d1860040ba0"
+  "version": "ea5c7285d7ac9341",
+  "world_entrances": [
+    {
+      "arrival": "Kalm Area",
+      "destination": 2,
+      "from": [
+        "Kalm Area"
+      ],
+      "name": "Kalm",
+      "region": "Kalm",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Kalm Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Mythril Mine Area",
+      "destination": 4,
+      "from": [
+        "Mythril Mine Area"
+      ],
+      "name": "Mythril Mine",
+      "region": "Mythril Mine",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Mythril Mine Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Mythril Mine Condor Side Area",
+      "destination": 5,
+      "from": [
+        "Mythril Mine Condor Side Area"
+      ],
+      "name": "Mythril Mine Condor Side",
+      "region": "Mythril Mine",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Mythril Mine Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Mythril Mine Condor Side Area",
+      "destination": 6,
+      "from": [
+        "Mythril Mine Condor Side Area"
+      ],
+      "name": "Fort Condor",
+      "region": "Fort Condor",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Fort Condor Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Old Man's House Area",
+      "destination": 9,
+      "from": [
+        "Old Man's House Area"
+      ],
+      "name": "Old Man's House",
+      "region": "Old Man's House",
+      "rule": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      }
+    },
+    {
+      "arrival": "Weapon Seller Area",
+      "destination": 10,
+      "from": [
+        "Weapon Seller Area"
+      ],
+      "name": "Weapon Seller",
+      "region": "Weapon Seller",
+      "rule": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      }
+    },
+    {
+      "arrival": "Mideel Area",
+      "destination": 11,
+      "from": [
+        "Mideel Area"
+      ],
+      "name": "Mideel",
+      "region": "Mideel",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Mideel Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Materia Cave East Area",
+      "destination": 12,
+      "from": [
+        "Materia Cave East Area"
+      ],
+      "name": "Materia Cave East",
+      "region": "Materia Cave (East)",
+      "rule": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      }
+    },
+    {
+      "arrival": "Costa del Sol Area",
+      "destination": 14,
+      "from": [
+        "Costa del Sol Area"
+      ],
+      "name": "Mt. Corel",
+      "region": "Mt. Corel",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Mt. Corel Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "North Corel Area",
+      "destination": 15,
+      "from": [
+        "North Corel Area"
+      ],
+      "name": "North Corel",
+      "region": "North Corel",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "North Corel Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Weapon Seller Area",
+      "destination": 17,
+      "from": [
+        "Weapon Seller Area"
+      ],
+      "name": "Gongaga",
+      "region": "Gongaga",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Gongaga Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Cosmo Canyon Area",
+      "destination": 18,
+      "from": [
+        "Cosmo Canyon Area"
+      ],
+      "name": "Cosmo Canyon",
+      "region": "Cosmo Canyon",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Cosmo Canyon Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Nibelheim Area",
+      "destination": 19,
+      "from": [
+        "Nibelheim Area"
+      ],
+      "name": "Nibelheim",
+      "region": "Nibelheim",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Nibelheim Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Rocket Town Area",
+      "destination": 20,
+      "from": [
+        "Rocket Town Area"
+      ],
+      "name": "Rocket Town",
+      "region": "Rocket Town",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Rocket Town Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Lucrecia's Cave Area",
+      "destination": 21,
+      "from": [
+        "Lucrecia's Cave Area"
+      ],
+      "name": "Lucrecia's Cave",
+      "region": "Lucrecia's Cave",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Lucrecia's Cave Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Materia Cave Corel Area",
+      "destination": 22,
+      "from": [
+        "Materia Cave Corel Area"
+      ],
+      "name": "Materia Cave Corel",
+      "region": "Materia Cave (Corel)",
+      "rule": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      }
+    },
+    {
+      "arrival": "Wutai Area",
+      "destination": 23,
+      "from": [
+        "Wutai Area"
+      ],
+      "name": "Wutai",
+      "region": "Wutai",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Wutai Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Materia Cave Wutai Area",
+      "destination": 24,
+      "from": [
+        "Materia Cave Wutai Area"
+      ],
+      "name": "Materia Cave Wutai",
+      "region": "Materia Cave (Wutai)",
+      "rule": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      }
+    },
+    {
+      "arrival": "Bone Village Area",
+      "destination": 25,
+      "from": [
+        "Bone Village Area"
+      ],
+      "name": "Bone Village",
+      "region": "Bone Village",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Bone Village Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Corel Valley Cave Area",
+      "destination": 26,
+      "from": [
+        "Corel Valley Cave Area"
+      ],
+      "name": "Corel Valley Cave",
+      "region": "Forgotten Capital",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Forgotten Capital Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Corel Valley Cave Area",
+      "destination": 27,
+      "from": [
+        "Corel Valley Cave Area"
+      ],
+      "name": "Icicle Inn",
+      "region": "Icicle Inn",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Icicle Inn Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Chocobo Sage Area",
+      "destination": 28,
+      "from": [
+        "Chocobo Sage Area"
+      ],
+      "name": "Chocobo Sage",
+      "region": "Chocobo Sage",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Chocobo Sage Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Materia Cave North Area",
+      "destination": 29,
+      "from": [
+        "Materia Cave North Area"
+      ],
+      "name": "Materia Cave North",
+      "region": "Materia Cave (North)",
+      "rule": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      }
+    },
+    {
+      "arrival": "Nibelheim Back Area",
+      "destination": 43,
+      "from": [
+        "Nibelheim Area",
+        "Nibelheim Back Area"
+      ],
+      "name": "Nibelheim Back",
+      "region": "Nibelheim",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Nibelheim Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Nibelheim Back Area",
+      "destination": 44,
+      "from": [
+        "Nibelheim Back Area"
+      ],
+      "name": "Mt. Nibel",
+      "region": "Mt. Nibel",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Mt. Nibel Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Rocket Town Area",
+      "destination": 46,
+      "from": [
+        "Rocket Town Area"
+      ],
+      "name": "Mt. Nibel Far Side",
+      "region": "Mt. Nibel",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Mt. Nibel Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Ancient Forest Area",
+      "destination": 55,
+      "from": [
+        "Ancient Forest Area"
+      ],
+      "name": "Ancient Forest",
+      "region": "Ancient Forest",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Ancient Forest Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Forgotten Capital Area",
+      "destination": 57,
+      "from": [
+        "Forgotten Capital Area"
+      ],
+      "name": "Forgotten Capital",
+      "region": "Corel Valley",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Forgotten Capital Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Forgotten Capital Area",
+      "destination": 58,
+      "from": [
+        "Forgotten Capital Area"
+      ],
+      "name": "Forgotten Capital North",
+      "region": "Forgotten Capital",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Forgotten Capital Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    }
+  ]
 }

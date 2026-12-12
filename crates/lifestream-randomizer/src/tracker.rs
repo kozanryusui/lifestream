@@ -279,7 +279,8 @@ fn tracker_list(
 ) -> Result<(OptionList, TrackerLists)> {
     let logic = Logic::new(definition)?
         .with_bosses(&session.state.boss_map)
-        .with_formations(&session.state.formation_map);
+        .with_formations(&session.state.formation_map)
+        .with_entrances(&session.state.entrance_map);
     let options = session_options(&logic, session);
     let items = owned_items(definition, session, &memory.memory);
     let reach = logic.reach(&items, &options);

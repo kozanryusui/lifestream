@@ -223,6 +223,14 @@ kind = "toggle"
 default = false
 
 [[option]]
+key = "entrance_shuffle"
+name = "Entrance shuffle"
+page = "locations"
+help = "World map entrances lead into other towns and dungeons; you leave where you came in. Midgar, the Chocobo Farm, Junon, Costa del Sol, the Temple of the Ancients and the vehicle entrances stay."
+kind = "toggle"
+default = false
+
+[[option]]
 key = "enemy_shuffle"
 name = "Enemy shuffle"
 page = "locations"

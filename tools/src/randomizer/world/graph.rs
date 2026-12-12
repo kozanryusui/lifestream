@@ -39,10 +39,16 @@ pub struct Assignment {
     pub name: String,
     /// Logic region of the field side.
     pub region: Option<String>,
+    /// Rule of the entrance, such as an area key.
+    pub requires: Option<String>,
     /// Generated regions whose riders reach the trigger.
     pub reached_from: Vec<String>,
     /// Exits from the field side back to the world map.
     pub returns: Vec<LogicExit>,
+    /// Whether the entrance takes part in the entrance shuffle. Its trigger
+    /// exits from [`Self::reached_from`] and its return are then no region
+    /// exits; the logic adds them for the drawn shuffle.
+    pub shuffle: bool,
 }
 
 /// Holds the generated world graph.
@@ -212,7 +218,7 @@ pub fn build(
             let Some(entrance) = input.entrances.get(*index) else {
                 continue;
             };
-            if let Some(region) = &entrance.region {
+            if let (Some(region), false) = (&entrance.region, entrance.shuffle) {
                 builder.exit(&from, region, entrance.requires.as_deref());
             }
         }
@@ -254,7 +260,7 @@ pub fn build(
         }
         for index in &network.entrances {
             if let Some(entrance) = input.entrances.get(*index) {
-                if let Some(region) = &entrance.region {
+                if let (Some(region), false) = (&entrance.region, entrance.shuffle) {
                     builder.exit(&network.key, region, entrance.requires.as_deref());
                 }
             }
@@ -332,8 +338,10 @@ pub fn build(
             destination: entrance.destination,
             name: entrance.name.clone(),
             region: entrance.region.clone(),
+            requires: entrance.requires.clone(),
             reached_from,
             returns,
+            shuffle: entrance.shuffle,
         });
     }
     entrances.sort_by_key(|entrance| entrance.destination);
@@ -378,6 +386,30 @@ pub fn build(
     builder.order.retain(|(key, _)| !unreached.contains(key));
     for entrance in &mut entrances {
         entrance.reached_from.retain(|key| !unreached.contains(key));
+    }
+    // A shuffled entrance returns to the land region of its trigger, so a
+    // trigger always leads back to where the party entered.
+    for entrance in entrances.iter().filter(|entrance| entrance.shuffle) {
+        let foot = input
+            .entrances
+            .iter()
+            .find(|candidate| candidate.destination == entrance.destination)
+            .is_some_and(|candidate| matches!(candidate.riders.as_slice(), [Rider::Foot]));
+        let back = match entrance.returns.as_slice() {
+            [exit] if exit.requires.is_none() => Some(&exit.to),
+            _ => None,
+        };
+        if entrance.region.is_none()
+            || !foot
+            || !back.is_some_and(|land| entrance.reached_from.contains(land))
+        {
+            bail!(
+                "shuffled entrance {} {} needs a logic region, riders on foot only and an \
+                 arrival in a land region that reaches its trigger",
+                entrance.destination,
+                entrance.name
+            );
+        }
     }
 
     let events = found

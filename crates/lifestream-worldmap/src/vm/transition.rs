@@ -169,6 +169,9 @@ impl Host<'_> {
                     return Ok(());
                 }
                 let state = &mut *self.state;
+                // A shuffled trigger enters its area; the area's lock and
+                // override apply.
+                let destination = state.entrance_shuffle.area(&destination);
                 if let Some(text) = state.entrance_locks.locked.get(&destination.number()) {
                     state.entrance_refusal.refuse(
                         destination.number(),

@@ -110,6 +110,7 @@ class LifestreamWorld(World):
     open_keys: list[str]
     boss_map: dict[int, int]
     formation_map: dict[int, int]
+    entrance_map: dict[int, int]
 
     def draw_open_keys(self) -> list[str]:
         """Draws the locked areas, as the game's `draw_open_keys`, and returns
@@ -163,6 +164,20 @@ class LifestreamWorld(World):
         placed.update(zip(sites, free))
         return placed
 
+    def draw_entrance_map(self) -> dict[int, int]:
+        """Draws the areas of the entrance shuffle, as the game's
+        `draw_entrance_map`, and returns the area destination by trigger
+        destination: a permutation of the world entrances other than the
+        entrance of the start region, empty while the option is off."""
+        if not self.option_value("entrance_shuffle"):
+            return {}
+        start = {region["name"] for region in DEFINITION["regions"] if region["start"]}
+        triggers = [entrance["destination"] for entrance in DEFINITION["world_entrances"]
+                    if entrance["region"] not in start]
+        areas = list(triggers)
+        self.random.shuffle(areas)
+        return dict(zip(triggers, areas))
+
     def draw_roster(self) -> list[str]:
         """Draws the characters of the start roster after Cloud, as the game's
         `draw_roster`: fixed slots first, then random slots from the enabled
@@ -213,11 +228,14 @@ class LifestreamWorld(World):
             self.boss_map = {int(site): int(boss) for site, boss in passthrough.get("boss_map", {}).items()}
             self.formation_map = {int(site): int(placed)
                                   for site, placed in passthrough.get("formation_map", {}).items()}
+            self.entrance_map = {int(trigger): int(area)
+                                 for trigger, area in passthrough.get("entrance_map", {}).items()}
         else:
             self.roster = self.draw_roster()
             self.open_keys = self.draw_open_keys()
             self.boss_map = self.draw_boss_map()
             self.formation_map = self.draw_formation_map()
+            self.entrance_map = self.draw_entrance_map()
         # The start roster is owned from the start; the game finds these
         # characters available already and ignores their items.
         for key in self.roster:
@@ -298,9 +316,27 @@ class LifestreamWorld(World):
     def create_regions(self) -> None:
         regions = {region["name"]: Region(region["name"], self.player, self.multiworld) for region in DEFINITION["regions"]}
         self.multiworld.regions.extend(regions.values())
+        # Rules by source and destination: a world entrance can join two
+        # regions that an exit or another entrance joins too, and Archipelago
+        # names an entrance after its source and destination.
+        connections: dict[tuple[str, str], list[dict[str, Any]]] = {}
         for region in DEFINITION["regions"]:
             for exit_ in region["exits"]:
-                self.create_entrance(regions[region["name"]], regions[exit_["to"]], self.rule(exit_["rule"]))
+                connections.setdefault((region["name"], exit_["to"]), []).append(exit_["rule"])
+        # As the game's `Logic::with_entrances`: a trigger leads into the
+        # region of its area under the rule of the area, and the area back to
+        # the arrival of the trigger.
+        by_destination = {entrance["destination"]: entrance for entrance in DEFINITION["world_entrances"]}
+        free = {"rule": "True_", "options": [], "filtered_resolution": False, "args": {}}
+        for trigger in DEFINITION["world_entrances"]:
+            area = by_destination[self.entrance_map.get(trigger["destination"], trigger["destination"])]
+            for source in trigger["from"]:
+                connections.setdefault((source, area["region"]), []).append(area["rule"])
+            connections.setdefault((area["region"], trigger["arrival"]), []).append(free)
+        for (source, destination), rules in connections.items():
+            rule = rules[0] if len(rules) == 1 else {
+                "rule": "Or", "options": [], "filtered_resolution": False, "children": rules}
+            self.create_entrance(regions[source], regions[destination], self.rule(rule))
         groups = {derived["source"]["group"]: derived["key"] for derived in DEFINITION["derived"]
                   if isinstance(derived["source"], dict)}
         by_id = {location["id"]: location for location in DEFINITION["locations"]}
@@ -426,4 +462,5 @@ class LifestreamWorld(World):
             "open_keys": self.open_keys,
             "boss_map": self.boss_map,
             "formation_map": self.formation_map,
+            "entrance_map": self.entrance_map,
         }

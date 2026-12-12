@@ -74,6 +74,7 @@ pub use vm::WorldRuntime;
 pub use vm::WorldWithheldModels;
 
 use bevy::prelude::*;
+use lifestream_app::game::entrance::WorldEntranceShuffle;
 use lifestream_app::scene::{Scene, SceneFailed};
 use lifestream_render::model::ModelMaterialPlugin;
 
@@ -89,6 +90,7 @@ impl Plugin for WorldPlugin {
         app.init_resource::<WorldEntranceLocks>();
         app.init_resource::<WorldEarlyMainTheme>();
         app.init_resource::<WorldDestinationOverrides>();
+        app.init_resource::<WorldEntranceShuffle>();
         app.init_resource::<WorldEntranceRiders>();
         app.init_resource::<WorldZoneEntrances>();
         app.init_resource::<WorldChocoboCatch>();

@@ -2,8 +2,9 @@
 //!
 //! The file holds the start region, the regions with their exits, the
 //! vehicle events, the exits from the field side of the entrances and the
-//! manual exits as `[[exit]]` tables of their source region, and the
-//! encounter areas per region. A comment per entrance names the generated
+//! manual exits as `[[exit]]` tables of their source region, the shuffled
+//! entrances as `[[world_entrance]]` tables, and the encounter areas per
+//! region. A comment per entrance names the generated
 //! regions that reach it. Exits with the same source and destination merge
 //! into one exit. Regions follow in key order, land regions before
 //! network regions; exits, events and encounter tables follow in key order
@@ -86,7 +87,7 @@ pub fn to_toml(graph: &WorldGraph, input: &WorldInput) -> String {
             "# - {} {} ({region}): {reached}\n",
             entrance.destination, entrance.name
         ));
-        if let Some(region) = &entrance.region {
+        if let (Some(region), false) = (&entrance.region, entrance.shuffle) {
             field_sides.extend(entrance.returns.iter().map(|exit| (region.as_str(), exit)));
         }
     }
@@ -106,6 +107,30 @@ pub fn to_toml(graph: &WorldGraph, input: &WorldInput) -> String {
         ));
         if let Some(requires) = requires {
             text.push_str(&format!("requires = {}\n", quote(&requires)));
+        }
+    }
+    text.push_str(
+        "\n# Shuffled entrances. The logic joins the regions in `from` to the area\n\
+         # that the shuffle gives the trigger, with the rule of that area, and the\n\
+         # area back to `arrival`.\n",
+    );
+    for entrance in graph.entrances.iter().filter(|entrance| entrance.shuffle) {
+        let (Some(region), Some(arrival)) = (&entrance.region, entrance.returns.first()) else {
+            continue;
+        };
+        let mut from = entrance.reached_from.clone();
+        from.sort();
+        let from: Vec<String> = from.iter().map(|key| quote(key)).collect();
+        text.push_str(&format!(
+            "\n[[world_entrance]]\ndestination = {}\nname = {}\nfrom = [{}]\nregion = {}\narrival = {}\n",
+            entrance.destination,
+            quote(&entrance.name),
+            from.join(", "),
+            quote(region),
+            quote(&arrival.to)
+        ));
+        if let Some(requires) = &entrance.requires {
+            text.push_str(&format!("requires = {}\n", quote(requires)));
         }
     }
     for encounters in &graph.encounters {

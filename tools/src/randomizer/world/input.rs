@@ -282,6 +282,11 @@ pub struct EntranceInput {
     /// Arrival position of the return from the field; absent when a manual
     /// exit gives the return.
     pub arrival: Option<Position>,
+    /// Whether the entrance takes part in the entrance shuffle. A shuffled
+    /// entrance accepts riders on foot only, and its arrival lies in a land
+    /// region that reaches its trigger.
+    #[serde(default)]
+    pub shuffle: bool,
 }
 
 /// Describes terrain that a travel mode cannot cross.

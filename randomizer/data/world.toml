@@ -15,6 +15,15 @@
 # accepts: foot (models 0 to 2), buggy (6), ridden_chocobo (19) and
 # gold_chocobo (the rider entrances of a randomizer game). Arrivals are the
 # `model.position` of the arrival in system.wmasm.
+#
+# `shuffle = true` puts an entrance into the entrance shuffle. A shuffled
+# entrance accepts riders on foot only and arrives back in the land region
+# of its trigger; the generator fails otherwise. Left out: Midgar (the raid
+# and the Highwind returns), the Chocobo Farm (rider arrival and chocobo
+# networks), Junon and Costa del Sol (Buggy and ship arrivals), the Temple
+# of the Ancients (game moment by last field), the Corel Prison (Buggy and
+# gold chocobo), the Icicle Inn back and the Great Glacier (Cloud-only
+# triggers, glacier map), and the vehicle and zone entrances.
 
 # Game moment 1999 selects terrain stage 3 (system.wmasm init: moment >= 1199).
 # Stage 4 follows after the Ultimate WEAPON end.
@@ -263,6 +272,7 @@ region = "kalm"
 requires = "key_kalm"
 trigger = { mesh = [24, 13], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [24, 13], local = [5078, 6432] }
 
 [[entrance]]
@@ -280,6 +290,7 @@ region = "mythril_mine"
 requires = "key_mythril_mine"
 trigger = { mesh = [26, 18], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [26, 18], local = [1853, 5562] }
 
 [[entrance]]
@@ -289,6 +300,7 @@ region = "mythril_mine"
 requires = "key_mythril_mine"
 trigger = { mesh = [25, 19], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [25, 19], local = [4061, 2396] }
 
 [[entrance]]
@@ -298,6 +310,7 @@ region = "fort_condor"
 requires = "key_fort_condor"
 trigger = { mesh = [24, 20], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [24, 20], local = [6685, 6655] }
 
 [[entrance]]
@@ -324,6 +337,7 @@ name = "Old Man's House"
 region = "old_mans_house"
 trigger = { mesh = [24, 16], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [24, 16], local = [2699, 2513] }
 
 [[entrance]]
@@ -332,6 +346,7 @@ name = "Weapon Seller"
 region = "weapon_seller"
 trigger = { mesh = [15, 21], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [15, 21], local = [6408, 2033] }
 
 # Arrival 11 after moment 1197; it lies on the intact terrain as well.
@@ -342,6 +357,7 @@ region = "mideel"
 requires = "key_mideel"
 trigger = { mesh = [26, 24], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [26, 24], local = [6693, 6360] }
 
 [[entrance]]
@@ -350,6 +366,7 @@ name = "Materia Cave East"
 region = "materia_cave_east"
 trigger = { mesh = [33, 17], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [33, 17], local = [3940, 1512] }
 
 [[entrance]]
@@ -368,6 +385,7 @@ region = "mt_corel_front"
 requires = "key_mt_corel"
 trigger = { mesh = [13, 14], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [13, 14], local = [7965, 6821] }
 
 [[entrance]]
@@ -377,6 +395,7 @@ region = "north_corel"
 requires = "key_north_corel"
 trigger = { mesh = [13, 15], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [13, 15], local = [2712, 3219] }
 
 # The desert entrance leads to the left edge of the jail2 yard in a
@@ -398,6 +417,7 @@ region = "gongaga"
 requires = "key_gongaga"
 trigger = { mesh = [13, 22], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [13, 22], local = [6364, 4474] }
 
 [[entrance]]
@@ -407,6 +427,7 @@ region = "cosmo_canyon"
 requires = "key_cosmo_canyon"
 trigger = { mesh = [10, 20], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [10, 20], local = [5337, 7200] }
 
 [[entrance]]
@@ -416,6 +437,7 @@ region = "nibelheim"
 requires = "key_nibelheim"
 trigger = { mesh = [11, 16], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [11, 16], local = [2545, 6128] }
 
 [[entrance]]
@@ -425,6 +447,7 @@ region = "rocket_town"
 requires = "key_rocket_town"
 trigger = { mesh = [10, 14], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [10, 14], local = [1857, 6792] }
 
 # Lucrecia's Cave (zz4), behind the waterfall.
@@ -435,6 +458,7 @@ region = "lucrecias_cave"
 requires = "key_lucrecias_cave"
 trigger = { mesh = [12, 17], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [12, 17], local = [3677, 2378] }
 
 [[entrance]]
@@ -443,6 +467,7 @@ name = "Materia Cave Corel"
 region = "materia_cave_corel"
 trigger = { mesh = [14, 13], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [14, 13], local = [1564, 3296] }
 
 [[entrance]]
@@ -452,6 +477,7 @@ region = "wutai"
 requires = "key_wutai"
 trigger = { mesh = [4, 10], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [4, 10], local = [5147, 7231] }
 
 [[entrance]]
@@ -460,6 +486,7 @@ name = "Materia Cave Wutai"
 region = "materia_cave_wutai"
 trigger = { mesh = [6, 15], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [6, 15], local = [3999, 5353] }
 
 [[entrance]]
@@ -469,6 +496,7 @@ region = "bone_village"
 requires = "key_bone_village"
 trigger = { mesh = [19, 10], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [19, 10], local = [960, 8050] }
 
 [[entrance]]
@@ -478,6 +506,7 @@ region = "forgotten_capital"
 requires = "key_forgotten_capital"
 trigger = { mesh = [19, 8], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [19, 8], local = [1824, 5915] }
 
 [[entrance]]
@@ -487,6 +516,7 @@ region = "icicle_inn"
 requires = "key_icicle_inn"
 trigger = { mesh = [15, 8], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [15, 8], local = [6167, 7435] }
 
 [[entrance]]
@@ -496,6 +526,7 @@ region = "chocobo_sage"
 requires = "key_chocobo_sage"
 trigger = { mesh = [17, 8], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [17, 8], local = [7412, 4265] }
 
 [[entrance]]
@@ -504,6 +535,7 @@ name = "Materia Cave North"
 region = "materia_cave_north"
 trigger = { mesh = [32, 1], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [32, 1], local = [1143, 5805] }
 
 [[entrance]]
@@ -513,6 +545,7 @@ region = "nibelheim"
 requires = "key_nibelheim"
 trigger = { mesh = [11, 16], event = 3 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [11, 16], local = [2394, 4212] }
 
 [[entrance]]
@@ -522,6 +555,7 @@ region = "mt_nibel"
 requires = "key_mt_nibel"
 trigger = { mesh = [11, 15], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [11, 15], local = [3952, 3736] }
 
 [[entrance]]
@@ -531,6 +565,7 @@ region = "mt_nibel"
 requires = "key_mt_nibel"
 trigger = { mesh = [10, 16], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [10, 16], local = [5895, 2019] }
 
 # Only Cloud enters; Tifa or Cid get system event 31, which walks back.
@@ -562,6 +597,7 @@ region = "ancient_forest"
 requires = "key_ancient_forest"
 trigger = { contact = { mesh = [11, 21], local = [2848, 7699] }, distance = 400 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [11, 22], local = [2896, 583] }
 
 [[entrance]]
@@ -571,6 +607,7 @@ region = "corel_valley"
 requires = "key_forgotten_capital"
 trigger = { mesh = [19, 10], event = 3 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [19, 10], local = [7443, 3852] }
 
 [[entrance]]
@@ -580,6 +617,7 @@ region = "forgotten_capital"
 requires = "key_forgotten_capital"
 trigger = { mesh = [19, 9], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [19, 10], local = [6642, 249] }
 
 # Manual cases.

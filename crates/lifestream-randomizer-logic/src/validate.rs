@@ -3,7 +3,8 @@
 //! [`validate`] checks what the definition alone can show: unique keys, ids
 //! and names, one exit per region and destination, known references in
 //! every rule and binding, valid raw ids of
-//! the effects, area key entrances in 1 to 64 that no other key lists, one
+//! the effects, area key entrances in 1 to 64 that no other key lists, world
+//! entrances in 1 to 64 with known regions, one
 //! start region whose key is an area key item, location ids below the stable and hint signals of `SIGNAL`
 //! and unique hint ids. The checks against the game data and the patches run
 //! in `tools randomizer build`.
@@ -217,6 +218,32 @@ pub fn validate(definition: &Definition) -> Result<()> {
                     region.key, exit.to
                 ));
             }
+        }
+    }
+    unique(
+        &mut problems,
+        "world entrance destination",
+        definition
+            .world_entrances
+            .iter()
+            .map(|entrance| entrance.destination.to_string()),
+    );
+    for entrance in &definition.world_entrances {
+        let named = entrance
+            .from
+            .iter()
+            .chain([&entrance.region, &entrance.arrival]);
+        for key in named.filter(|key| !regions.contains(key.as_str())) {
+            problems.push(format!(
+                "world entrance {} names unknown region {key}",
+                entrance.destination
+            ));
+        }
+        if !(1..=64).contains(&entrance.destination) {
+            problems.push(format!(
+                "world entrance {} lies outside 1 to 64",
+                entrance.destination
+            ));
         }
     }
     for event in &definition.events {

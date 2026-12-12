@@ -1,4 +1,4 @@
-//! Persistent game memory, world arrivals and battle requests live here.
+//! Persistent game memory, world arrivals, entrance shuffles and battle requests live here.
 //!
 //! Required-resource loading constructs memory and menu definitions from the
 //! same kernel input. Fields, menus, and saves borrow this state throughout the
@@ -6,6 +6,7 @@
 
 pub mod cloud_loadout;
 pub mod encounter;
+pub mod entrance;
 pub mod scene;
 
 mod random;

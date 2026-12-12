@@ -23,6 +23,7 @@ use crate::{
     vm::FieldVmResource,
     FieldExitFrame, FieldPhase, FieldStart,
 };
+use lifestream_app::game::entrance::WorldEntranceShuffle;
 use lifestream_app::game::{scene::WorldArrival, GameMemory};
 use lifestream_app::vfs::VFS;
 use lifestream_ui::fade::{
@@ -165,6 +166,9 @@ pub struct FieldMapJumpMessage {
 /// [`FieldPhase::Paused`]. Every accepted jump, from a script or an exit line,
 /// stores the current map id as the previous field id that `LSTMP` reads in the
 /// destination field. Requests are ignored while a [`FieldDeparture`] exists.
+/// A jump to the world map arrives where [`WorldEntranceShuffle::arrival`]
+/// sends it.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn field_map_jump_apply_messages(
     mut commands: Commands,
     mut messages: MessageReader<FieldMapJumpMessage>,
@@ -181,7 +185,10 @@ pub(crate) fn field_map_jump_apply_messages(
     mut memory: ResMut<GameMemory>,
     field_vm: Option<Res<FieldVmResource>>,
     mut overlays: Query<&mut FadeOverlay>,
-    mut completions: MessageWriter<FadeCompletionMessage>,
+    (mut completions, shuffle): (
+        MessageWriter<FadeCompletionMessage>,
+        Res<WorldEntranceShuffle>,
+    ),
 ) -> Result {
     let current_field_id = field_vm.map(|field_vm| field_vm.vm.current_field_id());
 
@@ -203,20 +210,23 @@ pub(crate) fn field_map_jump_apply_messages(
     let mut map_jump_started = false;
     for message in messages.read() {
         if message.field <= WORLD_MAP_MAX_MAP_ID {
+            let destination = shuffle.arrival(message.field);
+            if destination != message.field {
+                info!(
+                    "Shuffled world arrival {} arrives at {destination}",
+                    message.field
+                );
+            }
             if !map_jump_started {
                 if let Some(current_field_id) = current_field_id {
                     memory.memory.set_last_field_id(current_field_id);
                 }
                 if movie_completed || skip_map_jump_fade(&mut overlays, &mut completions) {
-                    commands.insert_resource(WorldArrival::Field {
-                        destination: message.field,
-                    });
+                    commands.insert_resource(WorldArrival::Field { destination });
                     commands.insert_resource(FieldDeparture::HandedOff(FieldHandoff::World));
                     next_state.set(FieldPhase::Exit);
                 } else {
-                    commands.insert_resource(FieldDeparture::WorldFade {
-                        destination: message.field,
-                    });
+                    commands.insert_resource(FieldDeparture::WorldFade { destination });
                     fade_writer.write(FadeMessage {
                         layer: FadeLayer::FieldOverlay,
                         owner: FadeOwner::MapJump,

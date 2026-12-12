@@ -8,6 +8,7 @@
 //! `world.generated.toml` comes from `tools randomizer world`. It adds the
 //! world map regions and events to the same lists as the other files, the
 //! exits from the field side of the world map entrances as [`RegionExit`]
+//! tables, the entrances of the entrance shuffle as [`WorldEntrance`]
 //! tables, the [`Start`] of the game and the [`RegionEncounters`] of the
 //! world map regions.
 //!
@@ -694,6 +695,31 @@ pub struct RegionExit {
     pub requires: Option<String>,
 }
 
+/// Describes a world map entrance of the entrance shuffle.
+///
+/// The shuffle maps each entrance (the trigger) to an entrance (the area):
+/// the regions of [`Self::from`] of the trigger lead to the
+/// [`Self::region`] of the area under the [`Self::requires`] rule of the
+/// area, and that region leads back to the [`Self::arrival`] of the
+/// trigger. Without the shuffle every entrance maps to itself.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WorldEntrance {
+    /// Field destination number, 1 to 64, as the world scripts number it.
+    pub destination: u8,
+    /// Display name.
+    pub name: String,
+    /// Keys of the regions that reach the trigger.
+    pub from: Vec<String>,
+    /// Logic region of the field side.
+    pub region: String,
+    /// Key of the land region of the arrival.
+    pub arrival: String,
+    /// Rule of entering the area, such as its area key; empty for none.
+    #[serde(default)]
+    pub requires: Option<String>,
+}
+
 /// Names the region where the game starts.
 ///
 /// Exactly one definition file holds the table. The parser sets
@@ -978,6 +1004,8 @@ struct File {
     #[serde(default)]
     encounter: Vec<RegionEncounters>,
     #[serde(default)]
+    world_entrance: Vec<WorldEntrance>,
+    #[serde(default)]
     formation: Vec<Formation>,
     #[serde(default)]
     fight: Vec<Fight>,
@@ -1037,6 +1065,8 @@ pub struct Definition {
     pub events: Vec<Event>,
     /// Encounter areas of the world map regions, in file order.
     pub encounters: Vec<RegionEncounters>,
+    /// World map entrances of the entrance shuffle, in file order.
+    pub world_entrances: Vec<WorldEntrance>,
     /// Formations of the random encounters, in file order.
     pub formations: Vec<Formation>,
     /// Enemy ids of the formations, ascending, with the index of their event
@@ -1097,6 +1127,7 @@ impl Definition {
             exits.extend(file.exit);
             starts.extend(file.start);
             definition.encounters.extend(file.encounter);
+            definition.world_entrances.extend(file.world_entrance);
             definition.formations.extend(file.formation);
             definition.fights.extend(file.fight);
             definition.options.extend(file.option);

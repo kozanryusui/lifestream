@@ -59,6 +59,13 @@ pub struct Logic<'d> {
     /// site of a formation that the enemy shuffle moves, else the formation
     /// itself.
     pub formation_sites: Vec<usize>,
+    /// Rule of entering the area of each world entrance, by index in
+    /// [`Definition::world_entrances`].
+    pub entrance_rules: Vec<Rule>,
+    /// Index of the world entrance whose area each trigger enters, by
+    /// trigger index in [`Definition::world_entrances`]: the area of the
+    /// entrance shuffle, else the trigger itself.
+    pub entrance_areas: Vec<usize>,
 }
 
 /// Lists what an item set reaches.
@@ -185,6 +192,17 @@ impl<'d> Logic<'d> {
             })
             .collect::<Result<Vec<_>>>()?;
         let formation_sites = (0..definition.formations.len()).collect();
+        let entrance_rules = definition
+            .world_entrances
+            .iter()
+            .map(|entrance| {
+                parse(
+                    &entrance.requires,
+                    &format!("world entrance {}", entrance.destination),
+                )
+            })
+            .collect::<Result<Vec<_>>>()?;
+        let entrance_areas = (0..definition.world_entrances.len()).collect();
         let mut logic = Self {
             definition,
             exits,
@@ -200,6 +218,8 @@ impl<'d> Logic<'d> {
             formation_pools,
             event_pools,
             formation_sites,
+            entrance_rules,
+            entrance_areas,
         };
         logic.place_enemies();
         Ok(logic)
@@ -319,6 +339,29 @@ impl<'d> Logic<'d> {
         placed
     }
 
+    /// Returns the logic with the areas of the entrance shuffle.
+    ///
+    /// `entrance_map` holds the area destination by trigger destination; an
+    /// empty map keeps every trigger at its own area. Destinations that
+    /// [`Definition::world_entrances`] does not list are ignored.
+    pub fn with_entrances(&self, entrance_map: &BTreeMap<u8, u8>) -> Self {
+        let index_of = |destination: u8| {
+            self.definition
+                .world_entrances
+                .iter()
+                .position(|entrance| entrance.destination == destination)
+        };
+        let mut placed = self.clone();
+        for (trigger, area) in entrance_map {
+            if let (Some(trigger), Some(area)) = (index_of(*trigger), index_of(*area)) {
+                if let Some(cell) = placed.entrance_areas.get_mut(trigger) {
+                    *cell = area;
+                }
+            }
+        }
+        placed
+    }
+
     /// Returns the location whose region and rule apply to the location at
     /// `index`: its site in the boss shuffle, else the location itself.
     pub fn site(&self, index: usize) -> Option<&'d Location> {
@@ -380,6 +423,31 @@ impl<'d> Logic<'d> {
                         state.regions.insert(exit.to.as_str());
                         changed = true;
                     }
+                }
+            }
+            // A trigger leads into the region of its area under the rule of
+            // the area, and the area back to the arrival of the trigger.
+            for (trigger, area) in definition.world_entrances.iter().zip(&self.entrance_areas) {
+                let (Some(entered), Some(rule)) = (
+                    definition.world_entrances.get(*area),
+                    self.entrance_rules.get(*area),
+                ) else {
+                    continue;
+                };
+                let region = entered.region.as_str();
+                if !state.regions.contains(region)
+                    && trigger
+                        .from
+                        .iter()
+                        .any(|from| state.regions.contains(from.as_str()))
+                    && rule.holds(&state)
+                {
+                    state.regions.insert(region);
+                    changed = true;
+                }
+                if state.regions.contains(region) && state.regions.insert(trigger.arrival.as_str())
+                {
+                    changed = true;
                 }
             }
             for (event, rule) in definition.events.iter().zip(&self.events) {
@@ -452,6 +520,14 @@ impl<'d> Logic<'d> {
             for (exit, rule) in region.exits.iter().zip(rules) {
                 visit(format!("exit {} -> {}", region.key, exit.to), rule);
             }
+        }
+        for (entrance, rule) in self
+            .definition
+            .world_entrances
+            .iter()
+            .zip(&self.entrance_rules)
+        {
+            visit(format!("world entrance {}", entrance.destination), rule);
         }
         for (location, rule) in self.definition.locations.iter().zip(&self.locations) {
             visit(format!("location {}", location.key), rule);

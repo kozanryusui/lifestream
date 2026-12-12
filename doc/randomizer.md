@@ -59,6 +59,13 @@ party members.
   Saucer minigame prizes and Huge Materia merges.
 - Boss shuffle starts another boss in each boss fight. Enemy shuffle swaps the
   random encounters with each other.
+- Entrance shuffle: the world map entrances of towns and dungeons lead into
+  other towns and dungeons. When you leave, you come out at the entrance you
+  went in by. An area keeps its key: the entrance that leads to it needs that
+  area's key. Midgar, the Chocobo Farm, Junon, Costa del Sol, the Temple of
+  the Ancients, the Corel Prison, the back of Icicle Inn, the Great Glacier
+  and the vehicle entrances stay in place. The spoiler log lists where each
+  entrance leads.
 - Shop stock keeps the goods of the shops, changes them within their kind or
   lets any shop sell anything.
 - Town keys, dungeon keys and the Midgar key lock areas until their key

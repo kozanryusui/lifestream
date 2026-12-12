@@ -15,6 +15,7 @@ use crate::{
     WorldChocoboCatch, WorldDestinationOverrides, WorldDialog, WorldEntranceLocks,
     WorldEntranceRiders, WorldPhase, WorldWithheldModels, WorldZoneEntrances,
 };
+use lifestream_app::game::entrance::WorldEntranceShuffle;
 use lifestream_app::game::{GameMemory, GameRandom};
 use lifestream_state::BankId;
 use lifestream_vm_world::CaughtChocobo;
@@ -71,12 +72,17 @@ pub(crate) fn initialize(
     overrides: Res<WorldDestinationOverrides>,
     riders: Res<WorldEntranceRiders>,
     zones: Res<WorldZoneEntrances>,
-    (catch, withheld): (Res<WorldChocoboCatch>, Res<WorldWithheldModels>),
+    (catch, withheld, shuffle): (
+        Res<WorldChocoboCatch>,
+        Res<WorldWithheldModels>,
+        Res<WorldEntranceShuffle>,
+    ),
 ) {
     runtime.state.entrance_locks = locks.clone();
     runtime.state.withheld_models = withheld.clone();
     runtime.state.zone_entrances = zones.clone();
     runtime.state.destination_overrides = overrides.clone();
+    runtime.state.entrance_shuffle = shuffle.clone();
     runtime.state.entrance_riders = riders.clone();
     runtime.vm.caught_chocobo = catch.caught;
     let (
@@ -159,7 +165,7 @@ pub(crate) fn tick(
     overrides: Res<WorldDestinationOverrides>,
     riders: Res<WorldEntranceRiders>,
     zones: Res<WorldZoneEntrances>,
-    catch: Res<WorldChocoboCatch>,
+    (catch, shuffle): (Res<WorldChocoboCatch>, Res<WorldEntranceShuffle>),
 ) {
     if simulation.running() {
         runtime.vm.caught_chocobo = catch.caught;
@@ -169,6 +175,9 @@ pub(crate) fn tick(
         }
         if overrides.is_changed() {
             state.destination_overrides = overrides.clone();
+        }
+        if shuffle.is_changed() {
+            state.entrance_shuffle = shuffle.clone();
         }
         if riders.is_changed() {
             state.entrance_riders = riders.clone();

@@ -81,6 +81,12 @@ pub struct SaveState {
     /// one on the stage of the site. Empty while the shuffle is off.
     #[serde(default)]
     pub formation_map: BTreeMap<u16, u16>,
+    /// Area destination by trigger destination of the world map entrance
+    /// shuffle, both 1 to 64 as the world scripts number them: the trigger
+    /// enters the area, and the area's exits arrive at the trigger. Empty
+    /// while the shuffle is off.
+    #[serde(default)]
+    pub entrance_map: BTreeMap<u8, u8>,
     /// Whether the start roster has joined: limits, equipment and join
     /// levels applied once on the first frame of the game.
     #[serde(default)]

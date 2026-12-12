@@ -26,6 +26,11 @@
 //! sources and their enemy shuffle flags; `enemy_events` names the event of
 //! each enemy. With the enemy shuffle, the APWorld gives each enemy event the
 //! sources of the sites of the formations with the enemy.
+//!
+//! `world_entrances` lists the entrances of the entrance shuffle with the
+//! region names of their trigger, field side and arrival and the rule of
+//! their area. The APWorld joins every trigger to the area that its draw
+//! gives it, as [`crate::logic::Logic::with_entrances`] does.
 
 use crate::definition::{Binding, Category, Definition, Derived, Effect, OptionKind};
 use crate::generate::formation_pool;
@@ -216,6 +221,23 @@ pub fn to_json(logic: &Logic) -> Value {
             })
         })
         .collect();
+    // Entrances of the entrance shuffle, so the APWorld can draw the shuffle
+    // and join the regions as `Logic::with_entrances` does.
+    let world_entrances: Vec<Value> = definition
+        .world_entrances
+        .iter()
+        .zip(&logic.entrance_rules)
+        .map(|(entrance, rule)| {
+            json!({
+                "destination": entrance.destination,
+                "name": entrance.name,
+                "from": entrance.from.iter().map(|key| names.regions.get(key.as_str())).collect::<Vec<_>>(),
+                "region": names.regions.get(entrance.region.as_str()),
+                "arrival": names.regions.get(entrance.arrival.as_str()),
+                "rule": names.rule(rule),
+            })
+        })
+        .collect();
     let events: Vec<Value> = definition
         .events
         .iter()
@@ -302,6 +324,7 @@ pub fn to_json(logic: &Logic) -> Value {
         "items": items,
         "locations": locations,
         "regions": regions,
+        "world_entrances": world_entrances,
         "events": events,
         "formations": formations,
         "enemy_events": enemy_events,

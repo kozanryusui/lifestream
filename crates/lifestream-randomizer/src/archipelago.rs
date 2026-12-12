@@ -141,9 +141,12 @@ struct SlotData {
     /// Placed formation id by site formation id of the enemy shuffle.
     #[serde(default, deserialize_with = "map_from_json")]
     formation_map: BTreeMap<u16, u16>,
+    /// Area destination by trigger destination of the entrance shuffle.
+    #[serde(default, deserialize_with = "map_from_json")]
+    entrance_map: BTreeMap<u8, u8>,
 }
 
-/// Reads a site map of the slot data: the boss map or the formation map.
+/// Reads a site map of the slot data: the boss, formation or entrance map.
 ///
 /// JSON object keys are strings, so the world sends each site id as a
 /// decimal string. A key that is not a number of the id type fails the slot
@@ -295,6 +298,7 @@ fn new_game_state(
         open_keys: slot_data.open_keys.clone(),
         boss_map: slot_data.boss_map.clone(),
         formation_map: slot_data.formation_map.clone(),
+        entrance_map: slot_data.entrance_map.clone(),
         placement,
         remote: Some(RemoteGame {
             server: login.server.clone(),

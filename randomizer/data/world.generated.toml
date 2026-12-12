@@ -44,10 +44,6 @@ name = "Ancient Forest Area"
 group = "World Map"
 
 [[region.exit]]
-to = "ancient_forest"
-requires = "key_ancient_forest"
-
-[[region.exit]]
 to = "world_cosmo_canyon"
 requires = "event.ultimate_weapon"
 
@@ -55,10 +51,6 @@ requires = "event.ultimate_weapon"
 key = "world_bone_village"
 name = "Bone Village Area"
 group = "World Map"
-
-[[region.exit]]
-to = "bone_village"
-requires = "key_bone_village"
 
 [[region.exit]]
 to = "world_highwind"
@@ -74,10 +66,6 @@ name = "Chocobo Sage Area"
 group = "World Map"
 
 [[region.exit]]
-to = "chocobo_sage"
-requires = "key_chocobo_sage"
-
-[[region.exit]]
 to = "world_highwind"
 requires = "event.highwind_ready"
 
@@ -87,14 +75,6 @@ name = "Corel Valley Cave Area"
 group = "World Map"
 
 [[region.exit]]
-to = "forgotten_capital"
-requires = "key_forgotten_capital"
-
-[[region.exit]]
-to = "icicle_inn"
-requires = "key_icicle_inn"
-
-[[region.exit]]
 to = "world_highwind"
 requires = "event.highwind_ready"
 
@@ -102,10 +82,6 @@ requires = "event.highwind_ready"
 key = "world_cosmo_canyon"
 name = "Cosmo Canyon Area"
 group = "World Map"
-
-[[region.exit]]
-to = "cosmo_canyon"
-requires = "key_cosmo_canyon"
 
 [[region.exit]]
 to = "world_ancient_forest"
@@ -133,10 +109,6 @@ to = "costa_del_sol"
 requires = "key_costa_del_sol"
 
 [[region.exit]]
-to = "mt_corel_front"
-requires = "key_mt_corel"
-
-[[region.exit]]
 to = "world_buggy"
 requires = "event.buggy_ready"
 
@@ -148,14 +120,6 @@ requires = "event.highwind_ready"
 key = "world_forgotten_capital"
 name = "Forgotten Capital Area"
 group = "World Map"
-
-[[region.exit]]
-to = "corel_valley"
-requires = "key_forgotten_capital"
-
-[[region.exit]]
-to = "forgotten_capital"
-requires = "key_forgotten_capital"
 
 [[region.exit]]
 to = "world_highwind"
@@ -200,10 +164,6 @@ group = "World Map"
 to = "chocobo_farm"
 
 [[region.exit]]
-to = "kalm"
-requires = "key_kalm"
-
-[[region.exit]]
 to = "sector5_outskirts"
 requires = "key_midgar"
 
@@ -225,10 +185,6 @@ name = "Lucrecia's Cave Area"
 group = "World Map"
 
 [[region.exit]]
-to = "lucrecias_cave"
-requires = "key_lucrecias_cave"
-
-[[region.exit]]
 to = "world_submarine"
 requires = "event.submarine_ready"
 
@@ -237,41 +193,25 @@ key = "world_materia_cave_corel"
 name = "Materia Cave Corel Area"
 group = "World Map"
 
-[[region.exit]]
-to = "materia_cave_corel"
-
 [[region]]
 key = "world_materia_cave_east"
 name = "Materia Cave East Area"
 group = "World Map"
-
-[[region.exit]]
-to = "materia_cave_east"
 
 [[region]]
 key = "world_materia_cave_north"
 name = "Materia Cave North Area"
 group = "World Map"
 
-[[region.exit]]
-to = "materia_cave_north"
-
 [[region]]
 key = "world_materia_cave_wutai"
 name = "Materia Cave Wutai Area"
 group = "World Map"
 
-[[region.exit]]
-to = "materia_cave_wutai"
-
 [[region]]
 key = "world_mideel"
 name = "Mideel Area"
 group = "World Map"
-
-[[region.exit]]
-to = "mideel"
-requires = "key_mideel"
 
 [[region.exit]]
 to = "world_highwind"
@@ -283,10 +223,6 @@ name = "Mythril Mine Area"
 group = "World Map"
 
 [[region.exit]]
-to = "mythril_mine"
-requires = "key_mythril_mine"
-
-[[region.exit]]
 to = "world_highwind"
 requires = "event.highwind_ready"
 
@@ -294,14 +230,6 @@ requires = "event.highwind_ready"
 key = "world_mythril_mine_condor_side"
 name = "Mythril Mine Condor Side Area"
 group = "World Map"
-
-[[region.exit]]
-to = "fort_condor"
-requires = "key_fort_condor"
-
-[[region.exit]]
-to = "mythril_mine"
-requires = "key_mythril_mine"
 
 [[region.exit]]
 to = "world_highwind"
@@ -321,10 +249,6 @@ name = "Nibelheim Area"
 group = "World Map"
 
 [[region.exit]]
-to = "nibelheim"
-requires = "key_nibelheim"
-
-[[region.exit]]
 to = "world_buggy"
 requires = "event.buggy_ready"
 
@@ -341,22 +265,10 @@ key = "world_nibelheim_back"
 name = "Nibelheim Back Area"
 group = "World Map"
 
-[[region.exit]]
-to = "mt_nibel"
-requires = "key_mt_nibel"
-
-[[region.exit]]
-to = "nibelheim"
-requires = "key_nibelheim"
-
 [[region]]
 key = "world_north_corel"
 name = "North Corel Area"
 group = "World Map"
-
-[[region.exit]]
-to = "north_corel"
-requires = "key_north_corel"
 
 [[region.exit]]
 to = "world_buggy"
@@ -380,9 +292,6 @@ name = "Old Man's House Area"
 group = "World Map"
 
 [[region.exit]]
-to = "old_mans_house"
-
-[[region.exit]]
 to = "world_highwind"
 requires = "event.highwind_ready"
 
@@ -390,14 +299,6 @@ requires = "event.highwind_ready"
 key = "world_rocket_town"
 name = "Rocket Town Area"
 group = "World Map"
-
-[[region.exit]]
-to = "mt_nibel"
-requires = "key_mt_nibel"
-
-[[region.exit]]
-to = "rocket_town"
-requires = "key_rocket_town"
 
 [[region.exit]]
 to = "world_highwind"
@@ -430,13 +331,6 @@ name = "Weapon Seller Area"
 group = "World Map"
 
 [[region.exit]]
-to = "gongaga"
-requires = "key_gongaga"
-
-[[region.exit]]
-to = "weapon_seller"
-
-[[region.exit]]
 to = "world_buggy"
 requires = "event.buggy_ready"
 
@@ -460,10 +354,6 @@ requires = "event.highwind_ready"
 [[region.exit]]
 to = "world_tiny_bronco"
 requires = "event.tiny_bronco_ready"
-
-[[region.exit]]
-to = "wutai"
-requires = "key_wutai"
 
 [[region]]
 key = "world_buggy"
@@ -1387,14 +1277,6 @@ requires = "tiny_bronco"
 # chocobo rides from the farm stables.
 
 [[exit]]
-from = "ancient_forest"
-to = "world_ancient_forest"
-
-[[exit]]
-from = "bone_village"
-to = "world_bone_village"
-
-[[exit]]
 from = "chocobo_farm"
 to = "world_chocobo_black"
 requires = "progressive_chocobo >= 3"
@@ -1419,10 +1301,6 @@ from = "chocobo_farm"
 to = "world_kalm"
 
 [[exit]]
-from = "chocobo_sage"
-to = "world_chocobo_sage"
-
-[[exit]]
 from = "corel_prison"
 to = "world_buggy"
 requires = "(buggy) | (event.buggy_ready)"
@@ -1433,20 +1311,12 @@ to = "world_chocobo_gold"
 requires = "progressive_chocobo >= 4 & region.chocobo_farm"
 
 [[exit]]
-from = "corel_valley"
-to = "world_forgotten_capital"
-
-[[exit]]
 from = "corneo_mansion"
 to = "sector5"
 
 [[exit]]
 from = "corneo_mansion"
 to = "sector7"
-
-[[exit]]
-from = "cosmo_canyon"
-to = "world_cosmo_canyon"
 
 [[exit]]
 from = "costa_del_sol"
@@ -1458,32 +1328,12 @@ from = "costa_del_sol"
 to = "world_costa_del_sol"
 
 [[exit]]
-from = "forgotten_capital"
-to = "world_corel_valley_cave"
-
-[[exit]]
-from = "forgotten_capital"
-to = "world_forgotten_capital"
-
-[[exit]]
-from = "fort_condor"
-to = "world_mythril_mine_condor_side"
-
-[[exit]]
 from = "gelnika"
 to = "world_submarine"
 
 [[exit]]
-from = "gongaga"
-to = "world_weapon_seller"
-
-[[exit]]
 from = "great_glacier"
 to = "world_icicle_inn_back"
-
-[[exit]]
-from = "icicle_inn"
-to = "world_corel_valley_cave"
 
 [[exit]]
 from = "icicle_inn"
@@ -1494,72 +1344,12 @@ from = "junon"
 to = "world_junon"
 
 [[exit]]
-from = "kalm"
-to = "world_kalm"
-
-[[exit]]
-from = "lucrecias_cave"
-to = "world_lucrecias_cave"
-
-[[exit]]
-from = "materia_cave_corel"
-to = "world_materia_cave_corel"
-
-[[exit]]
-from = "materia_cave_east"
-to = "world_materia_cave_east"
-
-[[exit]]
-from = "materia_cave_north"
-to = "world_materia_cave_north"
-
-[[exit]]
-from = "materia_cave_wutai"
-to = "world_materia_cave_wutai"
-
-[[exit]]
-from = "mideel"
-to = "world_mideel"
-
-[[exit]]
 from = "midgar_raid"
 to = "sector0"
 
 [[exit]]
 from = "midgar_raid"
 to = "world_highwind"
-
-[[exit]]
-from = "mt_corel_front"
-to = "world_costa_del_sol"
-
-[[exit]]
-from = "mt_nibel"
-to = "world_nibelheim_back"
-
-[[exit]]
-from = "mt_nibel"
-to = "world_rocket_town"
-
-[[exit]]
-from = "mythril_mine"
-to = "world_mythril_mine"
-
-[[exit]]
-from = "mythril_mine"
-to = "world_mythril_mine_condor_side"
-
-[[exit]]
-from = "nibelheim"
-to = "world_nibelheim"
-
-[[exit]]
-from = "nibelheim"
-to = "world_nibelheim_back"
-
-[[exit]]
-from = "north_corel"
-to = "world_north_corel"
 
 [[exit]]
 from = "northern_cave"
@@ -1577,20 +1367,12 @@ to = "world_highwind"
 requires = "highwind"
 
 [[exit]]
-from = "old_mans_house"
-to = "world_old_mans_house"
-
-[[exit]]
 from = "reactor1"
 to = "sector7"
 
 [[exit]]
 from = "reactor5"
 to = "sector5_outskirts"
-
-[[exit]]
-from = "rocket_town"
-to = "world_rocket_town"
 
 [[exit]]
 from = "sector0"
@@ -1651,13 +1433,235 @@ to = "sector0"
 from = "temple_of_the_ancients"
 to = "world_temple_of_the_ancients"
 
-[[exit]]
-from = "weapon_seller"
-to = "world_weapon_seller"
+# Shuffled entrances. The logic joins the regions in `from` to the area
+# that the shuffle gives the trigger, with the rule of that area, and the
+# area back to `arrival`.
 
-[[exit]]
-from = "wutai"
-to = "world_wutai"
+[[world_entrance]]
+destination = 2
+name = "Kalm"
+from = ["world_kalm"]
+region = "kalm"
+arrival = "world_kalm"
+requires = "key_kalm"
+
+[[world_entrance]]
+destination = 4
+name = "Mythril Mine"
+from = ["world_mythril_mine"]
+region = "mythril_mine"
+arrival = "world_mythril_mine"
+requires = "key_mythril_mine"
+
+[[world_entrance]]
+destination = 5
+name = "Mythril Mine Condor Side"
+from = ["world_mythril_mine_condor_side"]
+region = "mythril_mine"
+arrival = "world_mythril_mine_condor_side"
+requires = "key_mythril_mine"
+
+[[world_entrance]]
+destination = 6
+name = "Fort Condor"
+from = ["world_mythril_mine_condor_side"]
+region = "fort_condor"
+arrival = "world_mythril_mine_condor_side"
+requires = "key_fort_condor"
+
+[[world_entrance]]
+destination = 9
+name = "Old Man's House"
+from = ["world_old_mans_house"]
+region = "old_mans_house"
+arrival = "world_old_mans_house"
+
+[[world_entrance]]
+destination = 10
+name = "Weapon Seller"
+from = ["world_weapon_seller"]
+region = "weapon_seller"
+arrival = "world_weapon_seller"
+
+[[world_entrance]]
+destination = 11
+name = "Mideel"
+from = ["world_mideel"]
+region = "mideel"
+arrival = "world_mideel"
+requires = "key_mideel"
+
+[[world_entrance]]
+destination = 12
+name = "Materia Cave East"
+from = ["world_materia_cave_east"]
+region = "materia_cave_east"
+arrival = "world_materia_cave_east"
+
+[[world_entrance]]
+destination = 14
+name = "Mt. Corel"
+from = ["world_costa_del_sol"]
+region = "mt_corel_front"
+arrival = "world_costa_del_sol"
+requires = "key_mt_corel"
+
+[[world_entrance]]
+destination = 15
+name = "North Corel"
+from = ["world_north_corel"]
+region = "north_corel"
+arrival = "world_north_corel"
+requires = "key_north_corel"
+
+[[world_entrance]]
+destination = 17
+name = "Gongaga"
+from = ["world_weapon_seller"]
+region = "gongaga"
+arrival = "world_weapon_seller"
+requires = "key_gongaga"
+
+[[world_entrance]]
+destination = 18
+name = "Cosmo Canyon"
+from = ["world_cosmo_canyon"]
+region = "cosmo_canyon"
+arrival = "world_cosmo_canyon"
+requires = "key_cosmo_canyon"
+
+[[world_entrance]]
+destination = 19
+name = "Nibelheim"
+from = ["world_nibelheim"]
+region = "nibelheim"
+arrival = "world_nibelheim"
+requires = "key_nibelheim"
+
+[[world_entrance]]
+destination = 20
+name = "Rocket Town"
+from = ["world_rocket_town"]
+region = "rocket_town"
+arrival = "world_rocket_town"
+requires = "key_rocket_town"
+
+[[world_entrance]]
+destination = 21
+name = "Lucrecia's Cave"
+from = ["world_lucrecias_cave"]
+region = "lucrecias_cave"
+arrival = "world_lucrecias_cave"
+requires = "key_lucrecias_cave"
+
+[[world_entrance]]
+destination = 22
+name = "Materia Cave Corel"
+from = ["world_materia_cave_corel"]
+region = "materia_cave_corel"
+arrival = "world_materia_cave_corel"
+
+[[world_entrance]]
+destination = 23
+name = "Wutai"
+from = ["world_wutai"]
+region = "wutai"
+arrival = "world_wutai"
+requires = "key_wutai"
+
+[[world_entrance]]
+destination = 24
+name = "Materia Cave Wutai"
+from = ["world_materia_cave_wutai"]
+region = "materia_cave_wutai"
+arrival = "world_materia_cave_wutai"
+
+[[world_entrance]]
+destination = 25
+name = "Bone Village"
+from = ["world_bone_village"]
+region = "bone_village"
+arrival = "world_bone_village"
+requires = "key_bone_village"
+
+[[world_entrance]]
+destination = 26
+name = "Corel Valley Cave"
+from = ["world_corel_valley_cave"]
+region = "forgotten_capital"
+arrival = "world_corel_valley_cave"
+requires = "key_forgotten_capital"
+
+[[world_entrance]]
+destination = 27
+name = "Icicle Inn"
+from = ["world_corel_valley_cave"]
+region = "icicle_inn"
+arrival = "world_corel_valley_cave"
+requires = "key_icicle_inn"
+
+[[world_entrance]]
+destination = 28
+name = "Chocobo Sage"
+from = ["world_chocobo_sage"]
+region = "chocobo_sage"
+arrival = "world_chocobo_sage"
+requires = "key_chocobo_sage"
+
+[[world_entrance]]
+destination = 29
+name = "Materia Cave North"
+from = ["world_materia_cave_north"]
+region = "materia_cave_north"
+arrival = "world_materia_cave_north"
+
+[[world_entrance]]
+destination = 43
+name = "Nibelheim Back"
+from = ["world_nibelheim", "world_nibelheim_back"]
+region = "nibelheim"
+arrival = "world_nibelheim_back"
+requires = "key_nibelheim"
+
+[[world_entrance]]
+destination = 44
+name = "Mt. Nibel"
+from = ["world_nibelheim_back"]
+region = "mt_nibel"
+arrival = "world_nibelheim_back"
+requires = "key_mt_nibel"
+
+[[world_entrance]]
+destination = 46
+name = "Mt. Nibel Far Side"
+from = ["world_rocket_town"]
+region = "mt_nibel"
+arrival = "world_rocket_town"
+requires = "key_mt_nibel"
+
+[[world_entrance]]
+destination = 55
+name = "Ancient Forest"
+from = ["world_ancient_forest"]
+region = "ancient_forest"
+arrival = "world_ancient_forest"
+requires = "key_ancient_forest"
+
+[[world_entrance]]
+destination = 57
+name = "Forgotten Capital"
+from = ["world_forgotten_capital"]
+region = "corel_valley"
+arrival = "world_forgotten_capital"
+requires = "key_forgotten_capital"
+
+[[world_entrance]]
+destination = 58
+name = "Forgotten Capital North"
+from = ["world_forgotten_capital"]
+region = "forgotten_capital"
+arrival = "world_forgotten_capital"
+requires = "key_forgotten_capital"
 
 [[encounter]]
 region = "world_ancient_forest"

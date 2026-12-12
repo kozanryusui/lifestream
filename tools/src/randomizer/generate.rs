@@ -198,10 +198,11 @@ pub fn run(args: Options) -> Result<()> {
                         &generated_seed.open_keys,
                     );
                     // The sweep checks the placement with the bosses and the
-                    // formations at their sites.
+                    // formations at their sites and the shuffled entrances.
                     let placed = logic
                         .with_bosses(&generated_seed.boss_map)
-                        .with_formations(&generated_seed.formation_map);
+                        .with_formations(&generated_seed.formation_map)
+                        .with_entrances(&generated_seed.entrance_map);
                     if !sweep(&placed, &options, start, placement)
                         .events
                         .contains(VICTORY)

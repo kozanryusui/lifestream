@@ -9,6 +9,7 @@ use crate::{
     WorldEntranceRiders, WorldMapKind, WorldZoneEntrances,
 };
 use bevy::prelude::*;
+use lifestream_app::game::entrance::WorldEntranceShuffle;
 use lifestream_formats::world::terrain::attributes::TriangleSpecial;
 use lifestream_formats::world::{
     WorldFieldDestination, WorldFieldDestinations, WorldFieldPlacement,
@@ -101,6 +102,8 @@ pub struct HostState {
     pub entrance_locks: WorldEntranceLocks,
     /// Redirected entrances, copied from the resource before each script pass.
     pub destination_overrides: WorldDestinationOverrides,
+    /// Shuffled entrances, copied from the resource before each script pass.
+    pub entrance_shuffle: WorldEntranceShuffle,
     /// Rider entrances, copied from the resource before each script pass.
     pub entrance_riders: WorldEntranceRiders,
     /// Mesh event special value below the player at the last rider entrance
@@ -161,6 +164,7 @@ impl HostState {
             zolom_entered_east: false,
             entrance_locks: WorldEntranceLocks::default(),
             destination_overrides: WorldDestinationOverrides::default(),
+            entrance_shuffle: WorldEntranceShuffle::default(),
             entrance_riders: WorldEntranceRiders::default(),
             rider_special: None,
             zone_entrances: WorldZoneEntrances::default(),

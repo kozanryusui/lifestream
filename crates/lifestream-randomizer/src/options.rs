@@ -474,6 +474,19 @@ fn spoiler(definition: &Definition, state: &SaveState) -> String {
             text.push_str(&format!("  {site}: {placed}\n"));
         }
     }
+    if !state.entrance_map.is_empty() {
+        text.push_str("\nEntrance shuffle (world map entrance: area):\n");
+        let name_of = |destination: &u8| {
+            definition
+                .world_entrances
+                .iter()
+                .find(|entrance| entrance.destination == *destination)
+                .map_or("?", |entrance| entrance.name.as_str())
+        };
+        for (trigger, area) in &state.entrance_map {
+            text.push_str(&format!("  {}: {}\n", name_of(trigger), name_of(area)));
+        }
+    }
     text.push_str("\nPlacement:\n");
     for location in &definition.locations {
         if let Some(item) = state.placement.get(&location.id).and_then(|item| {
@@ -521,6 +534,7 @@ fn generate_state(definition: &Definition, list: &OptionList) -> Result<SaveStat
         open_keys: generated.open_keys,
         boss_map: generated.boss_map,
         formation_map: generated.formation_map,
+        entrance_map: generated.entrance_map,
         ..SaveState::default()
     })
 }

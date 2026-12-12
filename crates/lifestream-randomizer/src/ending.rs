@@ -380,7 +380,8 @@ fn chain_list(
         Ok(logic) => {
             let logic = logic
                 .with_bosses(&state.boss_map)
-                .with_formations(&state.formation_map);
+                .with_formations(&state.formation_map)
+                .with_entrances(&state.entrance_map);
             let options = session_options(&logic, session);
             let start = start_items(&logic, &options, &state.roster, &state.open_keys);
             let mut received = HashMap::new();

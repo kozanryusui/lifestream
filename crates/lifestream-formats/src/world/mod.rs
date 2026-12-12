@@ -20,7 +20,9 @@ pub use angle::WorldAngleTable;
 pub use animation_frames::WorldTextureAnimationFile;
 pub use encounter::WorldEncounters;
 pub use events::WorldEvents;
-pub use field_destination::{WorldFieldDestination, WorldFieldDestinations, WorldFieldPlacement};
+pub use field_destination::{
+    FieldEntrySelection, WorldFieldDestination, WorldFieldDestinations, WorldFieldPlacement,
+};
 pub use messages::WorldMessages;
 pub use terrain::{WorldTerrainBootstrap, WorldTerrainMap};
 pub use texture_animation::WorldTextureAnimations;

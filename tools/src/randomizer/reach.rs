@@ -10,7 +10,8 @@
 
 use lifestream_randomizer_logic::definition::{Definition, OptionKind};
 use lifestream_randomizer_logic::generate::{
-    draw_boss_map, draw_formation_map, draw_open_keys, location_filled, start_items,
+    draw_boss_map, draw_entrance_map, draw_formation_map, draw_open_keys, location_filled,
+    start_items,
 };
 use lifestream_randomizer_logic::logic::Logic;
 use lifestream_randomizer_logic::rng::SeedRng;
@@ -71,13 +72,18 @@ pub fn run(args: Options) -> Result<()> {
         options.insert(key, value);
     }
     // The start roster, the open area keys and the start items are owned from the start, and
-    // the boss and enemy shuffles move the bosses and formations; random draws use seed 0.
+    // the boss, enemy and entrance shuffles move the bosses, formations and areas; random
+    // draws use seed 0.
     let mut rng = SeedRng::new(0);
     let roster = draw_roster(&options, &mut rng)?;
     let open_keys = draw_open_keys(&definition, &options, &mut rng)?;
     let boss_map = draw_boss_map(&logic, &options, &mut rng);
     let formation_map = draw_formation_map(&logic, &options, &mut rng)?;
-    let logic = logic.with_bosses(&boss_map).with_formations(&formation_map);
+    let entrance_map = draw_entrance_map(&definition, &options, &mut rng);
+    let logic = logic
+        .with_bosses(&boss_map)
+        .with_formations(&formation_map)
+        .with_entrances(&entrance_map);
     let mut items: HashMap<&str, u32> = start_items(&logic, &options, &roster, &open_keys);
     for key in args.items.iter().filter(|key| !key.is_empty()) {
         let Some(item) = definition.items.iter().find(|item| item.key == *key) else {

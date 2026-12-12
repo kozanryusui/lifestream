@@ -31,6 +31,14 @@
 //! returns with arrival 53, and a rider entrance with that number puts the
 //! party back on the chocobo where it stood when it entered.
 //!
+//! With the entrance shuffle on, [`WorldEntranceShuffle`] holds the map of
+//! the session. The world scripts of North Corel (mesh (13, 15)) and Wutai
+//! (mesh (4, 10)) select their second entrance by game state; the shuffle
+//! takes that selection from the same state, so a trigger that leads to
+//! either town enters it as the town's own trigger would. The other
+//! shuffled areas use their first entrance, or an override that replaces
+//! both.
+//!
 //! The world script of the prison entrance accepts only the Buggy. While a
 //! session runs, [`WorldEntranceRiders`] opens it to the gold chocobo too,
 //! which crosses the sea and the Gold Saucer desert. The arrival back from `jail2`
@@ -40,8 +48,11 @@
 use crate::session::RandomizerSession;
 
 use bevy::prelude::{DetectChangesMut, Res, ResMut};
+use lifestream_app::game::entrance::WorldEntranceShuffle;
+use lifestream_app::game::GameMemory;
 use lifestream_formats::world::terrain::attributes::TriangleSpecial;
-use lifestream_formats::world::{WorldFieldDestination, WorldFieldPlacement};
+use lifestream_formats::world::{FieldEntrySelection, WorldFieldDestination, WorldFieldPlacement};
+use lifestream_state::{BankId, FF7Memory};
 use lifestream_vm_world::host::presentation::environment::ChocoboColor;
 use lifestream_worldmap::{
     Remount, RiderEntrance, WorldBaseTerrainBlocks, WorldDestinationOverrides, WorldEntranceRiders,
@@ -193,8 +204,45 @@ const CRATER_CHOCOBO_ARRIVAL: WorldFieldPlacement = WorldFieldPlacement {
     ..CRATER_HIGHWIND_ARRIVAL
 };
 
-/// Writes the entrance overrides, rider and zone entrances and base terrain
-/// blocks of the session.
+/// World map destination of North Corel.
+const NORTH_COREL_DESTINATION: u8 = 15;
+
+/// World map destination of Wutai.
+const WUTAI_DESTINATION: u8 = 23;
+
+/// Game moment from which the Wutai trigger always selects its first
+/// entrance, as the mesh (4, 10) script tests it.
+const WUTAI_LATE_MOMENT: u16 = 1602;
+
+/// Returns the entrances that the world scripts of North Corel and Wutai
+/// select at the state of `memory`.
+///
+/// | Area | Second entrance when |
+/// | --- | --- |
+/// | North Corel (15) | `bank5[145]` bit 2 |
+/// | Wutai (23) | game moment below 1602, `bank2[207]` bit 0 set, bits 5 and 6 clear |
+fn area_selections(memory: &FF7Memory) -> BTreeMap<u8, FieldEntrySelection> {
+    let selection = |second: bool| {
+        if second {
+            FieldEntrySelection::Second
+        } else {
+            FieldEntrySelection::First
+        }
+    };
+    let north_corel = memory.read_u8(&BankId::Bank5U8, 145) & 0x04 != 0;
+    let wutai = memory.read_u8(&BankId::Bank2U8, 207);
+    let chase = memory.game_moment() < WUTAI_LATE_MOMENT
+        && wutai & 0x01 != 0
+        && wutai & 0x20 == 0
+        && wutai & 0x40 == 0;
+    BTreeMap::from([
+        (NORTH_COREL_DESTINATION, selection(north_corel)),
+        (WUTAI_DESTINATION, selection(chase)),
+    ])
+}
+
+/// Writes the entrance overrides, rider and zone entrances, base terrain
+/// blocks and entrance shuffle of the session.
 ///
 /// Runs every frame. The world map reads the entrances before its next
 /// script pass and the terrain blocks at the next world entry.
@@ -204,6 +252,10 @@ pub(crate) fn sync_world_entrances(
     riders: Option<ResMut<WorldEntranceRiders>>,
     base_blocks: Option<ResMut<WorldBaseTerrainBlocks>>,
     zones: Option<ResMut<WorldZoneEntrances>>,
+    (shuffle, memory): (
+        Option<ResMut<WorldEntranceShuffle>>,
+        Option<Res<GameMemory>>,
+    ),
 ) {
     let (Some(mut overrides), Some(mut riders), Some(mut base_blocks), Some(mut zones)) =
         (overrides, riders, base_blocks, zones)
@@ -263,6 +315,17 @@ pub(crate) fn sync_world_entrances(
             }),
             Err(error) => error!("Randomizer prison rider entrance is invalid: {error:#}"),
         }
+    }
+    if let Some(mut shuffle) = shuffle {
+        let areas = session
+            .as_ref()
+            .map(|session| session.state.entrance_map.clone())
+            .unwrap_or_default();
+        let selections = match &memory {
+            Some(memory) if !areas.is_empty() => area_selections(&memory.memory),
+            _ => BTreeMap::new(),
+        };
+        shuffle.set_if_neq(WorldEntranceShuffle { areas, selections });
     }
     overrides.set_if_neq(WorldDestinationOverrides { placements });
     riders.set_if_neq(WorldEntranceRiders { entrances });

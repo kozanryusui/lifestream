@@ -10,6 +10,7 @@
 use crate::AddFieldMessage;
 use crate::{movie::FieldMovieSystems, FieldFrameSystems, FieldPhase};
 use crate::{FieldApply, FieldApplySystems};
+use lifestream_app::game::entrance::WorldEntranceShuffle;
 use lifestream_app::state::{AppLoadSystems, AppState};
 use lifestream_app::vfs::VFS;
 use lifestream_ui::fade::FadeSystems;
@@ -93,6 +94,7 @@ impl Plugin for FieldMapPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins(FieldMapListPlugin)
             .init_resource::<jump::FieldMapJumpStartedFrame>()
+            .init_resource::<WorldEntranceShuffle>()
             .add_field_message::<jump::FieldMapJumpMessage>()
             .add_field_message::<minigame::FieldMinigameMessage>()
             .add_systems(

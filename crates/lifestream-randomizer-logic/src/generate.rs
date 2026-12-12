@@ -3,7 +3,8 @@
 //! 1. The start roster is drawn ([`draw_roster`]), then the locked areas
 //!    ([`draw_open_keys`]), the boss fights of the boss shuffle
 //!    ([`draw_boss_map`]) and the formations of the enemy shuffle
-//!    ([`draw_formation_map`]). The roster characters and the area keys of
+//!    ([`draw_formation_map`]). Each placement attempt draws the areas of
+//!    the entrance shuffle ([`draw_entrance_map`]). The roster characters and the area keys of
 //!    the open areas are owned from the start and leave the item pool. A
 //!    moved boss location takes the region and the rule of its site; a moved
 //!    formation takes the sources of its site.
@@ -45,6 +46,10 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// Number of attempts before a generation fails.
 const ATTEMPTS: u32 = 50;
+
+/// Factor of [`ATTEMPTS`] while the entrance shuffle is on; each attempt
+/// draws its own entrance map.
+const ENTRANCE_ATTEMPT_FACTOR: u32 = 4;
 
 /// Key of the event that every seed must reach.
 pub const VICTORY: &str = "victory";
@@ -166,6 +171,9 @@ pub struct Generated {
     /// Placed formation id by site formation id of the enemy shuffle; empty
     /// while the shuffle is off.
     pub formation_map: BTreeMap<u16, u16>,
+    /// Area destination by trigger destination of the entrance shuffle;
+    /// empty while the shuffle is off.
+    pub entrance_map: BTreeMap<u8, u8>,
 }
 
 /// Returns the formations that the enemy shuffle can move: the formations of
@@ -279,6 +287,40 @@ pub fn draw_boss_map(
     let mut bosses = sites.clone();
     rng.shuffle(&mut bosses);
     sites.into_iter().zip(bosses).collect()
+}
+
+/// Draws the areas of the entrance shuffle and returns the area destination
+/// by trigger destination.
+///
+/// The map is a permutation of the [`Definition::world_entrances`] other
+/// than the entrance of the start region, which stays so that the first
+/// sphere keeps the land region around the start. Every shuffled area
+/// returns to the land region of the trigger that leads to it, so the
+/// shuffle adds no way that leads only one way. Returns an empty map while
+/// the `entrance_shuffle` option is off; it then draws no random numbers.
+pub fn draw_entrance_map(
+    definition: &Definition,
+    options: &HashMap<&str, OptionValue>,
+    rng: &mut SeedRng,
+) -> BTreeMap<u8, u8> {
+    if !toggle(options, "entrance_shuffle") {
+        return BTreeMap::new();
+    }
+    let start: Vec<&str> = definition
+        .regions
+        .iter()
+        .filter(|region| region.start)
+        .map(|region| region.key.as_str())
+        .collect();
+    let triggers: Vec<u8> = definition
+        .world_entrances
+        .iter()
+        .filter(|entrance| !start.contains(&entrance.region.as_str()))
+        .map(|entrance| entrance.destination)
+        .collect();
+    let mut areas = triggers.clone();
+    rng.shuffle(&mut areas);
+    triggers.into_iter().zip(areas).collect()
 }
 
 /// Draws the locked areas and returns the keys of the area key items that
@@ -529,9 +571,20 @@ pub fn generate<'d>(
         bail!("the goal is not reachable with these options, even with every item");
     }
 
-    for _ in 0..ATTEMPTS {
+    // An entrance map can leave the start in a small land region whose
+    // areas are locked, so the shuffle draws more maps.
+    let attempts = if toggle(options, "entrance_shuffle") {
+        ATTEMPTS * ENTRANCE_ATTEMPT_FACTOR
+    } else {
+        ATTEMPTS
+    };
+    for _ in 0..attempts {
+        // A drawn entrance map can leave the goal out of reach, so each
+        // attempt draws its own.
+        let entrance_map = draw_entrance_map(definition, options, &mut rng);
+        let shuffled = logic.with_entrances(&entrance_map);
         if let Some(placement) = attempt(
-            logic,
+            &shuffled,
             options,
             &mut rng,
             &start,
@@ -547,10 +600,11 @@ pub fn generate<'d>(
                 open_keys,
                 boss_map,
                 formation_map,
+                entrance_map,
             });
         }
     }
-    bail!("no placement reached the goal in {ATTEMPTS} attempts")
+    bail!("no placement reached the goal in {attempts} attempts")
 }
 
 /// Holds the traps and the items that fill the locations that progression
