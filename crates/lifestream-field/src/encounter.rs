@@ -26,7 +26,9 @@ use lifestream_app::game::{GameMemory, GameRandom};
 use lifestream_app::resource::ItemCatalog;
 
 use bevy::{ecs::system::SystemParam, prelude::*};
-use lifestream_app::game::encounter::{EncounterMode, EncounterRules, StartEncounter};
+use lifestream_app::game::encounter::{
+    EncounterMode, EncounterRate, EncounterRules, StartEncounter,
+};
 use lifestream_app::scene::Scene;
 use lifestream_formats::fld::EncounterTable;
 use lifestream_state::character_state::EncounterModifiers;
@@ -143,6 +145,7 @@ pub(crate) struct FieldEncounterPlugin;
 impl Plugin for FieldEncounterPlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<StartEncounter>()
+            .init_resource::<EncounterRate>()
             .add_message::<FieldGameOverRequest>()
             .add_message::<FieldBattleFinished>()
             .add_message::<FieldPlayerStep>()
@@ -179,7 +182,7 @@ fn reset(mut settings: ResMut<FieldEncounterSettings>, mut state: ResMut<FieldEn
 /// Accumulates danger from player steps and requests a random battle in [`FixedUpdate`].
 ///
 /// Every eighth moving frame also advances the field step counter in the
-/// game memory. While a map jump is pending, steps count for nothing, as in
+/// game memory. [`EncounterRate`] scales the battle threshold. While a map jump is pending, steps count for nothing, as in
 /// the original, where the exit line suppresses the encounter check.
 #[allow(clippy::too_many_arguments)]
 fn roll(
@@ -192,6 +195,7 @@ fn roll(
     catalog: Res<ItemCatalog>,
     mut random: ResMut<GameRandom>,
     mut requests: MessageWriter<StartEncounter>,
+    rate: Res<EncounterRate>,
 ) {
     let Some(field) = field.filter(|_| departure.is_none()) else {
         steps.clear();
@@ -225,7 +229,10 @@ fn roll(
         };
         let rng = &mut random.rng;
         let preemptive = rng.random::<u8>() < modifiers.preemptive_chance;
-        let threshold = (u32::from(state.danger) * u32::from(modifiers.rate_factor)) >> 12;
+        // The rate option scales the threshold, so 0 % never starts a battle.
+        let threshold = ((u32::from(state.danger) * u32::from(modifiers.rate_factor)) >> 12)
+            * u32::from(rate.percent)
+            / 100;
         if u32::from(rng.random::<u8>()) >= threshold {
             continue;
         }

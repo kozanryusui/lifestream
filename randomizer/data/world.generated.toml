@@ -217,7 +217,7 @@ requires = "event.tiny_bronco_ready"
 
 [[region.exit]]
 to = "world_wild_chocobo_kalm"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[region]]
 key = "world_lucrecias_cave"
@@ -313,7 +313,7 @@ requires = "event.tiny_bronco_ready"
 
 [[region.exit]]
 to = "world_wild_chocobo_mythril_mine_condor_side"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[region]]
 key = "world_nibelheim"

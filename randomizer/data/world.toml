@@ -31,7 +31,8 @@ farm_exit = { mesh = [29, 16], local = [1810, 7459] }
 
 # A wild chocobo appears on the chocobo triangles of a land region in a
 # battle with the Chocobo Lure, and the rider leaves it for good on dismount.
-wild_chocobo = "chocobo_lure"
+# The battle is a random battle, so it needs an encounter rate above 0 %.
+wild_chocobo = "chocobo_lure & option.encounter_rate >= 1"
 
 # The two-member formation of a world table rolls only with at least two
 # party members: Cloud and one other character.

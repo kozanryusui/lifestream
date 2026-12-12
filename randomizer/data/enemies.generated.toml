@@ -311,7 +311,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_kalm"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 57
@@ -322,7 +322,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_kalm"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 58
@@ -349,7 +349,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_kalm"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 61
@@ -360,7 +360,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_kalm"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 62
@@ -566,7 +566,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_mythril_mine_condor_side"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 79
@@ -577,7 +577,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_mythril_mine_condor_side"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 80
@@ -588,7 +588,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_mythril_mine_condor_side"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 81
@@ -599,7 +599,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_mythril_mine_condor_side"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 82
@@ -804,7 +804,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_north_corel"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 99
@@ -815,7 +815,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_north_corel"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 100
@@ -849,7 +849,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_north_corel"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 105
@@ -860,7 +860,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_north_corel"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 106
@@ -1387,7 +1387,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_rocket_town"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 153
@@ -1398,7 +1398,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_rocket_town"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 154
@@ -1425,7 +1425,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_rocket_town"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 157
@@ -1436,7 +1436,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_rocket_town"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 158
@@ -1480,7 +1480,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_wutai"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 163
@@ -1491,7 +1491,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_wutai"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 164
@@ -1518,7 +1518,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_wutai"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 167
@@ -1529,7 +1529,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_wutai"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 168
@@ -1885,7 +1885,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_corel_valley_cave"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 203
@@ -1896,7 +1896,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_corel_valley_cave"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 204
@@ -1937,7 +1937,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_corel_valley_cave"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 207
@@ -1948,7 +1948,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_corel_valley_cave"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 212
@@ -1975,7 +1975,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_mideel"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 215
@@ -1986,7 +1986,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_mideel"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 216
@@ -2013,7 +2013,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_mideel"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 219
@@ -2024,7 +2024,7 @@ chocobo = true
 
 [[formation.source]]
 region = "world_mideel"
-requires = "chocobo_lure"
+requires = "chocobo_lure & option.encounter_rate >= 1"
 
 [[formation]]
 id = 220

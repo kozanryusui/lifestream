@@ -15,7 +15,7 @@
 
 use crate::definition::{
     enemy_event_key, Definition, Derived, Effect, EncounterSource, Location, LocationKind,
-    OptionKind,
+    OptionKind, RANDOM_BATTLES,
 };
 use crate::rule::{OptionValue, Rule, State};
 
@@ -152,6 +152,7 @@ impl<'d> Logic<'d> {
             })
             .collect::<Result<Vec<_>>>()?;
         let sites = (0..definition.locations.len()).collect();
+        let random_battles = Rule::parse(RANDOM_BATTLES).context("random battle rule")?;
         let formation_rules = definition
             .formations
             .iter()
@@ -169,7 +170,8 @@ impl<'d> Logic<'d> {
                         }
                     })
                     .collect::<Result<Vec<_>>>()
-                    .map(Rule::Or)
+                    // A random battle formation needs random battles.
+                    .map(|sources| Rule::And(vec![random_battles.clone(), Rule::Or(sources)]))
             })
             .collect::<Result<Vec<_>>>()?;
         let formation_pools = definition

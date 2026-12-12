@@ -25,6 +25,7 @@ use crate::shops;
 use crate::{RandomizerDefinition, SAVE_SECTION};
 
 use bevy::prelude::*;
+use lifestream_app::game::encounter::EncounterRate;
 use lifestream_app::game::GameMemory;
 use lifestream_app::resource::ItemCatalog;
 use lifestream_battle::checks::{
@@ -200,8 +201,8 @@ pub(crate) fn sync_battle_checks(
     }
 }
 
-/// Sets the battle reward percentages and the enemy stat percentage from
-/// the balance options of the session.
+/// Sets the battle reward percentages, the enemy stat percentage and the
+/// [`EncounterRate`] from the balance options of the session.
 ///
 /// Runs when the session starts or changes, and restores 100 percent when
 /// it ends.
@@ -210,10 +211,12 @@ pub(crate) fn sync_growth(
     definition: Res<RandomizerDefinition>,
     mut growth: ResMut<GrowthParameters>,
     mut enemy_stats: ResMut<EnemyStatParameters>,
+    mut encounter_rate: ResMut<EncounterRate>,
 ) {
     let Some(session) = session else {
         growth.set_if_neq(GrowthParameters::default());
         enemy_stats.set_if_neq(EnemyStatParameters::default());
+        encounter_rate.set_if_neq(EncounterRate::default());
         return;
     };
     if !session.is_changed() {
@@ -237,6 +240,9 @@ pub(crate) fn sync_growth(
     if enemy_stats.percent != stat_percent {
         enemy_stats.percent = stat_percent;
     }
+    encounter_rate.set_if_neq(EncounterRate {
+        percent: u16::try_from(percent("encounter_rate")).unwrap_or(u16::MAX),
+    });
 }
 
 /// Formations of the last bosses: Jenova SYNTHESIS (908) and 912 to 939,

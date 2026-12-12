@@ -24,8 +24,8 @@
 //!
 //! The random numbers start from a hash of the share code of the seed and
 //! the options ([`encode_share`]), so the same seed number gives other
-//! placements with other options. Cosmetic options
-//! ([`OptionDef::cosmetic`](crate::definition::OptionDef::cosmetic)) keep
+//! placements with other options. Options outside the placement
+//! ([`OptionDef::placement`](crate::definition::OptionDef::placement)) keep
 //! their default in this hash.
 //!
 //! Shop and minigame locations do not take part yet.
@@ -400,7 +400,7 @@ pub fn sweep<'d>(
 /// not fit the open locations, when the goal is out of reach with every
 /// item, or when no attempt reaches the goal. The options mix into the
 /// seed, so a seed number gives the same placement only with the same options
-/// that are not cosmetic.
+/// that enter the placement.
 pub fn generate<'d>(
     logic: &Logic<'d>,
     options: &HashMap<&'d str, OptionValue>,
@@ -421,19 +421,19 @@ pub fn generate<'d>(
         .collect();
     let mut fixed = BTreeMap::new();
     let mut open = Vec::new();
-    // Cosmetic options keep their default here, so they do not change the placement.
+    // Options outside the placement keep their default here, so they do not change it.
     let named = options
         .iter()
         .filter(|(key, _)| {
             !definition
                 .options
                 .iter()
-                .any(|option| option.key == **key && option.cosmetic)
+                .any(|option| option.key == **key && !option.placement)
         })
         .map(|(key, value)| (key.to_string(), value.clone()))
         .collect();
     // FNV-1a over the share code, which holds the version, the seed and every
-    // option that is not cosmetic.
+    // option that enters the placement.
     let mixed = encode_share(definition, seed, &named)
         .bytes()
         .fold(0xcbf2_9ce4_8422_2325, |hash, byte| {

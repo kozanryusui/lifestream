@@ -731,6 +731,11 @@ pub struct Formation {
     pub sources: Vec<EncounterSource>,
 }
 
+/// Rule that holds while random battles start: an encounter rate above 0 %.
+///
+/// The sources of every formation and the enemy check locations need it.
+pub const RANDOM_BATTLES: &str = "option.encounter_rate >= 1";
+
 /// Returns the key of the event of an enemy, such as `enemy_83`.
 pub fn enemy_event_key(enemy: u16) -> String {
     format!("enemy_{enemy}")
@@ -819,6 +824,11 @@ pub enum OptionKind {
     },
 }
 
+/// Returns `true`, the default of [`OptionDef::placement`].
+fn placement_default() -> bool {
+    true
+}
+
 /// Returns 1, the default range step.
 fn one_step() -> i64 {
     1
@@ -864,11 +874,13 @@ pub struct OptionDef {
     /// Indent steps in the options window, for options that belong to the option above.
     #[serde(default)]
     pub indent: u8,
-    /// Whether the option changes only the presentation of the game, such as
-    /// the music. The seed generation leaves it out, so its value does not
-    /// change the placement of a seed.
-    #[serde(default)]
-    pub cosmetic: bool,
+    /// Whether the option enters the placement of a seed; `true` by default.
+    ///
+    /// Options without an effect on the items and the logic, such as the
+    /// music shuffle, set it to `false`. The seed generation then leaves
+    /// them out, so their value does not change the placement of a seed.
+    #[serde(default = "placement_default")]
+    pub placement: bool,
     /// Value kind and default.
     #[serde(flatten)]
     pub kind: OptionKind,

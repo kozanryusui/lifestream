@@ -69,6 +69,9 @@ party members.
 
 - Experience, gil and AP gains in percent.
 - Enemy stats in percent.
+- Encounter rate: how often random battles start, from 0 to 500 percent.
+  At 0 percent no random battles start, so the enemy checks and the wild
+  chocobos leave the game.
 - Level scaling: enemies scale toward the highest level of the recruited
   characters, or toward a level that rises with the items received from
   checks. Further options limit the scaling for strong enemies, for the last

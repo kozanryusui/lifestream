@@ -5,7 +5,8 @@
 # Enemy checks: the first defeat of an enemy. Enemies with the same name
 # share a check. The id is 7000 plus the lowest enemy id. The enemy
 # shuffle moves enemies, so the events of the enemies decide the check.
-# A check that a character is needed for leaves the game with it.
+# A check that a character is needed for leaves the game with it; all
+# checks leave the game at an encounter rate of 0 %.
 #
 # Unbeatable enemies without a check:
 # - Chocobo:
@@ -20,6 +21,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_16"
 binding = { enemy = { enemies = [16] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_guard_hound"
@@ -29,6 +31,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_17"
 binding = { enemy = { enemies = [17] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_mono_drive"
@@ -38,6 +41,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_18"
 binding = { enemy = { enemies = [18] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grunt"
@@ -47,6 +51,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_19"
 binding = { enemy = { enemies = [19] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_1st_ray"
@@ -56,6 +61,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_20"
 binding = { enemy = { enemies = [20] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_sweeper"
@@ -65,6 +71,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_21"
 binding = { enemy = { enemies = [21] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grashtrike"
@@ -74,7 +81,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_23"
 binding = { enemy = { enemies = [23] } }
-pool = "option.character_barret"
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
 
 [[location]]
 key = "enemy_rocket_launcher"
@@ -84,6 +91,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_24 | event.enemy_245"
 binding = { enemy = { enemies = [24, 245] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_whole_eater"
@@ -93,6 +101,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_25"
 binding = { enemy = { enemies = [25] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_chuse_tank"
@@ -102,7 +111,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_26"
 binding = { enemy = { enemies = [26] } }
-pool = "option.character_barret"
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
 
 [[location]]
 key = "enemy_blugu"
@@ -112,7 +121,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_27"
 binding = { enemy = { enemies = [27] } }
-pool = "option.character_barret"
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
 
 [[location]]
 key = "enemy_hedgehog_pie"
@@ -122,6 +131,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_28"
 binding = { enemy = { enemies = [28] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_smogger"
@@ -131,7 +141,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_29"
 binding = { enemy = { enemies = [29] } }
-pool = "option.character_barret"
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
 
 [[location]]
 key = "enemy_special_combatant"
@@ -141,7 +151,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_30"
 binding = { enemy = { enemies = [30] } }
-pool = "option.character_barret"
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
 
 [[location]]
 key = "enemy_blood_taste"
@@ -151,7 +161,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_31"
 binding = { enemy = { enemies = [31] } }
-pool = "option.character_barret"
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
 
 [[location]]
 key = "enemy_proto_machinegun"
@@ -161,7 +171,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_32"
 binding = { enemy = { enemies = [32] } }
-pool = "option.character_barret"
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
 
 [[location]]
 key = "enemy_vice"
@@ -171,6 +181,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_34"
 binding = { enemy = { enemies = [34] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_sahagin"
@@ -180,6 +191,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_38"
 binding = { enemy = { enemies = [38] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ceasar"
@@ -189,6 +201,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_39"
 binding = { enemy = { enemies = [39] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_eligor"
@@ -198,6 +211,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_40"
 binding = { enemy = { enemies = [40] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ghost"
@@ -207,6 +221,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_41"
 binding = { enemy = { enemies = [41] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_cripshay"
@@ -216,6 +231,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_42"
 binding = { enemy = { enemies = [42] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_deenglow"
@@ -225,6 +241,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_43"
 binding = { enemy = { enemies = [43] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_hell_house"
@@ -234,6 +251,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_44 | event.enemy_45"
 binding = { enemy = { enemies = [44, 45] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_aero_combatant"
@@ -243,6 +261,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_46 | event.enemy_47"
 binding = { enemy = { enemies = [46, 47] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_warning_board"
@@ -252,6 +271,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_50"
 binding = { enemy = { enemies = [50] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_machine_gun"
@@ -261,6 +281,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_51"
 binding = { enemy = { enemies = [51] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_laser_cannon"
@@ -270,6 +291,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_52"
 binding = { enemy = { enemies = [52] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_hammer_blaster"
@@ -279,6 +301,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_53"
 binding = { enemy = { enemies = [53] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_sword_dance"
@@ -288,6 +311,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_55"
 binding = { enemy = { enemies = [55] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_soldier_3rd"
@@ -297,6 +321,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_56"
 binding = { enemy = { enemies = [56] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_mighty_grunt"
@@ -306,6 +331,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_57 | event.enemy_58"
 binding = { enemy = { enemies = [57, 58] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_moth_slasher"
@@ -315,6 +341,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_59"
 binding = { enemy = { enemies = [59] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grenade_combatant"
@@ -324,6 +351,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_60"
 binding = { enemy = { enemies = [60] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_brain_pod"
@@ -333,6 +361,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_61"
 binding = { enemy = { enemies = [61] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_vargid_police"
@@ -342,6 +371,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_62"
 binding = { enemy = { enemies = [62] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_zenene"
@@ -351,6 +381,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_63"
 binding = { enemy = { enemies = [63] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_devil_ride"
@@ -360,6 +391,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_72"
 binding = { enemy = { enemies = [72] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_custom_sweeper"
@@ -369,6 +401,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_73"
 binding = { enemy = { enemies = [73] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_kalm_fang"
@@ -378,6 +411,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_74"
 binding = { enemy = { enemies = [74] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_prowler"
@@ -387,6 +421,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_75"
 binding = { enemy = { enemies = [75] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_elfadunk"
@@ -396,6 +431,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_76"
 binding = { enemy = { enemies = [76] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_mu"
@@ -405,6 +441,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_77"
 binding = { enemy = { enemies = [77] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_mandragora"
@@ -414,6 +451,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_79"
 binding = { enemy = { enemies = [79] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_levrikon"
@@ -423,6 +461,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_80"
 binding = { enemy = { enemies = [80] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_madouge"
@@ -432,6 +471,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_82"
 binding = { enemy = { enemies = [82] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_crawler"
@@ -441,6 +481,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_83"
 binding = { enemy = { enemies = [83] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ark_dragon"
@@ -450,6 +491,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_84"
 binding = { enemy = { enemies = [84] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_castanets"
@@ -459,6 +501,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_85"
 binding = { enemy = { enemies = [85] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_zemzelett"
@@ -468,6 +511,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_86"
 binding = { enemy = { enemies = [86] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_nerosuferoth"
@@ -477,6 +521,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_87"
 binding = { enemy = { enemies = [87] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_hell_rider_vr2"
@@ -486,6 +531,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_88"
 binding = { enemy = { enemies = [88] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_formula"
@@ -495,6 +541,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_89"
 binding = { enemy = { enemies = [89] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_capparwire"
@@ -504,6 +551,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_90"
 binding = { enemy = { enemies = [90] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_scrutin_eye"
@@ -513,6 +561,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_93"
 binding = { enemy = { enemies = [93] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_marine"
@@ -522,6 +571,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_94"
 binding = { enemy = { enemies = [94] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grangalan"
@@ -531,6 +581,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_96"
 binding = { enemy = { enemies = [96] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grangalan_jr"
@@ -540,6 +591,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_97"
 binding = { enemy = { enemies = [97] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grangalan_jr_jr"
@@ -549,6 +601,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_98"
 binding = { enemy = { enemies = [98] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_beachplug"
@@ -558,6 +611,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_99"
 binding = { enemy = { enemies = [99] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_search_crown"
@@ -567,6 +621,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_100"
 binding = { enemy = { enemies = [100] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_needle_kiss"
@@ -576,6 +631,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_101"
 binding = { enemy = { enemies = [101] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bloatfloat"
@@ -585,6 +641,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_102"
 binding = { enemy = { enemies = [102] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bagnadrana"
@@ -594,6 +651,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_103"
 binding = { enemy = { enemies = [103] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_cokatolis"
@@ -603,6 +661,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_104"
 binding = { enemy = { enemies = [104] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bomb"
@@ -612,6 +671,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_105"
 binding = { enemy = { enemies = [105] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_death_claw"
@@ -621,6 +681,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_106"
 binding = { enemy = { enemies = [106] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_2_faced"
@@ -630,6 +691,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_107"
 binding = { enemy = { enemies = [107] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bandit"
@@ -639,6 +701,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_108"
 binding = { enemy = { enemies = [108] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bullmotor"
@@ -648,6 +711,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_109"
 binding = { enemy = { enemies = [109] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_land_worm"
@@ -657,6 +721,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_110"
 binding = { enemy = { enemies = [110] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_spencer"
@@ -666,6 +731,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_113"
 binding = { enemy = { enemies = [113] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_joker"
@@ -675,6 +741,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_114"
 binding = { enemy = { enemies = [114] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_flapbeat"
@@ -684,6 +751,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_115"
 binding = { enemy = { enemies = [115] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_harpy"
@@ -693,6 +761,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_116"
 binding = { enemy = { enemies = [116] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grand_horn"
@@ -702,6 +771,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_117"
 binding = { enemy = { enemies = [117] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_gagighandi"
@@ -711,6 +781,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_118"
 binding = { enemy = { enemies = [118] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_touch_me"
@@ -720,6 +791,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_119"
 binding = { enemy = { enemies = [119] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_crown_lance"
@@ -729,6 +801,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_120"
 binding = { enemy = { enemies = [120] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_flower_prong"
@@ -738,6 +811,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_121 | event.enemy_122 | event.enemy_123"
 binding = { enemy = { enemies = [121, 122, 123] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_slaps"
@@ -747,6 +821,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_124"
 binding = { enemy = { enemies = [124] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_kimara_bug"
@@ -756,6 +831,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_125"
 binding = { enemy = { enemies = [125] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_heavy_tank"
@@ -765,6 +841,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_126"
 binding = { enemy = { enemies = [126] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_skeeskee"
@@ -774,6 +851,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_129"
 binding = { enemy = { enemies = [129] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_griffin"
@@ -783,6 +861,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_130"
 binding = { enemy = { enemies = [130] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_golem"
@@ -792,6 +871,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_131"
 binding = { enemy = { enemies = [131] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bagrisk"
@@ -801,6 +881,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_132"
 binding = { enemy = { enemies = [132] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_desert_sahagin"
@@ -810,6 +891,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_133"
 binding = { enemy = { enemies = [133] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_gi_spector"
@@ -819,7 +901,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_134"
 binding = { enemy = { enemies = [134] } }
-pool = "option.character_red_xiii"
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
 
 [[location]]
 key = "enemy_sneaky_step"
@@ -829,7 +911,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_135"
 binding = { enemy = { enemies = [135] } }
-pool = "option.character_red_xiii"
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
 
 [[location]]
 key = "enemy_heg"
@@ -839,7 +921,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_136"
 binding = { enemy = { enemies = [136] } }
-pool = "option.character_red_xiii"
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
 
 [[location]]
 key = "enemy_nibel_wolf"
@@ -849,6 +931,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_140"
 binding = { enemy = { enemies = [140] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_velcher_task"
@@ -858,6 +941,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_141"
 binding = { enemy = { enemies = [141] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bahba_velamyu"
@@ -867,6 +951,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_142"
 binding = { enemy = { enemies = [142] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_valron"
@@ -876,6 +961,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_143"
 binding = { enemy = { enemies = [143] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_battery_cap"
@@ -885,6 +971,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_144"
 binding = { enemy = { enemies = [144] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_mirage"
@@ -894,6 +981,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_145"
 binding = { enemy = { enemies = [145] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_dorky_face"
@@ -903,6 +991,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_146"
 binding = { enemy = { enemies = [146] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_jersey"
@@ -912,6 +1001,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_147"
 binding = { enemy = { enemies = [147] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_black_bat"
@@ -921,6 +1011,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_148"
 binding = { enemy = { enemies = [148] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ghirofelgo"
@@ -930,6 +1021,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_149"
 binding = { enemy = { enemies = [149] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ying"
@@ -939,6 +1031,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_151"
 binding = { enemy = { enemies = [151] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_yang"
@@ -948,6 +1041,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_152"
 binding = { enemy = { enemies = [152] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_dragon"
@@ -957,6 +1051,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_157"
 binding = { enemy = { enemies = [157] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_sonic_speed"
@@ -966,6 +1061,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_158"
 binding = { enemy = { enemies = [158] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_twin_brain"
@@ -975,6 +1071,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_159"
 binding = { enemy = { enemies = [159] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_zuu"
@@ -984,6 +1081,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_160"
 binding = { enemy = { enemies = [160] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_kyuvilduns"
@@ -993,6 +1091,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_161"
 binding = { enemy = { enemies = [161] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_screamer"
@@ -1002,6 +1101,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_162"
 binding = { enemy = { enemies = [162] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_thunderbird"
@@ -1011,6 +1111,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_167"
 binding = { enemy = { enemies = [167] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_razor_weed"
@@ -1020,6 +1121,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_168"
 binding = { enemy = { enemies = [168] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_edgehead"
@@ -1029,6 +1131,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_169"
 binding = { enemy = { enemies = [169] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bizarre_bug"
@@ -1038,6 +1141,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_170"
 binding = { enemy = { enemies = [170] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_tail_vault"
@@ -1047,6 +1151,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_171"
 binding = { enemy = { enemies = [171] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_adamantaimai"
@@ -1056,6 +1161,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_172"
 binding = { enemy = { enemies = [172] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_foulander"
@@ -1065,6 +1171,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_174"
 binding = { enemy = { enemies = [174] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_garuda"
@@ -1074,6 +1181,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_175"
 binding = { enemy = { enemies = [175] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_jayjujayme"
@@ -1083,6 +1191,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_176"
 binding = { enemy = { enemies = [176] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_under_lizard"
@@ -1092,6 +1201,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_185"
 binding = { enemy = { enemies = [185] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_kelzmelzer"
@@ -1101,6 +1211,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_186"
 binding = { enemy = { enemies = [186] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_dual_horn"
@@ -1110,6 +1221,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_187"
 binding = { enemy = { enemies = [187] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_tonadu"
@@ -1119,6 +1231,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_188"
 binding = { enemy = { enemies = [188] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_toxic_frog"
@@ -1128,6 +1241,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_189"
 binding = { enemy = { enemies = [189] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_doorbull"
@@ -1137,6 +1251,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_191"
 binding = { enemy = { enemies = [191] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ancient_dragon"
@@ -1146,6 +1261,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_192"
 binding = { enemy = { enemies = [192] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_vlakorados"
@@ -1155,6 +1271,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_197"
 binding = { enemy = { enemies = [197] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_trickplay"
@@ -1164,6 +1281,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_198"
 binding = { enemy = { enemies = [198] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_boundfat"
@@ -1173,6 +1291,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_200"
 binding = { enemy = { enemies = [200] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_malldancer"
@@ -1182,6 +1301,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_201"
 binding = { enemy = { enemies = [201] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grimguard"
@@ -1191,6 +1311,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_202"
 binding = { enemy = { enemies = [202] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_hungry"
@@ -1200,6 +1321,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_203"
 binding = { enemy = { enemies = [203] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_acrophies"
@@ -1209,6 +1331,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_204"
 binding = { enemy = { enemies = [204] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ice_golem"
@@ -1218,6 +1341,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_205"
 binding = { enemy = { enemies = [205] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_shred"
@@ -1227,6 +1351,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_206"
 binding = { enemy = { enemies = [206] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_lessaloploth"
@@ -1236,6 +1361,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_207"
 binding = { enemy = { enemies = [207] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_frozen_nail"
@@ -1245,6 +1371,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_208"
 binding = { enemy = { enemies = [208] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_jumping"
@@ -1254,6 +1381,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_209"
 binding = { enemy = { enemies = [209] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_snow"
@@ -1263,6 +1391,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_210"
 binding = { enemy = { enemies = [210] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bandersnatch"
@@ -1272,6 +1401,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_211"
 binding = { enemy = { enemies = [211] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_magnade"
@@ -1281,6 +1411,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_212"
 binding = { enemy = { enemies = [212] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_malboro"
@@ -1290,6 +1421,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_215"
 binding = { enemy = { enemies = [215] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_blue_dragon"
@@ -1299,6 +1431,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_216"
 binding = { enemy = { enemies = [216] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_headbomber"
@@ -1308,6 +1441,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_218"
 binding = { enemy = { enemies = [218] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_stilva"
@@ -1317,6 +1451,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_219"
 binding = { enemy = { enemies = [219] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_zolokalter"
@@ -1326,6 +1461,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_220"
 binding = { enemy = { enemies = [220] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_evilhead"
@@ -1335,6 +1471,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_221"
 binding = { enemy = { enemies = [221] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_cuahl"
@@ -1344,6 +1481,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_222"
 binding = { enemy = { enemies = [222] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_gigas"
@@ -1353,6 +1491,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_223"
 binding = { enemy = { enemies = [223] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grenade"
@@ -1362,6 +1501,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_224"
 binding = { enemy = { enemies = [224] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_gremlin"
@@ -1371,6 +1511,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_225"
 binding = { enemy = { enemies = [225] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ironite"
@@ -1380,6 +1521,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_226"
 binding = { enemy = { enemies = [226] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_sculpture"
@@ -1389,6 +1531,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_227"
 binding = { enemy = { enemies = [227] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_wind_wing"
@@ -1398,6 +1541,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_230"
 binding = { enemy = { enemies = [230] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_dragon_rider"
@@ -1407,6 +1551,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_231"
 binding = { enemy = { enemies = [231] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_killbin"
@@ -1416,6 +1561,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_232"
 binding = { enemy = { enemies = [232] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_roulette_cannon"
@@ -1425,6 +1571,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_235"
 binding = { enemy = { enemies = [235] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_soldier_2nd"
@@ -1434,6 +1581,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_237"
 binding = { enemy = { enemies = [237] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_death_machine"
@@ -1443,6 +1591,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_238"
 binding = { enemy = { enemies = [238] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_slalom"
@@ -1452,6 +1601,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_239"
 binding = { enemy = { enemies = [239] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_scissors"
@@ -1461,6 +1611,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_240"
 binding = { enemy = { enemies = [240] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_scissors_upper"
@@ -1470,6 +1621,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_241"
 binding = { enemy = { enemies = [241] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_scissors_lower"
@@ -1479,6 +1631,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_242"
 binding = { enemy = { enemies = [242] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_guard_system"
@@ -1488,6 +1641,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_243"
 binding = { enemy = { enemies = [243] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_quick_machine_gun"
@@ -1497,6 +1651,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_244"
 binding = { enemy = { enemies = [244] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_ghost_ship"
@@ -1506,6 +1661,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_246"
 binding = { enemy = { enemies = [246] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_corvette"
@@ -1515,6 +1671,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_247"
 binding = { enemy = { enemies = [247] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_diver_nest"
@@ -1524,6 +1681,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_248"
 binding = { enemy = { enemies = [248] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_senior_grunt"
@@ -1533,6 +1691,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_252"
 binding = { enemy = { enemies = [252] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_hard_attacker"
@@ -1542,6 +1701,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_253"
 binding = { enemy = { enemies = [253] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_guardian"
@@ -1551,6 +1711,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_254"
 binding = { enemy = { enemies = [254] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_gun_carrier"
@@ -1560,6 +1721,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_257"
 binding = { enemy = { enemies = [257] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_rilfsak"
@@ -1569,6 +1731,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_261"
 binding = { enemy = { enemies = [261] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_diablo"
@@ -1578,6 +1741,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_262"
 binding = { enemy = { enemies = [262] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_epiolnis"
@@ -1587,6 +1751,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_263"
 binding = { enemy = { enemies = [263] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_serpent"
@@ -1596,6 +1761,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_268"
 binding = { enemy = { enemies = [268] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_poodler"
@@ -1605,6 +1771,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_269"
 binding = { enemy = { enemies = [269] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_bad_rap"
@@ -1614,6 +1781,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_270"
 binding = { enemy = { enemies = [270] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_unknown"
@@ -1623,6 +1791,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_271"
 binding = { enemy = { enemies = [271] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_unknown_3"
@@ -1632,6 +1801,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_272"
 binding = { enemy = { enemies = [272] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_unknown_2"
@@ -1641,6 +1811,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_273"
 binding = { enemy = { enemies = [273] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_hippogriff"
@@ -1650,6 +1821,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_276"
 binding = { enemy = { enemies = [276] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_head_hunter"
@@ -1659,6 +1831,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_277"
 binding = { enemy = { enemies = [277] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_spiral"
@@ -1668,6 +1841,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_278"
 binding = { enemy = { enemies = [278] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_crysales"
@@ -1677,6 +1851,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_279"
 binding = { enemy = { enemies = [279] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_sea_worm"
@@ -1686,6 +1861,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_280"
 binding = { enemy = { enemies = [280] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_behemoth"
@@ -1695,6 +1871,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_285"
 binding = { enemy = { enemies = [285] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_cromwell"
@@ -1704,6 +1881,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_286"
 binding = { enemy = { enemies = [286] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_manhole"
@@ -1713,6 +1891,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_287"
 binding = { enemy = { enemies = [287] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_crazy_saw"
@@ -1722,6 +1901,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_289"
 binding = { enemy = { enemies = [289] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_shadow_maker"
@@ -1731,6 +1911,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_290"
 binding = { enemy = { enemies = [290] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grosspanzer_big"
@@ -1740,6 +1921,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_291"
 binding = { enemy = { enemies = [291] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grosspanzer_small"
@@ -1749,6 +1931,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_292"
 binding = { enemy = { enemies = [292] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_grosspanzer_mobile"
@@ -1758,6 +1941,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_293"
 binding = { enemy = { enemies = [293] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_gargoyle"
@@ -1767,6 +1951,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_294 | event.enemy_295"
 binding = { enemy = { enemies = [294, 295] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_soldier_1st"
@@ -1776,6 +1961,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_301"
 binding = { enemy = { enemies = [301] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_xcannon"
@@ -1785,6 +1971,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_302"
 binding = { enemy = { enemies = [302] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_maximum_kimaira"
@@ -1794,6 +1981,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_304"
 binding = { enemy = { enemies = [304] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_magic_pot"
@@ -1803,6 +1991,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_310"
 binding = { enemy = { enemies = [310] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_christopher"
@@ -1812,6 +2001,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_311"
 binding = { enemy = { enemies = [311] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_gighee"
@@ -1821,6 +2011,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_312"
 binding = { enemy = { enemies = [312] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_king_behemoth"
@@ -1830,6 +2021,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_313"
 binding = { enemy = { enemies = [313] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_allemagne"
@@ -1839,6 +2031,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_314"
 binding = { enemy = { enemies = [314] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_dragon_zombie"
@@ -1848,6 +2041,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_315"
 binding = { enemy = { enemies = [315] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_armored_golem"
@@ -1857,6 +2051,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_316"
 binding = { enemy = { enemies = [316] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_master_tonberry"
@@ -1866,6 +2061,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_317"
 binding = { enemy = { enemies = [317] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_pollensalta"
@@ -1875,6 +2071,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_318"
 binding = { enemy = { enemies = [318] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_mover"
@@ -1884,6 +2081,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_319"
 binding = { enemy = { enemies = [319] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_parasite"
@@ -1893,6 +2091,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_321"
 binding = { enemy = { enemies = [321] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_dark_dragon"
@@ -1902,6 +2101,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_322"
 binding = { enemy = { enemies = [322] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_death_dealer"
@@ -1911,6 +2111,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_323"
 binding = { enemy = { enemies = [323] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_cactuer"
@@ -1920,6 +2121,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_337"
 binding = { enemy = { enemies = [337] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_goblin"
@@ -1929,6 +2131,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_338"
 binding = { enemy = { enemies = [338] } }
+pool = "option.encounter_rate >= 1"
 
 [[location]]
 key = "enemy_cactuar"
@@ -1938,3 +2141,4 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_364"
 binding = { enemy = { enemies = [364] } }
+pool = "option.encounter_rate >= 1"

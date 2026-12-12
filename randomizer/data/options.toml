@@ -1,8 +1,9 @@
 # Options of a randomizer game. `page` selects the page of the options window;
 # `visible` hides an option while its rule fails, `indent` shows it under the
 # option above, and `value_help` gives a help text per value of a choice.
-# `cosmetic` options change only the presentation; the seed generation leaves
-# them out, so they keep the placement of a seed.
+# `placement = false` marks options without an effect on the items and the
+# logic; the seed generation leaves them out, so they keep the placement of a
+# seed.
 
 # Goals
 
@@ -419,6 +420,17 @@ step = 10
 min = 0
 max = 1000
 default = 200
+
+[[option]]
+key = "encounter_rate"
+name = "Encounter rate (%)"
+page = "balance"
+help = "How often random battles start; 0 stops them and removes enemy checks."
+kind = "range"
+min = 0
+max = 500
+step = 25
+default = 100
 
 [[option]]
 key = "enemy_stats_percent"
@@ -920,7 +932,7 @@ key = "music_shuffle"
 name = "Shuffle music"
 page = "extras"
 help = "Each song plays another song."
-cosmetic = true
+placement = false
 kind = "toggle"
 default = false
 
@@ -929,7 +941,7 @@ key = "sound_shuffle"
 name = "Shuffle sounds"
 page = "extras"
 help = "Each sound plays another sound."
-cosmetic = true
+placement = false
 kind = "toggle"
 default = false
 

@@ -34,7 +34,7 @@ use lifestream_formats::world::encounter::formation::PackedWorldFormation;
 use lifestream_formats::world::encounter::table::WorldEncounterTable;
 use lifestream_formats::world::terrain::attributes::TerrainType;
 use lifestream_formats::{MapList, Scene, WorldEncounters, FLD};
-use lifestream_randomizer_logic::definition::enemy_event_key;
+use lifestream_randomizer_logic::definition::{enemy_event_key, RANDOM_BATTLES};
 use lifestream_vfs::{VFSPath, VFS};
 use lifestream_vm_field::{FieldOpcode, ParsedArena};
 use serde::Deserialize;
@@ -449,7 +449,8 @@ impl Enemies {
     /// The enemies of the formations with the same name share a location in
     /// region [`ENEMY_REGION`]. Its id is [`ENEMY_LOCATION_BASE`] plus the
     /// lowest enemy id; its rule needs the event of any of the enemies.
-    /// `pools` holds the pool rule by location key. The unbeatable enemies of
+    /// `pools` holds the pool rule by location key; every location also needs
+    /// [`RANDOM_BATTLES`]. The unbeatable enemies of
     /// the input get no location. Fails when an unbeatable enemy names no
     /// enemy of the formations or when two names give the same key.
     pub fn locations_toml(
@@ -491,7 +492,8 @@ impl Enemies {
              # Enemy checks: the first defeat of an enemy. Enemies with the same name\n\
              # share a check. The id is 7000 plus the lowest enemy id. The enemy\n\
              # shuffle moves enemies, so the events of the enemies decide the check.\n\
-             # A check that a character is needed for leaves the game with it.\n\
+             # A check that a character is needed for leaves the game with it; all\n\
+             # checks leave the game at an encounter rate of 0 %.\n\
              #\n\
              # Unbeatable enemies without a check:\n",
         );
@@ -531,9 +533,12 @@ impl Enemies {
                 quote(&rule.join(" | ")),
                 ids.join(", ")
             ));
-            if let Some(pool) = pools.get(&key) {
-                text.push_str(&format!("pool = {}\n", quote(pool)));
-            }
+            // An enemy check needs random battles besides its characters.
+            let pool = match pools.get(&key) {
+                Some(pool) => format!("{RANDOM_BATTLES} & ({pool})"),
+                None => RANDOM_BATTLES.to_string(),
+            };
+            text.push_str(&format!("pool = {}\n", quote(&pool)));
         }
         Ok(text)
     }

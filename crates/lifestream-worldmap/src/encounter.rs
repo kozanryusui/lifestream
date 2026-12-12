@@ -48,7 +48,9 @@ use crate::{
     simulation_running, vm::WorldRuntime, NavigationMode, PendingTransition, WorldArrival,
     WorldFrameSystems, WorldMapKind, WorldPhase, WorldSimulation, WorldTerrain,
 };
-use lifestream_app::game::encounter::{EncounterMode, EncounterRules, StartEncounter};
+use lifestream_app::game::encounter::{
+    EncounterMode, EncounterRate, EncounterRules, StartEncounter,
+};
 use lifestream_app::game::{GameMemory, GameRandom};
 use lifestream_app::scene::{Scene, SceneReentry};
 use lifestream_app::vfs::VFS;
@@ -210,6 +212,7 @@ struct PendingBattle {
 /// Registers world battle messages, encounter state and the encounter systems.
 pub(crate) fn register(app: &mut App) {
     app.add_message::<StartEncounter>()
+        .init_resource::<EncounterRate>()
         .add_message::<WorldBattleFinished>()
         .init_resource::<WorldEncounterGate>()
         .init_resource::<WorldYuffieEncounters>()
@@ -271,6 +274,8 @@ fn open_scripted(
 }
 
 /// Advances the step counter and opens a random battle when the meter roll succeeds.
+///
+/// [`EncounterRate`] scales the meter increment.
 fn roll(
     mut runtime: ResMut<WorldRuntime>,
     mut state: ResMut<WorldEncounterState>,
@@ -282,6 +287,7 @@ fn roll(
     mut requests: MessageWriter<StartEncounter>,
     gate: Res<WorldEncounterGate>,
     yuffie: Res<WorldYuffieEncounters>,
+    encounter_rate: Res<EncounterRate>,
 ) {
     if gate.field_disabled
         || state.pending.is_some()
@@ -348,6 +354,12 @@ fn roll(
         0 => 0x7fff,
         divisor => i32::try_from((rate << 10) / u32::from(divisor)).unwrap_or(i32::MAX),
     };
+    // The rate option scales the meter increment; 0 % adds nothing.
+    let increment = i32::try_from(i64::from(increment) * i64::from(encounter_rate.percent) / 100)
+        .unwrap_or(i32::MAX);
+    if increment == 0 {
+        return;
+    }
     state.meter = state.meter.saturating_add(increment);
     let rng = &mut random.rng;
     if state.meter >> 8 <= i32::from(rng.random::<u8>()) || !table.enabled() {

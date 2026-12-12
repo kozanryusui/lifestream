@@ -4,10 +4,30 @@
 //! world map for script and random battles. The application consumes it in
 //! [`Last`]: it starts the battle swirl, and battle preparation receives the
 //! formation and the [`EncounterRules`] after the swirl.
+//!
+//! [`EncounterRate`] scales how often the random battles of both sources
+//! start.
 
 use crate::scene::Scene;
 
 use bevy::prelude::*;
+
+/// Scales how often random battles start, in percent of the original rate.
+///
+/// The randomizer writes it from its encounter rate option and sets 100 for
+/// other games. The random battle rolls of the field and the world map read
+/// it every roll; 0 stops random battles. Scripted battles ignore it.
+#[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
+pub struct EncounterRate {
+    /// Percent of the original rate; 100 keeps it.
+    pub percent: u16,
+}
+
+impl Default for EncounterRate {
+    fn default() -> Self {
+        Self { percent: 100 }
+    }
+}
 
 /// Requests a battle over the field or the world map.
 ///
