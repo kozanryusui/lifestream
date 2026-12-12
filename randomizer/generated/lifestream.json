@@ -102409,7 +102409,7 @@
     },
     {
       "default": false,
-      "help": "World map entrances lead into other towns and dungeons; you leave where you came in. Midgar, the Chocobo Farm, Junon, Costa del Sol, the Temple of the Ancients and the vehicle entrances stay.",
+      "help": "World map entrances lead into other areas; you leave where you came in.",
       "key": "entrance_shuffle",
       "kind": "toggle",
       "name": "Entrance shuffle"
@@ -103152,7 +103152,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. A random battle at the next place with random battles.",
+      "help": "How often this trap appears; 0 is never. A random battle at the next chance.",
       "key": "trap_weight_encounter",
       "kind": "range",
       "max": 20,
@@ -103161,7 +103161,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. A Master Tonberry battle without escape at the next place with random battles.",
+      "help": "How often this trap appears; 0 is never. An inescapable Master Tonberry battle.",
       "key": "trap_weight_tonberry",
       "kind": "range",
       "max": 20,
@@ -108079,7 +108079,7 @@
       "start_key": null
     }
   ],
-  "version": "ea5c7285d7ac9341",
+  "version": "cb0ca3c91f3995f3",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

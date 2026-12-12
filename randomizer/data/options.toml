@@ -226,7 +226,7 @@ default = false
 key = "entrance_shuffle"
 name = "Entrance shuffle"
 page = "locations"
-help = "World map entrances lead into other towns and dungeons; you leave where you came in. Midgar, the Chocobo Farm, Junon, Costa del Sol, the Temple of the Ancients and the vehicle entrances stay."
+help = "World map entrances lead into other areas; you leave where you came in."
 kind = "toggle"
 default = false
 
@@ -1035,7 +1035,7 @@ default = 0
 key = "trap_weight_encounter"
 name = "Encounter Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. A random battle at the next place with random battles."
+help = "How often this trap appears; 0 is never. A random battle at the next chance."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -1047,7 +1047,7 @@ default = 0
 key = "trap_weight_tonberry"
 name = "Tonberry Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. A Master Tonberry battle without escape at the next place with random battles."
+help = "How often this trap appears; 0 is never. An inescapable Master Tonberry battle."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
