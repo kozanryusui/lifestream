@@ -24,24 +24,25 @@ entity cloud new {
     }
 }
 
+# The hides run after the original code of each entity. A return before the
+# model binding of an entity would shift the models of all later entities.
+
 entity tifa {
     entry main {
-        start {
-            model.visible(value=false)
+        after model.visible(value=1) {
             interaction.enabled(value=false)
             collision.enabled(value=false)
-            return
+            model.visible(value=false)
         }
     }
 }
 
 entity chair {
-    entry main {
-        start {
-            model.visible(value=false)
+    entry init {
+        after model.bind(model=9) {
             interaction.enabled(value=false)
             collision.enabled(value=false)
-            return
+            model.visible(value=false)
         }
     }
 }

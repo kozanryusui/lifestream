@@ -565,10 +565,26 @@ pub fn apply(
                         entity.ops.splice(at + 1..at + 1, ops);
                     }
                     Operation::Start { body } => {
-                        let (start, _) = entry_range(&entity, entry.slot).with_context(context)?;
+                        let (mark, end) = entry_range(&entity, entry.slot).with_context(context)?;
+                        // The init code of slot 0 runs to its first return; the
+                        // main code starts after it. Code before that return
+                        // would end the init code early and skip its model
+                        // binding, which shifts the models of later entities.
+                        let start = if entry.main {
+                            entity.ops[mark..end]
+                                .iter()
+                                .position(|op| {
+                                    matches!(op, Op::Instruction(instruction) if instruction.mnemonic == "RET")
+                                })
+                                .map(|index| mark + index)
+                                .with_context(|| format!("{}: the init code has no return", context()))?
+                        } else {
+                            mark
+                        };
                         let ops = lower(patch, &names, &mut entity, body).with_context(context)?;
                         let count = ops.len();
-                        // After the slot mark, so a jump to the entry start runs the new code too.
+                        // After the slot mark or the init return, so a jump to
+                        // the entry start runs the new code too.
                         entity.ops.splice(start + 1..start + 1, ops);
                         if entry.own {
                             // The other slots of the shared mark start after the new code.

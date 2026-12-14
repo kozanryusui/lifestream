@@ -29,7 +29,7 @@
 .var saved_cards: u8 at temp[41]
 
 entity dir {
-    entry main {
+    entry init {
         start {
             battle.table(table=table1)
         }

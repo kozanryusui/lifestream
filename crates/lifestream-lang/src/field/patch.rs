@@ -32,7 +32,7 @@
 //! | `.dialog NAME "TEXT"` | A new dialog with the text, appended to the dialogs of the field; the new code shows it as `text=NAME`; `\n` breaks the line, `\t` indents a choice row, `{Character_N}` shows the name of character `N` and `{PartyCharacter_N}` the name of the character in party slot `N` (0 is the leader) |
 //! | `entity NAME { ... }` | Changes of the entity with that name; `entityN`, with its index `N`, names an entity without a name or one of several entities with the same name |
 //! | `entity NAME new { ... }` | A new entity, appended to the entities of the field; each of its entries holds `start` blocks only, and `init` is the code that runs at the field start, before an empty main |
-//! | `entry NAME { ... }` | Operations inside the code of an entry slot: `init` or `main` (slot 0), `talk`, `contact`, `cross`, `near`, `enter`, `leave`, `slotN` |
+//! | `entry NAME { ... }` | Operations inside the code of an entry slot: `init` or `main` (slot 0), `talk`, `contact`, `cross`, `near`, `enter`, `leave`, `slotN`; `init` and `main` share their anchors, and `start` inserts at the start of the init code or after the first return of slot 0, where the main code starts |
 //! | `entry NAME own { ... }` | As `entry`, but the code of its `start` blocks runs only for this slot: other slots that share the slot's code, such as a contact that shares the talk code, start after the new code |
 //! | `replace ANCHOR { ... }` | Replaces the anchored instruction with the new code; an empty block removes it |
 //! | `before ANCHOR { ... }`, `after ANCHOR { ... }` | Inserts the new code before or after the anchored instruction |
@@ -193,6 +193,9 @@ pub struct EntityPatch {
 pub struct EntryPatch {
     /// Entry slot, 0 to 31.
     pub slot: usize,
+    /// Whether the entry names the main code of slot 0; its `start` code
+    /// goes after the first return of the slot, which ends the init code.
+    pub main: bool,
     /// Whether the `start` code runs only for this slot, from `entry NAME
     /// own`; other slots that share the slot's code start after it.
     pub own: bool,
@@ -596,6 +599,7 @@ pub fn parse(path: PathBuf, text: String) -> Result<Patch> {
                     }
                     entries.push(EntryPatch {
                         slot,
+                        main: texts.get(1) == Some(&"main"),
                         own,
                         operations,
                     });
