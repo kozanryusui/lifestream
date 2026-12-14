@@ -229,12 +229,14 @@ pub(crate) fn advance(world: &mut World) {
     world.entity_mut(root).insert(next);
 }
 
-/// Makes party members ready whose full gauge has no command or readiness.
+/// Makes party members ready whose full gauge has no turn command or readiness.
 ///
 /// A gauge that fills while the battle is decided, between the killing action
 /// and the transition, does not make its member ready. When the transition ends,
 /// every living member that the player controls, with a full gauge that no
-/// submitted command holds and no queued command, becomes ready again.
+/// submitted command holds and no queued turn command (class 5 or 6), becomes
+/// ready again. Work of lower classes, such as the next-round effect of a
+/// Battle Square handicap or a Poison countdown, does not use the turn.
 fn restore_readiness(world: &mut World, root: Entity) -> Result<()> {
     let owners: BTreeSet<ActorId> = {
         let pending = world
@@ -243,12 +245,18 @@ fn restore_readiness(world: &mut World, root: Entity) -> Result<()> {
         pending
             .lanes
             .iter()
+            .skip(5)
             .flatten()
             .filter_map(|work| match work {
                 QueuedWork::Command(command) => Some(command),
                 _ => None,
             })
-            .chain(&pending.deferred)
+            .chain(
+                pending
+                    .deferred
+                    .iter()
+                    .filter(|command| usize::from(&command.class) > 4),
+            )
             .map(|command| command.controller.unwrap_or(command.actor))
             .collect()
     };
