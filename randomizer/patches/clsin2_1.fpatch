@@ -1,0 +1,38 @@
+.language field_patch 1
+.field clsin2_1
+.accept dic c5dba2f6412ea80e # ./ff7 en
+
+# The Battle Square arena. After Dio's show battle and after a Battle Square
+# run, the arena script adds the saved companions (Bank2U8[83] and [84]) back
+# to the party, but it knows only the characters of the original party.
+# Sephiroth (character 10) gets his own test before each of the four chains,
+# so he stays in the party. He has no entity in this field, so the walk of
+# the participant into the arena does not show for him.
+
+.var companion_1: u8 at bank2[83]
+.var companion_2: u8 at bank2[84]
+
+entity dic {
+    entry main {
+        before opcode.IFUBL(left=83, right=3, nth=1) {
+            if companion_1 == 10 {
+                party.add(character=Sephiroth)
+            }
+        }
+        before opcode.IFUBL(left=84, right=3, nth=1) {
+            if companion_2 == 10 {
+                party.add(character=Sephiroth)
+            }
+        }
+        before opcode.IFUBL(left=83, right=3, nth=2) {
+            if companion_1 == 10 {
+                party.add(character=Sephiroth)
+            }
+        }
+        before opcode.IFUBL(left=84, right=3, nth=2) {
+            if companion_2 == 10 {
+                party.add(character=Sephiroth)
+            }
+        }
+    }
+}

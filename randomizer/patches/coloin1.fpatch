@@ -30,6 +30,8 @@
 # test of each row still refuses a prize without enough BP.
 
 .var bp: u16 at bank2[80]
+.var companion_1: u8 at bank2[83]
+.var companion_2: u8 at bank2[84]
 .var potion_row: u8 at temp[250]
 .var gp: u16 at bank2[74]
 .var special_wins: u8 at bank3[152]
@@ -297,6 +299,18 @@ entity dic {
 
 entity s2 {
     entry talk {
+        # The participant choice knows only the characters of the original
+        # party; Sephiroth (character 10) gets his own test before each chain.
+        before opcode.IFUBL(left=83, right=2) {
+            if companion_1 == 10 {
+                party.set(members=(Sephiroth, empty, empty))
+            }
+        }
+        before opcode.IFUBL(left=84, right=2) {
+            if companion_2 == 10 {
+                party.set(members=(Sephiroth, empty, empty))
+            }
+        }
         replace opcode.IFUBL(left=123, right=0) {
         }
         replace opcode.IFUBL(left=79, right=5) {
