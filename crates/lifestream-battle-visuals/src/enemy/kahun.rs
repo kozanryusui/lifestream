@@ -252,10 +252,11 @@ impl EffectBehavior for Kahun {
             if age < CONE_TICKS {
                 let gray = color::modulation((12 * intensity(age)) as i32);
                 // Native camera axes (x right, y down, z forward) become
-                // Bevy view axes (x, -y, -z) at 0.01.
+                // Bevy view axes (x, -y, -z) at 0.01. The haze fills the 4:3
+                // screen; the cover anchor widens it to wider windows.
                 let step = (6 * age) as f32;
                 branch.start(EffectOperation::Sprite(SpriteRecipe {
-                    anchor: EffectAnchor::view(
+                    anchor: EffectAnchor::view_cover(
                         Vec3::new(step, 100.0 - step, -2000.0) * BATTLE_SCALE,
                     ),
                     assets: SpriteChoice::Fixed(KEMU),

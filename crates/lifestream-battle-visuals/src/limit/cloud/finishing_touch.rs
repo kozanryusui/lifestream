@@ -250,11 +250,11 @@ const FOLLOW_UP_END: u32 = 24;
 /// Selects the pulse point saved at the FLASH_1 pulse age.
 const PULSE: usize = 0;
 
-/// Selects the native actor-local point `(0, 0, -555)` in front of the acting actor.
+/// Selects the point 555 native units along the acting actor's sword, where the star shines.
 ///
-/// The native offset converts to Bevy `(x, -y, -z) * 0.01` in the root joint frame.
+/// The native weapon-local offset `(0, 0, -555)` converts to Bevy `(x, -y, -z) * 0.01`.
 const FRONT: EffectAnchor =
-    EffectAnchor::source_local(PointSelection::Index(0), Vec3::new(0.0, 0.0, 5.55));
+    EffectAnchor::source_local(PointSelection::Weapon, Vec3::new(0.0, 0.0, 5.55));
 
 /// Selects the ground below the branch recipient's placement, where its landing dust starts.
 const LANDING_POINT: EffectAnchor = EffectAnchor::recipient(PointSelection::Placement).ground();
