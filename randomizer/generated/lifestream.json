@@ -102703,6 +102703,13 @@
       ]
     },
     {
+      "default": false,
+      "help": "EXP and AP of battles follow the scaled enemy levels.",
+      "key": "level_scaling_rewards",
+      "kind": "toggle",
+      "name": "Scale EXP and AP"
+    },
+    {
       "default": 0,
       "help": "Levels above the start level; the others reach at most Cloud's level.",
       "key": "start_level_bonus",
@@ -108089,7 +108096,7 @@
       "start_key": null
     }
   ],
-  "version": "3992e1c6401fb45a",
+  "version": "6a969027c34f2fb4",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

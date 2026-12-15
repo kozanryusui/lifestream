@@ -90,8 +90,8 @@ impl Default for GrowthParameters {
 /// then the percentage. The percentage scales HP, MP, Strength, Magic,
 /// Defense, Magic Defense, Dexterity and Luck, rounding down. A value above
 /// 0 stays at least 1; HP and MP stop at the largest value of their type, the
-/// other stats at 255, their byte range in the scene data. Evade, EXP, AP and
-/// gil keep their values.
+/// other stats at 255, their byte range in the scene data. Evade and gil keep
+/// their values; EXP and AP change only with [`LevelScaling::rewards`].
 #[derive(Resource, Debug, Clone, PartialEq, Eq)]
 pub struct EnemyStatParameters {
     /// Stat percentage; 100 keeps the original values.
@@ -148,6 +148,12 @@ pub struct ScalingExemption {
 /// level. A stat of 0 stays 0. Luck and Evade keep their values. The caps
 /// are those of [`EnemyStatParameters::percent`]. Enemies of level 0 do not
 /// change.
+///
+/// With [`Self::rewards`], EXP and AP follow the typical rewards of the two
+/// levels in the same way: EXP by `c(T) / c(L)` with
+/// `c(x) = 12 + 0.048 * x^2.72`, AP with `c(x) = 1.5 + 0.009 * x^2.48`. A
+/// reward of 0 stays 0, a reward above 0 stays at least 1, and AP stops at
+/// 65535.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LevelScaling {
     /// Anchor level, from 1 through 99.
@@ -158,6 +164,8 @@ pub struct LevelScaling {
     /// Share of the level gap that enemies below the anchor close, in percent
     /// from 0 through 100; 0 keeps them.
     pub strengthen_percent: u8,
+    /// Whether the EXP and AP of a moved enemy follow its new level.
+    pub rewards: bool,
 }
 
 /// Lists formations that start in place of the formations that sources request.

@@ -79,6 +79,7 @@ pub(super) fn load(vfs: &VFS, options: &Options) -> Result<SceneAssets> {
             anchor,
             weaken_percent: options.level_gap,
             strengthen_percent: options.level_gap,
+            rewards: options.level_rewards,
         }),
         ..EnemyStatParameters::default()
     };

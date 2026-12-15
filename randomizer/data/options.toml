@@ -558,6 +558,16 @@ labels = ["Scaled", "Only up", "Only down", "Unscaled"]
 default = "scaled"
 
 [[option]]
+key = "level_scaling_rewards"
+name = "Scale EXP and AP"
+page = "balance"
+help = "EXP and AP of battles follow the scaled enemy levels."
+visible = 'option.level_scaling != "off"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
 key = "start_level_bonus"
 name = "Extra start levels"
 page = "balance"

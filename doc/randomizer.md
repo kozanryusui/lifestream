@@ -83,7 +83,8 @@ party members.
 - Level scaling: enemies scale toward the highest level of the recruited
   characters, or toward a level that rises with the items received from
   checks. Further options limit the scaling for strong enemies, for the last
-  bosses and for Emerald and Ruby WEAPON.
+  bosses and for Emerald and Ruby WEAPON. An option, off by default, lets the
+  EXP and AP of battles follow the scaled enemy levels.
 
 ### Party
 

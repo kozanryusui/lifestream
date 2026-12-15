@@ -48,6 +48,9 @@ pub struct Options {
     /// Share of the level gap that the enemies close with `--level-anchor`, in percent.
     #[arg(long, default_value_t = 75, requires = "level_anchor", value_parser = clap::value_parser!(u8).range(0..=100))]
     pub(super) level_gap: u8,
+    /// Scales the EXP and AP of the moved enemies with `--level-anchor`.
+    #[arg(long, requires = "level_anchor")]
+    pub(super) level_rewards: bool,
     /// Requests a preemptive strike, which formations with flag `0x10` accept.
     #[arg(long)]
     pub(super) preemptive: bool,

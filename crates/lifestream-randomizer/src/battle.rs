@@ -344,6 +344,8 @@ pub(crate) fn sync_level_scaling(
             anchor,
             weaken_percent: percent(down),
             strengthen_percent: percent(up),
+            rewards: session.state.option(&definition.0, "level_scaling_rewards")
+                == Some(OptionValue::Integer(1)),
         });
     let exempt = |key: &str| match choice(key).as_str() {
         "only_up" => (true, false),

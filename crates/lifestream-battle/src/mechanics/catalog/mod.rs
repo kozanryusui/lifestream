@@ -12,6 +12,7 @@ pub(crate) mod party;
 use super::combatant::{enemy::PreparedEnemies, state::CombatBundle, ActorSource};
 use crate::camera::scene::{self, CameraSetup};
 use crate::checks::{EnemyStatParameters, LevelScaling, ScalingExemption};
+use crate::outcome::reward::EnemyRewards;
 use lifestream_app::game::PartyAiArena;
 use lifestream_app::vfs::VFS;
 
@@ -171,11 +172,26 @@ fn typical_mp(level: f32) -> f32 {
     40.0 + 0.16 * level.powf(1.95)
 }
 
-/// Moves an enemy toward the anchor level of [`LevelScaling`] and scales its stats.
+/// Returns the typical EXP of an enemy of `level`: `12 + 0.048 * level^2.72`,
+/// fitted as [`typical_hp`]; the offset 12 is the EXP of the enemies of levels
+/// 1 to 4.
+fn typical_exp(level: f32) -> f32 {
+    12.0 + 0.048 * level.powf(2.72)
+}
+
+/// Returns the typical AP of an enemy of `level`: `1.5 + 0.009 * level^2.48`,
+/// fitted as [`typical_exp`].
+fn typical_ap(level: f32) -> f32 {
+    1.5 + 0.009 * level.powf(2.48)
+}
+
+/// Moves an enemy toward the anchor level of [`LevelScaling`] and scales its
+/// stats, and with [`LevelScaling::rewards`] its EXP and AP.
 ///
 /// `exemption` keeps the enemy out of the directions it names.
 fn scale_to_level(
     combat: &mut CombatBundle,
+    rewards: &mut EnemyRewards,
     scaling: &LevelScaling,
     exemption: Option<&ScalingExemption>,
 ) {
@@ -242,6 +258,15 @@ fn scale_to_level(
     // Construction doubles the Defense bytes; the byte scales first.
     stats.defense = grown(stats.defense / 2, 1.0, DEFENSE_PER_LEVEL) * 2;
     stats.magic_defense = grown(stats.magic_defense / 2, 0.9, MAGIC_DEFENSE_PER_LEVEL) * 2;
+    if scaling.rewards {
+        rewards.experience = multiply(rewards.experience, typical(typical_exp), u32::MAX);
+        rewards.ap = u16::try_from(multiply(
+            u32::from(rewards.ap),
+            typical(typical_ap),
+            u32::from(u16::MAX),
+        ))
+        .unwrap_or(u16::MAX);
+    }
 }
 
 /// Selects a formation and converts its idle eye and focus to Bevy coordinates.
@@ -336,7 +361,7 @@ pub(crate) fn formation_view(
                 .exemptions
                 .iter()
                 .find(|exemption| exemption.formation == id.value);
-            scale_to_level(&mut member.combat, scaling, exemption);
+            scale_to_level(&mut member.combat, &mut member.rewards, scaling, exemption);
         }
         let stat_percent = enemy_stats.percent;
         if stat_percent != 100 {
