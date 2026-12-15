@@ -24,7 +24,6 @@
 //! | 46 | Huge Materia that the observatory room shows, 0 to 4 ([`HUGE_MATERIA_ROOM_QUERY`]) |
 //! | 47 | 1 when the master materia merges of the observatory are checks ([`MATERIA_MERGE_QUERY`]) |
 //! | 48 | 1 when the player may enter Corel Valley and the Forgotten Capital: the Forgotten Capital Key is owned ([`FORGOTTEN_CAPITAL_KEY_QUERY`]) |
-//! | 49 | 1 when the player may ride to the Great Glacier: the Great Glacier Key is owned ([`GREAT_GLACIER_KEY_QUERY`]) |
 //! | 50 | 1 when the player may climb Gaea's Cliff: the Gaea's Cliff Key is owned ([`GAEAS_CLIFF_KEY_QUERY`]) |
 //! | 51 | 1 when the player may enter the Whirlwind Maze: the Whirlwind Maze Key is owned ([`WHIRLWIND_MAZE_KEY_QUERY`]) |
 //! | 52 | 1 when the player ever received the Bahamut and the Neo Bahamut materia ([`BAHAMUT_SET_QUERY`]) |
@@ -223,11 +222,6 @@ pub(crate) const MATERIA_MERGE_QUERY: u16 = 47;
 /// The way from the Sleeping Forest into Corel Valley opens only on 1.
 pub(crate) const FORGOTTEN_CAPITAL_KEY_QUERY: u16 = 48;
 
-/// Query of the Great Glacier access: 1 when the Great Glacier Key is owned, else 0.
-///
-/// The snowboard ride from Icicle Inn to the Great Glacier starts only on 1.
-pub(crate) const GREAT_GLACIER_KEY_QUERY: u16 = 49;
-
 /// Query of the Gaea's Cliff access: 1 when the Gaea's Cliff Key is owned, else 0.
 ///
 /// The line at the foot of the cliff starts the climb only on 1.
@@ -365,7 +359,6 @@ fn answers(logic: &Logic, session: &RandomizerSession, memory: &FF7Memory) -> Ha
         FORGOTTEN_CAPITAL_KEY_QUERY,
         key_open("key_forgotten_capital"),
     );
-    answers.insert(GREAT_GLACIER_KEY_QUERY, key_open("key_great_glacier"));
     answers.insert(GAEAS_CLIFF_KEY_QUERY, key_open("key_gaeas_cliff"));
     answers.insert(WHIRLWIND_MAZE_KEY_QUERY, key_open("key_whirlwind_maze"));
     let owned = count("huge_materia");

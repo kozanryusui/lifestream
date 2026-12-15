@@ -2572,12 +2572,13 @@ name = "Comet Materia"
 categories = ["unique"]
 effect = { materia = 64 }
 
-# Icicle Inn. The Snowboard rides to the Great Glacier (snow.fpatch).
+# Icicle Inn. The snowboard ride to the Great Glacier is off (snow.fpatch),
+# so the Snowboard opens nothing.
 [[item]]
 key = "snowboard"
 id = 3050
 name = "Snowboard"
-categories = ["progression"]
+categories = ["unique"]
 effect = { key_item = 50 }
 
 [[item]]
@@ -2618,8 +2619,7 @@ key = "key_great_glacier"
 id = 6021
 name = "Great Glacier Key"
 categories = ["progression"]
-# Destination 48 (hyou1). The snowboard ride of Icicle Inn asks for it
-# through query 49.
+# Destination 48 (hyou1).
 effect = { key = { area = "Great Glacier", group = "dungeon", entrances = [48] } }
 
 # The Great Glacier.

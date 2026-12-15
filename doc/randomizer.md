@@ -158,6 +158,8 @@ Some ways and conditions differ from the original game in a randomizer game:
   Whirlwind Maze.
 - The man next to the back exit of Icicle Inn lets you leave the town that
   way.
+- The snowboard ride from Icicle Inn to the Great Glacier is off. You
+  enter the Great Glacier from the world map; the Snowboard opens nothing.
 - The Special Battle of the Battle Square in the Gold Saucer opens once you
   find Cloud's Ultima Weapon.
 - Diamond WEAPON appears once you have all Huge Materia items.

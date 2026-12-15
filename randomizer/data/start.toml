@@ -349,7 +349,7 @@ reason = "Party split at the foot of Gaea's Cliff; the gaiafoot init plays the s
 bank = 1
 address = 185
 bit = 0
-reason = "Arrival in the Great Glacier; the hyou1 event line plays the party scene after the fall while the bit is clear, also on the way in from the world map. The snowboard ride of snow.fpatch writes 1 instead of the original 0, so the bit stays set"
+reason = "Arrival in the Great Glacier; the hyou1 event line plays the party scene after the fall while the bit is clear, also on the way in from the world map"
 
 # Gaea's Cliff.
 [[preset]]

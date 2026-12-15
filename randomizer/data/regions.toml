@@ -441,11 +441,6 @@ key = "icicle_inn"
 name = "Icicle Inn"
 group = "Icicle Inn"
 
-# The snowboard ride from the cliff (snow.fpatch).
-[[region.exit]]
-to = "great_glacier"
-requires = "snowboard & key_great_glacier"
-
 # The Great Glacier at world entrance 48, up to Holzoff's hut: the glacier
 # fields (hyou1 to hyou13_2), the ice caves (icedun_1, icedun_2), the
 # corridors (move_*), the map view (hyoumap), the hut (holu_1, holu_2) and

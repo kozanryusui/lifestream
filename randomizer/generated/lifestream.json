@@ -77343,7 +77343,7 @@
     },
     {
       "categories": [
-        "progression"
+        "unique"
       ],
       "character": false,
       "count": 1,
@@ -103971,36 +103971,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "children": [
-              {
-                "args": {
-                  "count": 1,
-                  "item_name": "Snowboard"
-                },
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "Has"
-              },
-              {
-                "args": {
-                  "count": 1,
-                  "item_name": "Great Glacier Key"
-                },
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "Has"
-              }
-            ],
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "And"
-          },
-          "to": "Great Glacier"
-        }
-      ],
+      "exits": [],
       "group": "Icicle Inn",
       "key": "icicle_inn",
       "name": "Icicle Inn",
@@ -107874,7 +107845,7 @@
       "start_key": null
     }
   ],
-  "version": "3ffae17e4efbe6a9",
+  "version": "4ef8df4188f023aa",
   "world_entrances": [
     {
       "arrival": "Kalm Area",
@@ -108452,7 +108423,7 @@
     },
     {
       "arrival": "Icicle Inn Back Area",
-      "closed": false,
+      "closed": true,
       "destination": 48,
       "from": [
         "Icicle Inn Back Area"
