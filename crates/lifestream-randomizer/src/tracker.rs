@@ -6,7 +6,7 @@
 //!
 //! | Page | Rows |
 //! | --- | --- |
-//! | Goal | The goal, whether the crater barrier and the final descent are open, each active condition with its counter, the checks of the item conditions and the WEAPONs of the Weapon Hunt |
+//! | Goal | The goal, whether the crater barrier and the final descent are open, each active condition with its counter, the checks of the item conditions, the WEAPONs of the Weapon Hunt and the target level of enemy level scaling |
 //! | Areas | Checked out of all randomized locations, in total and per tracker group of the regions |
 //! | Reachable | "Show available checks."; OK lists the unchecked locations that the logic reaches with the items the game holds |
 //! | Enemies | "Show available enemies.", while enemy drops take part; OK lists the reachable unchecked enemy locations |
@@ -31,6 +31,7 @@ use bevy::prelude::{Local, MessageReader, MessageWriter, Res, ResMut};
 use lifestream_app::game::GameMemory;
 use lifestream_app::player_input::InputButton;
 use lifestream_app::resource::ItemCatalog;
+use lifestream_battle::checks::EnemyStatParameters;
 use lifestream_field::vm::FieldScriptAnswers;
 use lifestream_menu::actions::{PartyMenuAction, PartyMenuActionBinding, PartyMenuActions};
 use lifestream_menu::option_list::{
@@ -187,13 +188,17 @@ fn label_row(label: &str, help: &str) -> OptionListRow {
     }
 }
 
-/// Returns the goal page from the goal query answers, the checked locations
-/// and the WEAPON defeat flags.
+/// Returns the goal page from the goal query answers, the checked locations,
+/// the WEAPON defeat flags and the target level of enemy level scaling.
+///
+/// `enemy_level` is the level that scaled enemies move toward, or `None`
+/// while level scaling moves no enemy.
 fn goal_page(
     options: &BTreeMap<&str, OptionValue>,
     answers: &FieldScriptAnswers,
     session: &RandomizerSession,
     memory: &FF7Memory,
+    enemy_level: Option<u8>,
 ) -> OptionListPage {
     let answer = |query: u16| answers.0 .0.get(&query).copied().unwrap_or(0);
     let text = |key: &str| match options.get(key) {
@@ -264,6 +269,9 @@ fn goal_page(
             }
         }
     }
+    if let Some(level) = enemy_level {
+        rows.push(value_row("Enemy level", level.to_string()));
+    }
     OptionListPage {
         name: "Goal".to_string(),
         rows,
@@ -276,6 +284,7 @@ fn tracker_list(
     session: &RandomizerSession,
     memory: &GameMemory,
     answers: &FieldScriptAnswers,
+    enemy_level: Option<u8>,
 ) -> Result<(OptionList, TrackerLists)> {
     let logic = Logic::new(definition)?
         .with_bosses(&session.state.boss_map)
@@ -384,7 +393,7 @@ fn tracker_list(
             (done + area_done, total + area_total)
         });
     let mut pages = vec![
-        goal_page(&ordered, answers, session, &memory.memory),
+        goal_page(&ordered, answers, session, &memory.memory, enemy_level),
         OptionListPage {
             name: "Areas".to_string(),
             rows: iter::once(value_row("Total", format!("{all_done}/{all_total}")))
@@ -496,6 +505,7 @@ pub(crate) fn open_tracker(
     shop_data: Option<Res<ShopData>>,
     shop_extensions: Res<ShopExtensions>,
     catalog: Option<Res<ItemCatalog>>,
+    enemy_stats: Res<EnemyStatParameters>,
     mut lists: MessageWriter<OpenOptionList>,
     mut pushes: MessageWriter<PushOptionList>,
     mut open: Local<Option<TrackerLists>>,
@@ -551,7 +561,9 @@ pub(crate) fn open_tracker(
     if !opened {
         return;
     }
-    match tracker_list(&definition.0, &session, &memory, &answers) {
+    // The scaling target level, while level scaling moves enemies.
+    let enemy_level = enemy_stats.level.as_ref().map(|scaling| scaling.anchor);
+    match tracker_list(&definition.0, &session, &memory, &answers, enemy_level) {
         Ok((tracker, details)) => {
             lists.write(OpenOptionList(tracker));
             *open = Some(details);

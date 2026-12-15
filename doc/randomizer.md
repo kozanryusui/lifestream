@@ -131,8 +131,8 @@ party members.
 - Items that you find show in the field dialog. Items from other worlds of an
   Archipelago game show in the top right corner.
 - Keys, goal items and vehicles show in the key item menu.
-- Assist on the party menu opens the tracker. It shows the goal progress,
-  the checks per area, the checks that you can reach, the enemies with drops
+- Assist on the party menu opens the tracker. It shows the goal progress
+  with the level that scaled enemies move toward, the checks per area, the checks that you can reach, the enemies with drops
   and the stock of visited shops. The lists of reachable checks and enemies
   stay hidden until you open them. The reachable checks show where you can go
   with the items that you have.
