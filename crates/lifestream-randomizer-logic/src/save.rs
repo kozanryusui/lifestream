@@ -109,6 +109,11 @@ pub struct SaveState {
     /// tracker lists them.
     #[serde(default)]
     pub visited_shops: BTreeSet<u8>,
+    /// Trigger destinations of the shuffled world map entrances that the
+    /// party tried to enter, open or locked; the tracker lists them with
+    /// their areas.
+    #[serde(default)]
+    pub found_entrances: BTreeSet<u8>,
     /// Archipelago connection and the items of other worlds; `None` for local games.
     #[serde(default)]
     pub remote: Option<RemoteGame>,

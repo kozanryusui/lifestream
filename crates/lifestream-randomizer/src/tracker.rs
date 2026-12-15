@@ -10,6 +10,7 @@
 //! | Areas | Checked out of all randomized locations, in total and per tracker group of the regions |
 //! | Reachable | "Show available checks."; OK lists the unchecked locations that the logic reaches with the items the game holds |
 //! | Enemies | "Show available enemies.", while enemy drops take part; OK lists the reachable unchecked enemy locations |
+//! | Entrances | With the entrance shuffle on, the shuffled world map entrances that the party tried to enter, as "area: world map entrance" |
 //! | Shops | The shops whose window the player opened; OK lists the regular offers of the shop |
 //!
 //! The Reachable and Enemies pages hide their lists behind a key press, so
@@ -432,6 +433,34 @@ fn tracker_list(
             ..label_row(&shop_name(definition, *shop), "Shows the offers.")
         })
         .collect();
+    if !state.entrance_map.is_empty() {
+        // Each found trigger shows the area that it enters, as "area: trigger".
+        let entrance_name = |destination: u8| {
+            definition
+                .world_entrances
+                .iter()
+                .find(|entrance| entrance.destination == destination)
+                .map_or_else(|| destination.to_string(), |entrance| entrance.name.clone())
+        };
+        let rows: Vec<OptionListRow> = state
+            .found_entrances
+            .iter()
+            .filter_map(|trigger| {
+                state.entrance_map.get(trigger).map(|area| {
+                    let text = format!("{}: {}", entrance_name(*area), entrance_name(*trigger));
+                    label_row(&text, "")
+                })
+            })
+            .collect();
+        pages.push(OptionListPage {
+            name: "Entrances".to_string(),
+            rows: if rows.is_empty() {
+                vec![label_row("No entrances found", "")]
+            } else {
+                rows
+            },
+        });
+    }
     pages.push(OptionListPage {
         name: SHOPS_PAGE.to_string(),
         rows: if shops.is_empty() {

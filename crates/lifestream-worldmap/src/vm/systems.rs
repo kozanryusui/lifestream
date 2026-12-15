@@ -15,7 +15,7 @@ use crate::{
     WorldChocoboCatch, WorldDestinationOverrides, WorldDialog, WorldEntranceLocks,
     WorldEntranceRiders, WorldPhase, WorldWithheldModels, WorldZoneEntrances,
 };
-use lifestream_app::game::entrance::WorldEntranceShuffle;
+use lifestream_app::game::entrance::{WorldEntranceChecked, WorldEntranceShuffle};
 use lifestream_app::game::{GameMemory, GameRandom};
 use lifestream_state::BankId;
 use lifestream_vm_world::CaughtChocobo;
@@ -146,9 +146,11 @@ pub(crate) fn initialize(
 /// It copies changed [`WorldEntranceLocks`], [`WorldDestinationOverrides`],
 /// [`WorldEntranceShuffle`], [`WorldEntranceRiders`] and [`WorldZoneEntrances`]
 /// in every frame, also while the simulation does not run. Before the pass it
-/// gives control back when a closed refusal window ends. After the pass it requests the destination of a rider entrance that
-/// the ridden chocobo enters or of a zone entrance that the controlled model
-/// comes close to.
+/// gives control back when a closed refusal window ends. After the pass it
+/// requests the destination of a rider entrance that the ridden chocobo
+/// enters or of a zone entrance that the controlled model comes close to, and
+/// reports the entrances that the party tried to enter as
+/// [`WorldEntranceChecked`].
 pub(crate) fn tick(
     mut memory: ResMut<GameMemory>,
     mut runtime: ResMut<WorldRuntime>,
@@ -165,7 +167,11 @@ pub(crate) fn tick(
     overrides: Res<WorldDestinationOverrides>,
     riders: Res<WorldEntranceRiders>,
     zones: Res<WorldZoneEntrances>,
-    (catch, shuffle): (Res<WorldChocoboCatch>, Res<WorldEntranceShuffle>),
+    (catch, shuffle, mut checked): (
+        Res<WorldChocoboCatch>,
+        Res<WorldEntranceShuffle>,
+        MessageWriter<WorldEntranceChecked>,
+    ),
 ) {
     // The copies run also while the simulation waits, for example on the
     // dialog of a received item: a change seen in such a frame does not show
@@ -261,6 +267,11 @@ pub(crate) fn tick(
             error!("world rider or zone entrance failed: {error:#}");
             simulation.fail(&mut next);
             return;
+        }
+        // Reported in the frame of the request, before the scene leaves for
+        // the field and the world state ends.
+        for trigger in runtime.state.checked_entrances.drain(..) {
+            checked.write(WorldEntranceChecked { trigger });
         }
         if let Some(model) = runtime.state.pending_vehicle_dismount.take() {
             if let Err(error) = runtime.vm.request_model(&model, 5) {

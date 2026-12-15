@@ -120,6 +120,9 @@ pub struct HostState {
     pub(crate) zone_entrance_model: Option<WorldModel>,
     /// Refusal window and refused destinations of the last ticks.
     pub(crate) entrance_refusal: EntranceRefusal,
+    /// Trigger destinations that the party tried to enter since the last
+    /// script pass; the pass reports them as entrance check messages.
+    pub(crate) checked_entrances: Vec<u8>,
     /// Models that script spawns hold back, copied from the resource before
     /// the first script pass.
     pub withheld_models: WorldWithheldModels,
@@ -171,6 +174,7 @@ impl HostState {
             zone_entrance: None,
             zone_entrance_model: None,
             entrance_refusal: EntranceRefusal::default(),
+            checked_entrances: Vec::new(),
             withheld_models: WorldWithheldModels::default(),
         }
     }

@@ -5,12 +5,25 @@
 //! that it enters. The world map applies it to every field request before the
 //! locks, the overrides and the destination table. The fields apply the
 //! inverse to world arrivals, so the party leaves an area through the trigger
-//! it entered by. The vanilla game leaves it empty.
+//! it entered by. The vanilla game leaves it empty. [`WorldEntranceChecked`]
+//! reports each trigger that the party tries to enter.
 
 use bevy::prelude::*;
 use lifestream_formats::world::{FieldEntrySelection, WorldFieldDestination};
 use log::error;
 use std::collections::BTreeMap;
+
+/// Reports a world map entrance that the party tried to enter.
+///
+/// The world map writes it when the party reaches a field trigger, also when
+/// a lock refuses the entrance. Repeated tries write it again. The
+/// randomizer reads it to list the found entrances.
+#[derive(Message, Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WorldEntranceChecked {
+    /// Trigger destination, 1 to 64 as the world scripts number them, before
+    /// the shuffle maps it to an area.
+    pub trigger: u8,
+}
 
 /// Lists the shuffled world map entrances.
 ///

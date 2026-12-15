@@ -44,11 +44,15 @@
 //! which crosses the sea and the Gold Saucer desert. The arrival back from `jail2`
 //! puts a party that came on the gold chocobo back on it. Without a session,
 //! both resources are empty.
+//!
+//! [`record_found_entrances`] keeps the shuffled triggers that the party
+//! tried to enter in the save section, for the tracker.
 
 use crate::session::RandomizerSession;
+use crate::SAVE_SECTION;
 
-use bevy::prelude::{DetectChangesMut, Res, ResMut};
-use lifestream_app::game::entrance::WorldEntranceShuffle;
+use bevy::prelude::{DetectChangesMut, MessageReader, Res, ResMut};
+use lifestream_app::game::entrance::{WorldEntranceChecked, WorldEntranceShuffle};
 use lifestream_app::game::GameMemory;
 use lifestream_formats::world::terrain::attributes::TriangleSpecial;
 use lifestream_formats::world::{FieldEntrySelection, WorldFieldDestination, WorldFieldPlacement};
@@ -333,4 +337,24 @@ pub(crate) fn sync_world_entrances(
     zones.set_if_neq(WorldZoneEntrances {
         entrances: zone_entrances,
     });
+}
+
+/// Records the shuffled world map entrances that the party tried to enter.
+///
+/// Runs while a session exists. Triggers outside the shuffle map do not
+/// show on the tracker, so they are not recorded.
+pub(crate) fn record_found_entrances(
+    mut checked: MessageReader<WorldEntranceChecked>,
+    mut session: ResMut<RandomizerSession>,
+    mut memory: ResMut<GameMemory>,
+) {
+    for WorldEntranceChecked { trigger } in checked.read() {
+        let state = &mut session.state;
+        if !state.entrance_map.contains_key(trigger) || !state.found_entrances.insert(*trigger) {
+            continue;
+        }
+        if let Err(failure) = memory.memory.set_save_section(SAVE_SECTION, &session.state) {
+            error!("Randomizer save section: {failure:#}");
+        }
+    }
 }

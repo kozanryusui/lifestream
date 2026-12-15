@@ -282,6 +282,7 @@ impl Plugin for RandomizerPlugin {
                         shops::draw_shop_stock,
                         shops::handle_bought_offers,
                         shops::record_opened_shops,
+                        entrances::record_found_entrances,
                         ending::finish_field_goal,
                         ending::finish_sephiroth_goal,
                         session::handle_signals,

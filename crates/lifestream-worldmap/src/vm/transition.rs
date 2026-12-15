@@ -169,6 +169,7 @@ impl Host<'_> {
                     return Ok(());
                 }
                 let state = &mut *self.state;
+                state.checked_entrances.push(destination.number());
                 // A shuffled trigger enters its area; the area's lock and
                 // override apply.
                 let destination = state.entrance_shuffle.area(&destination);
