@@ -143,10 +143,10 @@ pub(crate) fn initialize(
 
 /// Executes scripts after input and environment sampling.
 ///
-/// Before the pass it copies changed [`WorldEntranceLocks`],
-/// [`WorldDestinationOverrides`], [`WorldEntranceRiders`] and
-/// [`WorldZoneEntrances`] and gives control back when a closed refusal window
-/// ends. After the pass it requests the destination of a rider entrance that
+/// It copies changed [`WorldEntranceLocks`], [`WorldDestinationOverrides`],
+/// [`WorldEntranceShuffle`], [`WorldEntranceRiders`] and [`WorldZoneEntrances`]
+/// in every frame, also while the simulation does not run. Before the pass it
+/// gives control back when a closed refusal window ends. After the pass it requests the destination of a rider entrance that
 /// the ridden chocobo enters or of a zone entrance that the controlled model
 /// comes close to.
 pub(crate) fn tick(
@@ -167,24 +167,28 @@ pub(crate) fn tick(
     zones: Res<WorldZoneEntrances>,
     (catch, shuffle): (Res<WorldChocoboCatch>, Res<WorldEntranceShuffle>),
 ) {
+    // The copies run also while the simulation waits, for example on the
+    // dialog of a received item: a change seen in such a frame does not show
+    // as changed again in a later frame.
+    let state = &mut runtime.state;
+    if locks.is_changed() {
+        state.entrance_locks = locks.clone();
+    }
+    if overrides.is_changed() {
+        state.destination_overrides = overrides.clone();
+    }
+    if shuffle.is_changed() {
+        state.entrance_shuffle = shuffle.clone();
+    }
+    if riders.is_changed() {
+        state.entrance_riders = riders.clone();
+    }
+    if zones.is_changed() {
+        state.zone_entrances = zones.clone();
+    }
     if simulation.running() {
         runtime.vm.caught_chocobo = catch.caught;
         let state = &mut runtime.state;
-        if locks.is_changed() {
-            state.entrance_locks = locks.clone();
-        }
-        if overrides.is_changed() {
-            state.destination_overrides = overrides.clone();
-        }
-        if shuffle.is_changed() {
-            state.entrance_shuffle = shuffle.clone();
-        }
-        if riders.is_changed() {
-            state.entrance_riders = riders.clone();
-        }
-        if zones.is_changed() {
-            state.zone_entrances = zones.clone();
-        }
         state.entrance_refusal.advance(&mut state.control, &dialogs);
         if let Some((model, rider)) = simulation.completed_vehicle_dismount.take() {
             if let Err(error) = runtime.vm.select_player(&rider) {
