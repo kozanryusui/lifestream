@@ -8,16 +8,16 @@
 .accept bridge c83352b424a425ea # ./ff7 en
 
 # The bridge of the Air Buster fight, without the scenes of the original.
+# The bridge is broken from the start, as after the fight of the original.
 # Air Buster (hover) stands at the crossing of the bridge (walkmesh
-# triangle 2); walking up to him starts his fight (formation 364, boss
-# check). After the fight he explodes, as in the original, and breaks the
-# bridge, while Cloud stands on the east arm. The walkmesh goes on over the
-# hole; a new line at the broken end of the bridge (x = -260) is the edge of
-# the hole. Walking into it or talking to it asks
-# "Going down?"; going down is the fall of the original, which here lands on
-# the crane hook of mds5_5, and "…nah." steps Cloud back from the edge, so
-# he never walks out over the hole. The fight is done once Bank5U8[193] bit
-# 5 is set.
+# triangle 2) between Cloud and the hole; walking up to him starts his fight
+# (formation 364, boss check). After the fight he leaves the bridge without
+# the explosion and its movie. The walkmesh goes on over the hole; a new line
+# at the broken end of the bridge (x = -260) is the edge of the hole. Walking
+# into it or talking to it asks "Going down?"; going down is the fall of the
+# original, which here lands on the crane hook of mds5_5, and "…nah." steps
+# Cloud back from the edge, so he never walks out over the hole. The fight is
+# done once Bank5U8[193] bit 5 is set.
 
 .dialog going_down "{Character_0}\n“Going down?”\n\t…sure.\n\t…nah."
 .flag air_buster_defeated at bank5[193] bit 5
@@ -73,14 +73,6 @@ entity cloud {
             return
         }
     }
-    entry slot12 own {
-        start {
-            place(x=194, y=-3052, z=491, triangle=1)
-            face(angle=270)
-            animation.loop(clip=0)
-            return
-        }
-    }
 }
 
 entity hover {
@@ -97,15 +89,21 @@ entity hover {
             face(angle=180)
         }
     }
+    entry slot13 own {
+        start {
+            model.visible(value=false)
+            collision.enabled(value=false)
+            interaction.enabled(value=false)
+            return
+        }
+    }
 }
 
 entity bridge {
     entry init {
         after background.show(bit=0) {
-            if air_buster_defeated {
-                background.hide(state=state1, bit=0)
-                background.show(state=state1, bit=1)
-            }
+            background.hide(state=state1, bit=0)
+            background.show(state=state1, bit=1)
         }
     }
 }
@@ -128,18 +126,7 @@ entity air_buster new {
                 battle.mode()
                 set air_buster_defeated
                 line.enabled(value=false)
-                fade.black()
-                call(cloud.slot12, priority=6)
-                call(hover.slot5, priority=6)
-                camera.scroll(x=32, y=-32, easing=instant)
-                fade(color=rgb8(0, 0, 0), mode=reveal, step=8, progress=255)
-                fade.wait()
-                movie.prepare(movie=25)
-                wait(frames=1)
-                movie.camera(value=false)
-                request(hover.slot6, priority=6)
-                movie.play()
-                camera.player()
+                call(hover.slot13, priority=6)
                 music.play(track=0)
                 player.enabled(value=true)
                 menu.enabled(value=true)
@@ -156,42 +143,38 @@ entity hole new {
     }
     entry contact {
         start {
-            if air_buster_defeated {
-                player.enabled(value=false)
-                menu.enabled(value=false)
-                window.layout(window=0, x=8, y=8, width=120, height=73)
-                answer = 3
-                dialog.choice(window=0, text=going_down, first=2, last=3, into=answer)
-                if answer == 2 {
-                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
-                    fade.wait()
-                    field.enter(field=170, x=980, y=-2540, triangle=83, facing_steps=120)
-                    return
-                }
-                call(cloud.slot11, priority=6)
-                player.enabled(value=true)
-                menu.enabled(value=true)
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=8, y=8, width=120, height=73)
+            answer = 3
+            dialog.choice(window=0, text=going_down, first=2, last=3, into=answer)
+            if answer == 2 {
+                fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                fade.wait()
+                field.enter(field=170, x=980, y=-2540, triangle=83, facing_steps=120)
+                return
             }
+            call(cloud.slot11, priority=6)
+            player.enabled(value=true)
+            menu.enabled(value=true)
         }
     }
     entry talk {
         start {
-            if air_buster_defeated {
-                player.enabled(value=false)
-                menu.enabled(value=false)
-                window.layout(window=0, x=8, y=8, width=120, height=73)
-                answer = 3
-                dialog.choice(window=0, text=going_down, first=2, last=3, into=answer)
-                if answer == 2 {
-                    fade(color=rgb8(0, 0, 0), mode=cover, step=8)
-                    fade.wait()
-                    field.enter(field=170, x=980, y=-2540, triangle=83, facing_steps=120)
-                    return
-                }
-                call(cloud.slot11, priority=6)
-                player.enabled(value=true)
-                menu.enabled(value=true)
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=8, y=8, width=120, height=73)
+            answer = 3
+            dialog.choice(window=0, text=going_down, first=2, last=3, into=answer)
+            if answer == 2 {
+                fade(color=rgb8(0, 0, 0), mode=cover, step=8)
+                fade.wait()
+                field.enter(field=170, x=980, y=-2540, triangle=83, facing_steps=120)
+                return
             }
+            call(cloud.slot11, priority=6)
+            player.enabled(value=true)
+            menu.enabled(value=true)
         }
     }
 }
