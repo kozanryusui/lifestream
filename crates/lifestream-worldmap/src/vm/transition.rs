@@ -169,6 +169,20 @@ impl Host<'_> {
                     return Ok(());
                 }
                 let state = &mut *self.state;
+                let rides_buggy = self
+                    .simulation
+                    .controlled
+                    .as_ref()
+                    .and_then(|id| self.simulation.actors.get(id))
+                    .is_some_and(|actor| actor.model.as_ref() == Some(&WorldModel::Buggy));
+                if rides_buggy
+                    && state
+                        .entrance_riders
+                        .foot_only
+                        .contains(&destination.number())
+                {
+                    return Ok(());
+                }
                 state.checked_entrances.push(destination.number());
                 // A shuffled trigger enters its area; the area's lock and
                 // override apply.

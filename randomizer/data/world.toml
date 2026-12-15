@@ -18,12 +18,11 @@
 #
 # `shuffle = true` puts an entrance into the entrance shuffle. A shuffled
 # entrance accepts riders on foot only and arrives back in the land region
-# of its trigger; the generator fails otherwise. Left out: Midgar (the raid
-# and the Highwind returns), the Chocobo Farm (rider arrival and chocobo
-# networks), Junon and Costa del Sol (Buggy and ship arrivals), the Temple
-# of the Ancients (game moment by last field), the Corel Prison (Buggy and
-# gold chocobo), the Icicle Inn back and the Great Glacier (Cloud-only
-# triggers, glacier map), and the vehicle and zone entrances.
+# of its trigger; the generator fails otherwise. Left out: Kalm (the start),
+# Midgar (the raid and the Highwind returns), the Chocobo Farm (rider arrival
+# and chocobo networks), the Corel Prison (Buggy and gold chocobo), and the
+# vehicle and zone entrances. Junon and Costa del Sol take the party on foot
+# only; their scripts also accept the Buggy, which randomizer games refuse.
 
 # Game moment 1999 selects terrain stage 3 (system.wmasm init: moment >= 1199).
 # Stage 4 follows after the Ultimate WEAPON end.
@@ -319,7 +318,8 @@ name = "Junon"
 region = "junon"
 requires = "key_junon"
 trigger = { mesh = [20, 17], event = 4 }
-riders = ["foot", "buggy"]
+riders = ["foot"]
+shuffle = true
 arrival = { mesh = [20, 17], local = [5981, 7694] }
 
 [[entrance]]
@@ -329,6 +329,7 @@ region = "temple_of_the_ancients"
 requires = "key_temple_of_the_ancients"
 trigger = { mesh = [20, 22], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [20, 22], local = [6164, 3405] }
 
 [[entrance]]
@@ -375,7 +376,8 @@ name = "Costa del Sol"
 region = "costa_del_sol"
 requires = "key_costa_del_sol"
 trigger = { mesh = [17, 15], event = 4 }
-riders = ["foot", "buggy"]
+riders = ["foot"]
+shuffle = true
 arrival = { mesh = [17, 15], local = [1543, 3250] }
 
 [[entrance]]
@@ -576,6 +578,7 @@ region = "icicle_inn"
 requires = "key_icicle_inn"
 trigger = { mesh = [15, 8], event = 3 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [15, 8], local = [6187, 5663] }
 
 # Only Cloud enters.
@@ -586,6 +589,7 @@ region = "great_glacier"
 requires = "key_great_glacier"
 trigger = { mesh = [16, 6], event = 4 }
 riders = ["foot"]
+shuffle = true
 arrival = { mesh = [16, 6], local = [5081, 5152] }
 
 # Contact with the model `rock`, on foot. The contact distance is not

@@ -22,8 +22,12 @@ use bevy::prelude::*;
 use lifestream_app::scene::{Scene, SceneCamera, WorldScene};
 
 /// Orders resource creation before the first script pass.
+///
+/// The sets run in order when [`WorldPhase::Load`] begins. Plugins that
+/// change game memory for the new world, such as the game moment that the
+/// init scripts read, run before [`WorldInitSystems::Create`].
 #[derive(SystemSet, Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub(crate) enum WorldInitSystems {
+pub enum WorldInitSystems {
     /// Resource owners install fresh logical scene state.
     Create,
     /// Applies resource commands before the VM borrows them.

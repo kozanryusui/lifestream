@@ -105,7 +105,7 @@ use lifestream_menu::option_list::OptionListSystems;
 use lifestream_menu::title::{NewGameVariant, NewGameVariants};
 use lifestream_randomizer_logic::definition::Definition;
 use lifestream_randomizer_logic::validate::validate;
-use lifestream_worldmap::{WorldAcceptSystems, WorldArrival};
+use lifestream_worldmap::{WorldAcceptSystems, WorldArrival, WorldInitSystems, WorldPhase};
 use log::error;
 use std::sync::Arc;
 
@@ -172,6 +172,12 @@ impl Plugin for RandomizerPlugin {
                 OnEnter(FieldPhase::Load),
                 start::set_field_game_moment
                     .before(FieldDataLoadedSystems::VmInit)
+                    .run_if(resource_exists::<GameMemory>),
+            )
+            .add_systems(
+                OnEnter(WorldPhase::Load),
+                start::set_world_game_moment
+                    .before(WorldInitSystems::Create)
                     .run_if(resource_exists::<GameMemory>),
             )
             .add_message::<ExternalItem>()

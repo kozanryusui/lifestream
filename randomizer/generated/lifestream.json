@@ -103351,15 +103351,6 @@
             "rule": "True_"
           },
           "to": "Cargo Ship"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Junon Area"
         }
       ],
       "group": "Junon",
@@ -103411,27 +103402,6 @@
             "rule": "True_"
           },
           "to": "Cargo Ship"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Buggy Ready"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Buggy"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Costa del Sol Area"
         }
       ],
       "group": "Costa del Sol",
@@ -103903,15 +103873,6 @@
             "rule": "Has"
           },
           "to": "Temple of the Ancients Inside"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Temple of the Ancients Area"
         }
       ],
       "group": "Temple of the Ancients",
@@ -104094,15 +104055,6 @@
             "rule": "And"
           },
           "to": "Great Glacier"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Icicle Inn Back Area"
         }
       ],
       "group": "Icicle Inn",
@@ -104124,15 +104076,6 @@
             "rule": "Has"
           },
           "to": "Gaea's Cliff"
-        },
-        {
-          "rule": {
-            "args": {},
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "True_"
-          },
-          "to": "Icicle Inn Back Area"
         }
       ],
       "group": "Great Glacier",
@@ -104763,18 +104706,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Costa del Sol Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Costa del Sol"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Buggy Ready"
             },
             "filtered_resolution": false,
@@ -104824,32 +104755,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Great Glacier Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Great Glacier"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Icicle Inn Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Icicle Inn"
-        }
-      ],
+      "exits": [],
       "group": "World Map",
       "key": "world_icicle_inn_back",
       "name": "Icicle Inn Back Area",
@@ -104858,18 +104764,6 @@
     },
     {
       "exits": [
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Junon Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Junon"
-        },
         {
           "rule": {
             "args": {
@@ -105313,18 +105207,6 @@
           "rule": {
             "args": {
               "count": 1,
-              "item_name": "Temple of the Ancients Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Temple of the Ancients"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
               "item_name": "Highwind Ready"
             },
             "filtered_resolution": false,
@@ -105443,18 +105325,6 @@
             "rule": "Has"
           },
           "to": "Corel Prison"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Costa del Sol Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Costa del Sol"
         },
         {
           "rule": {
@@ -108096,7 +107966,7 @@
       "start_key": null
     }
   ],
-  "version": "6a969027c34f2fb4",
+  "version": "460b1348ed45ccde",
   "world_entrances": [
     {
       "arrival": "Kalm Area",
@@ -108171,6 +108041,42 @@
       }
     },
     {
+      "arrival": "Junon Area",
+      "destination": 7,
+      "from": [
+        "Junon Area"
+      ],
+      "name": "Junon",
+      "region": "Junon",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Junon Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Temple of the Ancients Area",
+      "destination": 8,
+      "from": [
+        "Temple of the Ancients Area"
+      ],
+      "name": "Temple of the Ancients",
+      "region": "Temple of the Ancients",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Temple of the Ancients Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
       "arrival": "Old Man's House Area",
       "destination": 9,
       "from": [
@@ -108231,6 +108137,24 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      }
+    },
+    {
+      "arrival": "Costa del Sol Area",
+      "destination": 13,
+      "from": [
+        "Costa del Sol Area"
+      ],
+      "name": "Costa del Sol",
+      "region": "Costa del Sol",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Costa del Sol Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
       }
     },
     {
@@ -108543,6 +108467,42 @@
         "args": {
           "count": 1,
           "item_name": "Mt. Nibel Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Icicle Inn Back Area",
+      "destination": 47,
+      "from": [
+        "Icicle Inn Back Area"
+      ],
+      "name": "Icicle Inn Back",
+      "region": "Icicle Inn",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Icicle Inn Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
+      "arrival": "Icicle Inn Back Area",
+      "destination": 48,
+      "from": [
+        "Icicle Inn Back Area"
+      ],
+      "name": "Great Glacier",
+      "region": "Great Glacier",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Great Glacier Key"
         },
         "filtered_resolution": false,
         "options": [],

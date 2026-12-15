@@ -131,7 +131,7 @@ impl Plugin for WorldPlugin {
 pub mod ui;
 
 pub use lifecycle::{
-    capture_world_handoff, FieldExitPhase, WorldAcceptSystems, WorldFieldExit,
+    capture_world_handoff, FieldExitPhase, WorldAcceptSystems, WorldFieldExit, WorldInitSystems,
     WorldTransitionSystems,
 };
 pub use vm::PendingTransition;

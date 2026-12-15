@@ -105,10 +105,6 @@ name = "Costa del Sol Area"
 group = "World Map"
 
 [[region.exit]]
-to = "costa_del_sol"
-requires = "key_costa_del_sol"
-
-[[region.exit]]
 to = "world_buggy"
 requires = "event.buggy_ready"
 
@@ -130,22 +126,10 @@ key = "world_icicle_inn_back"
 name = "Icicle Inn Back Area"
 group = "World Map"
 
-[[region.exit]]
-to = "great_glacier"
-requires = "key_great_glacier"
-
-[[region.exit]]
-to = "icicle_inn"
-requires = "key_icicle_inn"
-
 [[region]]
 key = "world_junon"
 name = "Junon Area"
 group = "World Map"
-
-[[region.exit]]
-to = "junon"
-requires = "key_junon"
 
 [[region.exit]]
 to = "world_highwind"
@@ -314,10 +298,6 @@ name = "Temple of the Ancients Area"
 group = "World Map"
 
 [[region.exit]]
-to = "temple_of_the_ancients"
-requires = "key_temple_of_the_ancients"
-
-[[region.exit]]
 to = "world_highwind"
 requires = "event.highwind_ready"
 
@@ -363,10 +343,6 @@ group = "World Map"
 [[region.exit]]
 to = "corel_prison"
 requires = "key_corel_prison"
-
-[[region.exit]]
-to = "costa_del_sol"
-requires = "key_costa_del_sol"
 
 [[region.exit]]
 to = "world_cosmo_canyon"
@@ -1246,7 +1222,7 @@ requires = "tiny_bronco"
 # - 10 Weapon Seller (weapon_seller): world_weapon_seller
 # - 11 Mideel (mideel): world_mideel
 # - 12 Materia Cave East (materia_cave_east): world_materia_cave_east
-# - 13 Costa del Sol (costa_del_sol): world_buggy, world_costa_del_sol
+# - 13 Costa del Sol (costa_del_sol): world_costa_del_sol
 # - 14 Mt. Corel (mt_corel_front): world_costa_del_sol
 # - 15 North Corel (north_corel): world_north_corel
 # - 16 Corel Desert (corel_prison): world_buggy, world_chocobo_gold, world_highwind_chocobo_gold
@@ -1319,29 +1295,8 @@ from = "corneo_mansion"
 to = "sector7"
 
 [[exit]]
-from = "costa_del_sol"
-to = "world_buggy"
-requires = "event.buggy_ready"
-
-[[exit]]
-from = "costa_del_sol"
-to = "world_costa_del_sol"
-
-[[exit]]
 from = "gelnika"
 to = "world_submarine"
-
-[[exit]]
-from = "great_glacier"
-to = "world_icicle_inn_back"
-
-[[exit]]
-from = "icicle_inn"
-to = "world_icicle_inn_back"
-
-[[exit]]
-from = "junon"
-to = "world_junon"
 
 [[exit]]
 from = "midgar_raid"
@@ -1429,10 +1384,6 @@ to = "sector5"
 from = "shinra_building"
 to = "sector0"
 
-[[exit]]
-from = "temple_of_the_ancients"
-to = "world_temple_of_the_ancients"
-
 # Shuffled entrances. The logic joins the regions in `from` to the area
 # that the shuffle gives the trigger, with the rule of that area, and the
 # area back to `arrival`.
@@ -1470,6 +1421,22 @@ arrival = "world_mythril_mine_condor_side"
 requires = "key_fort_condor"
 
 [[world_entrance]]
+destination = 7
+name = "Junon"
+from = ["world_junon"]
+region = "junon"
+arrival = "world_junon"
+requires = "key_junon"
+
+[[world_entrance]]
+destination = 8
+name = "Temple of the Ancients"
+from = ["world_temple_of_the_ancients"]
+region = "temple_of_the_ancients"
+arrival = "world_temple_of_the_ancients"
+requires = "key_temple_of_the_ancients"
+
+[[world_entrance]]
 destination = 9
 name = "Old Man's House"
 from = ["world_old_mans_house"]
@@ -1497,6 +1464,14 @@ name = "Materia Cave East"
 from = ["world_materia_cave_east"]
 region = "materia_cave_east"
 arrival = "world_materia_cave_east"
+
+[[world_entrance]]
+destination = 13
+name = "Costa del Sol"
+from = ["world_costa_del_sol"]
+region = "costa_del_sol"
+arrival = "world_costa_del_sol"
+requires = "key_costa_del_sol"
 
 [[world_entrance]]
 destination = 14
@@ -1638,6 +1613,22 @@ from = ["world_rocket_town"]
 region = "mt_nibel"
 arrival = "world_rocket_town"
 requires = "key_mt_nibel"
+
+[[world_entrance]]
+destination = 47
+name = "Icicle Inn Back"
+from = ["world_icicle_inn_back"]
+region = "icicle_inn"
+arrival = "world_icicle_inn_back"
+requires = "key_icicle_inn"
+
+[[world_entrance]]
+destination = 48
+name = "Great Glacier"
+from = ["world_icicle_inn_back"]
+region = "great_glacier"
+arrival = "world_icicle_inn_back"
+requires = "key_great_glacier"
 
 [[world_entrance]]
 destination = 55

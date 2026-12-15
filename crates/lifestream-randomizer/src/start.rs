@@ -4,7 +4,8 @@
 //! it starts a new game with the randomizer start profile:
 //!
 //! - game moment 1999, kept by the save extension's write guard; a few
-//!   fields load with an earlier one ([`field_game_moment`])
+//!   fields load with an earlier one ([`field_game_moment`]), and the world
+//!   map loads with 1999 again ([`set_world_game_moment`])
 //! - disc 3, so the field movies of the late game play from their disc; a
 //!   few fields load with an earlier disc ([`field_disc`])
 //! - PHS shown while more than three characters are available; the world map
@@ -297,6 +298,29 @@ pub(crate) fn set_field_game_moment(
     let disc = field_disc(&field.fld.name);
     if memory.memory.get_disk() != disc {
         memory.memory.set_disk(disc);
+    }
+}
+
+/// Sets the game moment and disc of a randomizer game when the world map loads.
+///
+/// Runs when `WorldPhase::Load` begins, before the world resources and init
+/// scripts read the moment. Some fields load with an earlier moment
+/// ([`field_game_moment`]), such as the Temple of the Ancients (604) or the
+/// deck of the Highwind (1598); without the reset the world map would keep
+/// it and select the terrain, the crater barrier and the town entrances of
+/// that moment.
+pub(crate) fn set_world_game_moment(
+    session: Option<Res<RandomizerSession>>,
+    mut memory: ResMut<GameMemory>,
+) {
+    if !session.is_some_and(|session| session.replacements == memory.replacements) {
+        return;
+    }
+    if memory.memory.game_moment() != RANDOMIZER_GAME_MOMENT {
+        memory.memory.set_game_moment(RANDOMIZER_GAME_MOMENT);
+    }
+    if memory.memory.get_disk() != RANDOMIZER_DISC {
+        memory.memory.set_disk(RANDOMIZER_DISC);
     }
 }
 

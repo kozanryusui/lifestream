@@ -39,6 +39,10 @@
 //! shuffled areas use their first entrance, or an override that replaces
 //! both.
 //!
+//! The world scripts of Junon and Costa del Sol accept the Buggy. While a
+//! session runs, [`WorldEntranceRiders`] closes both to it, as the logic
+//! takes the party in on foot only.
+//!
 //! The world script of the prison entrance accepts only the Buggy. While a
 //! session runs, [`WorldEntranceRiders`] opens it to the gold chocobo too,
 //! which crosses the sea and the Gold Saucer desert. The arrival back from `jail2`
@@ -63,7 +67,13 @@ use lifestream_worldmap::{
     WorldModel, WorldZoneEntrances, ZoneEntrance,
 };
 use log::error;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+
+/// Trigger destinations of Junon (7) and Costa del Sol (13). Their scripts
+/// accept the Buggy, but the logic takes the party in on foot only: the
+/// Buggy has no logic way to Junon, and an entrance shuffle may lead the
+/// triggers into other areas, whose exits do not board the Buggy.
+const FOOT_ONLY_TRIGGERS: [u8; 2] = [7, 13];
 
 /// World map destination of the desert entrance that the Buggy reaches.
 const PRISON_DESTINATION: u8 = 16;
@@ -332,7 +342,15 @@ pub(crate) fn sync_world_entrances(
         shuffle.set_if_neq(WorldEntranceShuffle { areas, selections });
     }
     overrides.set_if_neq(WorldDestinationOverrides { placements });
-    riders.set_if_neq(WorldEntranceRiders { entrances });
+    let foot_only = if session.is_some() {
+        BTreeSet::from(FOOT_ONLY_TRIGGERS)
+    } else {
+        BTreeSet::new()
+    };
+    riders.set_if_neq(WorldEntranceRiders {
+        entrances,
+        foot_only,
+    });
     base_blocks.set_if_neq(WorldBaseTerrainBlocks { blocks });
     zones.set_if_neq(WorldZoneEntrances {
         entrances: zone_entrances,

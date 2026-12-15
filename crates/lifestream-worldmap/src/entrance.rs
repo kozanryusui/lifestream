@@ -19,7 +19,8 @@
 //! window, so the text shows once per approach.
 //!
 //! [`WorldEntranceRiders`] adds mesh entrances for ridden chocobos of
-//! selected colors. Plugins fill it; the vanilla game leaves it empty. After
+//! selected colors and closes entrances to the Buggy. Plugins fill it; the
+//! vanilla game leaves it empty. After
 //! each script pass, the world VM host requests the destination of a rider
 //! entrance when the special value below the chocobo changes to the entrance
 //! value, as the scheduler does for mesh events. At world entry,
@@ -47,7 +48,7 @@ use lifestream_state::{BankId, FF7Memory};
 use lifestream_types::{WindowId, WindowMode};
 use lifestream_vm_world::host::presentation::{environment::ChocoboColor, MusicSelection};
 use log::info;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Dialog slot of the refusal window; world scripts use slot 0 only.
 const REFUSAL_WINDOW: WindowId = WindowId::SECOND;
@@ -88,6 +89,11 @@ pub struct WorldDestinationOverrides {
 pub struct WorldEntranceRiders {
     /// Entrances that the controlled ridden chocobo (model 19) uses.
     pub entrances: Vec<RiderEntrance>,
+    /// Trigger destinations, 1 to 64 as the world scripts number them, that
+    /// the party enters on foot only. Their scripts also accept the Buggy;
+    /// the world map drops their requests while the party rides it, so the
+    /// Buggy drives over the trigger.
+    pub foot_only: BTreeSet<u8>,
 }
 
 /// Describes a world map entrance for ridden chocobos of selected colors.
