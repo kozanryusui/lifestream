@@ -80127,10 +80127,15 @@
       "kind": "original",
       "name": "Old Man's House: Mythril",
       "pool": {
-        "args": {},
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Option"
       },
       "region": "Old Man's House",
       "rule": {
@@ -80150,10 +80155,15 @@
       "kind": "original",
       "name": "Old Man's House: Bolt Ring",
       "pool": {
-        "args": {},
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Option"
       },
       "region": "Old Man's House",
       "rule": {
@@ -102573,7 +102583,7 @@
     },
     {
       "default": 100,
-      "help": "How often random battles start; 0 stops them and removes enemy checks.",
+      "help": "How often random battles start; 0 stops them and removes enemy and battle count checks.",
       "key": "encounter_rate",
       "kind": "range",
       "max": 500,
@@ -108079,7 +108089,7 @@
       "start_key": null
     }
   ],
-  "version": "cb0ca3c91f3995f3",
+  "version": "3992e1c6401fb45a",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

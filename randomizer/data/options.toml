@@ -433,11 +433,11 @@ default = 200
 key = "encounter_rate"
 name = "Encounter rate (%)"
 page = "balance"
-help = "How often random battles start; 0 stops them and removes enemy checks."
+help = "How often random battles start; 0 stops them and removes enemy and battle count checks."
 kind = "range"
 min = 0
 max = 500
-step = 25
+step = 10
 default = 100
 
 [[option]]

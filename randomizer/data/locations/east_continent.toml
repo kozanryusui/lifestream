@@ -146,7 +146,8 @@ vanilla = "shiva"
 binding = { site = { field = "ujunon1", entity = "prisl", patch = "ujunon1" } }
 
 # The old man's house: the sleeping man gives two checks by the last two
-# digits of the battle count, as in the original.
+# digits of the battle count, as in the original. Without random battles the
+# count may never reach them, so the checks leave the game at encounter rate 0.
 
 [[location]]
 key = "zz1_mythril"
@@ -155,6 +156,7 @@ name = "Old Man's House: Mythril"
 region = "old_mans_house"
 kind = "original"
 vanilla = "mythril"
+pool = "option.encounter_rate >= 1"
 binding = { site = { field = "zz1", entity = "m1", patch = "zz1" } }
 
 [[location]]
@@ -164,6 +166,7 @@ name = "Old Man's House: Bolt Ring"
 region = "old_mans_house"
 kind = "original"
 vanilla = "bolt_ring"
+pool = "option.encounter_rate >= 1"
 binding = { site = { field = "zz1", entity = "m1", reward = 1, patch = "zz1" } }
 
 # The underwater reactor and the submarine.
