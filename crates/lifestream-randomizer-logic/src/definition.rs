@@ -702,6 +702,14 @@ pub struct RegionExit {
 /// [`Self::region`] of the area under the [`Self::requires`] rule of the
 /// area, and that region leads back to the [`Self::arrival`] of the
 /// trigger. Without the shuffle every entrance maps to itself.
+///
+/// An entrance without an arrival takes riders that the party cannot leave
+/// at its arrival, such as the Buggy in the Corel desert: the party returns
+/// on the vehicle that it came with, so the area adds no way back. The draw
+/// gives such a trigger a closed area ([`closed_entrances`]), which no other
+/// way enters.
+///
+/// [`closed_entrances`]: crate::generate::closed_entrances
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct WorldEntrance {
@@ -713,8 +721,10 @@ pub struct WorldEntrance {
     pub from: Vec<String>,
     /// Logic region of the field side.
     pub region: String,
-    /// Key of the land region of the arrival.
-    pub arrival: String,
+    /// Key of the land region of the arrival; absent when the party returns
+    /// on the vehicle that it came with.
+    #[serde(default)]
+    pub arrival: Option<String>,
     /// Rule of entering the area, such as its area key; empty for none.
     #[serde(default)]
     pub requires: Option<String>,

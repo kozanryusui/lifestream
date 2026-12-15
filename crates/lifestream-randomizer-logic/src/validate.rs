@@ -12,6 +12,7 @@
 use crate::definition::{
     Binding, Definition, Effect, OptionKind, HINT_SIGNAL_BASE, MAX_GP, STABLE_SIGNAL_BASE,
 };
+use crate::generate::closed_entrances;
 use crate::logic::Logic;
 use crate::rule::{OptionValue, Rule};
 
@@ -232,7 +233,8 @@ pub fn validate(definition: &Definition) -> Result<()> {
         let named = entrance
             .from
             .iter()
-            .chain([&entrance.region, &entrance.arrival]);
+            .chain([&entrance.region])
+            .chain(entrance.arrival.as_ref());
         for key in named.filter(|key| !regions.contains(key.as_str())) {
             problems.push(format!(
                 "world entrance {} names unknown region {key}",
@@ -242,6 +244,17 @@ pub fn validate(definition: &Definition) -> Result<()> {
         if !(1..=64).contains(&entrance.destination) {
             problems.push(format!(
                 "world entrance {} lies outside 1 to 64",
+                entrance.destination
+            ));
+        }
+    }
+    // The draw gives a trigger without an arrival a closed area; its own
+    // area must be one, so that each such trigger finds one.
+    let closed = closed_entrances(definition);
+    for entrance in &definition.world_entrances {
+        if entrance.arrival.is_none() && !closed.contains(&entrance.destination) {
+            problems.push(format!(
+                "world entrance {} has no arrival, but other ways enter its area",
                 entrance.destination
             ));
         }

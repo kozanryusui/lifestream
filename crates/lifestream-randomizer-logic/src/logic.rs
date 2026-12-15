@@ -445,9 +445,10 @@ impl<'d> Logic<'d> {
                     state.regions.insert(region);
                     changed = true;
                 }
-                if state.regions.contains(region) && state.regions.insert(trigger.arrival.as_str())
-                {
-                    changed = true;
+                if let Some(arrival) = &trigger.arrival {
+                    if state.regions.contains(region) && state.regions.insert(arrival.as_str()) {
+                        changed = true;
+                    }
                 }
             }
             for (event, rule) in definition.events.iter().zip(&self.events) {

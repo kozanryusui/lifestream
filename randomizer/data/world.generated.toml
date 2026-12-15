@@ -7,8 +7,6 @@
 # - blocked: Corel desert push-back, mesh event 0 for all but the Buggy and the gold chocobo
 # - exit world_submarine -> gelnika: Gelnika entrance from the submarine
 # - exit gelnika -> world_submarine: Gelnika ladder back to the sea
-# - exit corel_prison -> world_buggy: Corel Prison exit in the Buggy
-# - exit corel_prison -> world_chocobo_gold: Corel Prison exit on the gold chocobo
 # - exit world_cosmo_canyon -> world_ancient_forest: Ultimate WEAPON crater from the Cosmo Canyon area to the Ancient Forest area
 # - exit world_ancient_forest -> world_cosmo_canyon: Ultimate WEAPON crater from the Ancient Forest area to the Cosmo Canyon area
 # - exit world_highwind -> northern_cave: Northern Cave descent
@@ -341,10 +339,6 @@ name = "Buggy"
 group = "World Map"
 
 [[region.exit]]
-to = "corel_prison"
-requires = "key_corel_prison"
-
-[[region.exit]]
 to = "world_cosmo_canyon"
 
 [[region.exit]]
@@ -530,10 +524,6 @@ group = "World Map"
 
 [[region.exit]]
 to = "chocobo_farm"
-
-[[region.exit]]
-to = "corel_prison"
-requires = "key_corel_prison"
 
 [[region.exit]]
 to = "northern_cave"
@@ -924,10 +914,6 @@ group = "World Map"
 to = "chocobo_farm"
 
 [[region.exit]]
-to = "corel_prison"
-requires = "key_corel_prison"
-
-[[region.exit]]
 to = "northern_cave"
 requires = "option.goal == \"holy\" | !option.find_huge_materia\n    | huge_materia >= option.huge_materia_needed"
 
@@ -1277,16 +1263,6 @@ from = "chocobo_farm"
 to = "world_kalm"
 
 [[exit]]
-from = "corel_prison"
-to = "world_buggy"
-requires = "(buggy) | (event.buggy_ready)"
-
-[[exit]]
-from = "corel_prison"
-to = "world_chocobo_gold"
-requires = "progressive_chocobo >= 4 & region.chocobo_farm"
-
-[[exit]]
 from = "corneo_mansion"
 to = "sector5"
 
@@ -1386,7 +1362,8 @@ to = "sector0"
 
 # Shuffled entrances. The logic joins the regions in `from` to the area
 # that the shuffle gives the trigger, with the rule of that area, and the
-# area back to `arrival`.
+# area back to `arrival`. An entrance without `arrival` returns the party
+# on the vehicle that it came with.
 
 [[world_entrance]]
 destination = 2
@@ -1488,6 +1465,13 @@ from = ["world_north_corel"]
 region = "north_corel"
 arrival = "world_north_corel"
 requires = "key_north_corel"
+
+[[world_entrance]]
+destination = 16
+name = "Corel Desert"
+from = ["world_buggy", "world_chocobo_gold", "world_highwind_chocobo_gold"]
+region = "corel_prison"
+requires = "key_corel_prison"
 
 [[world_entrance]]
 destination = 17

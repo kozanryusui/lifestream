@@ -388,27 +388,34 @@ pub fn build(
         entrance.reached_from.retain(|key| !unreached.contains(key));
     }
     // A shuffled entrance returns to the land region of its trigger, so a
-    // trigger always leads back to where the party entered.
-    for entrance in entrances.iter().filter(|entrance| entrance.shuffle) {
-        let foot = input
+    // trigger always leads back to where the party entered. An entrance that
+    // takes no riders on foot returns them on the vehicle that they came
+    // with, so it has no return; the draw gives it a closed area.
+    for entrance in entrances.iter_mut().filter(|entrance| entrance.shuffle) {
+        let riders = input
             .entrances
             .iter()
             .find(|candidate| candidate.destination == entrance.destination)
-            .is_some_and(|candidate| matches!(candidate.riders.as_slice(), [Rider::Foot]));
+            .map(|candidate| candidate.riders.as_slice())
+            .unwrap_or_default();
         let back = match entrance.returns.as_slice() {
             [exit] if exit.requires.is_none() => Some(&exit.to),
             _ => None,
         };
-        if entrance.region.is_none()
-            || !foot
-            || !back.is_some_and(|land| entrance.reached_from.contains(land))
-        {
+        let valid = match riders {
+            [Rider::Foot] => back.is_some_and(|land| entrance.reached_from.contains(land)),
+            _ => !riders.contains(&Rider::Foot),
+        };
+        if entrance.region.is_none() || !valid {
             bail!(
-                "shuffled entrance {} {} needs a logic region, riders on foot only and an \
-                 arrival in a land region that reaches its trigger",
+                "shuffled entrance {} {} needs a logic region and either riders on foot only \
+                 with an arrival in a land region that reaches its trigger, or no riders on foot",
                 entrance.destination,
                 entrance.name
             );
+        }
+        if !riders.contains(&Rider::Foot) {
+            entrance.returns.clear();
         }
     }
 

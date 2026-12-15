@@ -103610,63 +103610,7 @@
       "start_key": null
     },
     {
-      "exits": [
-        {
-          "rule": {
-            "children": [
-              {
-                "args": {
-                  "count": 1,
-                  "item_name": "Buggy"
-                },
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "Has"
-              },
-              {
-                "args": {
-                  "count": 1,
-                  "item_name": "Buggy Ready"
-                },
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "Has"
-              }
-            ],
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Or"
-          },
-          "to": "Buggy"
-        },
-        {
-          "rule": {
-            "children": [
-              {
-                "args": {
-                  "count": 4,
-                  "item_name": "Progressive Chocobo"
-                },
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "Has"
-              },
-              {
-                "args": {
-                  "region_name": "Chocobo Farm"
-                },
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "CanReachRegion"
-              }
-            ],
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "And"
-          },
-          "to": "Gold Chocobo Ride"
-        }
-      ],
+      "exits": [],
       "group": "Corel Prison",
       "key": "corel_prison",
       "name": "Corel Prison",
@@ -105316,18 +105260,6 @@
       "exits": [
         {
           "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Corel Prison Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Corel Prison"
-        },
-        {
-          "rule": {
             "args": {},
             "filtered_resolution": false,
             "options": [],
@@ -105899,18 +105831,6 @@
             "rule": "True_"
           },
           "to": "Chocobo Farm"
-        },
-        {
-          "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Corel Prison Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Corel Prison"
         },
         {
           "rule": {
@@ -107173,18 +107093,6 @@
         },
         {
           "rule": {
-            "args": {
-              "count": 1,
-              "item_name": "Corel Prison Key"
-            },
-            "filtered_resolution": false,
-            "options": [],
-            "rule": "Has"
-          },
-          "to": "Corel Prison"
-        },
-        {
-          "rule": {
             "children": [
               {
                 "args": {
@@ -107966,10 +107874,11 @@
       "start_key": null
     }
   ],
-  "version": "460b1348ed45ccde",
+  "version": "3ffae17e4efbe6a9",
   "world_entrances": [
     {
       "arrival": "Kalm Area",
+      "closed": true,
       "destination": 2,
       "from": [
         "Kalm Area"
@@ -107988,6 +107897,7 @@
     },
     {
       "arrival": "Mythril Mine Area",
+      "closed": false,
       "destination": 4,
       "from": [
         "Mythril Mine Area"
@@ -108006,6 +107916,7 @@
     },
     {
       "arrival": "Mythril Mine Condor Side Area",
+      "closed": false,
       "destination": 5,
       "from": [
         "Mythril Mine Condor Side Area"
@@ -108024,6 +107935,7 @@
     },
     {
       "arrival": "Mythril Mine Condor Side Area",
+      "closed": true,
       "destination": 6,
       "from": [
         "Mythril Mine Condor Side Area"
@@ -108042,6 +107954,7 @@
     },
     {
       "arrival": "Junon Area",
+      "closed": false,
       "destination": 7,
       "from": [
         "Junon Area"
@@ -108060,6 +107973,7 @@
     },
     {
       "arrival": "Temple of the Ancients Area",
+      "closed": true,
       "destination": 8,
       "from": [
         "Temple of the Ancients Area"
@@ -108078,6 +107992,7 @@
     },
     {
       "arrival": "Old Man's House Area",
+      "closed": true,
       "destination": 9,
       "from": [
         "Old Man's House Area"
@@ -108093,6 +108008,7 @@
     },
     {
       "arrival": "Weapon Seller Area",
+      "closed": true,
       "destination": 10,
       "from": [
         "Weapon Seller Area"
@@ -108108,6 +108024,7 @@
     },
     {
       "arrival": "Mideel Area",
+      "closed": true,
       "destination": 11,
       "from": [
         "Mideel Area"
@@ -108126,6 +108043,7 @@
     },
     {
       "arrival": "Materia Cave East Area",
+      "closed": true,
       "destination": 12,
       "from": [
         "Materia Cave East Area"
@@ -108141,6 +108059,7 @@
     },
     {
       "arrival": "Costa del Sol Area",
+      "closed": false,
       "destination": 13,
       "from": [
         "Costa del Sol Area"
@@ -108159,6 +108078,7 @@
     },
     {
       "arrival": "Costa del Sol Area",
+      "closed": false,
       "destination": 14,
       "from": [
         "Costa del Sol Area"
@@ -108177,6 +108097,7 @@
     },
     {
       "arrival": "North Corel Area",
+      "closed": false,
       "destination": 15,
       "from": [
         "North Corel Area"
@@ -108194,7 +108115,29 @@
       }
     },
     {
+      "arrival": null,
+      "closed": true,
+      "destination": 16,
+      "from": [
+        "Buggy",
+        "Gold Chocobo Ride",
+        "Highwind with Gold Chocobo"
+      ],
+      "name": "Corel Desert",
+      "region": "Corel Prison",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Corel Prison Key"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      }
+    },
+    {
       "arrival": "Weapon Seller Area",
+      "closed": true,
       "destination": 17,
       "from": [
         "Weapon Seller Area"
@@ -108213,6 +108156,7 @@
     },
     {
       "arrival": "Cosmo Canyon Area",
+      "closed": true,
       "destination": 18,
       "from": [
         "Cosmo Canyon Area"
@@ -108231,6 +108175,7 @@
     },
     {
       "arrival": "Nibelheim Area",
+      "closed": false,
       "destination": 19,
       "from": [
         "Nibelheim Area"
@@ -108249,6 +108194,7 @@
     },
     {
       "arrival": "Rocket Town Area",
+      "closed": true,
       "destination": 20,
       "from": [
         "Rocket Town Area"
@@ -108267,6 +108213,7 @@
     },
     {
       "arrival": "Lucrecia's Cave Area",
+      "closed": true,
       "destination": 21,
       "from": [
         "Lucrecia's Cave Area"
@@ -108285,6 +108232,7 @@
     },
     {
       "arrival": "Materia Cave Corel Area",
+      "closed": true,
       "destination": 22,
       "from": [
         "Materia Cave Corel Area"
@@ -108300,6 +108248,7 @@
     },
     {
       "arrival": "Wutai Area",
+      "closed": true,
       "destination": 23,
       "from": [
         "Wutai Area"
@@ -108318,6 +108267,7 @@
     },
     {
       "arrival": "Materia Cave Wutai Area",
+      "closed": true,
       "destination": 24,
       "from": [
         "Materia Cave Wutai Area"
@@ -108333,6 +108283,7 @@
     },
     {
       "arrival": "Bone Village Area",
+      "closed": false,
       "destination": 25,
       "from": [
         "Bone Village Area"
@@ -108351,6 +108302,7 @@
     },
     {
       "arrival": "Corel Valley Cave Area",
+      "closed": false,
       "destination": 26,
       "from": [
         "Corel Valley Cave Area"
@@ -108369,6 +108321,7 @@
     },
     {
       "arrival": "Corel Valley Cave Area",
+      "closed": false,
       "destination": 27,
       "from": [
         "Corel Valley Cave Area"
@@ -108387,6 +108340,7 @@
     },
     {
       "arrival": "Chocobo Sage Area",
+      "closed": true,
       "destination": 28,
       "from": [
         "Chocobo Sage Area"
@@ -108405,6 +108359,7 @@
     },
     {
       "arrival": "Materia Cave North Area",
+      "closed": true,
       "destination": 29,
       "from": [
         "Materia Cave North Area"
@@ -108420,6 +108375,7 @@
     },
     {
       "arrival": "Nibelheim Back Area",
+      "closed": false,
       "destination": 43,
       "from": [
         "Nibelheim Area",
@@ -108439,6 +108395,7 @@
     },
     {
       "arrival": "Nibelheim Back Area",
+      "closed": false,
       "destination": 44,
       "from": [
         "Nibelheim Back Area"
@@ -108457,6 +108414,7 @@
     },
     {
       "arrival": "Rocket Town Area",
+      "closed": false,
       "destination": 46,
       "from": [
         "Rocket Town Area"
@@ -108475,6 +108433,7 @@
     },
     {
       "arrival": "Icicle Inn Back Area",
+      "closed": false,
       "destination": 47,
       "from": [
         "Icicle Inn Back Area"
@@ -108493,6 +108452,7 @@
     },
     {
       "arrival": "Icicle Inn Back Area",
+      "closed": false,
       "destination": 48,
       "from": [
         "Icicle Inn Back Area"
@@ -108511,6 +108471,7 @@
     },
     {
       "arrival": "Ancient Forest Area",
+      "closed": true,
       "destination": 55,
       "from": [
         "Ancient Forest Area"
@@ -108529,6 +108490,7 @@
     },
     {
       "arrival": "Forgotten Capital Area",
+      "closed": false,
       "destination": 57,
       "from": [
         "Forgotten Capital Area"
@@ -108547,6 +108509,7 @@
     },
     {
       "arrival": "Forgotten Capital Area",
+      "closed": false,
       "destination": 58,
       "from": [
         "Forgotten Capital Area"

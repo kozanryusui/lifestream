@@ -62,10 +62,11 @@ party members.
 - Entrance shuffle: the world map entrances of towns and dungeons lead into
   other towns and dungeons. When you leave, you come out at the entrance you
   went in by. An area keeps its key: the entrance that leads to it needs that
-  area's key. Midgar, the Chocobo Farm, Junon, Costa del Sol, the Temple of
-  the Ancients, the Corel Prison, the back of Icicle Inn, the Great Glacier
-  and the vehicle entrances stay in place. The spoiler log lists where each
-  entrance leads.
+  area's key. Kalm, Midgar, the Chocobo Farm and the vehicle entrances stay
+  in place. Junon and Costa del Sol take you in on foot only. The desert
+  entrance of the Corel Prison takes the Buggy or the gold chocobo: it leads
+  to an area that has no other way in, and you leave on the vehicle that you
+  came with. The spoiler log lists where each entrance leads.
 - Shop stock keeps the goods of the shops, changes them within their kind or
   lets any shop sell anything.
 - Town keys, dungeon keys and the Midgar key lock areas until their key

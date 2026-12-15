@@ -33,7 +33,7 @@
 
 use crate::definition::{
     Binding, Category, Character, Definition, Effect, Formation, Item, KeyGroup, Location,
-    LocationKind,
+    LocationKind, WorldEntrance,
 };
 use crate::logic::{Logic, Reach};
 use crate::rng::SeedRng;
@@ -42,7 +42,7 @@ use crate::rule::{OptionValue, Rule, State};
 use crate::share::encode_share;
 
 use anyhow::{bail, ensure, Context, Result};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// Number of attempts before a generation fails.
 const ATTEMPTS: u32 = 50;
@@ -50,6 +50,9 @@ const ATTEMPTS: u32 = 50;
 /// Factor of [`ATTEMPTS`] while the entrance shuffle is on; each attempt
 /// draws its own entrance map.
 const ENTRANCE_ATTEMPT_FACTOR: u32 = 4;
+
+/// Group of the world map regions: land, sea, vehicle and network regions.
+const WORLD_GROUP: &str = "World Map";
 
 /// Key of the event that every seed must reach.
 pub const VICTORY: &str = "victory";
@@ -296,8 +299,11 @@ pub fn draw_boss_map(
 /// than the entrance of the start region, which stays so that the first
 /// sphere keeps the land region around the start. Every shuffled area
 /// returns to the land region of the trigger that leads to it, so the
-/// shuffle adds no way that leads only one way. Returns an empty map while
-/// the `entrance_shuffle` option is off; it then draws no random numbers.
+/// shuffle adds no way that leads only one way. A trigger without an
+/// arrival, where the party returns on its vehicle, takes a closed area
+/// ([`closed_entrances`]) first, so that no other way leads the party out at
+/// that arrival. Returns an empty map while the `entrance_shuffle` option is
+/// off; it then draws no random numbers.
 pub fn draw_entrance_map(
     definition: &Definition,
     options: &HashMap<&str, OptionValue>,
@@ -312,15 +318,92 @@ pub fn draw_entrance_map(
         .filter(|region| region.start)
         .map(|region| region.key.as_str())
         .collect();
-    let triggers: Vec<u8> = definition
+    let pool: Vec<&WorldEntrance> = definition
         .world_entrances
         .iter()
         .filter(|entrance| !start.contains(&entrance.region.as_str()))
-        .map(|entrance| entrance.destination)
         .collect();
-    let mut areas = triggers.clone();
+    let closed = closed_entrances(definition);
+    let mut map = BTreeMap::new();
+    let mut areas: Vec<u8> = pool.iter().map(|entrance| entrance.destination).collect();
+    for entrance in pool.iter().filter(|entrance| entrance.arrival.is_none()) {
+        let candidates: Vec<usize> = (0..areas.len())
+            .filter(|index| areas.get(*index).is_some_and(|area| closed.contains(area)))
+            .collect();
+        // Validation makes the own area of such a trigger closed, so a
+        // candidate is left for each of them.
+        if let Some(index) = candidates.get(rng.below(candidates.len())) {
+            map.insert(entrance.destination, areas.remove(*index));
+        }
+    }
     rng.shuffle(&mut areas);
-    triggers.into_iter().zip(areas).collect()
+    let triggers: Vec<u8> = pool
+        .iter()
+        .map(|entrance| entrance.destination)
+        .filter(|destination| !map.contains_key(destination))
+        .collect();
+    map.extend(triggers.into_iter().zip(areas));
+    map
+}
+
+/// Returns the world entrances whose area is closed: the regions joined to
+/// the field side of the entrance by exits outside the world map hold no
+/// other world entrance, and no exit from a world map region enters them.
+///
+/// The party then reaches the area only through the trigger that the
+/// shuffle gives it and leaves it only at the arrival of that trigger.
+pub fn closed_entrances<'d>(definition: &'d Definition) -> BTreeSet<u8> {
+    let world: HashSet<&str> = definition
+        .regions
+        .iter()
+        .filter(|region| region.group == WORLD_GROUP)
+        .map(|region| region.key.as_str())
+        .collect();
+    // Exits outside the world map join regions both ways into groups.
+    let mut links: HashMap<&str, Vec<&str>> = HashMap::new();
+    let mut entered = HashSet::new();
+    for region in &definition.regions {
+        let from = region.key.as_str();
+        for exit in &region.exits {
+            let to = exit.to.as_str();
+            match (world.contains(from), world.contains(to)) {
+                (false, false) => {
+                    links.entry(from).or_default().push(to);
+                    links.entry(to).or_default().push(from);
+                }
+                (true, false) => {
+                    entered.insert(to);
+                }
+                _ => {}
+            }
+        }
+    }
+    let group_of = |start: &'d str| {
+        let mut group = HashSet::from([start]);
+        let mut open = vec![start];
+        while let Some(region) = open.pop() {
+            for next in links.get(region).into_iter().flatten() {
+                if group.insert(*next) {
+                    open.push(*next);
+                }
+            }
+        }
+        group
+    };
+    definition
+        .world_entrances
+        .iter()
+        .filter(|entrance| {
+            let group = group_of(entrance.region.as_str());
+            let entrances = definition
+                .world_entrances
+                .iter()
+                .filter(|other| group.contains(other.region.as_str()))
+                .count();
+            entrances == 1 && group.iter().all(|region| !entered.contains(region))
+        })
+        .map(|entrance| entrance.destination)
+        .collect()
 }
 
 /// Draws the locked areas and returns the keys of the area key items that

@@ -112,23 +112,26 @@ pub fn to_toml(graph: &WorldGraph, input: &WorldInput) -> String {
     text.push_str(
         "\n# Shuffled entrances. The logic joins the regions in `from` to the area\n\
          # that the shuffle gives the trigger, with the rule of that area, and the\n\
-         # area back to `arrival`.\n",
+         # area back to `arrival`. An entrance without `arrival` returns the party\n\
+         # on the vehicle that it came with.\n",
     );
     for entrance in graph.entrances.iter().filter(|entrance| entrance.shuffle) {
-        let (Some(region), Some(arrival)) = (&entrance.region, entrance.returns.first()) else {
+        let Some(region) = &entrance.region else {
             continue;
         };
         let mut from = entrance.reached_from.clone();
         from.sort();
         let from: Vec<String> = from.iter().map(|key| quote(key)).collect();
         text.push_str(&format!(
-            "\n[[world_entrance]]\ndestination = {}\nname = {}\nfrom = [{}]\nregion = {}\narrival = {}\n",
+            "\n[[world_entrance]]\ndestination = {}\nname = {}\nfrom = [{}]\nregion = {}\n",
             entrance.destination,
             quote(&entrance.name),
             from.join(", "),
-            quote(region),
-            quote(&arrival.to)
+            quote(region)
         ));
+        if let Some(arrival) = entrance.returns.first() {
+            text.push_str(&format!("arrival = {}\n", quote(&arrival.to)));
+        }
         if let Some(requires) = &entrance.requires {
             text.push_str(&format!("requires = {}\n", quote(requires)));
         }

@@ -28,12 +28,14 @@
 //! sources of the sites of the formations with the enemy.
 //!
 //! `world_entrances` lists the entrances of the entrance shuffle with the
-//! region names of their trigger, field side and arrival and the rule of
-//! their area. The APWorld joins every trigger to the area that its draw
-//! gives it, as [`crate::logic::Logic::with_entrances`] does.
+//! region names of their trigger, field side and arrival (null when the
+//! party returns on its vehicle), the rule of their area and whether their
+//! area is closed ([`closed_entrances`]). The APWorld joins every trigger to
+//! the area that its draw gives it, as
+//! [`crate::logic::Logic::with_entrances`] does.
 
 use crate::definition::{Binding, Category, Definition, Derived, Effect, OptionKind};
-use crate::generate::formation_pool;
+use crate::generate::{closed_entrances, formation_pool};
 use crate::logic::Logic;
 use crate::rule::{Count, OptionValue, Rule};
 
@@ -223,6 +225,7 @@ pub fn to_json(logic: &Logic) -> Value {
         .collect();
     // Entrances of the entrance shuffle, so the APWorld can draw the shuffle
     // and join the regions as `Logic::with_entrances` does.
+    let closed = closed_entrances(definition);
     let world_entrances: Vec<Value> = definition
         .world_entrances
         .iter()
@@ -233,7 +236,8 @@ pub fn to_json(logic: &Logic) -> Value {
                 "name": entrance.name,
                 "from": entrance.from.iter().map(|key| names.regions.get(key.as_str())).collect::<Vec<_>>(),
                 "region": names.regions.get(entrance.region.as_str()),
-                "arrival": names.regions.get(entrance.arrival.as_str()),
+                "arrival": entrance.arrival.as_deref().and_then(|key| names.regions.get(key)),
+                "closed": closed.contains(&entrance.destination),
                 "rule": names.rule(rule),
             })
         })

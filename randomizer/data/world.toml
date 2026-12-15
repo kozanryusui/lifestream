@@ -18,11 +18,13 @@
 #
 # `shuffle = true` puts an entrance into the entrance shuffle. A shuffled
 # entrance accepts riders on foot only and arrives back in the land region
-# of its trigger; the generator fails otherwise. Left out: Kalm (the start),
-# Midgar (the raid and the Highwind returns), the Chocobo Farm (rider arrival
-# and chocobo networks), the Corel Prison (Buggy and gold chocobo), and the
-# vehicle and zone entrances. Junon and Costa del Sol take the party on foot
-# only; their scripts also accept the Buggy, which randomizer games refuse.
+# of its trigger; the generator fails otherwise. An entrance without riders
+# on foot, the Corel Prison (Buggy and gold chocobo), returns the party on its
+# vehicle and has no return. Left out: Kalm (the start), Midgar (the raid and
+# the Highwind returns), the Chocobo Farm (rider arrival and chocobo
+# networks), and the vehicle and zone entrances. Junon and Costa del Sol
+# take the party on foot only; their scripts also accept the Buggy, which
+# randomizer games refuse.
 
 # Game moment 1999 selects terrain stage 3 (system.wmasm init: moment >= 1199).
 # Stage 4 follows after the Ultimate WEAPON end.
@@ -402,7 +404,9 @@ arrival = { mesh = [13, 15], local = [2712, 3219] }
 
 # The desert entrance leads to the left edge of the jail2 yard in a
 # randomizer game. Its arrival lies on Gold Saucer desert terrain, where no
-# party on foot stands; the manual exits below give the return.
+# party on foot stands: the party leaves on the Buggy or the gold chocobo
+# that it came with, so the entrance has no return in the logic. The shuffle
+# gives the trigger a closed area, which no other way enters.
 [[entrance]]
 destination = 16
 name = "Corel Desert"
@@ -410,6 +414,7 @@ region = "corel_prison"
 requires = "key_corel_prison"
 trigger = { mesh = [14, 18], event = 4 }
 riders = ["buggy", "gold_chocobo"]
+shuffle = true
 arrival = { mesh = [14, 18], local = [5653, 7790] }
 
 [[entrance]]
@@ -644,9 +649,6 @@ modes = ["foot", "chocobo", "green", "blue", "black"]
 event = 0
 meshes = [[13, 18], [13, 19], [14, 17], [14, 18], [14, 19], [15, 17], [15, 18], [15, 19]]
 
-# The jail2 line l1 leads to arrival 16, which boards the Buggy when the
-# Buggy is owned; otherwise a party that rode in on the gold chocobo remounts
-# it there.
 # The Gelnika model on the underwater map enters qa (destination 31) when
 # the submarine comes near it; the ladder of qa leads back to the sea.
 [[exit]]
@@ -658,19 +660,6 @@ to = "gelnika"
 reason = "Gelnika ladder back to the sea"
 from = "gelnika"
 to = "world_submarine"
-
-[[exit]]
-reason = "Corel Prison exit in the Buggy"
-from = "corel_prison"
-to = "world_buggy"
-requires = "buggy"
-
-[[exit]]
-reason = "Corel Prison exit on the gold chocobo"
-from = "corel_prison"
-to = "world_chocobo_gold"
-# The chocobo comes from the farm stables.
-requires = "progressive_chocobo >= 4 & region.chocobo_farm"
 
 # Ultimate WEAPON sinks at the Ancient Forest rock (mesh (11, 21)) after its
 # last fight. The world script then selects terrain stage 4 (system.wmasm

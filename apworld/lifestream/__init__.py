@@ -168,15 +168,29 @@ class LifestreamWorld(World):
         """Draws the areas of the entrance shuffle, as the game's
         `draw_entrance_map`, and returns the area destination by trigger
         destination: a permutation of the world entrances other than the
-        entrance of the start region, empty while the option is off."""
+        entrance of the start region, empty while the option is off. A
+        trigger without an arrival, where the party returns on its vehicle,
+        takes a closed area first, so that no other way leads the party out
+        at that arrival."""
         if not self.option_value("entrance_shuffle"):
             return {}
         start = {region["name"] for region in DEFINITION["regions"] if region["start"]}
-        triggers = [entrance["destination"] for entrance in DEFINITION["world_entrances"]
-                    if entrance["region"] not in start]
-        areas = list(triggers)
+        pool = [entrance for entrance in DEFINITION["world_entrances"] if entrance["region"] not in start]
+        areas = [entrance["destination"] for entrance in pool]
+        closed = {entrance["destination"] for entrance in pool if entrance["closed"]}
+        drawn: dict[int, int] = {}
+        for entrance in pool:
+            if entrance["arrival"] is not None:
+                continue
+            candidates = [area for area in areas if area in closed]
+            if not candidates:
+                raise OptionError(f"Lifestream: no closed area is left for world entrance {entrance['destination']}")
+            area = self.random.choice(candidates)
+            areas.remove(area)
+            drawn[entrance["destination"]] = area
         self.random.shuffle(areas)
-        return dict(zip(triggers, areas))
+        triggers = [entrance["destination"] for entrance in pool if entrance["destination"] not in drawn]
+        return {**drawn, **dict(zip(triggers, areas))}
 
     def draw_roster(self) -> list[str]:
         """Draws the characters of the start roster after Cloud, as the game's
@@ -325,14 +339,16 @@ class LifestreamWorld(World):
                 connections.setdefault((region["name"], exit_["to"]), []).append(exit_["rule"])
         # As the game's `Logic::with_entrances`: a trigger leads into the
         # region of its area under the rule of the area, and the area back to
-        # the arrival of the trigger.
+        # the arrival of the trigger. A trigger without an arrival returns the
+        # party on the vehicle that it came with.
         by_destination = {entrance["destination"]: entrance for entrance in DEFINITION["world_entrances"]}
         free = {"rule": "True_", "options": [], "filtered_resolution": False, "args": {}}
         for trigger in DEFINITION["world_entrances"]:
             area = by_destination[self.entrance_map.get(trigger["destination"], trigger["destination"])]
             for source in trigger["from"]:
                 connections.setdefault((source, area["region"]), []).append(area["rule"])
-            connections.setdefault((area["region"], trigger["arrival"]), []).append(free)
+            if trigger["arrival"] is not None:
+                connections.setdefault((area["region"], trigger["arrival"]), []).append(free)
         for (source, destination), rules in connections.items():
             rule = rules[0] if len(rules) == 1 else {
                 "rule": "Or", "options": [], "filtered_resolution": False, "children": rules}
