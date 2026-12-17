@@ -178,17 +178,11 @@ fn field_helper_apply_messages(
     }
 }
 
-/// Toggles the player's helper display setting from player input.
-fn field_helper_toggle_input(
-    input: Res<FixedPlayerInput>,
-    input_status: Res<FieldInputStatus>,
-    mut memory: ResMut<GameMemory>,
-) {
-    if !input_status.player_movement_allowed() {
-        return;
-    }
-
-    if input.was_pressed(InputButton::Switch) {
+/// Toggles the player's helper display setting on an Assist press.
+///
+/// The toggle also works while scripts hold the player still.
+fn field_helper_toggle_input(input: Res<FixedPlayerInput>, mut memory: ResMut<GameMemory>) {
+    if input.was_pressed(InputButton::Assist) {
         memory.memory.toggle_field_helper_display();
     }
 }
