@@ -240,7 +240,7 @@ pub(super) fn normalize(
     let TargetDefinition::Selection(selection) = &definition.targets else {
         return Vec::new();
     };
-    let mut eligible = eligible(definition, actors, policy);
+    let mut eligible = eligible(definition, actors, policy, Stage::Execution);
     if matches!(definition.statuses, StatusDefinition::Captivity { .. }) {
         // Capture scripts disable their selected recipient before the queued action starts.
         // Keep that living recipient so the stored prisoner and capture placement agree.
@@ -330,9 +330,13 @@ pub(super) fn normalize(
 
 /// Projects player-selectable actors without consuming gameplay randomness or freezing recipients.
 ///
-/// Selection uses the formation masks, row, cover and captivity rules. Preferred-side
-/// actors appear first, with lane order inside each side. Admission and action
-/// preparation still check the selection against their current combat state.
+/// Selection uses the formation masks, row, cover and captivity rules; party
+/// members with Death stay selectable ([`Stage::Menu`]). Preferred-side actors
+/// appear first. With the party preferred, a party owner comes first and the
+/// party lanes follow it in wrapping order (owner + 1, owner + 2, ... modulo 4),
+/// so the cursor starts on the acting character; other actors keep lane order.
+/// Admission and action preparation still check the selection against their
+/// current combat state.
 pub(crate) fn choices(
     owner: &TargetActor<'_>,
     definition: &ActionDefinition,
@@ -347,9 +351,23 @@ pub(crate) fn choices(
             .map(|actor| *actor.id)
             .collect(),
         TargetDefinition::Selection(selection) => {
-            let mut eligible = eligible(definition, actors, policy);
+            let mut eligible = eligible(definition, actors, policy, Stage::Menu);
             let preferred = filter_selection(owner, selection, policy, &mut eligible);
-            eligible.sort_by_key(|actor| ((actor.lane < 4) != preferred, actor.lane));
+            // A party lane counts from the owner's lane; enemy lanes keep their
+            // order, as does a party seen by a controlled enemy.
+            let start = if preferred && owner.lane < 4 {
+                owner.lane
+            } else {
+                0
+            };
+            eligible.sort_by_key(|actor| {
+                let order = if actor.lane < 4 {
+                    (actor.lane + 4 - start) % 4
+                } else {
+                    actor.lane
+                };
+                ((actor.lane < 4) != preferred, order)
+            });
             eligible.into_iter().map(|actor| *actor.id).collect()
         }
     }
@@ -369,7 +387,7 @@ pub(crate) fn group_choices(
     let TargetDefinition::Selection(selection) = &definition.targets else {
         return choices(owner, definition, actors, policy);
     };
-    let mut eligible = eligible(definition, actors, policy);
+    let mut eligible = eligible(definition, actors, policy, Stage::Menu);
     filter_selection(owner, selection, policy, &mut eligible);
     let selected: Vec<_> = eligible
         .iter()
@@ -409,11 +427,24 @@ fn group_members<'actor>(
         .collect()
 }
 
+/// Selects when a recipient list is built.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Stage {
+    /// The command menu offers recipients: party members with Death stay
+    /// selectable for every action, so W-Item can queue a revival and a
+    /// healing item for the same member.
+    Menu,
+    /// The action resolves: party members with Death take part only in the
+    /// dead recipient branch.
+    Execution,
+}
+
 /// Selects actors eligible for the definition's living or dead recipient branch.
 fn eligible<'a>(
     definition: &ActionDefinition,
     actors: &'a [TargetActor<'a>],
     policy: &TargetingPolicy,
+    stage: Stage,
 ) -> Vec<&'a TargetActor<'a>> {
     let retain_dead = definition.damage.modifiers.iter().any(|modifier| {
         matches!(
@@ -430,7 +461,7 @@ fn eligible<'a>(
         .iter()
         .filter(|actor| {
             let dead = unavailable(actor, policy);
-            (active(actor, policy) && (actor.lane >= 4 || !dead))
+            (active(actor, policy) && (stage == Stage::Menu || actor.lane >= 4 || !dead))
                 || ((retain_dead || captive) && dead && !actor.relations.excluded)
         })
         .collect()

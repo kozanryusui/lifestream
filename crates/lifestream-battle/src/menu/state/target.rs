@@ -35,7 +35,8 @@ use lifestream_formats::battle::action::TargetScope;
 
 /// Supplies recipient identities and group-mode availability for the focused action.
 pub(crate) struct TargetChoices {
-    /// Projection-owned selectable actors, ordered by preferred side then AI lane.
+    /// Projection-owned selectable actors, preferred side first; the first actor
+    /// is the initial recipient ([`choices`](crate::action::target::choices) gives the order).
     pub actors: Vec<ActorId>,
     /// Projection-owned eligible groups keyed by their focused actor identity.
     pub groups: Vec<TargetGroup>,
