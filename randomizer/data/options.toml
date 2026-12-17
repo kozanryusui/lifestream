@@ -272,7 +272,7 @@ default = "shuffled"
 key = "minigame_checks"
 name = "Minigame checks"
 page = "locations"
-help = "Gold Saucer minigame prizes are checks. Without them the prizes give a Potion."
+help = "Gold Saucer minigame prizes are checks; otherwise they give a Potion."
 kind = "toggle"
 default = true
 
@@ -433,7 +433,7 @@ default = 200
 key = "encounter_rate"
 name = "Encounter rate (%)"
 page = "balance"
-help = "How often random battles start; 0 stops them and removes enemy and battle count checks."
+help = "Random battle rate; 0 stops them and removes the checks that need them."
 kind = "range"
 min = 0
 max = 500
@@ -465,7 +465,7 @@ default = "checks"
 key = "level_scaling_up"
 name = "Weaker enemies (%)"
 page = "balance"
-help = "Share of the gap to the scaling level that enemies below it move up; Off keeps their levels."
+help = "Share of the level gap that weaker enemies close; Off keeps their levels."
 visible = 'option.level_scaling != "off"'
 indent = 1
 kind = "range"
@@ -479,7 +479,7 @@ default = 100
 key = "level_scaling_down"
 name = "Stronger enemies (%)"
 page = "balance"
-help = "Share of the gap to the scaling level that enemies above it move down; Off keeps their levels."
+help = "Share of the level gap that stronger enemies close; Off keeps their levels."
 visible = 'option.level_scaling != "off"'
 indent = 1
 kind = "range"
@@ -493,7 +493,7 @@ default = 100
 key = "level_scaling_fade"
 name = "Fade out"
 page = "balance"
-value_help = ["The scaling keeps its strength.", "Stronger enemies move down less as the party levels up, and not at all from the fade-out level.", "All enemies scale less as the party levels up, and not at all from the fade-out level."]
+value_help = ["The scaling keeps its strength.", "Stronger enemies scale less with party level and stop at the fade-out level.", "All enemies scale less with party level and stop at the fade-out level."]
 visible = 'option.level_scaling == "party"'
 indent = 1
 kind = "choice"
@@ -541,7 +541,7 @@ default = 99
 key = "level_scaling_last_bosses"
 name = "Last bosses"
 page = "balance"
-value_help = ["Jenova SYNTHESIS, Bizarro Sephiroth and Safer Sephiroth scale like other enemies.", "They only move up.", "They only move down.", "They keep their own levels."]
+value_help = ["Jenova SYNTHESIS, Bizarro and Safer Sephiroth scale like other enemies.", "They only move up.", "They only move down.", "They keep their own levels."]
 visible = 'option.level_scaling != "off"'
 indent = 1
 kind = "choice"
@@ -893,7 +893,7 @@ default = 0
 key = "trap_weight_sound"
 name = "Sound Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. How often this trap appears;"
+help = "How often this trap appears; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -905,7 +905,7 @@ default = 10
 key = "trap_weight_depression"
 name = "Depression Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. How often this trap appears;"
+help = "How often this trap appears; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -917,7 +917,7 @@ default = 5
 key = "trap_weight_aggression"
 name = "Aggression Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. How often this trap appears;"
+help = "How often this trap appears; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -929,7 +929,7 @@ default = 5
 key = "trap_weight_damage"
 name = "Damage Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. How often this trap appears;"
+help = "How often this trap appears; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -941,7 +941,7 @@ default = 1
 key = "trap_weight_limit_reset"
 name = "Limit Reset Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. How often this trap appears;"
+help = "How often this trap appears; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -953,7 +953,7 @@ default = 5
 key = "trap_weight_frog"
 name = "Frog Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. Frog on the party in the current or the next battle."
+help = "Frog on the party in this or the next battle; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -965,7 +965,7 @@ default = 0
 key = "trap_weight_mini"
 name = "Mini Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. Mini on the party in the current or the next battle."
+help = "Mini on the party in this or the next battle; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -977,7 +977,7 @@ default = 0
 key = "trap_weight_poison"
 name = "Poison Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. Poison on the party in the current or the next battle."
+help = "Poison on the party in this or the next battle; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -989,7 +989,7 @@ default = 0
 key = "trap_weight_slow"
 name = "Slow Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. Slow on the party in the current or the next battle."
+help = "Slow on the party in this or the next battle; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -1001,7 +1001,7 @@ default = 0
 key = "trap_weight_confusion"
 name = "Confusion Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. Confusion on the party in the current or the next battle."
+help = "Confusion on the party in this or the next battle; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -1013,7 +1013,7 @@ default = 0
 key = "trap_weight_gil_tax"
 name = "Gil Tax Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. Takes half of the gil."
+help = "Takes half of the gil; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -1025,7 +1025,7 @@ default = 0
 key = "trap_weight_ap_drain"
 name = "AP Drain Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. Every materia loses a quarter of the AP of its current level."
+help = "Each materia loses a quarter of the AP of its level; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -1037,7 +1037,7 @@ default = 0
 key = "trap_weight_reverse_controls"
 name = "Reverse Controls Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. Movement directions swap for 30 seconds."
+help = "Movement directions swap for 30 seconds; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -1049,7 +1049,7 @@ default = 0
 key = "trap_weight_encounter"
 name = "Encounter Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. A random battle at the next chance."
+help = "A random battle at the next chance; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -1061,7 +1061,7 @@ default = 0
 key = "trap_weight_tonberry"
 name = "Tonberry Trap weight"
 page = "extras"
-help = "How often this trap appears; 0 is never. An inescapable Master Tonberry battle."
+help = "An inescapable Master Tonberry battle; 0 is never."
 visible = "option.trap_percent >= 1"
 indent = 1
 kind = "range"
@@ -1073,7 +1073,7 @@ default = 0
 key = "death_link"
 name = "Death Link"
 page = "extras"
-help = "Archipelago: your game over ends the games of linked players, and theirs yours."
+help = "Archipelago: a game over ends the games of all linked players."
 placement = false
 kind = "toggle"
 default = false
