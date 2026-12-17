@@ -239,7 +239,9 @@ fn field_input_initialize(mut commands: Commands) {
 
 /// Gives an accepted Menu press ownership before field input consumers run.
 ///
-/// This system runs first in the fixed field frame. The capture remains
+/// A held Menu button counts, so a button held while the menu closes opens it
+/// again in the first field frame. This system runs first in the fixed field
+/// frame. The capture remains
 /// authoritative until the menu scene pops and the field scene is active again.
 fn field_route_player_input(
     input: Res<FixedPlayerInput>,
@@ -249,7 +251,7 @@ fn field_route_player_input(
 ) {
     if !input_status.party_menu_open_allowed()
         || movie_state.is_active()
-        || !input.was_pressed(InputButton::Menu)
+        || !input.is_held(InputButton::Menu)
     {
         return;
     }

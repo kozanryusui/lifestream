@@ -14,7 +14,7 @@ use lifestream_field::{
     field_running, input::FieldInputSystems, FieldFlushSystems, FieldFrameSystems, FieldVmSystems,
 };
 use lifestream_menu::{
-    host::MenuHostSystems, menu_transition_idle, save_browser::SaveBrowserSystems,
+    host::MenuHostSystems, party_menu_request_allowed, save_browser::SaveBrowserSystems,
 };
 use lifestream_worldmap::WorldMenuSystems;
 
@@ -28,56 +28,59 @@ pub(super) fn configure(app: &mut App) {
         Update,
         MenuAdapterSystems.run_if(in_state(AppState::Running)),
     );
-    app.configure_sets(FixedUpdate, FieldInputSystems.run_if(menu_transition_idle))
-        .configure_sets(
-            FixedUpdate,
-            MenuHostSystems::PartyRequests
-                .after(FieldFrameSystems::InputArbitration)
-                .before(FieldFrameSystems::StateUpdate),
-        )
-        .configure_sets(
-            FixedUpdate,
-            MenuHostSystems::ScriptRequests.in_set(FieldVmSystems::VmApply),
-        )
-        .add_systems(
-            FixedUpdate,
-            requests::party
-                .in_set(MenuAdapterSystems)
-                .after(FieldFrameSystems::InputArbitration)
-                .after(WorldMenuSystems)
-                .before(MenuHostSystems::PartyRequests),
-        )
-        .add_systems(
-            FixedUpdate,
-            requests::scripted
-                .in_set(MenuAdapterSystems)
-                .in_set(FieldVmSystems::VmApply)
-                .before(MenuHostSystems::ScriptRequests)
-                .run_if(field_running),
-        )
-        .add_systems(
-            FixedUpdate,
-            commands::apply
-                .in_set(MenuAdapterSystems)
-                .after(MenuHostSystems::Advance)
-                .after(MenuHostSystems::ScriptRequests)
-                .after(FadeSystems::ApplyRequests)
-                .before(FieldFlushSystems::VmApply),
-        )
-        .add_systems(
-            Update,
-            requests::tutorial
-                .in_set(MenuAdapterSystems)
-                .before(MenuHostSystems::Tutorial),
-        )
-        .add_systems(
-            Update,
-            commands::apply
-                .in_set(MenuAdapterSystems)
-                .after(MenuHostSystems::Close)
-                .after(MenuHostSystems::Tutorial)
-                .after(SaveBrowserSystems),
-        );
+    app.configure_sets(
+        FixedUpdate,
+        FieldInputSystems.run_if(party_menu_request_allowed),
+    )
+    .configure_sets(
+        FixedUpdate,
+        MenuHostSystems::PartyRequests
+            .after(FieldFrameSystems::InputArbitration)
+            .before(FieldFrameSystems::StateUpdate),
+    )
+    .configure_sets(
+        FixedUpdate,
+        MenuHostSystems::ScriptRequests.in_set(FieldVmSystems::VmApply),
+    )
+    .add_systems(
+        FixedUpdate,
+        requests::party
+            .in_set(MenuAdapterSystems)
+            .after(FieldFrameSystems::InputArbitration)
+            .after(WorldMenuSystems)
+            .before(MenuHostSystems::PartyRequests),
+    )
+    .add_systems(
+        FixedUpdate,
+        requests::scripted
+            .in_set(MenuAdapterSystems)
+            .in_set(FieldVmSystems::VmApply)
+            .before(MenuHostSystems::ScriptRequests)
+            .run_if(field_running),
+    )
+    .add_systems(
+        FixedUpdate,
+        commands::apply
+            .in_set(MenuAdapterSystems)
+            .after(MenuHostSystems::Advance)
+            .after(MenuHostSystems::ScriptRequests)
+            .after(FadeSystems::ApplyRequests)
+            .before(FieldFlushSystems::VmApply),
+    )
+    .add_systems(
+        Update,
+        requests::tutorial
+            .in_set(MenuAdapterSystems)
+            .before(MenuHostSystems::Tutorial),
+    )
+    .add_systems(
+        Update,
+        commands::apply
+            .in_set(MenuAdapterSystems)
+            .after(MenuHostSystems::Close)
+            .after(MenuHostSystems::Tutorial)
+            .after(SaveBrowserSystems),
+    );
 }
 
 /// Gates scene adapters until boot has installed gameplay resources.

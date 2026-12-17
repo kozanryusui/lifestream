@@ -42,6 +42,7 @@ use self::{
     transition::menu_advance_transition,
 };
 use bevy::prelude::*;
+use host::PartyHost;
 use host::{
     ContinueRevealed, MenuAbort, MenuCompleted, MenuHostSystems, MenuRequest, PartyMenuRequest,
     TutorialRequest,
@@ -51,7 +52,7 @@ use lifestream_app::scene::SceneStack;
 use lifestream_app::scene::{MenuScene, Scene};
 use lifestream_app::state::{AppLoadSystems, AppState};
 use lifestream_ui::fade::FadeSystems;
-use state::ActiveMenuTransition;
+use state::{ActiveMenuTransition, PartyPhase};
 
 /// Plugin that owns game-menu requests and transition state.
 ///
@@ -173,7 +174,8 @@ impl Plugin for GameMenuPlugin {
 /// It exists while a menu is on the scene stack and starts at
 /// [`GameMenuState::Transition`]. The field fade-out before the menu scene and
 /// the field fade-in after it belong to the menu transition, not to this state;
-/// [`menu_transition_idle`] reports whether a transition owns the field.
+/// [`party_menu_request_allowed`] reports whether the field may request the
+/// party menu during a transition.
 #[derive(Debug, Clone, Copy, Default, Eq, PartialEq, Hash, SubStates)]
 #[source(MenuScene = MenuScene)]
 pub enum GameMenuState {
@@ -192,12 +194,21 @@ pub enum GameMenuState {
     Save,
 }
 
-/// Returns whether no menu transition owns the field.
+/// Returns whether a field Menu press may request the party menu.
 ///
-/// A transition starts with the field fade-out before a menu opens and ends
-/// after the field fade-in that follows it, so field input waits for both.
-pub fn menu_transition_idle(world: &World) -> bool {
-    !world.contains_resource::<ActiveMenuTransition>()
+/// The press counts while no menu transition runs and during the field
+/// fade-in after the party menu closes. A request in that fade-in opens the
+/// menu again without the field fade-out.
+pub fn party_menu_request_allowed(world: &World) -> bool {
+    match world.get_resource::<ActiveMenuTransition>() {
+        None => true,
+        Some(ActiveMenuTransition::Party {
+            host: PartyHost::Field,
+            phase: PartyPhase::FieldFadeIn,
+            ..
+        }) => true,
+        Some(_) => false,
+    }
 }
 
 /// Reports whether name entry owns input: as a scripted menu or as a rename above Status.

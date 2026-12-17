@@ -1,7 +1,7 @@
 //! Menu requests acquire transition ownership before screen construction.
 
 use super::{
-    fade::{write_black_fade, write_black_fade_with_frames},
+    fade::{write_black_fade, write_black_fade_with_frames, write_instant_black},
     host::{MenuCompleted, MenuRequest, PartyMenuRequest},
     name_entry,
     state::{ActiveMenuTransition, PartyHost, PartyPhase, ScriptedMenu, ScriptedPhase},
@@ -17,7 +17,10 @@ use log::{error, info, warn};
 /// Starts the party-menu fade when the request run condition consumes a marker.
 ///
 /// A world request arrives with the world covered, so the menu scene suspends
-/// the world at once and the screen mounts on the next fixed frame.
+/// the world at once and the screen mounts on the next fixed frame. A field
+/// request during the fade-in after the party menu closed opens the menu at
+/// once: the field overlay turns black without a fade-out, and the screen
+/// mounts after the pause handoff.
 pub(super) fn menu_handle_party_request(
     mut commands: Commands,
     mut requests: MessageReader<PartyMenuRequest>,
@@ -26,11 +29,24 @@ pub(super) fn menu_handle_party_request(
     mut scenes: MessageWriter<SceneRequest>,
 ) {
     let request = requests.read().next();
-    if active_transition.is_some() {
+    let reopen = matches!(
+        active_transition.as_deref(),
+        Some(ActiveMenuTransition::Party {
+            host: PartyHost::Field,
+            phase: PartyPhase::FieldFadeIn,
+            ..
+        })
+    );
+    if active_transition.is_some() && !reopen {
         return;
     }
     let Some(request) = request else { return };
     let phase = match request.host {
+        PartyHost::Field if reopen => {
+            write_instant_black(&mut fade_writer, FadeLayer::FieldOverlay);
+            scenes.write(SceneRequest::Push(Scene::Menu));
+            PartyPhase::PauseHandoff
+        }
         PartyHost::Field => {
             write_black_fade_with_frames(
                 &mut fade_writer,
