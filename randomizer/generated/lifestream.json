@@ -102419,10 +102419,10 @@
     },
     {
       "default": false,
-      "help": "World map entrances lead into other areas; you leave where you came in.",
-      "key": "entrance_shuffle",
+      "help": "Each enemy drops a random item once.",
+      "key": "locations_enemy",
       "kind": "toggle",
-      "name": "Entrance shuffle"
+      "name": "Enemy drops"
     },
     {
       "default": false,
@@ -102430,13 +102430,6 @@
       "key": "enemy_shuffle",
       "kind": "toggle",
       "name": "Enemy shuffle"
-    },
-    {
-      "default": false,
-      "help": "Each enemy drops a random item once.",
-      "key": "locations_enemy",
-      "kind": "toggle",
-      "name": "Enemy drops"
     },
     {
       "default": true,
@@ -102553,6 +102546,13 @@
       "key": "midgar_key",
       "kind": "toggle",
       "name": "Midgar key"
+    },
+    {
+      "default": false,
+      "help": "World map entrances lead into other areas; you leave where you came in.",
+      "key": "entrance_shuffle",
+      "kind": "toggle",
+      "name": "Entrance shuffle"
     },
     {
       "default": 200,
@@ -107845,7 +107845,7 @@
       "start_key": null
     }
   ],
-  "version": "4ef8df4188f023aa",
+  "version": "2d49f53c632cacee",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

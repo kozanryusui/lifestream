@@ -223,10 +223,10 @@ kind = "toggle"
 default = false
 
 [[option]]
-key = "entrance_shuffle"
-name = "Entrance shuffle"
+key = "locations_enemy"
+name = "Enemy drops"
 page = "locations"
-help = "World map entrances lead into other areas; you leave where you came in."
+help = "Each enemy drops a random item once."
 kind = "toggle"
 default = false
 
@@ -235,14 +235,6 @@ key = "enemy_shuffle"
 name = "Enemy shuffle"
 page = "locations"
 help = "Random enemy encounters are shuffled with each other."
-kind = "toggle"
-default = false
-
-[[option]]
-key = "locations_enemy"
-name = "Enemy drops"
-page = "locations"
-help = "Each enemy drops a random item once."
 kind = "toggle"
 default = false
 
@@ -391,6 +383,14 @@ key = "midgar_key"
 name = "Midgar key"
 page = "locations"
 help = "Midgar needs its key."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "entrance_shuffle"
+name = "Entrance shuffle"
+page = "locations"
+help = "World map entrances lead into other areas; you leave where you came in."
 kind = "toggle"
 default = false
 

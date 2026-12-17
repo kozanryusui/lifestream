@@ -59,6 +59,11 @@ party members.
   Saucer minigame prizes and Huge Materia merges.
 - Boss shuffle starts another boss in each boss fight. Enemy shuffle swaps the
   random encounters with each other.
+- Shop stock keeps the goods of the shops, changes them within their kind or
+  lets any shop sell anything.
+- Town keys, dungeon keys and the Midgar key lock areas until their key
+  arrives. A locked way shows the key that opens it, such as "Locked. The
+  Mythril Mine Key opens it.".
 - Entrance shuffle: the world map entrances of towns and dungeons lead into
   other towns and dungeons. When you leave, you come out at the entrance you
   went in by. An area keeps its key: the entrance that leads to it needs that
@@ -67,11 +72,6 @@ party members.
   entrance of the Corel Prison takes the Buggy or the gold chocobo: it leads
   to an area that has no other way in, and you leave on the vehicle that you
   came with. The spoiler log lists where each entrance leads.
-- Shop stock keeps the goods of the shops, changes them within their kind or
-  lets any shop sell anything.
-- Town keys, dungeon keys and the Midgar key lock areas until their key
-  arrives. A locked way shows the key that opens it, such as "Locked. The
-  Mythril Mine Key opens it.".
 
 ### Balance
 
