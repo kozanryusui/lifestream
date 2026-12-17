@@ -102470,7 +102470,7 @@
     },
     {
       "default": true,
-      "help": "Gold Saucer minigame prizes are checks. Without them the prizes give a Potion.",
+      "help": "Gold Saucer minigame prizes are checks; otherwise they give a Potion.",
       "key": "minigame_checks",
       "kind": "toggle",
       "name": "Minigame checks"
@@ -102597,7 +102597,7 @@
     },
     {
       "default": 100,
-      "help": "How often random battles start; 0 stops them and removes enemy and battle count checks.",
+      "help": "Random battle rate; 0 stops them and removes the checks that need them.",
       "key": "encounter_rate",
       "kind": "range",
       "max": 500,
@@ -102629,7 +102629,7 @@
     },
     {
       "default": 100,
-      "help": "Share of the gap to the scaling level that enemies below it move up; Off keeps their levels.",
+      "help": "Share of the level gap that weaker enemies close; Off keeps their levels.",
       "key": "level_scaling_up",
       "kind": "range",
       "max": 100,
@@ -102639,7 +102639,7 @@
     },
     {
       "default": 100,
-      "help": "Share of the gap to the scaling level that enemies above it move down; Off keeps their levels.",
+      "help": "Share of the level gap that stronger enemies close; Off keeps their levels.",
       "key": "level_scaling_down",
       "kind": "range",
       "max": 100,
@@ -103074,7 +103074,7 @@
     },
     {
       "default": 10,
-      "help": "How often this trap appears; 0 is never. How often this trap appears;",
+      "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_sound",
       "kind": "range",
       "max": 20,
@@ -103084,7 +103084,7 @@
     },
     {
       "default": 5,
-      "help": "How often this trap appears; 0 is never. How often this trap appears;",
+      "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_depression",
       "kind": "range",
       "max": 20,
@@ -103094,7 +103094,7 @@
     },
     {
       "default": 5,
-      "help": "How often this trap appears; 0 is never. How often this trap appears;",
+      "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_aggression",
       "kind": "range",
       "max": 20,
@@ -103104,7 +103104,7 @@
     },
     {
       "default": 1,
-      "help": "How often this trap appears; 0 is never. How often this trap appears;",
+      "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_damage",
       "kind": "range",
       "max": 20,
@@ -103114,7 +103114,7 @@
     },
     {
       "default": 5,
-      "help": "How often this trap appears; 0 is never. How often this trap appears;",
+      "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_limit_reset",
       "kind": "range",
       "max": 20,
@@ -103124,7 +103124,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. Frog on the party in the current or the next battle.",
+      "help": "Frog on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_frog",
       "kind": "range",
       "max": 20,
@@ -103134,7 +103134,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. Mini on the party in the current or the next battle.",
+      "help": "Mini on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_mini",
       "kind": "range",
       "max": 20,
@@ -103144,7 +103144,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. Poison on the party in the current or the next battle.",
+      "help": "Poison on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_poison",
       "kind": "range",
       "max": 20,
@@ -103154,7 +103154,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. Slow on the party in the current or the next battle.",
+      "help": "Slow on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_slow",
       "kind": "range",
       "max": 20,
@@ -103164,7 +103164,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. Confusion on the party in the current or the next battle.",
+      "help": "Confusion on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_confusion",
       "kind": "range",
       "max": 20,
@@ -103174,7 +103174,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. Takes half of the gil.",
+      "help": "Takes half of the gil; 0 is never.",
       "key": "trap_weight_gil_tax",
       "kind": "range",
       "max": 20,
@@ -103184,7 +103184,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. Every materia loses a quarter of the AP of its current level.",
+      "help": "Each materia loses a quarter of the AP of its level; 0 is never.",
       "key": "trap_weight_ap_drain",
       "kind": "range",
       "max": 20,
@@ -103194,7 +103194,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. Movement directions swap for 30 seconds.",
+      "help": "Movement directions swap for 30 seconds; 0 is never.",
       "key": "trap_weight_reverse_controls",
       "kind": "range",
       "max": 20,
@@ -103204,7 +103204,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. A random battle at the next chance.",
+      "help": "A random battle at the next chance; 0 is never.",
       "key": "trap_weight_encounter",
       "kind": "range",
       "max": 20,
@@ -103214,7 +103214,7 @@
     },
     {
       "default": 0,
-      "help": "How often this trap appears; 0 is never. An inescapable Master Tonberry battle.",
+      "help": "An inescapable Master Tonberry battle; 0 is never.",
       "key": "trap_weight_tonberry",
       "kind": "range",
       "max": 20,
@@ -103224,7 +103224,7 @@
     },
     {
       "default": false,
-      "help": "Archipelago: your game over ends the games of linked players, and theirs yours.",
+      "help": "Archipelago: a game over ends the games of all linked players.",
       "key": "death_link",
       "kind": "toggle",
       "name": "Death Link"
@@ -107883,7 +107883,7 @@
       "start_key": null
     }
   ],
-  "version": "14f45c105789b404",
+  "version": "f3b72b5fd3adb97d",
   "world_entrances": [
     {
       "arrival": "Kalm Area",
