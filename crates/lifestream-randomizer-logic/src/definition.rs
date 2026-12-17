@@ -887,6 +887,9 @@ pub enum OptionKind {
         /// Change per press in the options window.
         #[serde(default = "one_step")]
         step: i64,
+        /// Display name of `min`, such as "Off"; absent shows the number.
+        #[serde(default)]
+        min_label: Option<String>,
     },
 }
 

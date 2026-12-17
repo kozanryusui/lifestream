@@ -271,7 +271,7 @@ const WEAPON_FORMATIONS: [RangeInclusive<u16>; 1] = [982..=987];
 /// [`SaveState::received_counts`](lifestream_randomizer_logic::save::SaveState::received_counts).
 ///
 /// `level_scaling_up` and `level_scaling_down` give the share of the level
-/// gap that weaker and stronger enemies close: 0, 50, 75 or 100 percent.
+/// gap that weaker and stronger enemies close, 0 to 100 percent.
 /// With party level, `level_scaling_fade` multiplies the share of stronger
 /// enemies, or of all enemies, by `1 - level / fade level`, so it is 0 from
 /// the fade-out level. The boss options exempt their formations.
@@ -292,15 +292,7 @@ pub(crate) fn sync_level_scaling(
         Some(OptionValue::Integer(value)) => u32::try_from(value).unwrap_or(0),
         _ => 0,
     };
-    let share = |key: &str| -> u32 {
-        match choice(key).as_str() {
-            "half" => 50,
-            "most" => 75,
-            "full" => 100,
-            _ => 0,
-        }
-    };
-    let (up, down) = (share("level_scaling_up"), share("level_scaling_down"));
+    let (up, down) = (number("level_scaling_up"), number("level_scaling_down"));
     let memory = &memory.memory;
     let roster = memory
         .available_characters()

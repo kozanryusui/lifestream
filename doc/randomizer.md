@@ -81,9 +81,11 @@ party members.
   steps of 10. At 0 percent no random battles start, so the enemy checks,
   the battle count checks of the old man's house and the wild chocobos leave
   the game.
-- Level scaling: enemies scale toward the highest level of the recruited
-  characters, or toward a level that rises with the items received from
-  checks. Further options limit the scaling for strong enemies, for the last
+- Level scaling: enemies scale toward a level that rises with the items
+  received from checks (the default), or toward the highest level of the
+  recruited characters. Two options set how far weaker and stronger enemies
+  move toward the scaling level, from Off to 100 percent in steps of 5
+  (default 100). Further options limit the scaling for strong enemies, for the last
   bosses and for Emerald and Ruby WEAPON. An option, off by default, lets the
   EXP and AP of battles follow the scaled enemy levels.
 

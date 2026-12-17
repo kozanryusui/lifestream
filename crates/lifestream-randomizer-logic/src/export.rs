@@ -302,10 +302,14 @@ pub fn to_json(logic: &Logic) -> Value {
                 "values": values, "default": default,
             }),
             OptionKind::Range {
-                min, max, default, ..
+                min,
+                max,
+                default,
+                min_label,
+                ..
             } => json!({
                 "key": option.key, "name": option.name, "help": option.help, "kind": "range",
-                "min": min, "max": max, "default": default,
+                "min": min, "max": max, "default": default, "min_label": min_label,
             }),
         })
         .collect();

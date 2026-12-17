@@ -184,6 +184,12 @@ pub(super) fn render(
             OptionListValue::Choice { values, selected } => {
                 values.get(*selected).cloned().unwrap_or_default()
             }
+            OptionListValue::Range {
+                min,
+                value,
+                min_label: Some(text),
+                ..
+            } if value == min => text.clone(),
             OptionListValue::Range { value, .. } => value.to_string(),
             OptionListValue::Text { value, .. } if value.is_empty() => "-".to_string(),
             OptionListValue::Text { value, .. } => value.clone(),

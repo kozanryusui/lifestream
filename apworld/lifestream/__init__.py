@@ -60,6 +60,8 @@ def make_option(option: dict[str, Any]) -> type:
         attributes["range_start"] = option["min"]
         attributes["range_end"] = option["max"]
         attributes["default"] = option["default"]
+        if option.get("min_label"):
+            attributes["special_range_names"] = {option["min_label"].lower(): option["min"]}
     return type("".join(part.title() for part in option["key"].split("_")), (base,), attributes)
 
 

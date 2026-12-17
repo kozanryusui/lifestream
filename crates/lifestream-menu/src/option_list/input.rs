@@ -205,6 +205,7 @@ pub(super) fn input(
             max,
             step,
             value,
+            min_label,
         } => {
             let next = value.saturating_add(horizontal * step).clamp(*min, *max);
             (next != *value).then_some(OptionListValue::Range {
@@ -212,6 +213,7 @@ pub(super) fn input(
                 max: *max,
                 step: *step,
                 value: next,
+                min_label: min_label.clone(),
             })
         }
         OptionListValue::Text { .. } | OptionListValue::Action | OptionListValue::Detail(_) => None,

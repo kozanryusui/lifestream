@@ -73,6 +73,8 @@ pub enum OptionListValue {
         step: i64,
         /// Current value.
         value: i64,
+        /// Text shown instead of the number while the value is `min`.
+        min_label: Option<String>,
     },
     /// A text that OK edits in the text entry screen.
     Text {

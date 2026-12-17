@@ -102289,6 +102289,7 @@
       "kind": "range",
       "max": 4,
       "min": 1,
+      "min_label": null,
       "name": "Huge Materia needed"
     },
     {
@@ -102298,6 +102299,7 @@
       "kind": "range",
       "max": 4,
       "min": 1,
+      "min_label": null,
       "name": "Huge Materia placed"
     },
     {
@@ -102314,6 +102316,7 @@
       "kind": "range",
       "max": 3,
       "min": 1,
+      "min_label": null,
       "name": "Jenova bosses needed"
     },
     {
@@ -102330,6 +102333,7 @@
       "kind": "range",
       "max": 45,
       "min": 1,
+      "min_label": null,
       "name": "Bosses needed"
     },
     {
@@ -102346,6 +102350,7 @@
       "kind": "range",
       "max": 20,
       "min": 1,
+      "min_label": null,
       "name": "Holy fragments needed"
     },
     {
@@ -102355,6 +102360,7 @@
       "kind": "range",
       "max": 20,
       "min": 1,
+      "min_label": null,
       "name": "Holy fragments placed"
     },
     {
@@ -102371,6 +102377,7 @@
       "kind": "range",
       "max": 100,
       "min": 5,
+      "min_label": null,
       "name": "Checks needed (%)"
     },
     {
@@ -102387,6 +102394,7 @@
       "kind": "range",
       "max": 8,
       "min": 1,
+      "min_label": null,
       "name": "Party members needed"
     },
     {
@@ -102445,6 +102453,7 @@
       "kind": "range",
       "max": 3,
       "min": 1,
+      "min_label": null,
       "name": "Shop checks per shop"
     },
     {
@@ -102522,6 +102531,7 @@
       "kind": "range",
       "max": 13,
       "min": 1,
+      "min_label": null,
       "name": "Locked towns"
     },
     {
@@ -102538,6 +102548,7 @@
       "kind": "range",
       "max": 11,
       "min": 1,
+      "min_label": null,
       "name": "Locked dungeons"
     },
     {
@@ -102561,6 +102572,7 @@
       "kind": "range",
       "max": 1000,
       "min": 0,
+      "min_label": null,
       "name": "EXP gain (%)"
     },
     {
@@ -102570,6 +102582,7 @@
       "kind": "range",
       "max": 1000,
       "min": 0,
+      "min_label": null,
       "name": "Gil gain (%)"
     },
     {
@@ -102579,6 +102592,7 @@
       "kind": "range",
       "max": 1000,
       "min": 0,
+      "min_label": null,
       "name": "AP gain (%)"
     },
     {
@@ -102588,6 +102602,7 @@
       "kind": "range",
       "max": 500,
       "min": 0,
+      "min_label": null,
       "name": "Encounter rate (%)"
     },
     {
@@ -102597,10 +102612,11 @@
       "kind": "range",
       "max": 500,
       "min": 10,
+      "min_label": null,
       "name": "Enemy stats (%)"
     },
     {
-      "default": "off",
+      "default": "checks",
       "help": "",
       "key": "level_scaling",
       "kind": "choice",
@@ -102612,30 +102628,24 @@
       ]
     },
     {
-      "default": "most",
-      "help": "",
+      "default": 100,
+      "help": "Share of the gap to the scaling level that enemies below it move up; Off keeps their levels.",
       "key": "level_scaling_up",
-      "kind": "choice",
-      "name": "Weaker enemies",
-      "values": [
-        "unchanged",
-        "half",
-        "most",
-        "full"
-      ]
+      "kind": "range",
+      "max": 100,
+      "min": 0,
+      "min_label": "Off",
+      "name": "Weaker enemies (%)"
     },
     {
-      "default": "most",
-      "help": "",
+      "default": 100,
+      "help": "Share of the gap to the scaling level that enemies above it move down; Off keeps their levels.",
       "key": "level_scaling_down",
-      "kind": "choice",
-      "name": "Stronger enemies",
-      "values": [
-        "unchanged",
-        "half",
-        "most",
-        "full"
-      ]
+      "kind": "range",
+      "max": 100,
+      "min": 0,
+      "min_label": "Off",
+      "name": "Stronger enemies (%)"
     },
     {
       "default": "never",
@@ -102656,6 +102666,7 @@
       "kind": "range",
       "max": 99,
       "min": 2,
+      "min_label": null,
       "name": "Fade-out level"
     },
     {
@@ -102665,6 +102676,7 @@
       "kind": "range",
       "max": 99,
       "min": 1,
+      "min_label": null,
       "name": "Start level"
     },
     {
@@ -102674,6 +102686,7 @@
       "kind": "range",
       "max": 99,
       "min": 1,
+      "min_label": null,
       "name": "Final level"
     },
     {
@@ -102716,6 +102729,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Extra start levels"
     },
     {
@@ -102788,6 +102802,7 @@
       "kind": "range",
       "max": 9,
       "min": 1,
+      "min_label": null,
       "name": "Start roster"
     },
     {
@@ -102804,6 +102819,7 @@
       "kind": "range",
       "max": 9,
       "min": 1,
+      "min_label": null,
       "name": "Start roster maximum"
     },
     {
@@ -102996,6 +103012,7 @@
       "kind": "range",
       "max": 16,
       "min": 0,
+      "min_label": null,
       "name": "Starting materia"
     },
     {
@@ -103005,6 +103022,7 @@
       "kind": "range",
       "max": 2,
       "min": 0,
+      "min_label": null,
       "name": "Master Command"
     },
     {
@@ -103014,6 +103032,7 @@
       "kind": "range",
       "max": 2,
       "min": 0,
+      "min_label": null,
       "name": "Master Magic"
     },
     {
@@ -103023,6 +103042,7 @@
       "kind": "range",
       "max": 2,
       "min": 0,
+      "min_label": null,
       "name": "Master Summon"
     },
     {
@@ -103039,6 +103059,7 @@
       "kind": "range",
       "max": 24,
       "min": 0,
+      "min_label": null,
       "name": "Enemy Skills"
     },
     {
@@ -103048,6 +103069,7 @@
       "kind": "range",
       "max": 50,
       "min": 0,
+      "min_label": null,
       "name": "Traps (%)"
     },
     {
@@ -103057,6 +103079,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Sound Trap weight"
     },
     {
@@ -103066,6 +103089,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Depression Trap weight"
     },
     {
@@ -103075,6 +103099,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Aggression Trap weight"
     },
     {
@@ -103084,6 +103109,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Damage Trap weight"
     },
     {
@@ -103093,6 +103119,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Limit Reset Trap weight"
     },
     {
@@ -103102,6 +103129,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Frog Trap weight"
     },
     {
@@ -103111,6 +103139,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Mini Trap weight"
     },
     {
@@ -103120,6 +103149,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Poison Trap weight"
     },
     {
@@ -103129,6 +103159,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Slow Trap weight"
     },
     {
@@ -103138,6 +103169,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Confusion Trap weight"
     },
     {
@@ -103147,6 +103179,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Gil Tax Trap weight"
     },
     {
@@ -103156,6 +103189,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "AP Drain Trap weight"
     },
     {
@@ -103165,6 +103199,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Reverse Controls Trap weight"
     },
     {
@@ -103174,6 +103209,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Encounter Trap weight"
     },
     {
@@ -103183,6 +103219,7 @@
       "kind": "range",
       "max": 20,
       "min": 0,
+      "min_label": null,
       "name": "Tonberry Trap weight"
     },
     {
@@ -103220,6 +103257,7 @@
       "kind": "range",
       "max": 100,
       "min": 0,
+      "min_label": null,
       "name": "Joke hints (%)"
     }
   ],
@@ -107845,7 +107883,7 @@
       "start_key": null
     }
   ],
-  "version": "2d49f53c632cacee",
+  "version": "14f45c105789b404",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

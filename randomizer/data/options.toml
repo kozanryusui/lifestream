@@ -459,31 +459,35 @@ value_help = ["Enemies keep their own levels.", "Enemies scale toward the highes
 kind = "choice"
 values = ["off", "party", "checks"]
 labels = ["Off", "Party level", "Checks"]
-default = "off"
+default = "checks"
 
 [[option]]
 key = "level_scaling_up"
-name = "Weaker enemies"
+name = "Weaker enemies (%)"
 page = "balance"
-value_help = ["Enemies below the scaling level keep their levels.", "They move up half of the way to the scaling level.", "They move up three quarters of the way.", "They move up to the scaling level."]
+help = "Share of the gap to the scaling level that enemies below it move up; Off keeps their levels."
 visible = 'option.level_scaling != "off"'
 indent = 1
-kind = "choice"
-values = ["unchanged", "half", "most", "full"]
-labels = ["Unchanged", "Half", "Most", "Full"]
-default = "most"
+kind = "range"
+min = 0
+max = 100
+step = 5
+min_label = "Off"
+default = 100
 
 [[option]]
 key = "level_scaling_down"
-name = "Stronger enemies"
+name = "Stronger enemies (%)"
 page = "balance"
-value_help = ["Enemies above the scaling level keep their levels.", "They move down half of the way to the scaling level.", "They move down three quarters of the way.", "They move down to the scaling level."]
+help = "Share of the gap to the scaling level that enemies above it move down; Off keeps their levels."
 visible = 'option.level_scaling != "off"'
 indent = 1
-kind = "choice"
-values = ["unchanged", "half", "most", "full"]
-labels = ["Unchanged", "Half", "Most", "Full"]
-default = "most"
+kind = "range"
+min = 0
+max = 100
+step = 5
+min_label = "Off"
+default = 100
 
 [[option]]
 key = "level_scaling_fade"

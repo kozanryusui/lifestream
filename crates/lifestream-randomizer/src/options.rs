@@ -132,14 +132,22 @@ fn option_row(
                 selected: values.iter().position(|value| value == text).unwrap_or(0),
             }
         }
-        (OptionKind::Range { min, max, step, .. }, OptionValue::Integer(value)) => {
-            OptionListValue::Range {
-                min: *min,
-                max: *max,
-                step: (*step).max(1),
-                value: (*value).clamp(*min, *max),
-            }
-        }
+        (
+            OptionKind::Range {
+                min,
+                max,
+                step,
+                min_label,
+                ..
+            },
+            OptionValue::Integer(value),
+        ) => OptionListValue::Range {
+            min: *min,
+            max: *max,
+            step: (*step).max(1),
+            value: (*value).clamp(*min, *max),
+            min_label: min_label.clone(),
+        },
         // Validation rejects a default of another kind; the row shows no value.
         _ => OptionListValue::Action,
     };
