@@ -151,6 +151,9 @@ Some ways and conditions differ from the original game in a randomizer game:
 
 - The trapdoor in Don Corneo's mansion leads to Sector 7 whenever you use
   it.
+- When you step onto the trapdoor in Don Corneo's bedroom, a question asks
+  whether to drop down. No is the first choice. The question shows again
+  only after you step off the trapdoor.
 - With the Glacier Map, the sign at the entrance of the Great Glacier takes
   you to Holzoff's hut.
 - Holzoff offers a shortcut back to the entrance of the Great Glacier. After
