@@ -20,11 +20,16 @@ game, and report them as described in [Reporting issues](#reporting-issues).
 
 ## Randomizer
 
-Lifestream has a built-in open world randomizer. A randomizer game starts in
-Kalm with the world open: every area that holds items can be reached in one
-way or another, and every boss can be encountered. Keys, vehicles and party
-members decide which areas open, so each seed takes another route through the
-world.
+Lifestream has a built-in open world randomizer that covers the whole game:
+
+- Every area of the original game that holds items can be reached, from
+  Midgar to the Northern Cave.
+- Every boss of the original game can be fought, up to Emerald, Ruby and
+  Ultimate WEAPON.
+
+A randomizer game starts in Kalm with the world open. Keys, vehicles and
+party members decide which areas open, so each seed takes another route
+through the world.
 
 You can play it in two modes:
 
