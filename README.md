@@ -1,9 +1,10 @@
-# Lifestream
+# Lifestream: Final Fantasy VII (FF7) Reimplementation and Randomizer
 
 Lifestream is a reimplementation of Final Fantasy VII in Rust with the
-[Bevy](https://bevyengine.org) 0.20 game engine. It reads the data files of
-the PC release and runs the field, world map, battle, menu and minigame scenes
-of the game.
+[Bevy](https://bevyengine.org) game engine. It reads the data files of the
+PC release and runs the field, world map, battle, menu and minigame scenes of
+the game. It includes an FF7 randomizer for solo games and for
+[Archipelago](https://archipelago.gg) multiworld games.
 
 The project has two goals:
 
@@ -17,6 +18,49 @@ precise-movement skips.
 Lifestream is in development. Expect bugs and differences to the original
 game, and report them as described in [Reporting issues](#reporting-issues).
 
+## Randomizer
+
+Lifestream has a built-in open world randomizer. A randomizer game starts in
+Kalm with the world open: every area that holds items can be reached in one
+way or another, and every boss can be encountered. Keys, vehicles and party
+members decide which areas open, so each seed takes another route through the
+world.
+
+You can play it in two modes:
+
+- **Solo:** select `RANDOMIZER` on the `NEW GAME` row of the title screen,
+  set the options and start. The game generates the seed itself, so you do
+  not need Archipelago or any other program.
+- **Archipelago:** select `ARCHIPELAGO` on the `NEW GAME` row and connect to
+  an [Archipelago](https://archipelago.gg) multiworld server. The game
+  connects to the server itself, so you do not need a separate client. Each
+  release has the apworld for Archipelago.
+
+Highlights:
+
+- Sephiroth as a playable party member.
+- Shuffled item locations: chests and events, boss drops, Emerald and Ruby
+  WEAPON, enemy drops, shops, Gold Saucer minigame prizes and Huge Materia
+  merges.
+- Boss shuffle, enemy shuffle and world map entrance shuffle.
+- Keys that lock towns, dungeons and Midgar until you find them.
+- Goals: defeat Sephiroth, collect Holy Materia fragments, defeat Emerald and
+  Ruby WEAPON, or check a share of the locations. Optional conditions keep
+  the crater barrier closed until you find the Huge Materia, and the final
+  descent until you defeat the Jenova bosses or other bosses, find Holy
+  fragments or party members, or check enough locations.
+- Enemy level scaling that follows your party level or your progress.
+- An integrated tracker that shows your goal progress, the checks per area
+  and the checks that you can reach.
+
+More options change the party, the equipment, the materia, the EXP, gil and
+AP gains, the encounter rate, traps, and the music and sounds. Solo games
+also have spoiler logs and share codes, so other players can play the same
+seed.
+
+[doc/randomizer.md](./doc/randomizer.md) describes all options and how to
+start an Archipelago game.
+
 ## What is new
 
 Lifestream adds features that the original PC release does not have:
@@ -27,10 +71,9 @@ Lifestream adds features that the original PC release does not have:
 - Language switching between the installed languages.
 - Character rename from the Status screen at any time.
 - New Game+ with a selection of what carries over.
-- A randomizer, also for Archipelago multiworld games.
+- The [randomizer](#randomizer), also for Archipelago multiworld games.
 
-[doc/features.md](./doc/features.md) describes the features and
-[doc/randomizer.md](./doc/randomizer.md) the randomizer.
+[doc/features.md](./doc/features.md) describes the features.
 
 ## Game data
 

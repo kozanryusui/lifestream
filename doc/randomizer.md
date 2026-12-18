@@ -5,7 +5,8 @@ gifts, boss drops, shops and more. It plays on its own, or as a game of an
 [Archipelago](https://archipelago.gg) multiworld. A logic makes sure that
 every seed can be finished.
 
-Almost all regions and bosses of the game are playable in a randomizer game.
+Every area that holds items can be reached in a randomizer game, and every
+boss can be encountered.
 Areas open under different conditions than in the original, such as keys,
 vehicles or party members. In your first games, use the reachable checks of
 the tracker (see [Playing](#playing)) to learn which conditions open which
