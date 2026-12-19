@@ -322,18 +322,23 @@ fn actions(
 /// Advances reel and Slots clocks by two menu updates per fixed tick.
 ///
 /// The counters model 60 Hz menu updates at two per fixed tick. Pause, phase
-/// holds, a held Switch button and scene faults stop them.
+/// holds, a held Switch button and scene faults stop them. Each tick first
+/// records the counters, which the HUD draws between ticks.
 pub(crate) fn spin(
     input: Option<Res<FixedPlayerInput>>,
     mut roots: Query<(&TimerHolds, &mut MenuState), (Without<PlaybackFault>, Without<AiFault>)>,
 ) {
     // The reels advance while their window draws; Switch hides the window and holds
     // the counters and the stop delay.
-    if input.is_some_and(|input| input.is_held(InputButton::Switch)) {
-        return;
-    }
+    let switch = input.is_some_and(|input| input.is_held(InputButton::Switch));
     for (holds, mut state) in &mut roots {
-        if holds.paused || holds.phase.any() {
+        // Held reels also record their counters, so they draw at rest.
+        match &mut *state {
+            MenuState::Reels { spin, .. } => spin.mark(),
+            MenuState::Slots { spin, .. } => spin.mark(),
+            _ => {}
+        }
+        if switch || holds.paused || holds.phase.any() {
             continue;
         }
         // Two 60 Hz menu updates fall into each 30 Hz fixed tick.

@@ -313,14 +313,17 @@ pub(crate) fn advance(
         let Some(square) = mode.square_mut() else {
             continue;
         };
+        if let SquareWindow::Spinning(cadence) = &mut round.window {
+            // The tick records the drawn counters before the columns advance.
+            cadence.mark(square.columns.iter().map(|column| column.counter));
+        }
         for _ in 0..2 {
             round.frame = round.frame.wrapping_add(1);
             if switch {
                 continue;
             }
             if let SquareWindow::Spinning(cadence) = &mut round.window {
-                // The cadence records the drawn counters before the columns advance.
-                cadence.advance(square.columns.iter().map(|column| column.counter));
+                cadence.advance();
                 for column in &mut square.columns {
                     column.advance();
                 }

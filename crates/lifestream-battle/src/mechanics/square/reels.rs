@@ -14,7 +14,7 @@
 //! row 2, `abs((1 - trunc(counter / 8)) % 3)`. Truncation and the remainder
 //! round toward zero, as signed integer division does.
 //!
-//! [`ReelCadence::shown`](crate::menu::cadence::ReelCadence::shown) keeps the
+//! [`ReelCadence::drawn`](crate::menu::cadence::ReelCadence::drawn) returns the
 //! drawn values.
 
 use lifestream_formats::HandicapChoice;

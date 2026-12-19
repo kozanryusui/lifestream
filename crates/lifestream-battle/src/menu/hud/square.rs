@@ -15,7 +15,7 @@
 //! | Greeting | `GREAT!!` centered on Y 24 |
 //! | Choice | `Keep goin'?` at `(32, 16)`, the choices at `(92, 56)`, `Current Battle Points` at `(352, 24)`, the points in ten digits at `(480, 56)`, the hand at `(40 + 144 * choice, 62)` |
 //! | Prompt | `Slot start!` centered on Y 44 |
-//! | Spinning | `n` columns from X `320 - 32 * n`, 64 pixels apart; row `r` of four at Y `-104 + 64 * r + 8 * (counter & 7)`, clipped to `(320 - 32 * n, 6, 64 * n, 100)` |
+//! | Spinning | `n` columns from X `320 - 32 * n`, 64 pixels apart; row `r` of four at Y `-104 + 64 * r + 8 * (counter & 7)`, plus the fractional counter's share of the next 8 pixels, clipped to `(320 - 32 * n, 6, 64 * n, 100)` |
 //! | Result | The landed handicap text at `(170, 24)`, `Then, go for it!` at `(274, 56)` |
 //!
 //! The greeting, prompt and handicap texts cycle through the eight font colors
@@ -63,10 +63,8 @@ enum SquareDraw {
     Prompt(u8),
     /// Draws the reel columns.
     Spinning {
-        /// Drawn counters in column order.
-        shown: Vec<i16>,
-        /// Icon ids of the four rows of each column, in column order.
-        icons: Vec<u8>,
+        /// Drawn fractional counters in column order.
+        shown: Vec<f32>,
     },
     /// Draws the text of the landed handicap icon in the cycling color.
     Result {
@@ -89,6 +87,7 @@ pub(crate) fn present(
     mut ui: LifestreamUi,
     icons: Option<Res<HandicapIconSprites>>,
     game: Option<Res<GameMemory>>,
+    fixed: Res<Time<Fixed>>,
     roots: Query<(&SquareRound, &BattleMode)>,
     mut areas: Query<(Entity, &mut SquareArea, &RenderLayers, Option<&Children>)>,
 ) {
@@ -112,13 +111,12 @@ pub(crate) fn present(
                 SquareWindow::Prompt => SquareDraw::Prompt(color),
                 SquareWindow::Spinning(_) if icons.is_none() => SquareDraw::Empty,
                 SquareWindow::Spinning(cadence) => SquareDraw::Spinning {
-                    shown: cadence.shown.clone(),
-                    icons: square
+                    shown: square
                         .columns
                         .iter()
-                        .zip(&cadence.shown)
-                        .flat_map(|(column, counter)| {
-                            (0..4).map(move |row| column.row(row, *counter).icon)
+                        .enumerate()
+                        .map(|(index, column)| {
+                            cadence.drawn(index, column.counter, fixed.overstep_fraction())
                         })
                         .collect(),
                 },
@@ -212,11 +210,11 @@ pub(crate) fn present(
                     1.0,
                 );
             }
-            SquareWindow::Spinning(spin) => {
-                let Some(icons) = icons.as_ref() else {
+            SquareWindow::Spinning(_) => {
+                let (Some(icons), SquareDraw::Spinning { shown }) = (icons.as_ref(), &draw) else {
                     continue;
                 };
-                draw_reels(&mut commands, &mut ui, &canvas, icons, square, &spin.shown);
+                draw_reels(&mut commands, &mut ui, &canvas, icons, square, shown);
             }
             SquareWindow::Result => {
                 let text = square
@@ -262,7 +260,7 @@ fn draw_reels(
     canvas: &UiCanvas,
     icons: &HandicapIconSprites,
     square: &BattleSquare,
-    shown: &[i16],
+    shown: &[f32],
 ) {
     let Ok(count) = u16::try_from(square.columns.len()) else {
         return;
@@ -271,13 +269,14 @@ fn draw_reels(
         return;
     };
     let clip = UiRectHighRes::new(left, AREA_TOP, 64 * count, AREA_HEIGHT);
-    for (index, (column, counter)) in square.columns.iter().zip(shown).enumerate() {
+    for (index, (column, drawn)) in square.columns.iter().zip(shown).enumerate() {
+        let (counter, part) = reels::split(*drawn);
         for row in 0..4 {
-            let Some(icon) = icons.icons.get(usize::from(column.row(row, *counter).icon)) else {
+            let Some(icon) = icons.icons.get(usize::from(column.row(row, counter).icon)) else {
                 continue;
             };
             // Screen row Y 244 + 64 * r is 104 native pixels above the window top at Y 348.
-            let y = -104.0 + 64.0 * row as f32 + 8.0 * f32::from(*counter & 7);
+            let y = -104.0 + 64.0 * row as f32 + 8.0 * (f32::from(counter & 7) + part);
             ui.clipped_textured_rect(
                 commands,
                 canvas,

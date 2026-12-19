@@ -12,10 +12,14 @@
 //! `(r - counter / 4) & 15`, with the division truncated toward zero; row 2 is
 //! the result row.
 //!
-//! [`ReelCadence`] keeps the drawn counters, which the screen shows at every
-//! fourth value. Symbols step every four counts while the scroll offset cycles
-//! every eight, so drawing the values in between would change a visible row's
-//! symbol in place.
+//! [`ReelCadence`] keeps the stop delay and the drawn counters.
+//!
+//! # Drawing
+//!
+//! The original draws every fourth counter value and scrolls a spinning reel by
+//! `(counter & 7) * 4` native pixels, so the reel moves in uneven steps. Lifestream
+//! draws a reel `8 * counter` native pixels down, the average speed of the
+//! original, from the fractional drawn counter of [`ReelCadence::drawn`].
 
 use crate::{menu::cadence::ReelCadence, turn::command::ReelSymbol};
 
@@ -59,11 +63,14 @@ impl ReelSpin {
         }
     }
 
+    /// Records the counters at the start of a fixed tick for drawing.
+    pub(crate) fn mark(&mut self) {
+        self.cadence.mark(self.counters.iter().copied());
+    }
+
     /// Advances the counters and the stop delay by a menu update.
-    ///
-    /// The fourth update of each battle frame first records the counters it draws.
     pub(crate) fn advance(&mut self) {
-        self.cadence.advance(self.counters.iter().copied());
+        self.cadence.advance();
         for (reel, counter) in self.counters.iter_mut().enumerate() {
             if reel >= self.stopped || *counter & 3 != 0 {
                 *counter = counter.wrapping_add(1);
@@ -94,20 +101,10 @@ impl ReelSpin {
             .collect()
     }
 
-    /// Returns a reel's drawn downward scroll within its symbol step, in logical pixels.
-    ///
-    /// Native offsets are `(counter & 7) * 4` while spinning and `(counter & 3) * 8`
-    /// while settling, in native pixels; logical pixels halve them. The offset uses
-    /// the [`ReelCadence::shown`] counter.
-    pub(crate) fn scroll(&self, reel: usize) -> f32 {
-        let Some(counter) = self.cadence.shown.get(reel) else {
-            return 0.0;
-        };
-        if reel < self.stopped {
-            f32::from(*counter & 3) * 4.0
-        } else {
-            f32::from(*counter & 7) * 2.0
-        }
+    /// Returns a reel's drawn counter `fraction` of the way through the fixed tick.
+    pub(crate) fn drawn(&self, reel: usize, fraction: f32) -> f32 {
+        let current = self.counters.get(reel).copied().unwrap_or(0);
+        self.cadence.drawn(reel, current, fraction)
     }
 }
 
