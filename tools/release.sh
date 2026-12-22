@@ -7,14 +7,15 @@
 # its world version. The script:
 #   1. checks the tree: clean, based on origin/main, tag not taken, gh logged in;
 #   2. sets the version and commits "Release <version>" when it changes;
-#   3. checks that the committed definition JSON is current;
+#   3. checks that the committed definition JSON and stream API files are current;
 #   4. builds the Windows executable and scans it for host paths and names;
 #   5. builds the Linux executable in the Steam Runtime SDK container, scans
 #      it and checks that it needs no glibc newer than LINUX_GLIBC;
 #   6. builds the apworld;
-#   7. packs the executables and the apworld into target/dist with LICENSE;
+#   7. packs the executables, the apworld and the stream API files into
+#      target/dist with LICENSE;
 #   8. after confirmation, pushes the commit and the tag to main and creates
-#      a draft release with the three packages. Publish the draft on GitHub.
+#      a draft release with the four packages. Publish the draft on GitHub.
 #
 # --notes puts the text of a file above the generated change list.
 # --no-changes leaves the change list out of the release notes.
@@ -102,8 +103,9 @@ if [[ -n "$(git status --porcelain)" ]]; then
 fi
 commit="$(git rev-parse HEAD)"
 
-# 3. Definition
-step "Definition JSON"
+# 3. Definition and stream API files
+step "Definition JSON and stream API files"
+cargo run --quiet -p tools -- api export --check
 cargo run --quiet -p tools -- randomizer build
 [[ -z "$(git status --porcelain)" ]] ||
     fail "randomizer build changed files; review and commit them, then run the script again"
@@ -155,13 +157,15 @@ mkdir -p "${dist}"
 windows_zip="${dist}/lifestream-${version}-windows-x86_64.zip"
 apworld_zip="${dist}/lifestream-${version}-archipelago-apworld.zip"
 linux_tar="${dist}/lifestream-${version}-linux-x86_64.tar.gz"
-rm -f "${windows_zip}" "${linux_tar}" "${apworld_zip}"
+api_zip="${dist}/lifestream-${version}-stream-api.zip"
+rm -f "${windows_zip}" "${linux_tar}" "${apworld_zip}" "${api_zip}"
 zip -q -j "${windows_zip}" "${exe}" LICENSE
 # The archive keeps the executable bit and names no host user.
 tar -czf "${linux_tar}" --owner=0 --group=0 --numeric-owner \
     -C "$(dirname "${linux_exe}")" lifestream -C "${workspace_root}" LICENSE
 zip -q -j "${apworld_zip}" randomizer/generated/lifestream.apworld LICENSE
-sha256sum "${windows_zip}" "${linux_tar}" "${apworld_zip}"
+zip -q -j "${api_zip}" api/schema.json api/asyncapi.json api/example/overlay.html doc/stream-api.md LICENSE
+sha256sum "${windows_zip}" "${linux_tar}" "${apworld_zip}" "${api_zip}"
 
 # 8. Publication
 notes="$(mktemp)"
@@ -190,4 +194,5 @@ step "Push and draft release"
 git tag "${version}" "${commit}"
 git push --quiet origin "${commit}:refs/heads/main" "refs/tags/${version}"
 gh release create "${version}" --repo "${repo}" --draft --verify-tag \
-    --title "${version}" --notes-file "${notes}" "${windows_zip}" "${linux_tar}" "${apworld_zip}"
+    --title "${version}" --notes-file "${notes}" \
+    "${windows_zip}" "${linux_tar}" "${apworld_zip}" "${api_zip}"

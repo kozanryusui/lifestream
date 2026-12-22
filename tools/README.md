@@ -29,6 +29,7 @@ to `./ff7`.
 | `minigame` | [`src/minigame.rs`](./src/minigame.rs) | `bike` |
 | `credits` | [`src/credits.rs`](./src/credits.rs) | |
 | `gen` | [`src/generate`](./src/generate/mod.rs) | `effect-tables`, `shop-data`, `ui-text` |
+| `api` | [`src/api.rs`](./src/api.rs) | `export` |
 | `smoke` | [`src/smoke.rs`](./src/smoke.rs) | |
 
 - [`src/main.rs`](./src/main.rs) - Command line and logger setup.

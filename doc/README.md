@@ -14,6 +14,7 @@
 
 - [features.md](features.md) - Features that the original PC release does not have.
 - [randomizer.md](randomizer.md) - Randomizer options, play and Archipelago setup.
+- [stream-api.md](stream-api.md) - Interface for stream overlays and other programs that read or change a running game.
 - [formats/README.md](formats/README.md) - Format documentation index for parsers in the `lifestream-formats` crate.
 - [test2/doc/PLAN.md](../test2/doc/PLAN.md) - PC mod authoring specification (experimental).
 

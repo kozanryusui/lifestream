@@ -17,9 +17,11 @@ closes the window. Lifestream saves the settings at once.
 | Resolution | Sizes of the aspect ratio from 640x480 up to 5120x2160, limited to sizes that fit the monitor. Not used in Borderless |
 | Anti-aliasing | Off, 2x, 4x, 8x, limited to what the graphics card supports |
 | Frame rate | Unlimited (follows vsync), Original (30 frames per second, 15 in battles before the result screen) |
+| Stream API | Off, Read only, Read and actions. OK copies the access token. See [stream-api.md](stream-api.md) |
 | Language | English, French, German, Spanish, Japanese |
 
-The defaults are Windowed, 4:3, 1280x960, 2x anti-aliasing and Unlimited.
+The defaults are Windowed, 4:3, 1280x960, 2x anti-aliasing, Unlimited and
+no stream API.
 The game logic runs at 30 updates per second with each frame rate setting.
 
 A language change applies at the next scene change. A language that the

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  Party overlay for the Lifestream stream API, without libraries.
+
+  Use it as a local file in an OBS browser source or in a browser. The page
+  takes its settings from the address:
+
+    overlay.html?token=<token>            shows the party
+    overlay.html?token=<token>&button=1   adds a button that springs a trap
+    &port=<port>                          another port than 7778
+
+  OBS cannot add settings to a "Local file" source. Clear that box and enter
+  the address as file:///<path>/overlay.html?token=<token>.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lifestream party overlay</title>
+<style>
+  body { margin: 16px; font: 16px sans-serif; color: #fff; }
+  .member { width: 260px; margin-bottom: 8px; padding: 8px 12px; border-radius: 6px;
+            background: rgba(0, 0, 96, .8); }
+  .member.dead { opacity: .5; }
+  .name { display: flex; justify-content: space-between; font-weight: bold; }
+  .bar { height: 6px; margin: 2px 0 4px; background: #333; }
+  .bar div { height: 100%; }
+  .statuses, #status { font-size: 13px; color: #ccd; }
+</style>
+</head>
+<body>
+<div id="party"></div>
+<button id="trap" hidden>Frog Trap</button>
+<div id="status"></div>
+<script>
+const settings = new URLSearchParams(location.search);
+const port = settings.get("port") ?? "7778";
+const statusLine = document.getElementById("status");
+const trap = document.getElementById("trap");
+let socket;
+let nextId = 1;
+
+function element(className, text) {
+  const node = document.createElement("div");
+  node.className = className;
+  node.textContent = text ?? "";
+  return node;
+}
+
+function bar(value, maximum, color) {
+  const node = element("bar");
+  const fill = document.createElement("div");
+  fill.style.width = `${maximum > 0 ? (100 * value) / maximum : 0}%`;
+  fill.style.background = color;
+  node.append(fill);
+  return node;
+}
+
+function showParty(party) {
+  document.getElementById("party").replaceChildren(...party.members.map((member) => {
+    const node = element("member");
+    node.classList.toggle("dead", member.statuses.includes("death"));
+    const name = element("name", member.name);
+    name.append(element("", `Lv ${member.level}`));
+    node.append(
+      name,
+      element("", `HP ${member.hp} / ${member.hp_max}`), bar(member.hp, member.hp_max, "#4c8"),
+      element("", `MP ${member.mp} / ${member.mp_max}`), bar(member.mp, member.mp_max, "#48c"),
+      element("", "Limit"), bar(member.limit_percent, 100, "#c4a"),
+      element("statuses", member.statuses.join(", ")),
+    );
+    return node;
+  }));
+}
+
+function connect() {
+  socket = new WebSocket(`ws://127.0.0.1:${port}`);
+  socket.onopen = () => socket.send(JSON.stringify({
+    type: "hello",
+    protocol: 1,
+    token: settings.get("token") ?? "",
+    client: "Example overlay",
+    topics: ["game", "party"],
+  }));
+  socket.onmessage = ({ data }) => {
+    const message = JSON.parse(data);
+    // Clients ignore messages and topics that they do not know.
+    if (message.type === "state" && message.state.topic === "party") {
+      showParty(message.state.data);
+    } else if (message.type === "state" && message.state.topic === "game") {
+      trap.disabled = !message.state.data.actions_enabled;
+    } else if (message.type === "action_status") {
+      statusLine.textContent = `${message.id}: ${message.status} ${message.reason ?? ""}`;
+    } else if (message.type === "error") {
+      statusLine.textContent = message.reason;
+    }
+  };
+  // The game may start after the overlay.
+  socket.onclose = () => {
+    trap.disabled = true;
+    setTimeout(connect, 5000);
+  };
+}
+
+trap.hidden = !settings.has("button");
+trap.disabled = true;
+trap.onclick = () => socket.send(JSON.stringify({
+  type: "action",
+  id: `overlay-${nextId++}`,
+  viewer: "Overlay",
+  action: { name: "trap", trap: "frog" },
+}));
+connect();
+</script>
+</body>
+</html>

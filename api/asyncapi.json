@@ -1,0 +1,2160 @@
+{
+  "asyncapi": "3.0.0",
+  "channels": {
+    "game": {
+      "address": "/",
+      "description": "Each WebSocket text message holds one JSON object.",
+      "messages": {
+        "action": {
+          "$ref": "#/components/messages/action"
+        },
+        "action_status": {
+          "$ref": "#/components/messages/action_status"
+        },
+        "cancel": {
+          "$ref": "#/components/messages/cancel"
+        },
+        "error": {
+          "$ref": "#/components/messages/error"
+        },
+        "event": {
+          "$ref": "#/components/messages/event"
+        },
+        "hello": {
+          "$ref": "#/components/messages/hello"
+        },
+        "state": {
+          "$ref": "#/components/messages/state"
+        },
+        "welcome": {
+          "$ref": "#/components/messages/welcome"
+        }
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "action": {
+        "examples": [
+          {
+            "payload": {
+              "action": {
+                "name": "trap",
+                "trap": "frog"
+              },
+              "id": "redeem-17",
+              "type": "action",
+              "viewer": "Alice"
+            }
+          },
+          {
+            "payload": {
+              "action": {
+                "character": "barret",
+                "name": "rename_character",
+                "new_name": "Bob"
+              },
+              "id": "redeem-18",
+              "type": "action",
+              "viewer": "Bob"
+            }
+          }
+        ],
+        "name": "action",
+        "payload": {
+          "$ref": "#/components/schemas/ActionClientMessage"
+        },
+        "summary": "Requests an action."
+      },
+      "action_status": {
+        "examples": [
+          {
+            "payload": {
+              "id": "redeem-17",
+              "reason": null,
+              "status": "queued",
+              "type": "action_status"
+            }
+          }
+        ],
+        "name": "action_status",
+        "payload": {
+          "$ref": "#/components/schemas/ActionStatusGameMessage"
+        },
+        "summary": "Reports the progress of an action."
+      },
+      "cancel": {
+        "examples": [
+          {
+            "payload": {
+              "id": "redeem-17",
+              "type": "cancel"
+            }
+          }
+        ],
+        "name": "cancel",
+        "payload": {
+          "$ref": "#/components/schemas/CancelClientMessage"
+        },
+        "summary": "Withdraws an action that is still queued."
+      },
+      "error": {
+        "examples": [
+          {
+            "payload": {
+              "reason": "the token is wrong",
+              "type": "error"
+            }
+          }
+        ],
+        "name": "error",
+        "payload": {
+          "$ref": "#/components/schemas/ErrorGameMessage"
+        },
+        "summary": "Reports a message that the game does not accept. After an error during\n`hello` the game closes the connection."
+      },
+      "event": {
+        "examples": [
+          {
+            "payload": {
+              "event": {
+                "character": "tifa",
+                "character_name": "Tifa",
+                "level": 21,
+                "name": "level_up"
+              },
+              "type": "event"
+            }
+          }
+        ],
+        "name": "event",
+        "payload": {
+          "$ref": "#/components/schemas/EventGameMessage"
+        },
+        "summary": "Reports an event."
+      },
+      "hello": {
+        "examples": [
+          {
+            "payload": {
+              "client": "My overlay",
+              "events": true,
+              "protocol": 1,
+              "token": "3f9a1c0d5e7b2468",
+              "topics": [
+                "game",
+                "party"
+              ],
+              "type": "hello"
+            }
+          }
+        ],
+        "name": "hello",
+        "payload": {
+          "$ref": "#/components/schemas/HelloClientMessage"
+        },
+        "summary": "Opens the session. It must be the first message."
+      },
+      "state": {
+        "examples": [
+          {
+            "payload": {
+              "state": {
+                "data": {
+                  "actions_enabled": true,
+                  "gil": 4200,
+                  "location": "Kalm",
+                  "mode": "randomizer",
+                  "play_time_seconds": 1830,
+                  "scene": "field"
+                },
+                "topic": "game"
+              },
+              "type": "state"
+            }
+          }
+        ],
+        "name": "state",
+        "payload": {
+          "$ref": "#/components/schemas/StateGameMessage"
+        },
+        "summary": "Carries the full value of a topic. The game sends it after `welcome`\nand after every change."
+      },
+      "welcome": {
+        "examples": [
+          {
+            "payload": {
+              "actions": [
+                "trap",
+                "heal_party",
+                "fill_limit",
+                "give_gil",
+                "give_item",
+                "give_materia",
+                "rename_character",
+                "show_message",
+                "play_sound"
+              ],
+              "actions_allowed": true,
+              "game_version": "0.3.0",
+              "protocol": 1,
+              "type": "welcome"
+            }
+          }
+        ],
+        "name": "welcome",
+        "payload": {
+          "$ref": "#/components/schemas/WelcomeGameMessage"
+        },
+        "summary": "Accepts the session."
+      }
+    },
+    "schemas": {
+      "Action": {
+        "description": "An action with its parameters.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TrapAction"
+          },
+          {
+            "$ref": "#/components/schemas/HealPartyAction"
+          },
+          {
+            "$ref": "#/components/schemas/FillLimitAction"
+          },
+          {
+            "$ref": "#/components/schemas/GiveGilAction"
+          },
+          {
+            "$ref": "#/components/schemas/GiveItemAction"
+          },
+          {
+            "$ref": "#/components/schemas/GiveMateriaAction"
+          },
+          {
+            "$ref": "#/components/schemas/RenameCharacterAction"
+          },
+          {
+            "$ref": "#/components/schemas/ShowMessageAction"
+          },
+          {
+            "$ref": "#/components/schemas/PlaySoundAction"
+          }
+        ]
+      },
+      "ActionClientMessage": {
+        "description": "Requests an action.",
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Action"
+              }
+            ],
+            "description": "Action to run."
+          },
+          "id": {
+            "description": "Id that the client selects. The answers carry it. It must differ\nfrom the ids of the client's other unfinished actions.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "const": "action",
+            "type": "string"
+          },
+          "viewer": {
+            "default": null,
+            "description": "Name of the viewer who triggered the action. The game shows it.",
+            "maxLength": 25,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "action"
+        ],
+        "title": "ActionClientMessage",
+        "type": "object"
+      },
+      "ActionName": {
+        "description": "Names of the actions, as in the `name` field of [`Action`].\n\n- `trap`: Springs a trap.\n- `heal_party`: Restores HP and MP.\n- `fill_limit`: Fills the limit gauges.\n- `give_gil`: Gives gil.\n- `give_item`: Gives an item, a weapon, an armor or an accessory.\n- `give_materia`: Gives a materia.\n- `rename_character`: Renames a character.\n- `show_message`: Shows a line of text.\n- `play_sound`: Plays a sound effect.",
+        "enum": [
+          "trap",
+          "heal_party",
+          "fill_limit",
+          "give_gil",
+          "give_item",
+          "give_materia",
+          "rename_character",
+          "show_message",
+          "play_sound"
+        ],
+        "type": "string"
+      },
+      "ActionStatus": {
+        "description": "Progress of an action. `applied`, `rejected`, `cancelled` and `expired`\nare final.\n\n- `queued`: The action waits for its moment.\n- `applied`: The action took effect.\n- `rejected`: The game does not run the action; `reason` explains why.\n- `cancelled`: The client withdrew the action.\n- `expired`: The game ended or another save was loaded before the action ran.",
+        "enum": [
+          "queued",
+          "applied",
+          "rejected",
+          "cancelled",
+          "expired"
+        ],
+        "type": "string"
+      },
+      "ActionStatusGameMessage": {
+        "description": "Reports the progress of an action.",
+        "properties": {
+          "id": {
+            "description": "Id of the action, as the client sent it.",
+            "type": "string"
+          },
+          "reason": {
+            "description": "Explanation of a rejected action; null for the other states.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ActionStatus"
+              }
+            ],
+            "description": "Progress of the action."
+          },
+          "type": {
+            "const": "action_status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "status"
+        ],
+        "title": "ActionStatusGameMessage",
+        "type": "object"
+      },
+      "AreaProgress": {
+        "description": "Checked locations of an area.",
+        "properties": {
+          "checked": {
+            "description": "Number of checked locations.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "locations": {
+            "description": "Number of locations.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the area.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "checked",
+          "locations"
+        ],
+        "type": "object"
+      },
+      "BattleLeftEvent": {
+        "description": "The battle ended without a victory and without a game over, for\nexample because the party escaped.",
+        "properties": {
+          "formation": {
+            "description": "Formation id of the original game.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "const": "battle_left",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "formation"
+        ],
+        "title": "BattleLeftEvent",
+        "type": "object"
+      },
+      "BattleStartedEvent": {
+        "description": "A battle started.",
+        "properties": {
+          "enemies": {
+            "description": "Names of the enemies, one entry per enemy.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "formation": {
+            "description": "Formation id of the original game.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "const": "battle_started",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "formation",
+          "enemies"
+        ],
+        "title": "BattleStartedEvent",
+        "type": "object"
+      },
+      "BattleState": {
+        "description": "Value of the topic `battle`.",
+        "properties": {
+          "active": {
+            "description": "Whether a battle runs.",
+            "type": "boolean"
+          },
+          "enemies": {
+            "description": "Enemies that can be attacked or that were defeated.",
+            "items": {
+              "$ref": "#/components/schemas/Enemy"
+            },
+            "type": "array"
+          },
+          "formation": {
+            "description": "Formation id of the original game; null while no battle runs.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "active",
+          "enemies"
+        ],
+        "type": "object"
+      },
+      "BattleTopicState": {
+        "description": "Enemies of the running battle.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/BattleState"
+          },
+          "topic": {
+            "const": "battle",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "data"
+        ],
+        "title": "BattleTopicState",
+        "type": "object"
+      },
+      "BattleWonEvent": {
+        "description": "The party won the battle. Fights that follow each other without a\nbreak count as one battle.",
+        "properties": {
+          "formation": {
+            "description": "Formation id of the original game. The last one of fights that\nfollow each other.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "const": "battle_won",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "formation"
+        ],
+        "title": "BattleWonEvent",
+        "type": "object"
+      },
+      "BossDefeatedEvent": {
+        "description": "A boss that counts as a randomizer location was defeated for the\nfirst time. Only in randomizer games.",
+        "properties": {
+          "location": {
+            "description": "Name of the randomizer location.",
+            "type": "string"
+          },
+          "name": {
+            "const": "boss_defeated",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "location"
+        ],
+        "title": "BossDefeatedEvent",
+        "type": "object"
+      },
+      "CancelClientMessage": {
+        "description": "Withdraws an action that is still queued.",
+        "properties": {
+          "id": {
+            "description": "Id of the action.",
+            "type": "string"
+          },
+          "type": {
+            "const": "cancel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "title": "CancelClientMessage",
+        "type": "object"
+      },
+      "Character": {
+        "description": "Playable characters.\n\n- `cloud`: Cloud.\n- `barret`: Barret.\n- `tifa`: Tifa.\n- `aerith`: Aerith.\n- `red_xiii`: Red XIII.\n- `yuffie`: Yuffie.\n- `cait_sith`: Cait Sith.\n- `vincent`: Vincent.\n- `cid`: Cid.\n- `young_cloud`: Young Cloud of the Nibelheim flashback.\n- `sephiroth`: Sephiroth, as the guest of the flashback or as a randomizer character.",
+        "enum": [
+          "cloud",
+          "barret",
+          "tifa",
+          "aerith",
+          "red_xiii",
+          "yuffie",
+          "cait_sith",
+          "vincent",
+          "cid",
+          "young_cloud",
+          "sephiroth"
+        ],
+        "type": "string"
+      },
+      "CharacterDiedEvent": {
+        "description": "A party member died in battle.",
+        "properties": {
+          "character": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Character"
+              }
+            ],
+            "description": "Character who died."
+          },
+          "character_name": {
+            "description": "Name that the player gave the character.",
+            "type": "string"
+          },
+          "name": {
+            "const": "character_died",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "character",
+          "character_name"
+        ],
+        "title": "CharacterDiedEvent",
+        "type": "object"
+      },
+      "ClientMessage": {
+        "description": "A message from the client to the game.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/HelloClientMessage"
+          },
+          {
+            "$ref": "#/components/schemas/ActionClientMessage"
+          },
+          {
+            "$ref": "#/components/schemas/CancelClientMessage"
+          }
+        ]
+      },
+      "EffectsState": {
+        "description": "Value of the topic `effects`.",
+        "properties": {
+          "queue": {
+            "description": "Waiting actions of all clients in the order of their arrival.",
+            "items": {
+              "$ref": "#/components/schemas/QueuedAction"
+            },
+            "type": "array"
+          },
+          "reverse_controls_seconds": {
+            "description": "Seconds until Reverse Controls ends, rounded up; 0 while it is off.\nThe time stops during battles and menus.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reverse_controls_seconds",
+          "queue"
+        ],
+        "type": "object"
+      },
+      "EffectsTopicState": {
+        "description": "Timed effects and waiting actions.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/EffectsState"
+          },
+          "topic": {
+            "const": "effects",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "data"
+        ],
+        "title": "EffectsTopicState",
+        "type": "object"
+      },
+      "Enemy": {
+        "description": "An enemy in the running battle.",
+        "properties": {
+          "defeated": {
+            "description": "Whether the enemy is defeated.",
+            "type": "boolean"
+          },
+          "enemy": {
+            "description": "Enemy id of the original game.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "hp": {
+            "description": "Current HP.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "hp_max": {
+            "description": "Maximum HP.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "level": {
+            "description": "Level.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "mp": {
+            "description": "Current MP.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "mp_max": {
+            "description": "Maximum MP.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the enemy.",
+            "type": "string"
+          },
+          "number": {
+            "description": "Number of the enemy. It does not change during the battle.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "stats": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EnemyStats"
+              }
+            ],
+            "description": "Combat stats."
+          },
+          "statuses": {
+            "description": "Active statuses.",
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "number",
+          "enemy",
+          "name",
+          "level",
+          "defeated",
+          "hp",
+          "hp_max",
+          "mp",
+          "mp_max",
+          "statuses",
+          "stats"
+        ],
+        "type": "object"
+      },
+      "EnemyStats": {
+        "description": "Combat stats of an enemy.",
+        "properties": {
+          "attack": {
+            "description": "Attack.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "defense": {
+            "description": "Defense.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "dexterity": {
+            "description": "Dexterity.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "evasion": {
+            "description": "Evasion in percent.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "luck": {
+            "description": "Luck.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "magic": {
+            "description": "Magic attack.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "magic_defense": {
+            "description": "Magic defense.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "attack",
+          "magic",
+          "defense",
+          "magic_defense",
+          "dexterity",
+          "luck",
+          "evasion"
+        ],
+        "type": "object"
+      },
+      "Equipment": {
+        "description": "A weapon or armor with its materia.",
+        "properties": {
+          "materia": {
+            "description": "Equipped materia in slot order, without empty slots.",
+            "items": {
+              "$ref": "#/components/schemas/Materia"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Name of the equipment.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "materia"
+        ],
+        "type": "object"
+      },
+      "ErrorGameMessage": {
+        "description": "Reports a message that the game does not accept. After an error during\n`hello` the game closes the connection.",
+        "properties": {
+          "reason": {
+            "description": "Explanation for the author of the client.",
+            "type": "string"
+          },
+          "type": {
+            "const": "error",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "reason"
+        ],
+        "title": "ErrorGameMessage",
+        "type": "object"
+      },
+      "Event": {
+        "description": "Something that happened in the game.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BattleStartedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/BattleWonEvent"
+          },
+          {
+            "$ref": "#/components/schemas/BattleLeftEvent"
+          },
+          {
+            "$ref": "#/components/schemas/BossDefeatedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/CharacterDiedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/LimitUsedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/LevelUpEvent"
+          },
+          {
+            "$ref": "#/components/schemas/GameOverEvent"
+          },
+          {
+            "$ref": "#/components/schemas/ItemReceivedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/LocationCheckedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/GoalReachedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/GameLoadedEvent"
+          }
+        ]
+      },
+      "EventGameMessage": {
+        "description": "Reports an event.",
+        "properties": {
+          "event": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Event"
+              }
+            ],
+            "description": "Event that happened."
+          },
+          "type": {
+            "const": "event",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "event"
+        ],
+        "title": "EventGameMessage",
+        "type": "object"
+      },
+      "FillLimitAction": {
+        "description": "Fills the limit gauges of the living party members.",
+        "properties": {
+          "name": {
+            "const": "fill_limit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "FillLimitAction",
+        "type": "object"
+      },
+      "GameLoadedEvent": {
+        "description": "A saved game was loaded or a new game began.",
+        "properties": {
+          "name": {
+            "const": "game_loaded",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "GameLoadedEvent",
+        "type": "object"
+      },
+      "GameMessage": {
+        "description": "A message from the game to the client.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/WelcomeGameMessage"
+          },
+          {
+            "$ref": "#/components/schemas/StateGameMessage"
+          },
+          {
+            "$ref": "#/components/schemas/EventGameMessage"
+          },
+          {
+            "$ref": "#/components/schemas/ActionStatusGameMessage"
+          },
+          {
+            "$ref": "#/components/schemas/ErrorGameMessage"
+          }
+        ]
+      },
+      "GameMode": {
+        "description": "Kinds of games.\n\n- `none`: No game runs.\n- `normal`: The original game.\n- `randomizer`: A randomizer game, solo or with Archipelago.",
+        "enum": [
+          "none",
+          "normal",
+          "randomizer"
+        ],
+        "type": "string"
+      },
+      "GameOverEvent": {
+        "description": "The game over screen opened.",
+        "properties": {
+          "name": {
+            "const": "game_over",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "GameOverEvent",
+        "type": "object"
+      },
+      "GameState": {
+        "description": "Value of the topic `game`.",
+        "properties": {
+          "actions_enabled": {
+            "description": "Whether actions run now. False when the player turned them off or\nwhen no game runs.",
+            "type": "boolean"
+          },
+          "gil": {
+            "description": "Gil of the party.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "location": {
+            "description": "Name of the place, as the menu shows it. Empty while no game runs.",
+            "type": "string"
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GameMode"
+              }
+            ],
+            "description": "Kind of the game."
+          },
+          "play_time_seconds": {
+            "description": "Play time in seconds.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "scene": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Scene"
+              }
+            ],
+            "description": "Active scene."
+          }
+        },
+        "required": [
+          "mode",
+          "scene",
+          "location",
+          "play_time_seconds",
+          "gil",
+          "actions_enabled"
+        ],
+        "type": "object"
+      },
+      "GameTopicState": {
+        "description": "Scene, place, play time and gil.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GameState"
+          },
+          "topic": {
+            "const": "game",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "data"
+        ],
+        "title": "GameTopicState",
+        "type": "object"
+      },
+      "GiveGilAction": {
+        "description": "Gives gil. Waits for the field or the world map.",
+        "properties": {
+          "amount": {
+            "description": "Amount of gil.",
+            "format": "uint32",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "name": {
+            "const": "give_gil",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "amount"
+        ],
+        "title": "GiveGilAction",
+        "type": "object"
+      },
+      "GiveItemAction": {
+        "description": "Gives an item, a weapon, an armor or an accessory. Waits for the\nfield or the world map. The game rejects items that the randomizer\ncounts as progression.",
+        "properties": {
+          "count": {
+            "default": 1,
+            "description": "Number of copies.",
+            "format": "uint8",
+            "maximum": 99,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "item": {
+            "description": "Item id of the original game, from 0 to 319: items from 0,\nweapons from 128, armor from 256, accessories from 288.",
+            "format": "uint16",
+            "maximum": 319,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "const": "give_item",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "item"
+        ],
+        "title": "GiveItemAction",
+        "type": "object"
+      },
+      "GiveMateriaAction": {
+        "description": "Gives a materia without AP. Waits for the field or the world map. The\ngame rejects materia that the randomizer counts as progression.",
+        "properties": {
+          "materia": {
+            "description": "Materia id of the original game, from 0 to 90.",
+            "format": "uint8",
+            "maximum": 90,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "const": "give_materia",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "materia"
+        ],
+        "title": "GiveMateriaAction",
+        "type": "object"
+      },
+      "GoalCondition": {
+        "description": "A condition of the goal.",
+        "properties": {
+          "current": {
+            "description": "Reached count.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the condition.",
+            "type": "string"
+          },
+          "needed": {
+            "description": "Needed count.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "current",
+          "needed"
+        ],
+        "type": "object"
+      },
+      "GoalReachedEvent": {
+        "description": "The player reached the goal of the randomizer game.",
+        "properties": {
+          "name": {
+            "const": "goal_reached",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "GoalReachedEvent",
+        "type": "object"
+      },
+      "HealPartyAction": {
+        "description": "Restores the HP and MP of the living party members.",
+        "properties": {
+          "name": {
+            "const": "heal_party",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "HealPartyAction",
+        "type": "object"
+      },
+      "HelloClientMessage": {
+        "description": "Opens the session. It must be the first message.",
+        "properties": {
+          "client": {
+            "description": "Name of the client program, for the log of the game.",
+            "type": "string"
+          },
+          "events": {
+            "default": false,
+            "description": "Whether the client wants to receive events.",
+            "type": "boolean"
+          },
+          "protocol": {
+            "description": "Protocol version that the client uses.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "token": {
+            "description": "Access token from the token file of the game.",
+            "type": "string"
+          },
+          "topics": {
+            "default": [],
+            "description": "Topics that the client wants to receive.",
+            "items": {
+              "$ref": "#/components/schemas/Topic"
+            },
+            "type": "array"
+          },
+          "type": {
+            "const": "hello",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "protocol",
+          "token",
+          "client"
+        ],
+        "title": "HelloClientMessage",
+        "type": "object"
+      },
+      "ItemReceivedEvent": {
+        "description": "An item from another player arrived. Only in Archipelago games.",
+        "properties": {
+          "item": {
+            "description": "Name of the item.",
+            "type": "string"
+          },
+          "name": {
+            "const": "item_received",
+            "type": "string"
+          },
+          "sender": {
+            "description": "Name of the player who sent it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "item",
+          "sender"
+        ],
+        "title": "ItemReceivedEvent",
+        "type": "object"
+      },
+      "LevelUpEvent": {
+        "description": "A party member reached a higher level.",
+        "properties": {
+          "character": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Character"
+              }
+            ],
+            "description": "Character who reached it."
+          },
+          "character_name": {
+            "description": "Name that the player gave the character.",
+            "type": "string"
+          },
+          "level": {
+            "description": "New level.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "const": "level_up",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "character",
+          "character_name",
+          "level"
+        ],
+        "title": "LevelUpEvent",
+        "type": "object"
+      },
+      "LimitUsedEvent": {
+        "description": "A party member used a limit break.",
+        "properties": {
+          "character": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Character"
+              }
+            ],
+            "description": "Character who used it."
+          },
+          "character_name": {
+            "description": "Name that the player gave the character.",
+            "type": "string"
+          },
+          "name": {
+            "const": "limit_used",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "character",
+          "character_name"
+        ],
+        "title": "LimitUsedEvent",
+        "type": "object"
+      },
+      "LocationCheckedEvent": {
+        "description": "The player checked a randomizer location. Only in randomizer games.",
+        "properties": {
+          "item": {
+            "description": "Name of the item that the location gave; null when the item\nbelongs to another player.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "description": "Name of the location.",
+            "type": "string"
+          },
+          "name": {
+            "const": "location_checked",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "location"
+        ],
+        "title": "LocationCheckedEvent",
+        "type": "object"
+      },
+      "Materia": {
+        "description": "An equipped materia.",
+        "properties": {
+          "id": {
+            "description": "Materia id of the original game.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "level": {
+            "description": "Level, from 1.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "level_max": {
+            "description": "Highest level.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the materia.",
+            "type": "string"
+          },
+          "slot": {
+            "description": "Slot of the equipment, from 0 to 7.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "slot",
+          "id",
+          "name",
+          "level",
+          "level_max"
+        ],
+        "type": "object"
+      },
+      "OwnedItem": {
+        "description": "An owned progression item.",
+        "properties": {
+          "count": {
+            "description": "Number of copies.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the item.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "count"
+        ],
+        "type": "object"
+      },
+      "PartyMember": {
+        "description": "A party member.",
+        "properties": {
+          "accessory": {
+            "description": "Name of the equipped accessory; null when none is equipped.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "armor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Equipment"
+              }
+            ],
+            "description": "Equipped armor."
+          },
+          "back_row": {
+            "description": "Whether the character stands in the back row.",
+            "type": "boolean"
+          },
+          "character": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Character"
+              }
+            ],
+            "description": "Character identity; it does not change with the name."
+          },
+          "experience": {
+            "description": "Experience points.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "experience_to_next": {
+            "description": "Experience points that the next level needs.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "hp": {
+            "description": "Current HP.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "hp_max": {
+            "description": "Maximum HP.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "level": {
+            "description": "Level.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "limit_level": {
+            "description": "Selected limit level, from 1 to 4.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "limit_percent": {
+            "description": "Limit gauge, from 0 to 100 percent. 100 only when it is full.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "mp": {
+            "description": "Current MP.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "mp_max": {
+            "description": "Maximum MP.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name that the player gave the character.",
+            "type": "string"
+          },
+          "slot": {
+            "description": "Party slot, from 0 to 2.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "stats": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartyStats"
+              }
+            ],
+            "description": "Stats with equipment and materia."
+          },
+          "statuses": {
+            "description": "Active statuses.",
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            },
+            "type": "array"
+          },
+          "weapon": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Equipment"
+              }
+            ],
+            "description": "Equipped weapon."
+          }
+        },
+        "required": [
+          "slot",
+          "character",
+          "name",
+          "level",
+          "experience",
+          "experience_to_next",
+          "hp",
+          "hp_max",
+          "mp",
+          "mp_max",
+          "limit_percent",
+          "limit_level",
+          "back_row",
+          "statuses",
+          "stats",
+          "weapon",
+          "armor"
+        ],
+        "type": "object"
+      },
+      "PartyState": {
+        "description": "Value of the topic `party`. During a battle, HP, MP, limit gauge and\nstatuses follow the battle.",
+        "properties": {
+          "members": {
+            "description": "Party members in slot order, without empty slots.",
+            "items": {
+              "$ref": "#/components/schemas/PartyMember"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "members"
+        ],
+        "type": "object"
+      },
+      "PartyStats": {
+        "description": "Stats of a party member as the status menu shows them.",
+        "properties": {
+          "attack": {
+            "description": "Attack.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "attack_percent": {
+            "description": "Attack hit chance in percent.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "defense": {
+            "description": "Defense.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "defense_percent": {
+            "description": "Physical evasion in percent.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "dexterity": {
+            "description": "Dexterity.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "luck": {
+            "description": "Luck.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "magic": {
+            "description": "Magic.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "magic_attack": {
+            "description": "Magic attack.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "magic_defense": {
+            "description": "Magic defense.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "magic_defense_percent": {
+            "description": "Magic evasion in percent.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "spirit": {
+            "description": "Spirit.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "strength": {
+            "description": "Strength.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "vitality": {
+            "description": "Vitality.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "strength",
+          "dexterity",
+          "vitality",
+          "magic",
+          "spirit",
+          "luck",
+          "attack",
+          "attack_percent",
+          "defense",
+          "defense_percent",
+          "magic_attack",
+          "magic_defense",
+          "magic_defense_percent"
+        ],
+        "type": "object"
+      },
+      "PartyTopicState": {
+        "description": "Party members with stats, equipment and materia.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PartyState"
+          },
+          "topic": {
+            "const": "party",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "data"
+        ],
+        "title": "PartyTopicState",
+        "type": "object"
+      },
+      "PlaySoundAction": {
+        "description": "Plays a sound effect.",
+        "properties": {
+          "name": {
+            "const": "play_sound",
+            "type": "string"
+          },
+          "sound": {
+            "description": "Sound id of the original game.",
+            "format": "uint16",
+            "maximum": 750,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "sound"
+        ],
+        "title": "PlaySoundAction",
+        "type": "object"
+      },
+      "QueuedAction": {
+        "description": "A waiting action.",
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ActionName"
+              }
+            ],
+            "description": "Name of the action."
+          },
+          "viewer": {
+            "description": "Viewer who triggered the action; null when the client named none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "RandomizerState": {
+        "description": "Value of the topic `randomizer`. It never names the item of a location\nthat the player did not check.",
+        "properties": {
+          "active": {
+            "description": "Whether a randomizer game runs. The other fields are empty when not.",
+            "type": "boolean"
+          },
+          "archipelago": {
+            "description": "Whether the game is part of an Archipelago multiworld.",
+            "type": "boolean"
+          },
+          "areas": {
+            "description": "Progress of each area.",
+            "items": {
+              "$ref": "#/components/schemas/AreaProgress"
+            },
+            "type": "array"
+          },
+          "checked": {
+            "description": "Number of checked locations.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "conditions": {
+            "description": "Conditions of the goal.",
+            "items": {
+              "$ref": "#/components/schemas/GoalCondition"
+            },
+            "type": "array"
+          },
+          "goal": {
+            "description": "Name of the goal.",
+            "type": "string"
+          },
+          "goal_reached": {
+            "description": "Whether the player reached the goal.",
+            "type": "boolean"
+          },
+          "items": {
+            "description": "Progression items that the player owns, such as keys and vehicles.",
+            "items": {
+              "$ref": "#/components/schemas/OwnedItem"
+            },
+            "type": "array"
+          },
+          "locations": {
+            "description": "Number of locations.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "active",
+          "archipelago",
+          "goal",
+          "goal_reached",
+          "conditions",
+          "checked",
+          "locations",
+          "areas",
+          "items"
+        ],
+        "type": "object"
+      },
+      "RandomizerTopicState": {
+        "description": "Goal and progress of the randomizer game.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RandomizerState"
+          },
+          "topic": {
+            "const": "randomizer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "data"
+        ],
+        "title": "RandomizerTopicState",
+        "type": "object"
+      },
+      "RenameCharacterAction": {
+        "description": "Renames a character. Waits for the field or the world map.",
+        "properties": {
+          "character": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Character"
+              }
+            ],
+            "description": "Character to rename."
+          },
+          "name": {
+            "const": "rename_character",
+            "type": "string"
+          },
+          "new_name": {
+            "description": "New name. The game rejects letters that its font does not have.",
+            "maxLength": 9,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "character",
+          "new_name"
+        ],
+        "title": "RenameCharacterAction",
+        "type": "object"
+      },
+      "RunState": {
+        "description": "Value of the topic `run`.",
+        "properties": {
+          "battles": {
+            "description": "Battles of the saved game.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "bosses_defeated": {
+            "description": "Defeated randomizer bosses; 0 in normal games.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "escapes": {
+            "description": "Escapes of the saved game.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "game_overs": {
+            "description": "Game overs since the program started.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "battles",
+          "escapes",
+          "game_overs",
+          "bosses_defeated"
+        ],
+        "type": "object"
+      },
+      "RunTopicState": {
+        "description": "Counters of the run.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RunState"
+          },
+          "topic": {
+            "const": "run",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "data"
+        ],
+        "title": "RunTopicState",
+        "type": "object"
+      },
+      "Scene": {
+        "description": "Kinds of scenes.\n\n- `title`: Title screen, loading screen or attract sequence; no game runs.\n- `field`: Field.\n- `world_map`: World map.\n- `battle`: Battle.\n- `menu`: Party menu, shop or save screen.\n- `minigame`: Minigame.\n- `game_over`: Game over screen.\n- `credits`: Ending movies and credits.",
+        "enum": [
+          "title",
+          "field",
+          "world_map",
+          "battle",
+          "menu",
+          "minigame",
+          "game_over",
+          "credits"
+        ],
+        "type": "string"
+      },
+      "ShowMessageAction": {
+        "description": "Shows a line of text in the corner of the screen.",
+        "properties": {
+          "name": {
+            "const": "show_message",
+            "type": "string"
+          },
+          "text": {
+            "description": "Text to show.",
+            "maxLength": 60,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "text"
+        ],
+        "title": "ShowMessageAction",
+        "type": "object"
+      },
+      "StateGameMessage": {
+        "description": "Carries the full value of a topic. The game sends it after `welcome`\nand after every change.",
+        "properties": {
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TopicState"
+              }
+            ],
+            "description": "Topic and its value."
+          },
+          "type": {
+            "const": "state",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "state"
+        ],
+        "title": "StateGameMessage",
+        "type": "object"
+      },
+      "Status": {
+        "description": "Statuses of party members and enemies.\n\n- `death`: Death.\n- `near_death`: Near Death.\n- `sleep`: Sleep.\n- `poison`: Poison.\n- `sadness`: Sadness.\n- `fury`: Fury.\n- `confusion`: Confusion.\n- `silence`: Silence.\n- `haste`: Haste.\n- `slow`: Slow.\n- `stop`: Stop.\n- `frog`: Frog.\n- `mini`: Mini.\n- `slow_numb`: Slow Numb.\n- `petrify`: Petrify.\n- `regen`: Regen.\n- `barrier`: Barrier.\n- `magic_barrier`: Magic Barrier.\n- `reflect`: Reflect.\n- `dual`: Dual.\n- `shield`: Shield.\n- `death_sentence`: Death Sentence.\n- `manipulated`: Manipulated.\n- `berserk`: Berserk.\n- `peerless`: Peerless.\n- `paralysis`: Paralysis.\n- `darkness`: Darkness.\n- `dual_drain`: Dual Drain.\n- `death_force`: Death Force.\n- `resist`: Resist.\n- `lucky_girl`: Lucky Girl.\n- `imprisoned`: Imprisoned.",
+        "enum": [
+          "death",
+          "near_death",
+          "sleep",
+          "poison",
+          "sadness",
+          "fury",
+          "confusion",
+          "silence",
+          "haste",
+          "slow",
+          "stop",
+          "frog",
+          "mini",
+          "slow_numb",
+          "petrify",
+          "regen",
+          "barrier",
+          "magic_barrier",
+          "reflect",
+          "dual",
+          "shield",
+          "death_sentence",
+          "manipulated",
+          "berserk",
+          "peerless",
+          "paralysis",
+          "darkness",
+          "dual_drain",
+          "death_force",
+          "resist",
+          "lucky_girl",
+          "imprisoned"
+        ],
+        "type": "string"
+      },
+      "Topic": {
+        "description": "The parts of the game state that a client can subscribe to.\n\n- `game`: Scene, place, play time and gil.\n- `party`: Party members with stats, equipment and materia.\n- `battle`: Enemies of the running battle.\n- `randomizer`: Goal and progress of the randomizer game.\n- `effects`: Timed effects and waiting actions.\n- `run`: Counters of the run.",
+        "enum": [
+          "game",
+          "party",
+          "battle",
+          "randomizer",
+          "effects",
+          "run"
+        ],
+        "type": "string"
+      },
+      "TopicState": {
+        "description": "A topic with its full value. The `topic` field selects the type of `data`.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/GameTopicState"
+          },
+          {
+            "$ref": "#/components/schemas/PartyTopicState"
+          },
+          {
+            "$ref": "#/components/schemas/BattleTopicState"
+          },
+          {
+            "$ref": "#/components/schemas/RandomizerTopicState"
+          },
+          {
+            "$ref": "#/components/schemas/EffectsTopicState"
+          },
+          {
+            "$ref": "#/components/schemas/RunTopicState"
+          }
+        ]
+      },
+      "Trap": {
+        "description": "The traps of the randomizer. They also work in normal games.\n\n- `sound`: Plays a loud or long sound.\n- `depression`: Inflicts Sadness on the party.\n- `aggression`: Inflicts Fury on the party.\n- `damage`: Cuts the HP of the party to a tenth.\n- `limit_reset`: Empties the limit gauge of every character.\n- `frog`: Inflicts Frog in the current or next battle.\n- `mini`: Inflicts Mini in the current or next battle.\n- `poison`: Inflicts Poison in the current or next battle.\n- `slow`: Inflicts Slow in the current or next battle.\n- `confusion`: Inflicts Confusion in the current or next battle.\n- `gil_tax`: Takes half of the gil on the field or the world map.\n- `ap_drain`: Takes AP from every materia on the field or the world map.\n- `reverse_controls`: Reverses the movement controls for 30 seconds.\n- `encounter`: Starts a battle with the enemies of the place.\n- `tonberry`: Starts a battle with a Master Tonberry that the party cannot escape.",
+        "enum": [
+          "sound",
+          "depression",
+          "aggression",
+          "damage",
+          "limit_reset",
+          "frog",
+          "mini",
+          "poison",
+          "slow",
+          "confusion",
+          "gil_tax",
+          "ap_drain",
+          "reverse_controls",
+          "encounter",
+          "tonberry"
+        ],
+        "type": "string"
+      },
+      "TrapAction": {
+        "description": "Springs a trap. A trap that needs a battle or the field waits for it.",
+        "properties": {
+          "name": {
+            "const": "trap",
+            "type": "string"
+          },
+          "trap": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Trap"
+              }
+            ],
+            "description": "Trap to spring."
+          }
+        },
+        "required": [
+          "name",
+          "trap"
+        ],
+        "title": "TrapAction",
+        "type": "object"
+      },
+      "WelcomeGameMessage": {
+        "description": "Accepts the session.",
+        "properties": {
+          "actions": {
+            "description": "Actions that this game version knows.",
+            "items": {
+              "$ref": "#/components/schemas/ActionName"
+            },
+            "type": "array"
+          },
+          "actions_allowed": {
+            "description": "Whether the player allows actions.",
+            "type": "boolean"
+          },
+          "game_version": {
+            "description": "Version of the game.",
+            "type": "string"
+          },
+          "protocol": {
+            "description": "Protocol version of the game.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "const": "welcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "protocol",
+          "game_version",
+          "actions_allowed",
+          "actions"
+        ],
+        "title": "WelcomeGameMessage",
+        "type": "object"
+      }
+    }
+  },
+  "defaultContentType": "application/json",
+  "info": {
+    "description": "Lets programs on the same computer read the state of a running game and trigger actions in it. The client connects, sends `hello` and receives `welcome`, the wanted topics and events. The guide is `doc/stream-api.md`.",
+    "title": "Lifestream stream API",
+    "version": "1.0.0"
+  },
+  "operations": {
+    "receive": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/game"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/game/messages/hello"
+        },
+        {
+          "$ref": "#/channels/game/messages/action"
+        },
+        {
+          "$ref": "#/channels/game/messages/cancel"
+        }
+      ],
+      "summary": "Messages from the client to the game."
+    },
+    "send": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/game"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/game/messages/welcome"
+        },
+        {
+          "$ref": "#/channels/game/messages/state"
+        },
+        {
+          "$ref": "#/channels/game/messages/event"
+        },
+        {
+          "$ref": "#/channels/game/messages/action_status"
+        },
+        {
+          "$ref": "#/channels/game/messages/error"
+        }
+      ],
+      "summary": "Messages from the game to the client."
+    }
+  },
+  "servers": {
+    "local": {
+      "description": "The game accepts connections from the same computer only. The player can change the port.",
+      "host": "127.0.0.1:7778",
+      "protocol": "ws"
+    }
+  }
+}
