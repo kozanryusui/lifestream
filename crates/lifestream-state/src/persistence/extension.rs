@@ -22,8 +22,7 @@ use crate::{
 use anyhow::{ensure, Context, Result};
 use lifestream_formats::kernel::kernel1::init::CharacterRecord;
 use lifestream_formats::world::snapshot::WorldEntityPosition;
-use lifestream_formats::Equipped;
-use lifestream_formats::PcSave;
+use lifestream_formats::{CharacterId, Equipped, PcSave};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -65,6 +64,10 @@ pub struct SaveExtension {
     /// needs its own storage. [`FF7Memory::add_playable_sephiroth`] creates it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) sephiroth: Option<GuestRecord>,
+    /// Party leader of a game where any character can lead; absent when Cloud
+    /// always leads. [`FF7Memory::seat`] applies it to script identities.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) leader: Option<CharacterId>,
     /// Extended equipment of the inventory with its counts.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(crate) extended_items: Vec<ExtendedStack>,
@@ -108,6 +111,7 @@ impl SaveExtension {
             && self.extra_world_entities.is_empty()
             && self.listed_key_items.is_empty()
             && self.sephiroth.is_none()
+            && self.leader.is_none()
             && self.extended_items.is_empty()
             && self.equipped.is_empty()
     }

@@ -302,12 +302,13 @@ impl FF7Memory {
         if available {
             return;
         }
+        let seat = self.seat(*character);
         let mut party = self.field_party_members();
-        if !party.iter().any(|member| member == character) {
+        if !party.contains(&seat) {
             return;
         }
         for member in &mut party {
-            if member == character {
+            if *member == seat {
                 *member = CharacterId::None;
             }
         }

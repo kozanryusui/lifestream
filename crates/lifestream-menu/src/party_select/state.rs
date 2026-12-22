@@ -81,7 +81,8 @@ impl PartySelectState {
     ///
     /// A party split selects the later parties from the characters that the
     /// earlier selects left available. With fewer characters available than
-    /// the size of a split mode, the count is the number of those characters.
+    /// the size of a split mode or of the PHS, the count is the number of those
+    /// characters.
     pub(super) fn required_size(&self) -> usize {
         match &self.mode {
             Some(PartySelectMode::Standard {
@@ -94,7 +95,8 @@ impl PartySelectState {
                 required_size: SplitThreeGroupsPartySize::Two,
             }) => self.available.min(2),
             Some(PartySelectMode::SplitIntoTwoGroups)
-            | Some(PartySelectMode::SplitIntoThreeGroups { .. }) => self.available.min(3),
+            | Some(PartySelectMode::SplitIntoThreeGroups { .. })
+            | None => self.available.min(3),
             _ => 3,
         }
     }

@@ -596,26 +596,9 @@ impl<'vm, 'step> CurrentContext<'vm, 'step> {
     /// Map-name text is not owned by a [`WindowId`] and therefore does
     /// not consume per-window text parameter slots.
     pub(crate) fn resolve_map_name(&mut self, characters: &[Character]) -> Vec<Character> {
-        let (names, party_indices) = self.dialog_name_inputs();
+        let names = self.memory().script_names();
+        let party_indices = self.memory().script_party_names();
         resolve_map_name_text(characters, &names, &party_indices)
-    }
-
-    /// Collects savemap name inputs used by map-name expansion.
-    fn dialog_name_inputs(&mut self) -> ([[u8; 12]; 9], [Option<usize>; 3]) {
-        let mut names = [[0xFFu8; 12]; 9];
-        for (index, name) in names.iter_mut().enumerate() {
-            if let Some(record) = self.memory().savemap().character_records.get(index) {
-                *name = record.name;
-            }
-        }
-
-        let party = self.memory().party_members();
-        let party_indices = std::array::from_fn(|index| {
-            let raw = party[index].to_raw() as usize;
-            (raw < names.len()).then_some(raw)
-        });
-
-        (names, party_indices)
     }
 
     /// Attempts to start a remote request from the current entity.

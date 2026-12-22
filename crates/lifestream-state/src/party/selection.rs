@@ -1,10 +1,12 @@
 //! Checked party selection exchanges live here.
 //!
 //! Menus own a temporary reserve roster. This module validates exchanges and
-//! commits menu-party membership immediately without changing field order.
+//! commits membership immediately. In a game with a selectable leader the party
+//! positions are the field order, whose first member leads. Otherwise they are
+//! the menu order, and the field order does not change.
 
 use crate::{ActivePartySlot, FF7Memory};
-use lifestream_formats::CharacterId;
+use lifestream_formats::{CharacterId, PARTY_SLOT_COUNT};
 
 /// Identifies a position in the nine-cell reserve roster.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -28,9 +30,9 @@ impl ReserveSlot {
 /// Identifies either side of a party-selection exchange.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PartySelectionPosition {
-    /// Addresses a persistent menu-party position.
+    /// Addresses a persistent party position.
     Party(
-        /// Persistent menu-party slot owned by memory.
+        /// Slot of [`FF7Memory::selection_party`].
         ActivePartySlot,
     ),
     /// Addresses a temporary reserve position.
@@ -50,7 +52,7 @@ pub struct PartySelectionRoster {
 impl PartySelectionRoster {
     /// Collects available nonparty characters in identity order, followed by empty cells.
     pub fn new(memory: &FF7Memory) -> Self {
-        let party = memory.party_members();
+        let party = memory.selection_party();
         let mut available = memory
             .available_characters()
             .filter(|id| !party.contains(id));
@@ -60,18 +62,18 @@ impl PartySelectionRoster {
     }
 
     /// Resolves an occupied selection position against current memory.
-    pub fn character<'a>(
-        &'a self,
-        memory: &'a FF7Memory,
+    pub fn character(
+        &self,
+        memory: &FF7Memory,
         position: &PartySelectionPosition,
-    ) -> Option<&'a CharacterId> {
+    ) -> Option<CharacterId> {
         match position {
             PartySelectionPosition::Party(slot) => memory
-                .savemap
-                .party_slots
+                .selection_party()
                 .get(slot.index())
+                .copied()
                 .filter(|id| memory.character_record(id).is_some()),
-            PartySelectionPosition::Reserve(slot) => self.reserves.get(slot.0)?.as_ref(),
+            PartySelectionPosition::Reserve(slot) => *self.reserves.get(slot.0)?,
         }
     }
 }
@@ -93,20 +95,27 @@ pub enum PartySelectionResult {
 }
 
 impl FF7Memory {
-    /// Exchanges unlocked positions and preserves roster membership and field order.
+    /// Returns the party in the order that a party selection shows and edits.
+    pub fn selection_party(&self) -> [CharacterId; PARTY_SLOT_COUNT] {
+        if self.leader().is_some() {
+            self.phs_party()
+        } else {
+            self.party_members()
+        }
+    }
+
+    /// Exchanges unlocked positions and preserves roster membership.
     ///
     /// Rejections leave both persistent party and temporary reserves unchanged.
     /// Selecting the same occupied character requests inspection without mutation.
-    /// An exchange that leaves Sephiroth as the only party member answers
-    /// [`PartySelectionResult::Locked`].
     pub fn exchange_party_selection(
         &mut self,
         roster: &mut PartySelectionRoster,
         source: &PartySelectionPosition,
         destination: &PartySelectionPosition,
     ) -> PartySelectionResult {
-        let source_id = roster.character(self, source).cloned();
-        let destination_id = roster.character(self, destination).cloned();
+        let source_id = roster.character(self, source);
+        let destination_id = roster.character(self, destination);
         if source_id
             .iter()
             .chain(destination_id.iter())
@@ -114,10 +123,9 @@ impl FF7Memory {
         {
             return PartySelectionResult::Locked;
         }
+        let mut party = self.selection_party();
         let mut seen = Vec::new();
-        for id in self
-            .savemap
-            .party_slots
+        for id in party
             .iter()
             .filter(|id| !matches!(id, CharacterId::None | CharacterId::Blocked))
             .chain(roster.reserves.iter().filter_map(Option::as_ref))
@@ -136,27 +144,11 @@ impl FF7Memory {
                 PartySelectionResult::Inspect,
             );
         }
-        // Sephiroth has no field entity outside the flashback, so a party of
-        // him alone has no field leader.
-        let mut party = self.savemap.party_slots;
-        for (position, replacement) in [(source, destination_id), (destination, source_id)] {
-            if let PartySelectionPosition::Party(slot) = position {
-                if let Some(target) = party.get_mut(slot.index()) {
-                    *target = replacement.unwrap_or(CharacterId::None);
-                }
-            }
-        }
-        let members = party
-            .iter()
-            .filter(|id| !matches!(id, CharacterId::None | CharacterId::Blocked));
-        if members.clone().count() == 1 && members.clone().any(|id| *id == CharacterId::Sephiroth) {
-            return PartySelectionResult::Locked;
-        }
         // Both typed positions are bounded before either persistent or temporary storage changes.
         for (position, replacement) in [(source, destination_id), (destination, source_id)] {
             match position {
                 PartySelectionPosition::Party(slot) => {
-                    if let Some(target) = self.savemap.party_slots.get_mut(slot.index()) {
+                    if let Some(target) = party.get_mut(slot.index()) {
                         *target = replacement.unwrap_or(CharacterId::None);
                     }
                 }
@@ -166,6 +158,11 @@ impl FF7Memory {
                     }
                 }
             }
+        }
+        if self.leader().is_some() {
+            self.set_phs_party(party);
+        } else {
+            self.savemap.party_slots = party;
         }
         PartySelectionResult::Exchanged
     }

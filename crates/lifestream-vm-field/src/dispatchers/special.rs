@@ -42,11 +42,10 @@ handlers!(
             return;
         };
 
-        let Some(record) = self.memory().savemap().character_records.get(record_index) else {
+        let Some(name) = self.memory().script_names().get(record_index).copied() else {
             warn!("PName: record index {} out of range, ignoring", record_index);
             return;
         };
-        let name = record.name;
 
         // Determine how many bytes to copy. The original caps at `length`.
         let copy_len = usize::from(*length).min(name.len());

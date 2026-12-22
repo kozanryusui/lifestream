@@ -7,6 +7,8 @@
 //!   `SPTYE`/`GTPYE` transfer field party IDs between persistent slots and
 //!   script operands. Menu ordering stays independent of field ordering.
 //!   `MMBUD`/`MMBLK`/`MMBUK` control character availability and lock state.
+//!   Field party slots hold script identities. Availability, locks and the
+//!   menu party hold real ones, which [`FF7Memory::seat`] translates.
 //! - **HP/MP**: `HPUP`/`HPDWN`/`MPUP`/`MPDWN` modify character stats.
 //!   `HMPMAX1`/`HMPMAX2`/`HMPMAX3` restore HP/MP to maximum.
 
@@ -113,7 +115,7 @@ handlers!(
             PartySlot::Third => self.memory().party_third(),
         };
 
-        let raw = match character {
+        let raw = match self.memory().seat(character) {
             CharacterId::None | CharacterId::Blocked => 0xff,
             character => character.to_raw(),
         };
@@ -122,7 +124,8 @@ handlers!(
 
     /// Add a character to the active party and emit [`PartyCommand::PartyChanged`].
     PrtyP {character: CharacterId}  {
-        self.memory().set_character_available(character, true);
+        let member = self.memory().seat(*character);
+        self.memory().set_character_available(&member, true);
         // PRTYP refreshes control even when the character is already present.
         let mut party = self.memory().field_party_members();
         let already_present = party.iter().any(|member| member == character);
@@ -169,18 +172,21 @@ handlers!(
     /// Sets character availability for party selection from a non-inverted switch.
     /// Zero disables availability; nonzero enables it through [`BinarySwitch`].
     MmbUd {setting: BinarySwitch, character: CharacterId}  {
+        let character = self.memory().seat(*character);
         self.memory()
-            .set_character_available(character, setting.enabled());
+            .set_character_available(&character, setting.enabled());
     },
 
     /// Lock a character on the PHS screen (cannot be moved by the player).
     MmbLk {character: CharacterId}  {
-        self.memory().set_character_locked(character, true);
+        let character = self.memory().seat(*character);
+        self.memory().set_character_locked(&character, true);
     },
 
     /// Unlock a character on the PHS screen.
     MmbUk {character: CharacterId}  {
-        self.memory().set_character_locked(character, false);
+        let character = self.memory().seat(*character);
+        self.memory().set_character_locked(&character, false);
     },
 
     /// Read a party member's full position (X/Y/Z/walkmesh) by slot index.

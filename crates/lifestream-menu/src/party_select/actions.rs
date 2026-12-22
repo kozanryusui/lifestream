@@ -56,7 +56,7 @@ pub(crate) fn handle(
             if state
                 .roster
                 .character(&memory.memory, &position)
-                .is_some_and(|id| memory.memory.is_character_locked(id))
+                .is_some_and(|id| memory.memory.is_character_locked(&id))
             {
                 sounds.write(PlaySound::menu(SoundEffect::Error));
             } else if let Some(source) = &state.source {

@@ -51,6 +51,8 @@ fn reconcile_membership(
 impl FF7Memory {
     /// Decodes persistent field slots independently of menu ordering.
     ///
+    /// The members are script identities; [`Self::phs_party`] returns the real
+    /// ones.
     /// Empty sentinels and invalid character bytes become [`CharacterId::None`].
     pub fn field_party_members(&self) -> [CharacterId; PARTY_SLOT_COUNT] {
         std::array::from_fn(|index| {
@@ -68,20 +70,7 @@ impl FF7Memory {
     /// Both empty variants encode as `0xff`. Call
     /// [`Self::reconcile_menu_party_from_field`] when a field mutation also
     /// transfers membership to menus.
-    ///
-    /// Sephiroth never leads: fields outside the flashback have no entity for
-    /// him, so a field with him in the first slot has no controllable entity.
-    /// He changes places with the next member when a change puts him first.
-    /// The PHS never leaves him as the only member; a script change that does
-    /// keeps him first.
-    pub fn set_field_party_members(&mut self, mut members: [CharacterId; PARTY_SLOT_COUNT]) {
-        if members[0] == CharacterId::Sephiroth && self.has_playable_sephiroth() {
-            if let Some(next) = (1..PARTY_SLOT_COUNT)
-                .find(|index| !matches!(members[*index], CharacterId::None | CharacterId::Blocked))
-            {
-                members.swap(0, next);
-            }
-        }
+    pub fn set_field_party_members(&mut self, members: [CharacterId; PARTY_SLOT_COUNT]) {
         for (index, member) in members.iter().enumerate() {
             self.field_banks[FIELD_PARTY_BANK][FIELD_PARTY_OFFSET + index] = match member {
                 CharacterId::None | CharacterId::Blocked => 0xff,
@@ -115,12 +104,15 @@ impl FF7Memory {
     /// Transfers menu membership into field slots before field execution resumes.
     ///
     /// Surviving field members keep their first positions. Duplicates become
-    /// empty slots. Additions fill holes in menu order. This operation does not
-    /// select a playable entity.
+    /// empty slots. Additions fill holes in menu order. With a selectable
+    /// leader, the first member moves to an empty first slot and leads. This
+    /// operation does not select a playable entity.
     pub fn reconcile_field_party_from_menu(&mut self) {
         let mut members = self.field_party_members();
-        reconcile_membership(&mut members, &self.savemap.party_slots);
+        let incoming = self.savemap.party_slots.map(|member| self.seat(member));
+        reconcile_membership(&mut members, &incoming);
         self.set_field_party_members(members);
+        self.fill_leader_slot();
     }
 
     /// Transfers field membership into menu slots and preserves PHS availability.
@@ -128,7 +120,7 @@ impl FF7Memory {
     /// Surviving menu members keep their first positions. Additions fill holes in
     /// field order, so field leader changes do not reorder menu survivors.
     pub fn reconcile_menu_party_from_field(&mut self) {
-        let incoming = self.field_party_members();
+        let incoming = self.phs_party();
         reconcile_membership(&mut self.savemap.party_slots, &incoming);
         for member in incoming {
             self.config.set_character_available(&member, true);

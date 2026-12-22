@@ -5,5 +5,6 @@
 //! the field's controlled entity.
 
 pub(crate) mod field;
+pub(crate) mod leader;
 pub(crate) mod selection;
 pub(crate) mod slots;

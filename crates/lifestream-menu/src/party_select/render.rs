@@ -65,7 +65,7 @@ pub(crate) fn refresh(
         z,
         1.0,
     );
-    for (index, id) in memory.party_members().iter().enumerate() {
+    for (index, id) in memory.selection_party().iter().enumerate() {
         let Ok(record) = CharacterState::read(memory, catalog, id) else {
             continue;
         };

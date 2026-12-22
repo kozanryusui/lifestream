@@ -299,7 +299,8 @@ handlers!(
     /// IFMEMBQ: Jump if character is NOT available (not yet recruited).
     /// Does not yield.
     IfMemBq {character: CharacterId, jump: u8}  {
-        if !self.memory().is_character_available(character) {
+        let character = self.memory().seat(*character);
+        if !self.memory().is_character_available(&character) {
             self.apply_jump();
         }
     },

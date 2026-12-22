@@ -214,6 +214,7 @@ pub(crate) fn field_vm_apply_memory_menus(
             }
             MenuMemoryOperation::ApplyBikeHpRatios => memory.memory.apply_bike_hp_ratios(),
             MenuMemoryOperation::ReturnCharacterLoadout { character } => {
+                let character = memory.memory.seat(character);
                 if !equipment::return_character_materia_and_accessory(
                     &mut memory.memory,
                     &catalog,

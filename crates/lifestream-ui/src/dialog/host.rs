@@ -294,20 +294,9 @@ impl FieldDialogText {
     pub fn record(gui: &GuiResources, memory: &FF7Memory) -> Self {
         Self {
             font: gui.font,
-            names: character_names(memory),
+            names: memory.script_names(),
         }
     }
-}
-
-/// Returns the name bytes of the first nine character records.
-fn character_names(memory: &FF7Memory) -> [[u8; 12]; 9] {
-    array::from_fn(|index| {
-        memory
-            .savemap()
-            .character_records
-            .get(index)
-            .map_or([0xff; 12], |record| record.name)
-    })
 }
 
 impl Default for DialogHost {
@@ -575,12 +564,9 @@ pub fn ui_accept_dialog_requests(
     // A field in the font of another language keeps its own names, so a dialog needs one font.
     let (font, names) = match &host.field_text {
         Some(field) if field.font != ui.gui.font => (field.font, field.names),
-        _ => (ui.gui.font, character_names(&memory.memory)),
+        _ => (ui.gui.font, memory.memory.script_names()),
     };
-    let party = memory.memory.party_members().map(|id| {
-        let index = usize::from(id.to_raw());
-        (index < 9).then_some(index)
-    });
+    let party = memory.memory.script_party_names();
     let plane = host.plane;
     for (index, slot) in host.slots.iter_mut().enumerate() {
         let Some(request) = slot.request.take() else {
