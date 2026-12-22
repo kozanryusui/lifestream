@@ -14,6 +14,7 @@ use bevy::{
     render::RenderPlugin, transform::TransformSystems, window::ExitCondition, winit::WinitPlugin,
 };
 use clap::Parser;
+use lifestream_app::preferences::Preferences;
 use lifestream_app::state::AppState;
 use lifestream_app::vfs::{VFSPlugin, VFSRequestLoad, VFS};
 use lifestream_formats::FLD;
@@ -71,7 +72,8 @@ pub fn run(options: Options) -> Result<()> {
             .disable::<AudioPlugin>()
             .disable::<GilrsPlugin>(),
     );
-    app.init_state::<AppState>()
+    app.init_resource::<Preferences>()
+        .init_state::<AppState>()
         .init_state::<FieldPhase>()
         .add_plugins((VFSPlugin, ModelMaterialPlugin, CameraPassPlugin))
         .add_plugins(transparency::register_material)
