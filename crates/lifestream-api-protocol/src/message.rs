@@ -47,6 +47,60 @@ pub enum ClientMessage {
         /// Id of the action.
         id: String,
     },
+    /// Requests a list of the things that an action can give. The game
+    /// answers with `list_entries`.
+    List {
+        /// List to send.
+        list: ListName,
+    },
+}
+
+/// The lists that a client can request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum ListName {
+    /// Items, weapons, armor and accessories for `give_item`.
+    Items,
+    /// Materia for `give_materia`.
+    Materia,
+}
+
+/// An entry of a list.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct ListEntry {
+    /// Id for the action.
+    pub id: u16,
+    /// Name in the language of the game.
+    pub name: String,
+    /// Kind of the item or materia.
+    pub kind: EntryKind,
+    /// Whether the game gives it; false for progression items of the
+    /// randomizer. It does not tell whether the player allows actions.
+    pub allowed: bool,
+}
+
+/// Kinds of items and materia.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum EntryKind {
+    /// Consumable item.
+    Item,
+    /// Weapon.
+    Weapon,
+    /// Armor.
+    Armor,
+    /// Accessory.
+    Accessory,
+    /// Magic materia.
+    Magic,
+    /// Support materia.
+    Support,
+    /// Command materia.
+    Command,
+    /// Independent materia.
+    Independent,
+    /// Summon materia.
+    Summon,
 }
 
 /// A message from the game to the client.
@@ -83,6 +137,13 @@ pub enum GameMessage {
         status: ActionStatus,
         /// Explanation of a rejected action; null for the other states.
         reason: Option<String>,
+    },
+    /// Answers `list` with all entries of the list, in the order of their ids.
+    ListEntries {
+        /// List that the client requested.
+        list: ListName,
+        /// Entries that exist in the game data.
+        entries: Vec<ListEntry>,
     },
     /// Reports a message that the game does not accept. After an error during
     /// `hello` the game closes the connection.

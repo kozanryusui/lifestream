@@ -17,7 +17,7 @@
 
 use lifestream_api_protocol::action::{Action, ActionName};
 use lifestream_api_protocol::event::Event;
-use lifestream_api_protocol::message::{ActionStatus, ClientMessage, GameMessage};
+use lifestream_api_protocol::message::{ActionStatus, ClientMessage, GameMessage, ListName};
 use lifestream_api_protocol::state::{Topic, TopicState};
 use lifestream_api_protocol::PROTOCOL_VERSION;
 
@@ -77,6 +77,13 @@ pub(crate) enum Request {
         client: ClientId,
         /// Id of the action.
         id: String,
+    },
+    /// Sends a list of the things that actions give.
+    List {
+        /// Client that asks.
+        client: ClientId,
+        /// List to send.
+        list: ListName,
     },
 }
 
@@ -287,6 +294,7 @@ impl Client {
                 })
             }
             ClientMessage::Cancel { id } => Some(Request::Cancel { client, id }),
+            ClientMessage::List { list } => Some(Request::List { client, list }),
         }
     }
 

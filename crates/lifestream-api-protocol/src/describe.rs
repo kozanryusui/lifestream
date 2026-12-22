@@ -16,7 +16,7 @@
 
 use crate::action::{Action, ActionName, Trap};
 use crate::event::Event;
-use crate::message::{ActionStatus, ClientMessage, GameMessage};
+use crate::message::{ActionStatus, ClientMessage, EntryKind, GameMessage, ListEntry, ListName};
 use crate::state::{Character, GameMode, GameState, Scene, Topic, TopicState};
 use crate::{DEFAULT_PORT, PROTOCOL_VERSION};
 
@@ -305,6 +305,9 @@ fn client_examples() -> Vec<Value> {
         ClientMessage::Cancel {
             id: "redeem-17".to_string(),
         },
+        ClientMessage::List {
+            list: ListName::Items,
+        },
     ])
 }
 
@@ -339,6 +342,15 @@ fn game_examples() -> Vec<Value> {
             status: ActionStatus::Queued,
             reason: None,
         },
+        GameMessage::ListEntries {
+            list: ListName::Items,
+            entries: vec![ListEntry {
+                id: 0,
+                name: "Potion".to_string(),
+                kind: EntryKind::Item,
+                allowed: true,
+            }],
+        },
         GameMessage::Error {
             reason: "the token is wrong".to_string(),
         },
@@ -359,7 +371,7 @@ mod tests {
             .pointer("/components/messages")
             .and_then(Value::as_object)
             .context("no messages")?;
-        ensure!(messages.len() == 8, "{} messages", messages.len());
+        ensure!(messages.len() == 10, "{} messages", messages.len());
         for (name, message) in messages {
             let examples = message
                 .get("examples")

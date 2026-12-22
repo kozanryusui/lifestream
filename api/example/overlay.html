@@ -6,7 +6,7 @@
   takes its settings from the address:
 
     overlay.html?token=<token>            shows the party
-    overlay.html?token=<token>&button=1   adds a button that springs a trap
+    overlay.html?token=<token>&button=1   adds buttons that spring a trap and give an item
     &port=<port>                          another port than 7778
 
   OBS cannot add settings to a "Local file" source. Clear that box and enter
@@ -29,13 +29,20 @@
 </head>
 <body>
 <div id="party"></div>
-<button id="trap" hidden>Frog Trap</button>
+<div id="actions" hidden>
+  <button id="trap" disabled>Frog Trap</button>
+  <select id="items"></select>
+  <button id="give" disabled>Give item</button>
+</div>
 <div id="status"></div>
 <script>
 const settings = new URLSearchParams(location.search);
 const port = settings.get("port") ?? "7778";
 const statusLine = document.getElementById("status");
+const actions = document.getElementById("actions");
+const items = document.getElementById("items");
 const trap = document.getElementById("trap");
+const give = document.getElementById("give");
 let socket;
 let nextId = 1;
 
@@ -72,6 +79,30 @@ function showParty(party) {
   }));
 }
 
+// The names are in the language of the game; the action takes the id.
+function showItems(entries) {
+  items.replaceChildren(...entries.filter((entry) => entry.allowed).map((entry) => {
+    const option = document.createElement("option");
+    option.value = entry.id;
+    option.textContent = entry.name;
+    return option;
+  }));
+}
+
+function enableActions(enabled) {
+  trap.disabled = !enabled;
+  give.disabled = !enabled;
+}
+
+function run(action) {
+  socket.send(JSON.stringify({
+    type: "action",
+    id: `overlay-${nextId++}`,
+    viewer: "Overlay",
+    action,
+  }));
+}
+
 function connect() {
   socket = new WebSocket(`ws://127.0.0.1:${port}`);
   socket.onopen = () => socket.send(JSON.stringify({
@@ -84,10 +115,14 @@ function connect() {
   socket.onmessage = ({ data }) => {
     const message = JSON.parse(data);
     // Clients ignore messages and topics that they do not know.
-    if (message.type === "state" && message.state.topic === "party") {
+    if (message.type === "welcome") {
+      socket.send(JSON.stringify({ type: "list", list: "items" }));
+    } else if (message.type === "list_entries" && message.list === "items") {
+      showItems(message.entries);
+    } else if (message.type === "state" && message.state.topic === "party") {
       showParty(message.state.data);
     } else if (message.type === "state" && message.state.topic === "game") {
-      trap.disabled = !message.state.data.actions_enabled;
+      enableActions(message.state.data.actions_enabled);
     } else if (message.type === "action_status") {
       statusLine.textContent = `${message.id}: ${message.status} ${message.reason ?? ""}`;
     } else if (message.type === "error") {
@@ -96,19 +131,14 @@ function connect() {
   };
   // The game may start after the overlay.
   socket.onclose = () => {
-    trap.disabled = true;
+    enableActions(false);
     setTimeout(connect, 5000);
   };
 }
 
-trap.hidden = !settings.has("button");
-trap.disabled = true;
-trap.onclick = () => socket.send(JSON.stringify({
-  type: "action",
-  id: `overlay-${nextId++}`,
-  viewer: "Overlay",
-  action: { name: "trap", trap: "frog" },
-}));
+actions.hidden = !settings.has("button");
+trap.onclick = () => run({ name: "trap", trap: "frog" });
+give.onclick = () => run({ name: "give_item", item: Number(items.value), count: 1 });
 connect();
 </script>
 </body>

@@ -395,6 +395,9 @@
         },
         {
           "$ref": "#/definitions/CancelClientMessage"
+        },
+        {
+          "$ref": "#/definitions/ListClientMessage"
         }
       ]
     },
@@ -592,6 +595,21 @@
       ],
       "type": "object"
     },
+    "EntryKind": {
+      "description": "Kinds of items and materia.\n\n- `item`: Consumable item.\n- `weapon`: Weapon.\n- `armor`: Armor.\n- `accessory`: Accessory.\n- `magic`: Magic materia.\n- `support`: Support materia.\n- `command`: Command materia.\n- `independent`: Independent materia.\n- `summon`: Summon materia.",
+      "enum": [
+        "item",
+        "weapon",
+        "armor",
+        "accessory",
+        "magic",
+        "support",
+        "command",
+        "independent",
+        "summon"
+      ],
+      "type": "string"
+    },
     "Equipment": {
       "description": "A weapon or armor with its materia.",
       "properties": {
@@ -740,6 +758,9 @@
           "$ref": "#/definitions/ActionStatusGameMessage"
         },
         {
+          "$ref": "#/definitions/ListEntriesGameMessage"
+        },
+        {
           "$ref": "#/definitions/ErrorGameMessage"
         }
       ]
@@ -868,7 +889,7 @@
           "type": "integer"
         },
         "item": {
-          "description": "Item id of the original game, from 0 to 319: items from 0,\nweapons from 128, armor from 256, accessories from 288.",
+          "description": "Item id of the original game, from 0 to 319: items from 0,\nweapons from 128, armor from 256, accessories from 288. The\nmessage `list` returns the ids with their names.",
           "format": "uint16",
           "maximum": 319,
           "minimum": 0,
@@ -890,7 +911,7 @@
       "description": "Gives a materia without AP. Waits for the field or the world map. The\ngame rejects materia that the randomizer counts as progression.",
       "properties": {
         "materia": {
-          "description": "Materia id of the original game, from 0 to 90.",
+          "description": "Materia id of the original game, from 0 to 90. The message\n`list` returns the ids with their names.",
           "format": "uint8",
           "maximum": 90,
           "minimum": 0,
@@ -1094,6 +1115,103 @@
       ],
       "title": "LimitUsedEvent",
       "type": "object"
+    },
+    "ListClientMessage": {
+      "description": "Requests a list of the things that an action can give. The game\nanswers with `list_entries`.",
+      "properties": {
+        "list": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ListName"
+            }
+          ],
+          "description": "List to send."
+        },
+        "type": {
+          "const": "list",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "list"
+      ],
+      "title": "ListClientMessage",
+      "type": "object"
+    },
+    "ListEntriesGameMessage": {
+      "description": "Answers `list` with all entries of the list, in the order of their ids.",
+      "properties": {
+        "entries": {
+          "description": "Entries that exist in the game data.",
+          "items": {
+            "$ref": "#/definitions/ListEntry"
+          },
+          "type": "array"
+        },
+        "list": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/ListName"
+            }
+          ],
+          "description": "List that the client requested."
+        },
+        "type": {
+          "const": "list_entries",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "list",
+        "entries"
+      ],
+      "title": "ListEntriesGameMessage",
+      "type": "object"
+    },
+    "ListEntry": {
+      "description": "An entry of a list.",
+      "properties": {
+        "allowed": {
+          "description": "Whether the game gives it; false for progression items of the\nrandomizer. It does not tell whether the player allows actions.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Id for the action.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/EntryKind"
+            }
+          ],
+          "description": "Kind of the item or materia."
+        },
+        "name": {
+          "description": "Name in the language of the game.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "allowed"
+      ],
+      "type": "object"
+    },
+    "ListName": {
+      "description": "The lists that a client can request.\n\n- `items`: Items, weapons, armor and accessories for `give_item`.\n- `materia`: Materia for `give_materia`.",
+      "enum": [
+        "items",
+        "materia"
+      ],
+      "type": "string"
     },
     "LocationCheckedEvent": {
       "description": "The player checked a randomizer location. Only in randomizer games.",

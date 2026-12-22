@@ -21,7 +21,7 @@ use crate::{snapshot, text, StreamApi};
 use lifestream_api_protocol::action::{
     self, Action, MAX_ITEM_COUNT, MAX_MESSAGE_LENGTH, MAX_NAME_LENGTH, MAX_VIEWER_LENGTH,
 };
-use lifestream_api_protocol::message::{ActionStatus, GameMessage};
+use lifestream_api_protocol::message::{ActionStatus, EntryKind, GameMessage, ListEntry, ListName};
 use lifestream_api_protocol::state::{Character, QueuedAction};
 use lifestream_app::game::save::encode_text;
 use lifestream_app::game::GameMemory;
@@ -30,11 +30,12 @@ use lifestream_app::resource::ItemCatalog;
 use lifestream_app::scene::{Scene, SceneStack};
 use lifestream_battle::checks::BattleStatusRequest;
 use lifestream_battle::view::BattleView;
-use lifestream_formats::{decode_packed_materia, CharacterId, ItemId, MateriaId};
+use lifestream_formats::{decode_packed_materia, CharacterId, ItemId, MateriaCategory, MateriaId};
 use lifestream_localization::Localization;
 use lifestream_media::audio::{SoundVoice, VoiceMode, VoiceSlot};
 use lifestream_randomizer::{Announcement, ExternalTrap, ExternalTraps, RandomizerDefinition};
 use lifestream_randomizer_logic::definition::{Category, Definition, Effect, Trap};
+use lifestream_state::catalog::{ItemDefinition, ItemKind, MateriaDefinition};
 use lifestream_state::rules::derived::rebuild_character;
 use lifestream_state::{catalog, ConditionChange, FF7Memory};
 use lifestream_types::SoundPan;
@@ -125,28 +126,16 @@ impl Rules<'_> {
                 if !(1..=MAX_ITEM_COUNT).contains(count) {
                     return Err(format!("the count is not from 1 to {MAX_ITEM_COUNT}"));
                 }
-                let known = ItemId::new(*item)
-                    .and_then(|id| catalog.item(&id))
-                    .is_some_and(|definition| !definition.name.is_empty());
-                if !known {
+                if named_item(catalog, *item).is_none() {
                     return Err(format!("item {item} does not exist"));
                 }
-                self.check_progression(|effect| match effect {
-                    Effect::Item(id) => id == item,
-                    Effect::ItemPack(pack) => pack.item == *item,
-                    _ => false,
-                })
+                self.check_item(*item)
             }
             Action::GiveMateria { materia } => {
-                let known = MateriaId::new(*materia)
-                    .and_then(|id| catalog.materia(&id))
-                    .is_some_and(|definition| !definition.name.is_empty());
-                if !known {
+                if named_materia(catalog, *materia).is_none() {
                     return Err(format!("materia {materia} does not exist"));
                 }
-                self.check_progression(
-                    |effect| matches!(effect, Effect::Materia(id) if id == materia),
-                )
+                self.check_materia(*materia)
             }
             Action::RenameCharacter {
                 character,
@@ -165,6 +154,66 @@ impl Rules<'_> {
         }
     }
 
+    /// Refuses a progression item.
+    fn check_item(&self, item: u16) -> Result<(), String> {
+        self.check_progression(|effect| match effect {
+            Effect::Item(id) => *id == item,
+            Effect::ItemPack(pack) => pack.item == item,
+            _ => false,
+        })
+    }
+
+    /// Refuses a progression materia.
+    fn check_materia(&self, materia: u8) -> Result<(), String> {
+        self.check_progression(|effect| matches!(effect, Effect::Materia(id) if *id == materia))
+    }
+
+    /// Returns the entries of a list; `None` until the game data loads.
+    ///
+    /// The list does not need a running game, so a client can prepare its
+    /// settings at the title screen.
+    fn list(&self, list: ListName) -> Option<Vec<ListEntry>> {
+        let catalog = self.catalog?;
+        let language = &self.localization.language;
+        Some(match list {
+            ListName::Items => (0..=u16::MAX)
+                .map_while(|id| ItemId::new(id).map(|_| id))
+                .filter_map(|id| {
+                    let item = named_item(catalog, id)?;
+                    Some(ListEntry {
+                        id,
+                        name: text::plain(language, &item.name),
+                        kind: match item.kind {
+                            ItemKind::Item(_) => EntryKind::Item,
+                            ItemKind::Weapon(_) => EntryKind::Weapon,
+                            ItemKind::Armor(_) => EntryKind::Armor,
+                            ItemKind::Accessory(_) => EntryKind::Accessory,
+                        },
+                        allowed: self.check_item(id).is_ok(),
+                    })
+                })
+                .collect(),
+            ListName::Materia => (0..=u8::MAX)
+                .map_while(|id| MateriaId::new(id).map(|_| id))
+                .filter_map(|id| {
+                    let materia = named_materia(catalog, id)?;
+                    Some(ListEntry {
+                        id: u16::from(id),
+                        name: text::plain(language, &materia.name),
+                        kind: match materia.category {
+                            MateriaCategory::Magic => EntryKind::Magic,
+                            MateriaCategory::Support => EntryKind::Support,
+                            MateriaCategory::Command => EntryKind::Command,
+                            MateriaCategory::Independent => EntryKind::Independent,
+                            MateriaCategory::Summon => EntryKind::Summon,
+                        },
+                        allowed: self.check_materia(id).is_ok(),
+                    })
+                })
+                .collect(),
+        })
+    }
+
     /// Refuses the items whose effect `matches` and that open locations of
     /// the randomizer; normal games follow the same list.
     ///
@@ -178,6 +227,20 @@ impl Rules<'_> {
         }
         Ok(())
     }
+}
+
+/// Returns an item of the game data; `None` for the unused ids without a name.
+fn named_item(catalog: &catalog::ItemCatalog, id: u16) -> Option<&ItemDefinition> {
+    catalog
+        .item(&ItemId::new(id)?)
+        .filter(|item| !item.name.is_empty())
+}
+
+/// Returns a materia of the game data; `None` for the unused ids without a name.
+fn named_materia(catalog: &catalog::ItemCatalog, id: u8) -> Option<&MateriaDefinition> {
+    catalog
+        .materia(&MateriaId::new(id)?)
+        .filter(|materia| !materia.name.is_empty())
 }
 
 /// Returns whether a progression item of the definition has a matching effect.
@@ -476,7 +539,7 @@ fn answer(server: &mut Server, waiting: &Waiting, status: ActionStatus, reason: 
     );
 }
 
-/// Queues new requests, runs the actions whose moment came and passes the
+/// Queues new requests, answers list requests, runs the actions whose moment came and passes the
 /// waiting traps to the randomizer plugin.
 ///
 /// Runs before the plugin springs traps, so a trap that waited for another
@@ -571,6 +634,15 @@ pub(crate) fn run_actions(
                         answer(server, &waiting, ActionStatus::Rejected, Some(reason));
                     }
                 }
+            }
+            Request::List { client, list } => {
+                let message = match game.rules(allowed).list(list) {
+                    Some(entries) => GameMessage::ListEntries { list, entries },
+                    None => GameMessage::Error {
+                        reason: "the game data is not loaded yet".to_string(),
+                    },
+                };
+                server.send(client, &message);
             }
             Request::Cancel { client, id } => {
                 let position = queue

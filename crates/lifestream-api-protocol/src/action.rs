@@ -41,7 +41,8 @@ pub enum Action {
     /// counts as progression.
     GiveItem {
         /// Item id of the original game, from 0 to 319: items from 0,
-        /// weapons from 128, armor from 256, accessories from 288.
+        /// weapons from 128, armor from 256, accessories from 288. The
+        /// message `list` returns the ids with their names.
         #[schemars(range(min = 0, max = 319))]
         item: u16,
         /// Number of copies.
@@ -52,7 +53,8 @@ pub enum Action {
     /// Gives a materia without AP. Waits for the field or the world map. The
     /// game rejects materia that the randomizer counts as progression.
     GiveMateria {
-        /// Materia id of the original game, from 0 to 90.
+        /// Materia id of the original game, from 0 to 90. The message
+        /// `list` returns the ids with their names.
         #[schemars(range(min = 0, max = 90))]
         materia: u8,
     },

@@ -158,6 +158,23 @@ work in normal games.
 - `rename_character` takes 1 to 9 letters of the game font. The character
   must have joined.
 
+### Items and materia
+
+A `list` message returns the ids for `give_item` and `give_materia`:
+
+```json
+{"type": "list", "list": "items"}
+{"type": "list_entries", "list": "items", "entries": [{"id": 0, "name": "Potion", "kind": "item", "allowed": true}]}
+```
+
+- `list` is `items` or `materia`.
+- `name` is in the language of the game. The ids are the same in all
+  languages, so save the id and not the name.
+- `kind` is `item`, `weapon`, `armor` or `accessory`, and for materia `magic`,
+  `support`, `command`, `independent` or `summon`.
+- `allowed` is false for the progression items that the game refuses.
+- The list is also available at the title screen and with `Read only`.
+
 ### Progress of an action
 
 The game answers with `action_status` messages:
