@@ -119,7 +119,8 @@ impl FF7Memory {
     /// The members are real identities in PHS order. The character in the
     /// first slot becomes the leader. The leader stays when that slot is empty,
     /// while the leader is locked or not available, which is how scripts split
-    /// the party, and while the party of the player rests. Menu members that stay keep their battle positions.
+    /// the party, and while the party of the player rests. Menu members that
+    /// stay keep their battle positions.
     pub fn set_phs_party(&mut self, members: [CharacterId; PARTY_SLOT_COUNT]) {
         let held = self.party_rests()
             || self.extension.leader.is_some_and(|leader| {

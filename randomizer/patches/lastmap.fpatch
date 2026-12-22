@@ -17,9 +17,10 @@
 #
 # The field start records the roster in Bank5U8[196] (bits 0 to 7: Barret,
 # Tifa, Aerith, Red XIII, Yuffie, Cait Sith, Vincent, Cid) and Bank5U8[197]
-# bit 0 (Sephiroth); no field script uses the two bytes. It does this because the party selects of the party split make the
-# members of each party unavailable for the next select. The checks of the
-# roster below read the record.
+# bit 0 (Sephiroth); no field script uses the two bytes. It does this because
+# the party selects of the party split make the members of each party
+# unavailable for the next select. The checks of the roster below read the
+# record.
 #
 # Only the characters in the roster take part in the scenes. The init of
 # each character entity hides an absent character, and every other script

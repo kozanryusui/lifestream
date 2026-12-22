@@ -20,11 +20,11 @@
 # 58901 rests the party of the player, and clsin2_1 returns it. The tests of
 # the original (Ultimate WEAPON defeated, Omnislash and W-Summon bought,
 # 10 GP, the item test) are removed, and the battle costs no GP: the special
-# flag (Bank3U8[151]) adds the 10 GP back that the registration takes. Every win gives the five prizes as checks (locations
-# 3050 to 3054): the win counter (Bank3U8[152]) is reset before the win
-# adds to it, so each win takes the branch of win 1, which shows the five
-# received texts. Repeated checks give nothing. The man by the entrance
-# names the five prizes.
+# flag (Bank3U8[151]) adds the 10 GP back that the registration takes. Every
+# win gives the five prizes as checks (locations 3050 to 3054): the win
+# counter (Bank3U8[152]) is reset before the win adds to it, so each win takes
+# the branch of win 1, which shows the five received texts. Repeated checks
+# give nothing. The man by the entrance names the five prizes.
 #
 # The exchange opens also with 0 BP: the two BP tests of the original before
 # the menu are removed, so the player always sees the prizes. The price

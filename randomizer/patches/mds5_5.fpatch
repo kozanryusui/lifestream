@@ -18,10 +18,10 @@
 # jumps onto the crane (walkmesh triangle 82) and climbs the ladder to the
 # hook (triangle 83, out of sight), which enters the Sector 5 mission at the
 # door of tunnel_3. When Barret leads the party, he stands there invisible, a
-# contact asks, and he jumps up himself. The door of tunnel_3 leads back onto the hook: the player
-# climbs the ladder down, and Cloud jumps to the ground (triangle 15). The fall through the broken bridge of the Air
-# Buster fight (southmk2) also arrives on the hook, with a long jump to the
-# ground.
+# contact asks, and he jumps up himself. The door of tunnel_3 leads back onto
+# the hook: the player climbs the ladder down, and Cloud jumps to the ground
+# (triangle 15). The fall through the broken bridge of the Air Buster fight
+# (southmk2) also arrives on the hook, with a long jump to the ground.
 
 .dialog going_up "{Character_1}\n“Going up?”\n\tSure!\n\tNah."
 .dialog going_up_alone "{Character_0}\n“Going up?”\n\tSure!\n\tNah."

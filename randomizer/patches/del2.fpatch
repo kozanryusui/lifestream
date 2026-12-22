@@ -19,7 +19,7 @@
 # Yuffie; both lead to the shop 27 of the new Yuffie then, and the counter
 # shop sells shop 61 otherwise. Beside the counter, the shopkeeper sells
 # shop 61 when spoken to. While Yuffie leads the party, the new Yuffie is
-# invisible, and the player buys from shop 27 at the counter.
+# invisible, and the counter opens shop 27 without her greeting.
 #
 # Red XIII rests in the street while he is not in the party and the party
 # has not left Costa del Sol; the original does not check that he has
@@ -69,9 +69,12 @@ entity yuffie_shop new {
         start {
             player.enabled(value=false)
             menu.enabled(value=false)
-            window.layout(window=2, x=8, y=8, width=250, height=57)
-            dialog.show(window=2, text=30)
-            wait(frames=4)
+            host.query(query=55, into=leads)
+            if leads != 5 {
+                window.layout(window=2, x=8, y=8, width=250, height=57)
+                dialog.show(window=2, text=30)
+                wait(frames=4)
+            }
             menu.open(screen=shop, shop=27)
             wait(frames=1)
             player.enabled(value=true)
