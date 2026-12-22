@@ -32,9 +32,8 @@ options window opens with a page per topic and a Seed page:
 | Spoiler logs | `randomizer/spoilers/<seed>.txt` in the user data folder (`~/.local/share/lifestream` on Linux, `%APPDATA%\lifestream` on Windows) |
 
 A randomizer game starts in the town square of Kalm, with the world in its
-late-game state. Cloud and the start roster are available, all chocobo
-stables are rented, and the scenes and tutorials that would block the way are
-done.
+late-game state. The start roster is available, all chocobo stables are
+rented, and the scenes and tutorials that would block the way are done.
 
 ## Options
 
@@ -92,8 +91,10 @@ party members.
 
 ### Party
 
-- The characters that can join, including Sephiroth.
-- The size and members of the start roster, fixed or random.
+- The characters that can join, including Cloud and Sephiroth. Characters
+  outside the start roster are items to find.
+- The starting character, Cloud by default, and the size and other members of
+  the start roster. Each can be fixed or random.
 - Limit breaks as in the original, as items, as progressive items or as a
   random start set.
 - Random equipment when characters join, starting materia, materia with
@@ -148,10 +149,24 @@ party members.
   "Not found" list shows the locations that you did not check, with their
   items; OK on a location shows the checks that lead to it.
 
+### Party leader
+
+The character in the first PHS slot leads the party: you walk the fields and
+the world map as this character. A change in the PHS takes effect at once.
+Order in the party menu changes only the battle order. Cloud does not have
+to be in the party.
+
+- Some characters wait at a place to help you, such as Barret below the Sector
+  5 plate. When such a character leads the party, walk to the place to start
+  the scene.
+- Movies and some minigames still show Cloud.
+
 ## Changes to the original game
 
 Some ways and conditions differ from the original game in a randomizer game:
 
+- Don Corneo's mansion opens once you have Cloud, Tifa or Aerith and the three
+  dress-up items. The first of them that you have wears the dress at the gate.
 - The trapdoor in Don Corneo's mansion leads to Sector 7 whenever you use
   it.
 - When you step onto the trapdoor in Don Corneo's bedroom, a question asks
@@ -167,7 +182,8 @@ Some ways and conditions differ from the original game in a randomizer game:
 - The snowboard ride from Icicle Inn to the Great Glacier is off. You
   enter the Great Glacier from the world map; the Snowboard opens nothing.
 - The Special Battle of the Battle Square in the Gold Saucer opens once you
-  find Cloud's Ultima Weapon.
+  find Cloud and his Ultima Weapon. Cloud fights it alone, whoever leads the
+  party.
 - Diamond WEAPON appears once you have all Huge Materia items.
 - The old man in the cave near Junon gives both of his checks at once when
   the last two digits of your battle count are the same, whether they are
