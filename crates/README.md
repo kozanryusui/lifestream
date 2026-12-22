@@ -22,6 +22,7 @@
 | VM | [lifestream-vm-world](lifestream-vm-world/src/README.md) | World script VM |
 | VM | [lifestream-vm-battle](lifestream-vm-battle/src/README.md) | Battle AI compilation and execution |
 | Data | `lifestream-randomizer-logic` | Randomizer definition (items, locations, regions, rules), reachability and the APWorld JSON |
+| Data | `lifestream-api-protocol` | Messages of the stream API and their AsyncAPI and JSON Schema documents |
 | VM | `lifestream-lang` | test2 language core: syntax, diagnostics, saved memory names, field language compiler and decompiler |
 | Engine | [lifestream-app](lifestream-app/src/README.md) | Scene stack, boot states, input, preferences, game memory resources |
 | Engine | `lifestream-media` | Audio playback and movie decoding |

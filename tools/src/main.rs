@@ -23,8 +23,10 @@
 //! | `credits` | Ending credits lines and credits archive checks |
 //! | `gen` | Rust tables and JSON resources generated from the game executable |
 //! | `randomizer` | Reward sites, autosave timelines, field connections and script differences between data sets for the randomizer |
+//! | `api` | Description files of the stream API |
 //! | `smoke` | Game and battle inspector smoke test |
 
+mod api;
 mod battle;
 mod battle_vm;
 mod credits;
@@ -100,6 +102,9 @@ enum Group {
     /// Reward sites, autosave timelines, field connections and script differences between data sets for the randomizer.
     #[command(subcommand)]
     Randomizer(randomizer::Command),
+    /// Description files of the stream API.
+    #[command(subcommand)]
+    Api(api::Command),
     /// Builds the game and checks field and world startup; fails on panics, error logs and faults.
     Smoke(smoke::Options),
 }
@@ -125,6 +130,7 @@ fn main() -> Result<()> {
         Group::Credits(options) => credits::run(options, &cli.data),
         Group::Generate(command) => command.run(),
         Group::Randomizer(command) => command.run(&cli.data),
+        Group::Api(command) => command.run(),
         Group::Smoke(options) => smoke::run(options, &cli.data),
     }
 }

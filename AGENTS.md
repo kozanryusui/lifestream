@@ -204,5 +204,8 @@ Use these commands when the task concerns field bytecode parsing, opcode coverag
 - `gen shop-data`: Extracts shop definitions and prices from the executable into the runtime JSON resources.
 - `gen ui-text`: Writes the menu, shop and battle text that the executable holds as the typed `GameText` static of `lifestream-localization`. Fails when a text slot does not encode back to its bytes.
 
+## Stream API
+- `api export`: Writes `api/asyncapi.json` and `api/schema.json` from the message types in `lifestream-api-protocol`. Run it after every change of these types; `--check` only compares. Example: `cargo run -p tools -- api export`.
+
 ## Smoke test
 - `smoke`: Builds the game and runs a field start and the world map test save for 5 seconds each. Fails on panics, `ERROR` logs, faults and failing exit statuses; screenshots go to `debug/smoke`. Run it after every change. Add `--battles` after changes to battles or scene changes: it wins a battle from a field and from the world map, runs the battle inspector victory, defeat, escape and run scenarios and sweeps every 16th formation (`--sweep-step 0` skips the sweep, `--skip-game` runs only the inspector). Add `--scenes` after changes to scene transitions: it plays the input scripts in `tools/scenes/`, whose `#` headers set the game arguments, run length, expected log lines and screenshot ticks. Example: `cargo run -p tools -- smoke --scenes`. Add `--scenes-dir tools/scenes/labels --language <code> --skip-game` with `--data-path debug/all_languages` to capture the translated screens in that language for a label fit review; scripts whose autosaves are absent are skipped. `tools/scenes/labels_end` holds the end screens the same way; these runs last up to 16 minutes.
