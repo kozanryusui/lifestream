@@ -122,7 +122,17 @@ impl Figure {
 
     /// Loads the clip of an action.
     pub fn action(&self, vfs: &VFS, action: Action) -> Result<A> {
-        load(vfs, self.clips[action as usize])
+        load(vfs, self.clip_stem(action))
+    }
+
+    /// Returns the clip file stem of an action.
+    fn clip_stem(&self, action: Action) -> &'static str {
+        let [stand, walk, run] = self.clips;
+        match action {
+            Action::Stand => stand,
+            Action::Walk => walk,
+            Action::Run => run,
+        }
     }
 
     /// Converts a special clip that `original` plays.
@@ -146,7 +156,7 @@ fn action(name: &str) -> Option<Action> {
     FIGURES.iter().chain(&DRESSES).find_map(|figure| {
         [Action::Stand, Action::Walk, Action::Run]
             .into_iter()
-            .find(|action| figure.clips[*action as usize] == name)
+            .find(|action| figure.clip_stem(*action) == name)
     })
 }
 
@@ -182,9 +192,8 @@ fn hold(source: A, original_stand: &A, stand: &A) -> Result<A> {
     let frames = source
         .frames
         .iter()
-        .enumerate()
-        .map(|(index, frame)| {
-            let own = &stand.frames[index % stand.frames.len()];
+        .zip(stand.frames.iter().cycle())
+        .map(|(frame, own)| {
             let (moved, base) = (frame.root_joint_translation, own.root_joint_translation);
             AnimationFrame {
                 root_joint_rotation: own.root_joint_rotation,
@@ -229,8 +238,7 @@ fn convert(source: A, from: &HRC, to: &HRC, original_stand: &A, stand: &A) -> Re
         })
         .collect();
     let mut frames = Vec::with_capacity(source.frames.len());
-    for (index, frame) in source.frames.iter().enumerate() {
-        let own = &stand.frames[index % stand.frames.len()];
+    for (frame, own) in source.frames.iter().zip(stand.frames.iter().cycle()) {
         let joint_rotations = joints
             .iter()
             .enumerate()
