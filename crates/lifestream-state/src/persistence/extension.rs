@@ -259,6 +259,11 @@ impl SaveExtensionFile {
         Ok(file)
     }
 
+    /// Returns whether no slot has an entry.
+    pub fn is_empty(&self) -> bool {
+        self.slots.is_empty()
+    }
+
     /// Encodes the side file at the current version.
     pub fn to_json(&self) -> Result<Vec<u8>> {
         let file = Self {

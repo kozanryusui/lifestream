@@ -46,16 +46,22 @@ pub fn publish(
 
 /// Publishes the side file of a container after its container was published.
 ///
-/// Replaces an existing side file or creates a missing one. The parent
-/// directory exists because [`publish`] created it.
+/// Replaces an existing side file or creates a missing one. A missing side
+/// file stays missing while the container has no entries, so a normal game
+/// needs only its container. The parent directory exists because [`publish`]
+/// created it.
 pub fn publish_extension(
     directory: &NativeSaveDirectory,
     file: &NativeSaveFile,
     extension: &SaveExtensionFile,
 ) -> Result<()> {
     let path = directory.extension_path(file);
+    let exists = path.exists();
+    if !exists && extension.is_empty() {
+        return Ok(());
+    }
     let bytes = extension.to_json()?;
-    let publication = if path.exists() {
+    let publication = if exists {
         Publication::Replace
     } else {
         Publication::CreateNew
