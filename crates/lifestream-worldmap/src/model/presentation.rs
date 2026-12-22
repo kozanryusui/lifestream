@@ -3,7 +3,7 @@
 //! Logical actors remain authoritative. Render bindings identify model instances
 //! and never control physical collision eligibility.
 
-use super::{HighwindAppearance, ModelCatalog, WorldModel};
+use super::{ModelCatalog, WorldAppearance, WorldModel};
 use crate::{
     angle,
     coordinates::{self, NearbyImage},
@@ -97,7 +97,7 @@ pub fn present(
     fixed: Res<Time<Fixed>>,
     catalog: Res<ModelCatalog>,
     simulation: Res<WorldSimulation>,
-    choice: Res<HighwindAppearance>,
+    choice: Res<WorldAppearance>,
     mut scene: ResMut<TerrainScene>,
     mut cameras: Query<(&CameraBinding, &mut Transform, &mut Projection), With<Camera>>,
     mut models: Query<
@@ -170,7 +170,7 @@ pub fn present(
         let Some(assets) = binding
             .source
             .model(&simulation, &choice.highwind)
-            .and_then(|id| catalog.select(&id, &choice.highwind))
+            .and_then(|id| catalog.select(&id, &choice))
         else {
             *visibility = Visibility::Hidden;
             continue;

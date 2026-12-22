@@ -13,7 +13,6 @@ use lifestream_app::game::GameMemory;
 use lifestream_app::scene::{Scene, SceneReentry, SceneRequest, SceneStack};
 
 use bevy::prelude::*;
-use lifestream_formats::CharacterId;
 use log::{error, info};
 /// Installs a requested world in Last after source gameplay reaches the handoff boundary.
 ///
@@ -35,16 +34,7 @@ pub(crate) fn accept(
     commands.remove_resource::<WorldArrival>();
     let arrival = request;
     let memory = &game_memory.memory;
-    let party = memory.party_members();
-    let leader = if party.contains(&CharacterId::Cloud) {
-        WorldLeader::Cloud
-    } else if party.contains(&CharacterId::Tifa) {
-        WorldLeader::Tifa
-    } else if party.contains(&CharacterId::Cid) {
-        WorldLeader::Cid
-    } else {
-        WorldLeader::Cloud
-    };
+    let leader = WorldLeader::of_party(memory);
     let saved = match memory.world_snapshot() {
         Ok(saved) => saved,
         Err(error) => {

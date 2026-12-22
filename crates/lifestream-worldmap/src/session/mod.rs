@@ -12,7 +12,7 @@ use crate::{
     camera::{self, WorldCamera, WorldCameraMode},
     encounter,
     lifecycle::WorldInitSystems,
-    model::{HighwindAppearance, ModelCatalog, WorldModel},
+    model::{ModelCatalog, WorldAppearance, WorldModel},
     terrain::WorldTerrain,
     vehicles::{self, FlightState, RiderState},
     vm::WorldRuntime,
@@ -231,12 +231,12 @@ fn camera(mut scene: ResMut<WorldSimulation>, terrain: Res<WorldTerrain>) {
 pub fn animate(
     models: Res<ModelCatalog>,
     mut scene: ResMut<WorldSimulation>,
-    choice: Res<HighwindAppearance>,
+    choice: Res<WorldAppearance>,
 ) {
     if !scene.running() {
         return;
     }
-    scene.animate(&models, &choice.highwind);
+    scene.animate(&models, &choice);
 }
 
 /// Sets [`WorldSimulation::suspended`] from the scene stack when the stack changes.

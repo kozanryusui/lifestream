@@ -5,7 +5,7 @@
 
 use super::{
     presentation::{ActorBinding, ActorSource},
-    ActorMaterials, HighwindAppearance, ModelCatalog, WorldModel,
+    ActorMaterials, ModelCatalog, WorldAppearance, WorldModel,
 };
 use crate::{
     render::TerrainScene, session::WorldSimulation, terrain::WorldTerrain, vm::WorldRuntime,
@@ -39,7 +39,7 @@ pub(crate) fn reconcile(
     mut commands: Commands,
     bindings_query: Query<(Entity, &ActorBinding)>,
     simulation: Res<WorldSimulation>,
-    choice: Res<HighwindAppearance>,
+    choice: Res<WorldAppearance>,
     stack: Res<State<SceneStack>>,
     mut materials: ResMut<Assets<ModelMaterial>>,
 ) {
@@ -73,7 +73,7 @@ pub(crate) fn reconcile(
             continue;
         }
         // Unresolved logical model IDs retain script state without render resources.
-        if let Some(assets) = models.select(&model, &choice.highwind) {
+        if let Some(assets) = models.select(&model, &choice) {
             spawn.push((id, model, assets.clone()));
         }
     }

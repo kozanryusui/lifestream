@@ -8,7 +8,7 @@ use crate::{
     coordinates::{self, NearbyImage},
     entity::WorldPhysicalEntity,
     input::WorldIntent,
-    model::{animation::AnimationSelection, ModelCatalog, WorldModel},
+    model::{animation::AnimationSelection, ModelCatalog, WorldAppearance, WorldModel},
     movement,
     terrain::{ground_offset, TerrainStage, TerrainType, WorldTerrain},
     vehicles::VehicleKind,
@@ -328,7 +328,7 @@ impl WorldSimulation {
     }
 
     /// Advances clips from accepted displacement in the late phase without turning actors.
-    pub(crate) fn animate(&mut self, catalog: &ModelCatalog, highwind: &HighwindModel) {
+    pub(crate) fn animate(&mut self, catalog: &ModelCatalog, appearance: &WorldAppearance) {
         // An attached rider animates from its carrier's movement.
         let riders: Vec<_> = self
             .actors
@@ -353,7 +353,7 @@ impl WorldSimulation {
             if let Some(assets) = actor
                 .model
                 .as_ref()
-                .and_then(|id| catalog.select(id, highwind))
+                .and_then(|id| catalog.select(id, appearance))
             {
                 let squared = delta.length_squared();
                 if actor.model.as_ref() == Some(&WorldModel::Buggy) {
@@ -386,7 +386,7 @@ impl WorldSimulation {
                 // The original Highwind spins its rear propeller only while it moves
                 // more than `sqrt(199)` units in a tick, looping over the propeller clip.
                 if actor.model.as_ref() == Some(&WorldModel::Highwind)
-                    && highwind == &HighwindModel::Original
+                    && appearance.highwind == HighwindModel::Original
                 {
                     if let Some(tail) = catalog.definitions.get(&WorldModel::Tail) {
                         if squared > 199.0 {

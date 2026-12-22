@@ -4,6 +4,7 @@
 //! actors own their bone entities, material instances, and playback phase.
 
 pub(super) mod animation;
+mod leader;
 mod load;
 pub(crate) mod presentation;
 pub(super) mod reconcile;
@@ -22,6 +23,7 @@ use lifestream_app::vfs::VFS as GameVfs;
 use lifestream_render::model::{skeleton::Skeleton, ModelMaterial};
 
 use bevy::prelude::*;
+use lifestream_formats::CharacterId;
 use lifestream_state::HighwindModel;
 use std::{collections::BTreeMap, sync::Arc};
 
@@ -42,6 +44,7 @@ impl Plugin for WorldModelPlugin {
         .add_systems(
             WorldPresent,
             (
+                leader::follow,
                 reconcile::reconcile,
                 reconcile::recolor,
                 presentation::present,
@@ -54,9 +57,12 @@ impl Plugin for WorldModelPlugin {
 }
 
 /// Selects the accepted scene's Highwind model before actor presentation starts.
+///
+/// [`leader::follow`] sets the figure of the leader before the first actor spawns.
 fn select_appearance(mut commands: Commands, runtime: Res<WorldRuntime>) {
-    commands.insert_resource(HighwindAppearance {
+    commands.insert_resource(WorldAppearance {
         highwind: runtime.state.configuration.selection.highwind,
+        leader: None,
     });
 }
 
@@ -86,16 +92,25 @@ fn load_assets(
 pub(crate) struct ModelCatalog {
     /// Definitions keyed by model identity; instances borrow their handles.
     pub(crate) definitions: BTreeMap<WorldModel, Arc<ModelAssets>>,
+    /// Figures of leaders without a world model, loaded when they first lead.
+    pub(crate) leaders: Vec<(CharacterId, Arc<ModelAssets>)>,
 }
 
 impl ModelCatalog {
-    /// Selects a model's registered assets for the scene's Highwind appearance.
+    /// Selects a model's registered assets for the appearance of the scene.
     pub fn select(
         &self,
         model: &WorldModel,
-        highwind: &HighwindModel,
+        appearance: &WorldAppearance,
     ) -> Option<&Arc<ModelAssets>> {
-        if model == &WorldModel::Highwind && highwind == &HighwindModel::Alternate {
+        let leader = appearance
+            .leader
+            .filter(|_| model == &WorldModel::Cloud)
+            .and_then(|leader| self.leaders.iter().find(|(id, _)| *id == leader));
+        if let Some((_, assets)) = leader {
+            Some(assets)
+        } else if model == &WorldModel::Highwind && appearance.highwind == HighwindModel::Alternate
+        {
             self.definitions.get(&WorldModel::AlternateHighwind)
         } else {
             self.definitions.get(model)
@@ -103,13 +118,15 @@ impl ModelCatalog {
     }
 }
 
-/// Selects the Highwind appearance for a world scene's model instances.
+/// Selects the appearance of a world scene's model instances.
 ///
 /// The model plugin replaces it on each scene entry. Model systems read it while the world runs.
 #[derive(Resource)]
-pub(crate) struct HighwindAppearance {
+pub(crate) struct WorldAppearance {
     /// Appearance selected from story or autosave context at scene entry.
     pub highwind: HighwindModel,
+    /// Leader whose figure the Cloud actor shows; [`None`] shows Cloud.
+    pub leader: Option<CharacterId>,
 }
 
 /// Retains mutable material instances until their actor hierarchy is removed.

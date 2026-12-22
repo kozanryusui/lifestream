@@ -9,8 +9,9 @@ use lifestream_app::scene::{Scene, SceneStack, WorldScene};
 
 use bevy::prelude::*;
 pub use lifestream_app::game::scene::WorldArrival;
+use lifestream_formats::CharacterId;
 pub use lifestream_state::WorldMapKind;
-use lifestream_state::WorldResourceSelection;
+use lifestream_state::{FF7Memory, WorldResourceSelection};
 
 /// Tracks world loading, gameplay, and field exit.
 ///
@@ -68,6 +69,27 @@ pub enum WorldLeader {
 }
 
 impl WorldLeader {
+    /// Selects the model for the leader of the party.
+    ///
+    /// Without a selectable leader, the first of Cloud, Tifa and Cid in the
+    /// party walks on the map. A selected leader without a world model uses
+    /// the Cloud actor; [`crate::model::WorldAppearance`] gives it the figure.
+    pub(crate) fn of_party(memory: &FF7Memory) -> Self {
+        let choices = [
+            (CharacterId::Cloud, Self::Cloud),
+            (CharacterId::Tifa, Self::Tifa),
+            (CharacterId::Cid, Self::Cid),
+        ];
+        let party = memory.party_members();
+        choices
+            .into_iter()
+            .find(|(character, _)| match memory.leader() {
+                Some(leader) => *character == leader,
+                None => party.contains(character),
+            })
+            .map_or(Self::Cloud, |(_, leader)| leader)
+    }
+
     /// Selects the actor model represented by this party leader.
     pub fn model(&self) -> WorldModel {
         match self {

@@ -173,21 +173,8 @@ fn return_from_menu(
     runtime: &mut WorldRuntime,
     fade: &mut WorldFade,
 ) {
-    let party = memory.memory.party_members();
-    let leader = if party.iter().any(|id| id.to_raw() == 0) {
-        WorldLeader::Cloud
-    } else if party.iter().any(|id| id.to_raw() == 2) {
-        WorldLeader::Tifa
-    } else if party.iter().any(|id| id.to_raw() == 8) {
-        WorldLeader::Cid
-    } else {
-        WorldLeader::Cloud
-    };
-    let leader_model = match leader {
-        WorldLeader::Cloud => WorldModel::Cloud,
-        WorldLeader::Tifa => WorldModel::Tifa,
-        WorldLeader::Cid => WorldModel::Cid,
-    };
+    let leader = WorldLeader::of_party(&memory.memory);
+    let leader_model = leader.model();
     let controlled = simulation.controlled;
     let playable = simulation.playable_leader().cloned();
     if let Some(actor) = playable
