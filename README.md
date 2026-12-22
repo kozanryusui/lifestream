@@ -72,7 +72,10 @@ Lifestream adds features that the original PC release does not have:
 
 - Analog stick movement on the field and on the world map.
 - An Options window with display mode, aspect ratio, resolution,
-  anti-aliasing, frame rate and language.
+  anti-aliasing, frame rate, stream API and language.
+- A [stream API](./doc/stream-api.md): other programs read the game state and
+  trigger traps, gifts and messages, for example for stream overlays and
+  viewer rewards.
 - Language switching between the installed languages.
 - Character rename from the Status screen at any time.
 - New Game+ with a selection of what carries over.
@@ -297,6 +300,7 @@ cargo run -p lgp -- create battle.lgp battle
 | [randomizer/](./randomizer/README.md) | Randomizer definition and field patches |
 | [apworld/](./apworld/lifestream/__init__.py) | Archipelago world of the randomizer |
 | [test2/](./test2/README.md) | Experimental compiler and decompiler of the modding languages |
+| [api/](./doc/stream-api.md) | Generated description of the stream API and an example overlay |
 | [doc/](./doc/README.md) | Player documentation and file format documentation |
 
 ## Reporting issues
