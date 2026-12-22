@@ -27,6 +27,9 @@
 //! battle traps through [`ForcedEncounter`] one after the other. Reverse
 //! Controls does not wait; a second trap adds its time.
 //!
+//! Other plugins request traps through [`ExternalTraps`], also in games
+//! without a randomizer session. These traps are not saved.
+//!
 //! The Sound Trap plays on [`SoundChannel::Extension`], so menu and script
 //! sounds do not cut it off; the second sound of Ultima plays on the system
 //! channel beside it. The Junon siren loops, so [`stop_trap_sounds`] stops
@@ -37,13 +40,16 @@ use crate::session::character_id;
 use crate::session::RandomizerSession;
 use crate::SAVE_SECTION;
 
-use bevy::prelude::{MessageReader, MessageWriter, Res, ResMut, Resource, State, Time};
+use bevy::prelude::{
+    Local, MessageReader, MessageWriter, Res, ResMut, Resource, State, SystemSet, Time,
+};
 use lifestream_app::game::encounter::{ForcedBattle, ForcedEncounter, ForcedEncounterStarted};
-use lifestream_app::game::GameMemory;
+use lifestream_app::game::{GameMemory, GameRandom};
 use lifestream_app::player_input::MovementReversal;
 use lifestream_app::resource::ItemCatalog;
 use lifestream_app::scene::{Scene, SceneStack};
 use lifestream_battle::checks::BattleStatusRequest;
+use lifestream_battle::view::BattleView;
 use lifestream_formats::{CharacterId, StatusEffect};
 use lifestream_media::audio::{PlaySound, SoundEffect, StopSound};
 use lifestream_randomizer_logic::definition::{Character, Trap};
@@ -90,7 +96,43 @@ const AP_DRAIN_PERCENT: u32 = 25;
 /// Remaining field and world map time of Reverse Controls; `None` while the
 /// controls are normal.
 #[derive(Resource, Debug, Default)]
-pub(crate) struct ReverseControls(Option<Duration>);
+pub struct ReverseControls(Option<Duration>);
+
+impl ReverseControls {
+    /// Returns the remaining field and world map time; zero while the controls are normal.
+    pub fn remaining(&self) -> Duration {
+        self.0.unwrap_or_default()
+    }
+}
+
+/// Orders the systems that spring the traps of [`ExternalTraps`] in [`Update`](bevy::prelude::Update).
+///
+/// An owner that changes the list before this set never springs a trap that
+/// it withdrew in the same frame.
+#[derive(SystemSet, Debug, Clone, PartialEq, Eq, Hash)]
+pub struct ExternalTrapSystems;
+
+/// Describes a trap that another plugin requests.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ExternalTrap {
+    /// Number that the owner gives the request; [`ExternalTraps::sprung`] returns it.
+    pub id: u64,
+    /// Trap to spring.
+    pub trap: Trap,
+}
+
+/// Lists the traps that another plugin requests, such as the stream API.
+///
+/// The owner fills [`Self::waiting`] and takes the ids out of
+/// [`Self::sprung`]. It can remove an entry at any time. These traps work in
+/// every game, also without a randomizer session, and are never saved.
+#[derive(Resource, Debug, Default)]
+pub struct ExternalTraps {
+    /// Traps that wait for their moment, in request order.
+    pub waiting: Vec<ExternalTrap>,
+    /// Ids of the traps that sprang, in order.
+    pub sprung: Vec<u64>,
+}
 
 /// Remaining playing time of a sprung siren; `None` while no siren plays.
 #[derive(Resource, Debug, Default)]
@@ -118,6 +160,11 @@ fn forced_battle(trap: &Trap) -> Option<ForcedBattle> {
         }),
         _ => None,
     }
+}
+
+/// Returns whether a trap waits for a battle, the field or the world map.
+fn waits_for_moment(trap: &Trap) -> bool {
+    !matches!(trap, Trap::Sound | Trap::ReverseControls) && condition(trap).is_none()
 }
 
 /// Returns the condition change of an immediate trap, or `None` for the
@@ -169,12 +216,12 @@ pub(crate) fn spring(
     battle: &mut MessageWriter<BattleStatusRequest>,
     (waiting, reverse): (&mut Vec<Trap>, &mut ReverseControls),
 ) {
-    info!("Randomizer trap {trap:?} springs");
+    info!("Trap {trap:?} springs");
     if *trap == Trap::ReverseControls {
         reverse.0 = Some(reverse.0.unwrap_or_default() + REVERSE_DURATION);
         return;
     }
-    if *trap != Trap::Sound && condition(trap).is_none() {
+    if waits_for_moment(trap) {
         waiting.push(*trap);
         return;
     }
@@ -197,6 +244,7 @@ pub(crate) fn spring(
             add_status: change.add_status,
             hp_divisor: change.hp_divisor,
             empty_limit_gauge: change.empty_limit_gauge,
+            ..BattleStatusRequest::default()
         });
     }
     // The Limit Reset Trap empties every character's gauge; the others hit
@@ -237,8 +285,7 @@ pub(crate) fn spring(
 
 /// Stops the siren of a Sound Trap once its playing time ends.
 ///
-/// Runs every update while a randomizer session exists; the time counts in
-/// every scene.
+/// Runs every update; the time counts in every scene.
 pub(crate) fn stop_trap_sounds(
     time: Res<Time>,
     mut siren: ResMut<TrapSiren>,
@@ -258,16 +305,115 @@ pub(crate) fn stop_trap_sounds(
     }
 }
 
+/// Springs the requested traps of other plugins that need no moment.
+///
+/// They spring in the field, on the world map, in menus and minigames, and
+/// while a combat runs. The result screen of a battle holds a copy of the
+/// party, so they wait there.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn spring_external_traps(
+    stack: Res<State<SceneStack>>,
+    view: BattleView,
+    memory: Option<ResMut<GameMemory>>,
+    mut external: ResMut<ExternalTraps>,
+    mut random: ResMut<GameRandom>,
+    mut sounds: MessageWriter<PlaySound>,
+    mut siren: ResMut<TrapSiren>,
+    mut battle: MessageWriter<BattleStatusRequest>,
+    mut reverse: ResMut<ReverseControls>,
+) {
+    if external.waiting.is_empty() {
+        return;
+    }
+    let Some(mut memory) = memory else {
+        return;
+    };
+    let in_battle = match stack.get().active {
+        Scene::Field | Scene::World | Scene::Menu | Scene::Minigame(_) => false,
+        Scene::Battle if view.in_combat() => true,
+        _ => return,
+    };
+    let external = &mut *external;
+    let sprung = &mut external.sprung;
+    external.waiting.retain(|entry| {
+        if waits_for_moment(&entry.trap) {
+            return true;
+        }
+        spring(
+            &entry.trap,
+            &mut memory.memory,
+            in_battle,
+            &mut random.rng,
+            &mut sounds,
+            &mut siren,
+            &mut battle,
+            // These traps never go to the waiting list.
+            (&mut Vec::new(), &mut reverse),
+        );
+        sprung.push(entry.id);
+        false
+    });
+}
+
+/// Releases a waiting trap when its moment came; returns whether it acted.
+///
+/// Battle traps never act here; the field and the world map start them.
+fn release(
+    trap: &Trap,
+    scene: &Scene,
+    in_combat: bool,
+    memory: &mut GameMemory,
+    catalog: Option<&ItemCatalog>,
+    battle: &mut MessageWriter<BattleStatusRequest>,
+) -> bool {
+    if let Some(status) = battle_status(trap) {
+        if in_combat {
+            info!("Trap {trap:?} acts in the battle");
+            battle.write(BattleStatusRequest {
+                add_status: Some(status),
+                ..BattleStatusRequest::default()
+            });
+        }
+        return in_combat;
+    }
+    if !matches!(scene, Scene::Field | Scene::World) {
+        return false;
+    }
+    let memory = &mut memory.memory;
+    match trap {
+        Trap::GilTax => {
+            let tax = u32::try_from(u64::from(memory.gil()) * u64::from(GIL_TAX_PERCENT) / 100)
+                .unwrap_or(0);
+            memory.remove_gil(tax);
+            info!("Trap {trap:?} takes {tax} gil");
+            true
+        }
+        Trap::ApDrain => match catalog {
+            Some(catalog) => {
+                memory.drain_materia_ap(&catalog.0, AP_DRAIN_PERCENT);
+                info!("Trap {trap:?} drains the materia");
+                true
+            }
+            None => false,
+        },
+        _ => false,
+    }
+}
+
 /// Springs the waiting traps whose moment came and requests the next battle
 /// trap.
 ///
-/// Runs every update. A battle trap leaves the list only when the field or
-/// the world map reports its battle with [`ForcedEncounterStarted`]; until
-/// then [`ForcedEncounter`] requests the first one. Without a session the
-/// request clears.
+/// Runs every update for the traps of the session and of [`ExternalTraps`].
+/// A battle trap leaves its list only when the field or the world map
+/// reports its battle with [`ForcedEncounterStarted`]; until then
+/// [`ForcedEncounter`] requests the first one, the traps of the session
+/// first. Only the session is saved.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn release_waiting_traps(
     stack: Res<State<SceneStack>>,
-    session: Option<ResMut<RandomizerSession>>,
+    view: BattleView,
+    mut session: Option<ResMut<RandomizerSession>>,
+    mut external: ResMut<ExternalTraps>,
     memory: Option<ResMut<GameMemory>>,
     catalog: Option<Res<ItemCatalog>>,
     (mut forced, mut started): (
@@ -276,59 +422,64 @@ pub(crate) fn release_waiting_traps(
     ),
     mut battle: MessageWriter<BattleStatusRequest>,
 ) {
-    let (Some(mut session), Some(mut memory)) = (session, memory) else {
-        forced.pending = None;
+    let has_traps = !external.waiting.is_empty()
+        || session
+            .as_ref()
+            .is_some_and(|session| !session.state.waiting_traps.is_empty());
+    let (true, Some(mut memory)) = (has_traps, memory) else {
+        if forced.pending.is_some() {
+            forced.pending = None;
+        }
         started.clear();
         return;
     };
-    let waiting = &mut session.state.waiting_traps;
-    let before = waiting.len();
+    let ExternalTraps {
+        waiting: requested,
+        sprung,
+    } = &mut *external;
+    let mut none = Vec::new();
+    let saved = match &mut session {
+        Some(session) => &mut session.state.waiting_traps,
+        None => &mut none,
+    };
+    let before = saved.len();
     for report in started.read() {
-        if let Some(position) = waiting
-            .iter()
-            .position(|trap| forced_battle(trap) == Some(report.battle))
-        {
-            let trap = waiting.remove(position);
-            info!("Randomizer trap {trap:?} starts its battle");
+        let starts = |trap: &Trap| forced_battle(trap) == Some(report.battle);
+        if let Some(position) = saved.iter().position(starts) {
+            let trap = saved.remove(position);
+            info!("Trap {trap:?} starts its battle");
+        } else if let Some(position) = requested.iter().position(|entry| starts(&entry.trap)) {
+            let entry = requested.remove(position);
+            info!("Trap {:?} starts its battle", entry.trap);
+            sprung.push(entry.id);
         }
     }
     let scene = &stack.get().active;
-    if *scene == Scene::Battle {
-        waiting.retain(|trap| {
-            let Some(status) = battle_status(trap) else {
-                return true;
-            };
-            info!("Randomizer trap {trap:?} acts in the battle");
-            battle.write(BattleStatusRequest {
-                add_status: Some(status),
-                ..BattleStatusRequest::default()
-            });
-            false
-        });
+    let in_combat = *scene == Scene::Battle && view.in_combat();
+    let catalog = catalog.as_deref();
+    saved.retain(|trap| !release(trap, scene, in_combat, &mut memory, catalog, &mut battle));
+    requested.retain(|entry| {
+        let acted = release(
+            &entry.trap,
+            scene,
+            in_combat,
+            &mut memory,
+            catalog,
+            &mut battle,
+        );
+        if acted {
+            sprung.push(entry.id);
+        }
+        !acted
+    });
+    forced.pending = saved
+        .iter()
+        .chain(requested.iter().map(|entry| &entry.trap))
+        .find_map(forced_battle);
+    if saved.len() == before {
+        return;
     }
-    if matches!(scene, Scene::Field | Scene::World) {
-        let memory = &mut memory.memory;
-        waiting.retain(|trap| match trap {
-            Trap::GilTax => {
-                let tax = u32::try_from(u64::from(memory.gil()) * u64::from(GIL_TAX_PERCENT) / 100)
-                    .unwrap_or(0);
-                memory.remove_gil(tax);
-                info!("Randomizer trap {trap:?} takes {tax} gil");
-                false
-            }
-            Trap::ApDrain => match &catalog {
-                Some(catalog) => {
-                    memory.drain_materia_ap(&catalog.0, AP_DRAIN_PERCENT);
-                    info!("Randomizer trap {trap:?} drains the materia");
-                    false
-                }
-                None => true,
-            },
-            _ => true,
-        });
-    }
-    forced.pending = waiting.iter().find_map(forced_battle);
-    if waiting.len() != before {
+    if let Some(session) = &session {
         if let Err(failure) = memory.memory.set_save_section(SAVE_SECTION, &session.state) {
             error!("Randomizer save section: {failure:#}");
         }
@@ -338,16 +489,19 @@ pub(crate) fn release_waiting_traps(
 /// Counts down Reverse Controls and publishes it to [`MovementReversal`].
 ///
 /// Runs every update. The time counts only while the field or the world map
-/// is the active scene, so battles and menus do not use it up. Without a
-/// session the controls are normal.
+/// is the active scene, so battles and menus do not use it up. A load or a
+/// new game ends it.
 pub(crate) fn run_reverse_controls(
     stack: Res<State<SceneStack>>,
     time: Res<Time>,
-    session: Option<Res<RandomizerSession>>,
+    memory: Option<Res<GameMemory>>,
+    mut replacements: Local<u32>,
     mut reverse: ResMut<ReverseControls>,
     mut reversal: ResMut<MovementReversal>,
 ) {
-    if session.is_none() {
+    let current = memory.map_or(0, |memory| memory.replacements);
+    if *replacements != current {
+        *replacements = current;
         reverse.0 = None;
     }
     if let Some(remaining) = reverse.0 {
@@ -356,7 +510,7 @@ pub(crate) fn run_reverse_controls(
                 .checked_sub(time.delta())
                 .filter(|left| !left.is_zero());
             if reverse.0.is_none() {
-                info!("Randomizer Reverse Controls end");
+                info!("Reverse Controls end");
             }
         }
     }

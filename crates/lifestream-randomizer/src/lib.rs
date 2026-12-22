@@ -45,6 +45,7 @@
 //! | [`shinra`] | Shinra Building key cards of the progressive key card item |
 //! | [`session`] | Session resource, checks and item grants |
 //! | [`reception`] | Overlay of items from outside the game |
+//! | [`progress`] | Goal, area and item progress for the tracker and other plugins; reports of new checks |
 //! | [`battle`] | Boss and enemy check items, extra battle drops and boss wins |
 //! | [`goal`] | Goal query answers |
 //! | [`hints`] | Hint texts and shown hints |
@@ -71,6 +72,7 @@ mod keys;
 mod music;
 mod options;
 mod patches;
+mod progress;
 mod reception;
 mod session;
 mod shinra;
@@ -87,11 +89,16 @@ pub use archipelago::{
 };
 pub use connection::ArchipelagoLoginText;
 pub use options::{RandomizerOptionOverrides, RandomizerSeedText};
+pub use progress::{
+    BossDefeated, LocationChecked, ProgressCount, ProgressView, RandomizerProgress,
+};
+pub use reception::Announcement;
 pub use session::{
     ExternalItem, ItemReceived, RandomizerBattleTestItems, RandomizerSession, RandomizerTestItems,
     ReceivedIndex,
 };
 pub use start::RandomizerStartOverride;
+pub use traps::{ExternalTrap, ExternalTrapSystems, ExternalTraps, ReverseControls};
 
 use bevy::prelude::*;
 use bevy_clipboard::Clipboard;
@@ -182,6 +189,8 @@ impl Plugin for RandomizerPlugin {
             )
             .add_message::<ExternalItem>()
             .add_message::<ItemReceived>()
+            .add_message::<LocationChecked>()
+            .add_message::<BossDefeated>()
             .add_message::<ConnectArchipelago>()
             .add_message::<GoalReached>()
             .add_message::<hints::HintShown>()
@@ -205,12 +214,20 @@ impl Plugin for RandomizerPlugin {
             .init_resource::<reception::ReceptionOverlay>()
             .init_resource::<traps::TrapSiren>()
             .init_resource::<traps::ReverseControls>()
+            .init_resource::<traps::ExternalTraps>()
+            .add_message::<reception::Announcement>()
             .init_resource::<ForcedEncounter>()
             .init_resource::<MovementReversal>()
             .add_message::<ForcedEncounterStarted>()
             .add_systems(
                 Update,
-                (traps::release_waiting_traps, traps::run_reverse_controls)
+                (
+                    traps::spring_external_traps,
+                    traps::release_waiting_traps,
+                    traps::run_reverse_controls,
+                    traps::stop_trap_sounds,
+                )
+                    .in_set(ExternalTrapSystems)
                     .after(session::deliver_items),
             )
             .add_systems(
@@ -300,7 +317,7 @@ impl Plugin for RandomizerPlugin {
                         session::send_battle_test_items,
                         session::queue_external_items,
                         session::deliver_items,
-                        traps::stop_trap_sounds,
+                        progress::report_progress,
                         start::sync_phs_visibility,
                         patches::refresh_menus,
                     )

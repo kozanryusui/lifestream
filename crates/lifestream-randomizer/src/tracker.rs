@@ -22,8 +22,10 @@
 //! and do not show. Each list that OK opens shows above the list below it,
 //! and Cancel returns to that list.
 
-use crate::ending::{EMERALD_DEFEATED, RUBY_DEFEATED, WEAPON_FLAGS};
 use crate::goal::{owned_items, session_options};
+use crate::progress::{
+    area_counts, area_name, counted_conditions, goal_name, hunted_weapons, location_areas,
+};
 use crate::session::RandomizerSession;
 use crate::RandomizerDefinition;
 
@@ -42,9 +44,8 @@ use lifestream_menu::option_list::{
 use lifestream_menu::{ShopData, ShopExtensions, ShopOffer};
 use lifestream_randomizer_logic::definition::{Binding, Definition, LocationKind};
 use lifestream_randomizer_logic::logic::Logic;
-use lifestream_randomizer_logic::rule::{OptionValue, Rule, State};
-use lifestream_randomizer_logic::save::checks_needed;
-use lifestream_state::{BankId, FF7Memory};
+use lifestream_randomizer_logic::rule::{Rule, State};
+use lifestream_state::FF7Memory;
 use log::error;
 use std::collections::BTreeMap;
 use std::iter;
@@ -195,80 +196,31 @@ fn label_row(label: &str, help: &str) -> OptionListRow {
 /// `enemy_level` is the level that scaled enemies move toward, or `None`
 /// while level scaling moves no enemy.
 fn goal_page(
-    options: &BTreeMap<&str, OptionValue>,
+    definition: &Definition,
     answers: &FieldScriptAnswers,
     session: &RandomizerSession,
     memory: &FF7Memory,
     enemy_level: Option<u8>,
 ) -> OptionListPage {
-    let answer = |query: u16| answers.0 .0.get(&query).copied().unwrap_or(0);
-    let text = |key: &str| match options.get(key) {
-        Some(OptionValue::Text(value)) => value.as_str(),
-        _ => "",
-    };
-    let number = |key: &str| match options.get(key) {
-        Some(OptionValue::Integer(value)) => u32::try_from(*value).unwrap_or(0),
-        _ => 0,
-    };
-    let goal = match text("goal") {
-        "holy" => "Holy Materia hunt",
-        "weapon_hunt" => "Weapon Hunt",
-        "item_collection" => "Item Collection",
-        _ => "Beat Sephiroth",
+    let open = |query: u16| {
+        let answer = answers.0 .0.get(&query).copied().unwrap_or(0);
+        if answer == 1 { "Open" } else { "Closed" }.to_string()
     };
     let mut rows = vec![
-        value_row("Goal", goal.to_string()),
+        value_row("Goal", goal_name(definition, session).to_string()),
         // Query 2 opens the crater barrier, query 1 the final descent.
-        value_row(
-            "Crater barrier",
-            if answer(2) == 1 { "Open" } else { "Closed" }.to_string(),
-        ),
-        value_row(
-            "Final descent",
-            if answer(1) == 1 { "Open" } else { "Closed" }.to_string(),
-        ),
+        value_row("Crater barrier", open(2)),
+        value_row("Final descent", open(1)),
     ];
-    // Queries 3 to 12 hold owned and needed counts; a needed count of 0 marks
-    // a condition that is off.
-    for (label, owned, needed) in [
-        ("Huge Materia", 3, 4),
-        ("Jenova bosses", 5, 6),
-        ("Bosses", 7, 8),
-        ("Holy Materia fragments", 9, 10),
-        ("Characters", 11, 12),
-    ] {
-        if answer(needed) > 0 {
-            rows.push(value_row(
-                label,
-                format!("{}/{}", answer(owned), answer(needed)),
-            ));
-        }
+    for condition in counted_conditions(definition, session, answers) {
+        rows.push(value_row(
+            &condition.name,
+            format!("{}/{}", condition.current, condition.needed),
+        ));
     }
-    // The checks count past the 255 of a query answer, so they come from the save state.
-    let checks = text("goal") == "item_collection"
-        || (text("goal") == "sephiroth"
-            && options.get("item_hunt") == Some(&OptionValue::Integer(1)));
-    if checks {
-        let (checked, total) = session.state.check_counts();
-        let needed = checks_needed(total, number("item_collection_percent"));
-        rows.push(value_row("Checks", format!("{checked}/{needed}")));
-    }
-    if text("goal") == "weapon_hunt" {
-        let flags = memory.read_u8(&BankId::Bank1U8, WEAPON_FLAGS);
-        let target = text("weapon_hunt_target");
-        for (label, bit, shown) in [
-            ("Emerald WEAPON", EMERALD_DEFEATED, target != "ruby"),
-            ("Ruby WEAPON", RUBY_DEFEATED, target != "emerald"),
-        ] {
-            if shown {
-                let state = if flags & bit != 0 {
-                    "Defeated"
-                } else {
-                    "Alive"
-                };
-                rows.push(value_row(label, state.to_string()));
-            }
-        }
+    for (weapon, defeated) in hunted_weapons(definition, session, memory) {
+        let state = if defeated { "Defeated" } else { "Alive" };
+        rows.push(value_row(weapon, state.to_string()));
     }
     if let Some(level) = enemy_level {
         rows.push(value_row("Enemy level", level.to_string()));
@@ -303,16 +255,8 @@ fn tracker_list(
         options: options.clone(),
     };
     let state = &session.state;
-    let group_of = |region: &str| {
-        definition
-            .regions
-            .iter()
-            .find(|candidate| candidate.key == region)
-            .map_or(region.to_string(), |region| region.group.clone())
-    };
-
     // Checked and total randomized locations per tracker group, in definition order.
-    let mut areas: Vec<(String, u32, u32)> = Vec::new();
+    let areas = area_counts(definition, session, &location_areas(&logic));
     let mut reachable = Vec::new();
     let mut enemy_checks = false;
     let mut enemies = Vec::new();
@@ -322,22 +266,14 @@ fn tracker_list(
             continue;
         }
         enemy_checks |= location.kind == LocationKind::Enemy;
-        let checked = state.checked.contains(&location.id);
-        // A moved boss counts in the area of its site and shows the name of
-        // the site, so the tracker does not tell which boss fights there.
-        let site = logic.site(index).unwrap_or(location);
-        let group = group_of(&site.region);
-        let name = site.name.clone();
-        match areas.iter_mut().find(|(name, ..)| *name == group) {
-            Some((_, done, total)) => {
-                *done += u32::from(checked);
-                *total += 1;
-            }
-            None => areas.push((group.clone(), u32::from(checked), 1)),
-        }
-        if checked {
+        if state.checked.contains(&location.id) {
             continue;
         }
+        // A moved boss shows the area and the name of its site, so the
+        // tracker does not tell which boss fights there.
+        let site = logic.site(index).unwrap_or(location);
+        let group = area_name(definition, site);
+        let name = site.name.clone();
         if !reach.locations.contains(location.key.as_str()) {
             continue;
         }
@@ -387,32 +323,28 @@ fn tracker_list(
             ),
         );
     }
-    let ordered: BTreeMap<&str, OptionValue> = options.into_iter().collect();
-    let (all_done, all_total) = areas
-        .iter()
-        .fold((0, 0), |(done, total), (_, area_done, area_total)| {
-            (done + area_done, total + area_total)
-        });
-    let mut pages = vec![
-        goal_page(&ordered, answers, session, &memory.memory, enemy_level),
-        OptionListPage {
-            name: "Areas".to_string(),
-            rows: iter::once(value_row("Total", format!("{all_done}/{all_total}")))
-                .chain(
-                    areas
-                        .into_iter()
-                        .map(|(name, done, total)| value_row(&name, format!("{done}/{total}"))),
-                )
-                .collect(),
-        },
-        OptionListPage {
-            name: "Reachable".to_string(),
-            rows: vec![OptionListRow {
-                key: CHECKS_ROW.to_string(),
-                ..label_row("Show available checks.", "Lists the reachable checks.")
-            }],
-        },
-    ];
+    let (all_done, all_total) = areas.iter().fold((0, 0), |(done, total), area| {
+        (done + area.current, total + area.needed)
+    });
+    let mut pages =
+        vec![
+            goal_page(definition, answers, session, &memory.memory, enemy_level),
+            OptionListPage {
+                name: "Areas".to_string(),
+                rows: iter::once(value_row("Total", format!("{all_done}/{all_total}")))
+                    .chain(areas.iter().map(|area| {
+                        value_row(&area.name, format!("{}/{}", area.current, area.needed))
+                    }))
+                    .collect(),
+            },
+            OptionListPage {
+                name: "Reachable".to_string(),
+                rows: vec![OptionListRow {
+                    key: CHECKS_ROW.to_string(),
+                    ..label_row("Show available checks.", "Lists the reachable checks.")
+                }],
+            },
+        ];
     if enemy_checks {
         pages.push(OptionListPage {
             name: "Enemies".to_string(),
