@@ -41,6 +41,7 @@ pub mod rotation;
 mod shadow;
 mod state;
 pub mod swirl;
+pub mod view;
 #[cfg(feature = "dev-tools")]
 mod viewer;
 

@@ -67,6 +67,11 @@ pub struct BattleInventoryUpdate {
 }
 
 impl FF7Memory {
+    /// Reads the saved count of field and world battles; it wraps at 16 bits.
+    pub fn battle_count(&self) -> u16 {
+        self.read_u16(&BankId::Bank1U16, u16::from(BATTLE_COUNT))
+    }
+
     /// Reads the saved escape/removal outcome count used by Chocobuckle.
     pub fn battle_escape_count(&self) -> u16 {
         self.read_u16(&BankId::Bank1U16, u16::from(BATTLE_ESCAPE_COUNT))

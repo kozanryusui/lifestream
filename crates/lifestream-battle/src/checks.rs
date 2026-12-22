@@ -191,7 +191,7 @@ pub struct FormationSwaps {
 
 /// Requests a condition change of the living party members during a battle.
 ///
-/// Other plugins write it, for example for randomizer traps. The battle
+/// Other plugins write it, for example for randomizer traps and the stream API. The battle
 /// applies it at the next settled action boundary, so no resolving action
 /// overwrites it, and saves the result at the end as usual. Sadness and Fury
 /// cancel each other as an action's would.
@@ -203,6 +203,10 @@ pub struct BattleStatusRequest {
     pub hp_divisor: Option<NonZeroU16>,
     /// Whether the limit gauges empty.
     pub empty_limit_gauge: bool,
+    /// Whether HP and MP rise to their maxima.
+    pub restore: bool,
+    /// Whether the limit gauges fill; a gauge that a transformation blocks stays.
+    pub fill_limit_gauge: bool,
 }
 
 /// Decides whether battles teach Limits from kills and uses.

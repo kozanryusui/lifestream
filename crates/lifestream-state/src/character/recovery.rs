@@ -19,6 +19,10 @@ pub struct ConditionChange {
     pub hp_divisor: Option<NonZeroU16>,
     /// Whether the limit gauge empties.
     pub empty_limit_gauge: bool,
+    /// Whether HP and MP rise to their maxima; a dead character stays dead.
+    pub restore: bool,
+    /// Whether the limit gauge of a living character fills.
+    pub fill_limit_gauge: bool,
 }
 
 /// Describes calculated vitals and an optional item effect guarded by a character snapshot.
@@ -81,7 +85,7 @@ impl FF7Memory {
     ///
     /// Sadness and Fury exclude each other: adding one while the other is
     /// active only removes the other, as in battle. The HP divisor keeps at
-    /// least 1 HP. Returns `false` and
+    /// least 1 HP. A restore uses the stored maxima. Returns `false` and
     /// changes nothing for characters without a record.
     pub fn change_character_condition(
         &mut self,
@@ -111,6 +115,15 @@ impl FF7Memory {
         }
         if change.empty_limit_gauge {
             record.limit_bar_status = 0;
+        }
+        if record.hp_current > 0 {
+            if change.restore {
+                record.hp_current = record.hp_max;
+                record.mp_current = record.mp_max;
+            }
+            if change.fill_limit_gauge {
+                record.limit_bar_status = u8::MAX;
+            }
         }
         true
     }

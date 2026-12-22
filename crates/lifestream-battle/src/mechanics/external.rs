@@ -5,8 +5,8 @@
 //! [`apply`] changes every living party member: a status (Sadness and Fury
 //! cancel each other and Slow and Haste replace each other as an action's
 //! would; a protected status, such as from a Ribbon, stays off, as with the
-//! Battle Square handicaps), the HP divided with at least 1 left, and the
-//! limit gauge emptied. The settle systems that follow publish
+//! Battle Square handicaps), the HP divided with at least 1 left, the
+//! limit gauge emptied or filled, and HP and MP restored. The settle systems that follow publish
 //! the HP and settle the statuses in the same frame, and the battle writeback
 //! saves them as usual.
 
@@ -89,12 +89,22 @@ pub(crate) fn apply(
                 let hp = vitals.0.hp;
                 vitals.0.hp = (hp / u32::from(divisor.get())).max(1).min(hp);
             }
-            if request.empty_limit_gauge {
-                if let Some(mut limit) = limit {
+            if request.restore {
+                vitals.0.hp = vitals.0.hp_max;
+                vitals.0.mp = vitals.0.mp_max;
+            }
+            if let Some(mut limit) = limit {
+                if request.empty_limit_gauge {
                     limit.amount = 0;
                     limit.target = 0;
                     limit.displayed = 0;
+                } else if request.fill_limit_gauge && !limit.blocked {
+                    // The displayed gauge rises to the target, as after a hit.
+                    limit.amount = u8::MAX;
+                    limit.target = u8::MAX;
                 }
+            }
+            if request.empty_limit_gauge {
                 if let Some(mut atb) = atb {
                     atb.limit_boost = false;
                 }
