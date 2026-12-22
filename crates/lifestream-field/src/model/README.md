@@ -43,6 +43,8 @@ The display and render offsets sit above the rotation joint so their translation
 - `lighting.rs`: GPU field-model lighting state upload, ambient floor handling, script-driven custom-lighting matrix state, shallow-water source-color overrides, and material uniform updates.
 - `eyes.rs`: HRC-based eye texture identity classification, closed-eye texture selection, root eye state, BLINK/EYETX message handling, and automatic blink updates.
 - `shine.rs`: Runtime state, VM message application, render-object preset selection, and shader parameter export for `KAWAI/0D` SHINE.
+- `cast.rs`: Selects the figure and clips that stand in for Cloud when another character leads the party.
+- `recast.rs`: Changes the loaded figures when the party leader changes.
 - `subobject.rs`: KAWAI sub-object index storage, `KAWAI/0A` visibility mask application, and `KAWAI/FF` model-effect reset handling.
 
 ## Integration Links
