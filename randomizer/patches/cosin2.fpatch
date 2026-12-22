@@ -89,7 +89,7 @@ entity red {
     entry contact own {
         start {
             if leads == 4 {
-                request(red.talk, priority=1)
+                request(red.talk, priority=6)
             }
             return
         }
@@ -122,6 +122,9 @@ entity red {
             # Red XIII stays at the gate until the field loads again; the
             # init does not show him once the gate is open.
             interaction.enabled(value=false)
+            if leads == 4 {
+                collision.enabled(value=false)
+            }
             player.enabled(value=true)
             menu.enabled(value=true)
             return

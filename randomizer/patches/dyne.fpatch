@@ -52,6 +52,8 @@ entity dyne {
             # Signal 58902 returns the party of the player.
             host.signal(id=58902)
             wait(frames=2)
+            # Gives the control back to the leader, who is in the party already.
+            party.add(character=Cloud)
             set dyne_done
             interaction.enabled(value=false)
             collision.enabled(value=false)

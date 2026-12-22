@@ -228,7 +228,7 @@ entity ballet {
             host.query(query=55, into=leads)
             if leads == 1 {
                 if not ballet_gift {
-                    request(ballet.talk, priority=1)
+                    request(ballet.talk, priority=6)
                 }
             }
             return
@@ -295,7 +295,7 @@ entity tifa {
             host.query(query=55, into=leads)
             if leads == 2 {
                 if not tifa_gift {
-                    request(tifa.talk, priority=1)
+                    request(tifa.talk, priority=6)
                 }
             }
             return
@@ -362,7 +362,7 @@ entity red {
             host.query(query=55, into=leads)
             if leads == 4 {
                 if not red_gift {
-                    request(red.talk, priority=1)
+                    request(red.talk, priority=6)
                 }
             }
             return
@@ -429,7 +429,7 @@ entity cid {
             host.query(query=55, into=leads)
             if leads == 8 {
                 if not cid_gift {
-                    request(cid.talk, priority=1)
+                    request(cid.talk, priority=6)
                 }
             }
             return
@@ -496,7 +496,7 @@ entity cait {
             host.query(query=55, into=leads)
             if leads == 6 {
                 if not cait_gift {
-                    request(cait.talk, priority=1)
+                    request(cait.talk, priority=6)
                 }
             }
             return
@@ -565,7 +565,7 @@ entity yufi {
             host.query(query=55, into=leads)
             if leads == 5 {
                 if not yufi_gift {
-                    request(yufi.talk, priority=1)
+                    request(yufi.talk, priority=6)
                 }
             }
             return
@@ -634,7 +634,7 @@ entity vincent {
             host.query(query=55, into=leads)
             if leads == 7 {
                 if not vincent_gift {
-                    request(vincent.talk, priority=1)
+                    request(vincent.talk, priority=6)
                 }
             }
             return

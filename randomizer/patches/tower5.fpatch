@@ -74,6 +74,8 @@ entity goriki {
                         call(init.slot5, priority=6)
                         host.signal(id=58902)
                         wait(frames=2)
+                        # Gives the control back to the leader, who is in the party already.
+                        party.add(character=Cloud)
                         if fight_result & 1 {
                         } else {
                             set gorky_won
@@ -107,6 +109,7 @@ entity shake {
                         call(init.slot5, priority=6)
                         host.signal(id=58902)
                         wait(frames=2)
+                        party.add(character=Cloud)
                         if fight_result & 1 {
                         } else {
                             set shake_won
@@ -140,6 +143,7 @@ entity tiehofu {
                         call(init.slot5, priority=6)
                         host.signal(id=58902)
                         wait(frames=2)
+                        party.add(character=Cloud)
                         if fight_result & 1 {
                         } else {
                             set chekhov_won
@@ -173,6 +177,7 @@ entity sutanif {
                         call(init.slot5, priority=6)
                         host.signal(id=58902)
                         wait(frames=2)
+                        party.add(character=Cloud)
                         if fight_result & 1 {
                         } else {
                             set staniv_won
@@ -205,6 +210,7 @@ entity godoh {
                     call(init.slot5, priority=6)
                     host.signal(id=58902)
                     wait(frames=2)
+                    party.add(character=Cloud)
                     if fight_result & 1 {
                         player.enabled(value=true)
                         menu.enabled(value=true)

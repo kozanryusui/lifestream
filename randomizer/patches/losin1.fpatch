@@ -96,7 +96,7 @@ entity aerith new {
     entry contact {
         start {
             if leads == 3 {
-                request(aerith.talk, priority=1)
+                request(aerith.talk, priority=6)
             }
             return
         }

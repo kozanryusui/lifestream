@@ -26,6 +26,8 @@ pub(crate) struct RestingParty {
     leader: CharacterId,
     /// Members in PHS order, as real identities.
     members: [CharacterId; PARTY_SLOT_COUNT],
+    /// Members in battle order.
+    battle_order: [CharacterId; PARTY_SLOT_COUNT],
 }
 
 /// Returns whether a party slot holds a character.
@@ -58,7 +60,11 @@ impl FF7Memory {
             return;
         }
         let members = self.phs_party();
-        self.extension.resting_party = Some(RestingParty { leader, members });
+        self.extension.resting_party = Some(RestingParty {
+            leader,
+            members,
+            battle_order: self.party_members(),
+        });
         self.extension.leader = Some(CharacterId::Cloud);
         self.set_field_party_members(members);
     }
@@ -71,7 +77,7 @@ impl FF7Memory {
         };
         self.extension.leader = Some(party.leader);
         self.set_field_party_members(party.members.map(|member| self.seat(member)));
-        self.reconcile_menu_party_from_field();
+        self.set_party_members(party.battle_order);
     }
 
     /// Translates between a script identity and the real identity.
