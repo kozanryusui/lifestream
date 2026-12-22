@@ -33,8 +33,9 @@ pub(super) struct RenderObjectSource {
 /// `skeleton` is the skeleton file that draws the model, with or without its
 /// extension.
 pub(super) fn load_sources(vfs: &VFS, model: &ModelData, skeleton: &str) -> Result<ModelSources> {
+    let stem = skeleton.split('.').next().unwrap_or(skeleton);
     let hrc = vfs
-        .get_parsed::<HRC>(&format!("ff7/data/field/{skeleton}"))
+        .get_parsed::<HRC>(&format!("ff7/data/field/{stem}.hrc"))
         .with_context(|| format!("required skeleton {skeleton} for model {}", model.name))?;
     let identity = eyes::FieldModelBlinkIdentity::from_hrc(skeleton);
     let names = identity.closed_eye_texture_names();
