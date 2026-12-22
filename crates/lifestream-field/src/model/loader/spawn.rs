@@ -136,15 +136,11 @@ impl FieldModelLoader<'_, '_, '_> {
     /// Inserts root components that depend on collected model render data.
     pub(super) fn insert_root_components(
         &mut self,
-        field_name: &str,
-        field_model_id: usize,
-        model: &ModelData,
         root: Entity,
         built_meshes: FieldModelBuiltMeshes,
         shine_groups: Vec<shine::FieldModelShineGroup>,
     ) {
-        let mut root_entity = self.commands.entity(root);
-        root_entity.insert((
+        self.commands.entity(root).insert((
             eyes::FieldModelEyes::new(built_meshes.eye_slots),
             FieldModelMeshEntities {
                 meshes: built_meshes.mesh_entities,
@@ -153,12 +149,5 @@ impl FieldModelLoader<'_, '_, '_> {
                 groups: shine_groups,
             },
         ));
-        if let Some(light_state) =
-            lighting::FieldModelLightState::from_model(field_name, field_model_id, model)
-        {
-            root_entity.insert(light_state);
-        } else {
-            warn!("Field model {} has invalid light data", model.name);
-        }
     }
 }

@@ -27,8 +27,8 @@ use bevy::prelude::*;
 use lifestream_vm_field::AnimationCommand;
 
 pub(crate) use play::{
-    FieldAnimation, FieldAnimationReplayPolicy, FieldAnimationSetSpeedMessage,
-    FieldMovementAnimationPlayMessage,
+    field_animation_resume_clip, FieldAnimation, FieldAnimationReplayPolicy,
+    FieldAnimationSetSpeedMessage, FieldMovementAnimationPlayMessage,
 };
 #[cfg(feature = "dev-tools")]
 pub(crate) use state::FieldAnimationPlaybackState;

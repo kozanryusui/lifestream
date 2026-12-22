@@ -29,11 +29,14 @@ pub(super) struct RenderObjectSource {
 }
 
 /// Loads required source files and resolves optional texture fallbacks.
-pub(super) fn load_sources(vfs: &VFS, model: &ModelData) -> Result<ModelSources> {
+///
+/// `skeleton` is the skeleton file that draws the model, with or without its
+/// extension.
+pub(super) fn load_sources(vfs: &VFS, model: &ModelData, skeleton: &str) -> Result<ModelSources> {
     let hrc = vfs
-        .get_parsed::<HRC>(&format!("ff7/data/field/{}", model.hrc))
-        .with_context(|| format!("required skeleton {} for model {}", model.hrc, model.name))?;
-    let identity = eyes::FieldModelBlinkIdentity::from_hrc(&model.hrc);
+        .get_parsed::<HRC>(&format!("ff7/data/field/{skeleton}"))
+        .with_context(|| format!("required skeleton {skeleton} for model {}", model.name))?;
+    let identity = eyes::FieldModelBlinkIdentity::from_hrc(skeleton);
     let names = identity.closed_eye_texture_names();
     let closed_eyes =
         [names.first, names.second].map(|name| name.and_then(|name| load_texture(vfs, name)));

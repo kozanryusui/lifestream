@@ -99,6 +99,8 @@ pub struct Field {
     pub fld: FLD,
     /// Validated model payloads consumed by the content-load pass.
     pub(crate) models: Vec<model::FieldModelPayload>,
+    /// Characters that replace those of the field models.
+    pub(crate) cast: model::FieldCast,
 }
 
 /// Tracks field loading, gameplay, map jump pauses and scene cleanup.
@@ -449,19 +451,20 @@ fn field_load_request_listener(
 pub fn field_insert_loaded_data(
     commands: &mut Commands,
     vfs: &VFS,
-    fld: FLD,
+    field: data::LoadedField,
     map_id: u16,
     memory: Option<FF7Memory>,
 ) -> AnyResult<()> {
+    let data::LoadedField { fld, cast } = field;
     let vm = FieldVM::from_field(&fld, map_id)?;
-    let models = model::prepare_field_models(vfs, &fld)?;
+    let models = model::prepare_field_models(vfs, &fld, &cast)?;
     map::jump::field_map_jump_clear_pending(commands);
     commands.remove_resource::<FieldVmInitialized>();
     commands.insert_resource(PendingFieldVm {
         vm: Some(vm),
         memory,
     });
-    commands.insert_resource(Field { fld, models });
+    commands.insert_resource(Field { fld, models, cast });
     Ok(())
 }
 

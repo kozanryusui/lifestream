@@ -18,14 +18,15 @@ pub use components::{
     FieldDisplayOffsetJoint, FieldModel, FieldModelAnimationRootJoint, FieldModelJoint,
     FieldModelJoints, FieldModelMeshEntities, FieldModelRotationJoint, FieldModelUnpresented,
 };
-pub(crate) use prepare::prepare_field_models;
+pub(crate) use prepare::{prepare_field_model, prepare_field_models};
 
 use self::payload::FieldModelMesh;
-use super::{eyes, material::FieldModelMaterial, shine};
+use super::{eyes, lighting, material::FieldModelMaterial, shine};
 use crate::{quirks, Field};
 use bevy::{mesh::skinning::SkinnedMeshInverseBindposes, prelude::*};
 use lifestream_formats::{fld::ModelData, TEX};
 use lifestream_render::model::{skeleton::Skeleton, texture::image_from_tex};
+use log::warn;
 use std::mem;
 
 /// Owns a skeleton and validated render buffers before entities exist.
@@ -40,10 +41,18 @@ pub(crate) struct FieldModelPayload {
 
 /// Holds the spawned entities that make up a field-model skeleton.
 struct FieldModelHierarchy {
-    /// Root entity that owns logical field position and root model components.
-    root: Entity,
     /// Entities passed to [`bevy::mesh::skinning::SkinnedMesh`] in hierarchy order.
     all_joints: Vec<Entity>,
+}
+
+/// Identifies a spawned model root and the joints between it and the skeleton.
+pub(super) struct FieldModelRoot {
+    /// Root entity that owns logical field position and root model components.
+    pub(super) entity: Entity,
+    /// Model identity and scale on the root.
+    pub(super) model: FieldModel,
+    /// Joints above the skeleton.
+    pub(super) joints: FieldModelJoints,
 }
 
 /// Stores render data collected from all RSD/P files before Bevy assets are built.
@@ -65,17 +74,17 @@ struct FieldModelBuiltMeshes {
 }
 
 /// Owns the Bevy resources needed while loading field-model assets.
-struct FieldModelLoader<'a, 'w, 's> {
+pub(super) struct FieldModelLoader<'a, 'w, 's> {
     /// Command queue used to spawn model roots, joints, and mesh entities.
-    commands: &'a mut Commands<'w, 's>,
+    pub(super) commands: &'a mut Commands<'w, 's>,
     /// Mesh asset storage that receives generated skinned meshes.
-    mesh_assets: &'a mut Assets<Mesh>,
+    pub(super) mesh_assets: &'a mut Assets<Mesh>,
     /// Visible material asset storage that receives field-model materials.
-    field_model_materials: &'a mut Assets<FieldModelMaterial>,
+    pub(super) field_model_materials: &'a mut Assets<FieldModelMaterial>,
     /// Image asset storage that receives decoded TEX images.
-    images: &'a mut Assets<Image>,
+    pub(super) images: &'a mut Assets<Image>,
     /// Inverse-bind-pose asset storage used by [`bevy::mesh::skinning::SkinnedMesh`] components.
-    skinned_mesh_inverse_bindposes_assets: &'a mut Assets<SkinnedMeshInverseBindposes>,
+    pub(super) skinned_mesh_inverse_bindposes_assets: &'a mut Assets<SkinnedMeshInverseBindposes>,
 }
 
 impl FieldModelLoader<'_, '_, '_> {
@@ -87,6 +96,25 @@ impl FieldModelLoader<'_, '_, '_> {
         model: &ModelData,
         payload: FieldModelPayload,
     ) {
+        let root = self.spawn_model_root(field_name, field_model_id, model);
+        match lighting::FieldModelLightState::from_model(field_name, field_model_id, model) {
+            Some(light_state) => {
+                self.commands.entity(root.entity).insert(light_state);
+            }
+            None => warn!("Field model {} has invalid light data", model.name),
+        }
+        self.spawn_skeleton(&root, model, payload);
+    }
+
+    /// Spawns the skeleton and meshes of a payload below a root without them.
+    ///
+    /// Returns the animation root and the skeleton joints in source order.
+    pub(super) fn spawn_skeleton(
+        &mut self,
+        root: &FieldModelRoot,
+        model: &ModelData,
+        payload: FieldModelPayload,
+    ) -> Vec<Entity> {
         let [first, second] = payload.closed_eyes.map(|texture| {
             texture.and_then(|texture| {
                 image_from_tex(&texture)
@@ -95,8 +123,7 @@ impl FieldModelLoader<'_, '_, '_> {
             })
         });
         let closed_eye_textures = eyes::FieldModelClosedEyeTextures { first, second };
-        let hierarchy =
-            self.spawn_model_hierarchy(field_name, field_model_id, model, &payload.skeleton);
+        let hierarchy = self.spawn_model_hierarchy(root, &payload.skeleton);
         for (joint_index, joint) in payload.skeleton.joints.iter().enumerate() {
             if payload
                 .render_objects
@@ -120,14 +147,8 @@ impl FieldModelLoader<'_, '_, '_> {
             payload.render_objects.textures,
             closed_eye_textures,
         );
-        self.insert_root_components(
-            field_name,
-            field_model_id,
-            model,
-            hierarchy.root,
-            built,
-            payload.render_objects.shine_groups,
-        );
+        self.insert_root_components(root.entity, built, payload.render_objects.shine_groups);
+        hierarchy.all_joints.into_iter().skip(4).collect()
     }
 }
 

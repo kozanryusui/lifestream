@@ -6,6 +6,7 @@
 
 pub mod animation;
 pub mod archive;
+pub mod figure;
 pub mod geometry;
 mod material;
 pub mod part;

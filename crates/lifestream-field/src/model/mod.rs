@@ -7,15 +7,18 @@
 //! [`crate::quirks::water_splash`].
 
 pub mod animation;
+mod cast;
 mod color_effect;
 mod eyes;
 #[cfg(feature = "dev-tools")]
 pub mod inspect;
 mod lighting;
 mod loader;
+pub(crate) use cast::FieldCast;
 pub(crate) use loader::prepare_field_models;
 pub(crate) use loader::FieldModelPayload;
 mod material;
+mod recast;
 mod shine;
 mod subobject;
 mod transparency;
@@ -59,6 +62,7 @@ impl Plugin for FieldModelPlugin {
         shine::plugin(app);
         quirks::water_splash::plugin(app);
         subobject::plugin(app);
+        recast::plugin(app);
         transparency::plugin(app);
         app.add_systems(OnEnter(FieldPhase::Failed), loader::field_models_discard);
         app.add_systems(

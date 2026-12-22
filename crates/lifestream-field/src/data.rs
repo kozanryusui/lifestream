@@ -7,6 +7,7 @@
 //! with, which for a save load is the loaded memory, so a transform can depend
 //! on the save before its systems run. Vanilla play registers no transform.
 
+use crate::model::FieldCast;
 use crate::quirks;
 use lifestream_app::vfs::VFS;
 
@@ -30,6 +31,14 @@ pub type FieldDataTransform =
 #[derive(Resource, Default, Clone)]
 pub struct FieldDataTransforms(pub Vec<FieldDataTransform>);
 
+/// Holds a parsed field with the cast of the memory that it loads with.
+pub struct LoadedField {
+    /// Field archive data after the transforms.
+    pub fld: FLD,
+    /// Characters that replace those of the field models.
+    pub(crate) cast: FieldCast,
+}
+
 /// Loads the field file of `name` and applies the transforms in order.
 ///
 /// `memory` is the game memory that the field loads with.
@@ -38,7 +47,7 @@ pub fn load_field(
     name: &str,
     memory: &FF7Memory,
     transforms: &FieldDataTransforms,
-) -> Result<FLD> {
+) -> Result<LoadedField> {
     let mut field = vfs.get_parsed::<FLD>(&format!("ff7/data/field/{name}"))?;
     quirks::chocobo_text::localize(name, vfs.vfs.language, &mut field);
     for transform in &transforms.0 {
@@ -46,5 +55,8 @@ pub fn load_field(
         transform(name, memory, vfs, &mut field)
             .map_err(|error| anyhow!("field {name}: data transform: {error:#}"))?;
     }
-    Ok(field)
+    Ok(LoadedField {
+        cast: FieldCast::new(&field, memory),
+        fld: field,
+    })
 }

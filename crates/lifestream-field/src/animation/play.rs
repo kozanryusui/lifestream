@@ -127,6 +127,38 @@ pub(super) fn field_animation_start_clip(
     true
 }
 
+/// Continues the selected clip of a model after its clips were replaced.
+///
+/// The replacements of the stand, walk and run loops can have other lengths;
+/// the frame then stays inside the new clip.
+pub(crate) fn field_animation_resume_clip(
+    animation_player: &mut AnimationPlayer,
+    animation_list: &FieldModelAnimationList,
+    animation_state: &mut FieldAnimationState,
+) {
+    let Some(index) = animation_state.active_animation_id.map(usize::from) else {
+        return;
+    };
+    let (Some(node), Some(last_frame)) = (
+        animation_list.animation_indices.get(index),
+        animation_list.last_frames.get(index),
+    ) else {
+        return;
+    };
+    if animation_state.playback == FieldAnimationPlaybackState::Loop {
+        animation_state.last_frame = f32::from(*last_frame);
+    }
+    let frame = animation_state
+        .frame
+        .current
+        .min(animation_state.last_frame);
+    animation_state.frame.snap(frame);
+    animation_player
+        .start(*node)
+        .set_seek_time(frame / MODEL_FPS)
+        .pause();
+}
+
 /// Returns the active Bevy animation node from the runtime animation state.
 pub(super) fn active_animation_node_index(
     animation_list: &FieldModelAnimationList,

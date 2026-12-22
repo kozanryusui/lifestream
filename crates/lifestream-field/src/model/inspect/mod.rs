@@ -6,7 +6,7 @@
 
 mod view;
 
-use super::{animation, lighting, loader, transparency};
+use super::{animation, lighting, loader, transparency, FieldCast};
 use crate::{camera::FieldCamera, Field, FieldPhase};
 use anyhow::{anyhow, ensure, Context as ContextExt, Result};
 use bevy::{
@@ -96,13 +96,14 @@ pub fn run(options: Options) -> Result<()> {
             options.model < field.models.len(),
             "model index outside field table"
         );
-        let payloads = loader::prepare_field_models(vfs, &field)?;
+        let payloads = loader::prepare_field_models(vfs, &field, &FieldCast::default())?;
         (field, payloads)
     };
     app.world_mut().insert_resource(FieldCamera::new(&field, 0));
     app.world_mut().insert_resource(Field {
         fld: field,
         models: payloads,
+        cast: FieldCast::default(),
     });
     app.world_mut()
         .run_system_once(loader::field_models_load)

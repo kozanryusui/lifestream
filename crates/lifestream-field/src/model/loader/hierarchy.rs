@@ -5,7 +5,7 @@
 //! entities that [`super::spawn`] places below the animation root.
 
 use super::components::*;
-use super::{FieldModelHierarchy, FieldModelLoader};
+use super::{FieldModelHierarchy, FieldModelLoader, FieldModelRoot};
 use crate::{body::FieldBody, movement::rotation::FieldRotationQuatExt, quirks, FieldSceneEntity};
 use bevy::prelude::*;
 use lifestream_formats::fld::ModelData;
@@ -53,14 +53,14 @@ fn field_model_default_facing_rotation() -> Quat {
 }
 
 impl FieldModelLoader<'_, '_, '_> {
-    /// Spawns the field transform chain and source-ordered skeleton joints.
-    pub(super) fn spawn_model_hierarchy(
+    /// Spawns the model root and the transform chain that carries its facing,
+    /// display offset and render gate.
+    pub(super) fn spawn_model_root(
         &mut self,
         field_name: &str,
         field_model_id: usize,
         model: &ModelData,
-        skeleton: &Skeleton,
-    ) -> FieldModelHierarchy {
+    ) -> FieldModelRoot {
         let render_offset = Vec3::new(0.0, 0.0, FIELD_MODEL_RENDER_Z_OFFSET)
             + quirks::render_offsets::model_render_offset(field_name, field_model_id);
         let display_offset_entity = self
@@ -117,22 +117,6 @@ impl FieldModelLoader<'_, '_, '_> {
                 FieldModelUnpresented,
             ))
             .id();
-
-        let rotation_correction = Transform::from_rotation(field_model_rotation_correction())
-            .with_scale(Vec3::splat(model_scale));
-        let correction_entity = self
-            .commands
-            .spawn((rotation_correction, Visibility::Inherited))
-            .id();
-        let animation_root = self
-            .commands
-            .spawn((
-                FieldModelAnimationRootJoint { field_model_id },
-                Transform::IDENTITY,
-                Visibility::Inherited,
-            ))
-            .id();
-
         self.commands.entity(root).add_child(display_offset_entity);
         self.commands
             .entity(display_offset_entity)
@@ -140,17 +124,53 @@ impl FieldModelLoader<'_, '_, '_> {
         self.commands
             .entity(render_gate_entity)
             .add_child(rotation_entity);
+        FieldModelRoot {
+            entity: root,
+            model: FieldModel {
+                id: field_model_id,
+                scale: model_scale,
+            },
+            joints: FieldModelJoints {
+                display_offset: display_offset_entity,
+                rotation: rotation_entity,
+            },
+        }
+    }
+
+    /// Spawns the source-ordered skeleton joints below the rotation joint of a root.
+    pub(super) fn spawn_model_hierarchy(
+        &mut self,
+        root: &FieldModelRoot,
+        skeleton: &Skeleton,
+    ) -> FieldModelHierarchy {
+        let rotation_correction = Transform::from_rotation(field_model_rotation_correction())
+            .with_scale(Vec3::splat(root.model.scale));
+        let correction_entity = self
+            .commands
+            .spawn((rotation_correction, Visibility::Inherited))
+            .id();
+        let animation_root = self
+            .commands
+            .spawn((
+                FieldModelAnimationRootJoint {
+                    field_model_id: root.model.id,
+                },
+                Transform::IDENTITY,
+                Visibility::Inherited,
+            ))
+            .id();
+
         self.commands
-            .entity(rotation_entity)
+            .entity(root.joints.rotation)
             .add_child(correction_entity);
         self.commands
             .entity(correction_entity)
             .add_child(animation_root);
 
         let mut all_joints = Vec::<Entity>::with_capacity(skeleton.joints.len() + 5);
-        all_joints.push(root);
-        all_joints.push(display_offset_entity);
-        all_joints.push(rotation_entity);
+        all_joints.push(root.entity);
+        all_joints.push(root.joints.display_offset);
+        all_joints.push(root.joints.rotation);
         all_joints.push(correction_entity);
         all_joints.push(animation_root);
 
@@ -162,6 +182,6 @@ impl FieldModelLoader<'_, '_, '_> {
         }
         all_joints.extend(bones);
 
-        FieldModelHierarchy { root, all_joints }
+        FieldModelHierarchy { all_joints }
     }
 }

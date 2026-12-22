@@ -32,7 +32,7 @@ pub(super) fn load_startup_field(
     let field = load_field(vfs, &startup_field.field_name, memory, transforms)?;
     let spawn = field_map_jump_spawn_from_walkmesh_center(
         &startup_field.field_name,
-        &field,
+        &field.fld,
         startup_field.walkmesh,
     );
 

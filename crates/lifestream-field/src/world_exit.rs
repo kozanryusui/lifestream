@@ -5,7 +5,7 @@
 //! memory before scene ownership changes.
 
 use super::{
-    data::{load_field, FieldDataTransforms},
+    data::{load_field, FieldDataTransforms, LoadedField},
     map::{
         jump::{FieldMapJumpPlacement, FieldMapJumpSpawn},
         FieldMapList,
@@ -19,7 +19,7 @@ use lifestream_app::vfs::VFS;
 
 use anyhow::{anyhow, ensure, Context as ContextExt, Result};
 use bevy::prelude::*;
-use lifestream_formats::{world::WorldFieldPlacement, FLD};
+use lifestream_formats::world::WorldFieldPlacement;
 use lifestream_state::FF7Memory;
 use lifestream_vm_field::{FieldRotation, FieldVM, ScriptAnswers, UninitializedFieldVM};
 use rand::RngExt;
@@ -27,7 +27,7 @@ use rand::RngExt;
 /// Retains validated destination resources until exit scripts and snapshot capture finish.
 pub struct WorldFieldEntry {
     /// Destination archive for the field content pass.
-    field: FLD,
+    field: LoadedField,
     /// Parsed destination script arena before its init pass.
     vm: UninitializedFieldVM,
     /// Model buffers validated against the destination archive.
@@ -49,6 +49,7 @@ pub fn prepare(
         .map_err(|error| anyhow!("{error}"))?;
     let field = load_field(vfs, &name, memory, transforms)?;
     let triangle = field
+        .fld
         .walkmesh
         .get(usize::from(placement.triangle))
         .with_context(|| format!("field {name} lacks triangle {}", placement.triangle))?;
@@ -62,8 +63,8 @@ pub fn prepare(
         "field {name} triangle {} cannot project field X/Y to Z",
         placement.triangle
     );
-    let vm = FieldVM::from_field(&field, placement.field)?;
-    let models = model::prepare_field_models(vfs, &field)?;
+    let vm = FieldVM::from_field(&field.fld, placement.field)?;
+    let models = model::prepare_field_models(vfs, &field.fld, &field.cast)?;
     Ok(WorldFieldEntry {
         field,
         vm,
@@ -98,8 +99,9 @@ pub fn accept(
         calls,
     });
     commands.insert_resource(Field {
-        fld: entry.field,
+        fld: entry.field.fld,
         models: entry.models,
+        cast: entry.field.cast,
     });
     commands.insert_resource(entry.spawn);
     Ok(())
