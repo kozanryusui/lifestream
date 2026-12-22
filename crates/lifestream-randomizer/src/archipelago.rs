@@ -129,7 +129,7 @@ struct SlotData {
     version: String,
     /// Option values of the slot.
     options: BTreeMap<String, OptionValue>,
-    /// Characters of the start roster after Cloud.
+    /// Characters of the start roster; the first one leads.
     #[serde(default)]
     roster: Vec<Character>,
     /// Keys of the area key items of the open areas.

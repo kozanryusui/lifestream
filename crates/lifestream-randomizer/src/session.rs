@@ -29,6 +29,7 @@ use lifestream_media::audio::PlaySound;
 use lifestream_randomizer_logic::definition::{
     Character, Definition, Effect, Item, Vehicle, MAX_GP, STABLE_SIGNAL_BASE,
 };
+use lifestream_randomizer_logic::rule::OptionValue;
 use lifestream_randomizer_logic::save::SaveState;
 use lifestream_state::{BankId, FF7Memory, VehiclePlacement, WorldVehicle};
 use log::{error, info};
@@ -122,7 +123,7 @@ pub struct ItemReceived {
 /// without a session.
 pub(crate) fn sync_session(
     mut commands: Commands,
-    memory: Res<GameMemory>,
+    mut memory: ResMut<GameMemory>,
     session: Option<Res<RandomizerSession>>,
 ) {
     let active = memory.memory.has_save_section(SAVE_SECTION);
@@ -144,7 +145,10 @@ pub(crate) fn sync_session(
         None
     };
     match state {
-        Some(state) => {
+        Some(mut state) => {
+            if memory.memory.leader().is_none() {
+                adopt_leader(&mut memory.memory, &mut state);
+            }
             info!(
                 "Randomizer session with {} checked locations and {} owned randomizer items",
                 state.checked.len(),
@@ -159,6 +163,19 @@ pub(crate) fn sync_session(
         None if session.is_some() => commands.remove_resource::<RandomizerSession>(),
         None => {}
     }
+}
+
+/// Makes Cloud the leader of a save from before the leader was selectable.
+///
+/// Such a save has Cloud outside its start roster, because he was always in
+/// it, and its party member goal counts the characters besides him.
+fn adopt_leader(memory: &mut FF7Memory, state: &mut SaveState) {
+    state.roster.insert(0, Character::Cloud);
+    if let Some(OptionValue::Integer(count)) = state.options.get_mut("friends_count") {
+        *count += 1;
+    }
+    memory.set_character_locked(&CharacterId::Cloud, false);
+    memory.set_phs_party(memory.phs_party());
 }
 
 /// `SIGNAL` id that parks the Highwind outside the Midgar exit of Sector 6.
@@ -609,16 +626,14 @@ fn grant(
                     &joining.localization,
                 )?;
                 // The character takes the first free party slot, so a party
-                // of fewer than three fills up without the PHS, which stays
-                // hidden until more than three characters are available.
-                let mut members = memory.field_party_members();
+                // of fewer than three fills up without the PHS.
+                let mut members = memory.phs_party();
                 if let Some(slot) = members
                     .iter_mut()
                     .find(|member| matches!(member, CharacterId::None))
                 {
                     *slot = character;
-                    memory.set_field_party_members(members);
-                    memory.reconcile_menu_party_from_field();
+                    memory.set_phs_party(members);
                 }
                 // The join forgets every limit, also those of limit items
                 // that arrived before it, so the owned limit items of the

@@ -1384,7 +1384,7 @@
           },
           {
             "args": {
-              "count": 2,
+              "count": 3,
               "item_name": "characters"
             },
             "filtered_resolution": false,
@@ -7234,7 +7234,7 @@
                       },
                       {
                         "args": {
-                          "count": 1,
+                          "count": 2,
                           "item_name": "characters"
                         },
                         "filtered_resolution": false,
@@ -11845,7 +11845,7 @@
                       },
                       {
                         "args": {
-                          "count": 1,
+                          "count": 2,
                           "item_name": "characters"
                         },
                         "filtered_resolution": false,
@@ -11869,7 +11869,7 @@
                       },
                       {
                         "args": {
-                          "count": 1,
+                          "count": 2,
                           "item_name": "characters"
                         },
                         "filtered_resolution": false,
@@ -15601,7 +15601,7 @@
                       },
                       {
                         "args": {
-                          "count": 1,
+                          "count": 2,
                           "item_name": "characters"
                         },
                         "filtered_resolution": false,
@@ -15625,7 +15625,7 @@
                       },
                       {
                         "args": {
-                          "count": 1,
+                          "count": 2,
                           "item_name": "characters"
                         },
                         "filtered_resolution": false,
@@ -20301,7 +20301,7 @@
                       },
                       {
                         "args": {
-                          "count": 1,
+                          "count": 2,
                           "item_name": "characters"
                         },
                         "filtered_resolution": false,
@@ -20325,7 +20325,7 @@
                       },
                       {
                         "args": {
-                          "count": 1,
+                          "count": 2,
                           "item_name": "characters"
                         },
                         "filtered_resolution": false,
@@ -33342,7 +33342,7 @@
                       },
                       {
                         "args": {
-                          "count": 1,
+                          "count": 2,
                           "item_name": "characters"
                         },
                         "filtered_resolution": false,
@@ -35858,7 +35858,7 @@
                   },
                   {
                     "args": {
-                      "count": 1,
+                      "count": 2,
                       "item_name": "characters"
                     },
                     "filtered_resolution": false,
@@ -39038,7 +39038,7 @@
                   },
                   {
                     "args": {
-                      "count": 1,
+                      "count": 2,
                       "item_name": "characters"
                     },
                     "filtered_resolution": false,
@@ -39062,7 +39062,7 @@
                   },
                   {
                     "args": {
-                      "count": 1,
+                      "count": 2,
                       "item_name": "characters"
                     },
                     "filtered_resolution": false,
@@ -41286,7 +41286,7 @@
                   },
                   {
                     "args": {
-                      "count": 1,
+                      "count": 2,
                       "item_name": "characters"
                     },
                     "filtered_resolution": false,
@@ -41310,7 +41310,7 @@
                   },
                   {
                     "args": {
-                      "count": 1,
+                      "count": 2,
                       "item_name": "characters"
                     },
                     "filtered_resolution": false,
@@ -43783,7 +43783,7 @@
                   },
                   {
                     "args": {
-                      "count": 1,
+                      "count": 2,
                       "item_name": "characters"
                     },
                     "filtered_resolution": false,
@@ -43807,7 +43807,7 @@
                   },
                   {
                     "args": {
-                      "count": 1,
+                      "count": 2,
                       "item_name": "characters"
                     },
                     "filtered_resolution": false,
@@ -46914,7 +46914,7 @@
                   },
                   {
                     "args": {
-                      "count": 1,
+                      "count": 2,
                       "item_name": "characters"
                     },
                     "filtered_resolution": false,
@@ -69197,6 +69197,38 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "Or"
+      },
+      "start": null
+    },
+    {
+      "categories": [
+        "progression"
+      ],
+      "character": true,
+      "count": 1,
+      "count_option": null,
+      "count_when": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "effect_trap": null,
+      "id": 4010,
+      "key": "character_cloud",
+      "key_locked_count": null,
+      "key_toggle": null,
+      "name": "Cloud",
+      "pool": {
+        "args": {
+          "at_least": false,
+          "negated": false,
+          "option": "character_cloud",
+          "value": null
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
       },
       "start": null
     },
@@ -102388,12 +102420,12 @@
       "name": "Looking for Friends"
     },
     {
-      "default": 3,
-      "help": "Party members to find besides Cloud.",
+      "default": 4,
+      "help": "Characters that must be in the roster.",
       "key": "friends_count",
       "kind": "range",
-      "max": 8,
-      "min": 1,
+      "max": 10,
+      "min": 2,
       "min_label": null,
       "name": "Party members needed"
     },
@@ -102734,6 +102766,13 @@
     },
     {
       "default": true,
+      "help": "Cloud can join your party.",
+      "key": "character_cloud",
+      "kind": "toggle",
+      "name": "Cloud"
+    },
+    {
+      "default": true,
       "help": "Barret can join your party.",
       "key": "character_barret",
       "kind": "toggle",
@@ -102790,7 +102829,7 @@
     },
     {
       "default": true,
-      "help": "Sephiroth can join your party. He never starts in the roster.",
+      "help": "Sephiroth can join your party.",
       "key": "character_sephiroth",
       "kind": "toggle",
       "name": "Sephiroth"
@@ -102800,7 +102839,7 @@
       "help": "Characters at the start; the fewest if random.",
       "key": "roster_size",
       "kind": "range",
-      "max": 9,
+      "max": 10,
       "min": 1,
       "min_label": null,
       "name": "Start roster"
@@ -102813,14 +102852,34 @@
       "name": "Random start roster"
     },
     {
-      "default": 9,
+      "default": 10,
       "help": "The most characters at the start.",
       "key": "roster_size_max",
       "kind": "range",
-      "max": 9,
+      "max": 10,
       "min": 1,
       "min_label": null,
       "name": "Start roster maximum"
+    },
+    {
+      "default": "cloud",
+      "help": "",
+      "key": "roster_slot_1",
+      "kind": "choice",
+      "name": "Starting character",
+      "values": [
+        "draw",
+        "cloud",
+        "barret",
+        "tifa",
+        "aerith",
+        "red_xiii",
+        "yuffie",
+        "cait_sith",
+        "vincent",
+        "cid",
+        "sephiroth"
+      ]
     },
     {
       "default": "draw",
@@ -102830,6 +102889,7 @@
       "name": "Roster slot 2",
       "values": [
         "draw",
+        "cloud",
         "barret",
         "tifa",
         "aerith",
@@ -102837,7 +102897,8 @@
         "yuffie",
         "cait_sith",
         "vincent",
-        "cid"
+        "cid",
+        "sephiroth"
       ]
     },
     {
@@ -102848,6 +102909,7 @@
       "name": "Roster slot 3",
       "values": [
         "draw",
+        "cloud",
         "barret",
         "tifa",
         "aerith",
@@ -102855,7 +102917,8 @@
         "yuffie",
         "cait_sith",
         "vincent",
-        "cid"
+        "cid",
+        "sephiroth"
       ]
     },
     {
@@ -102866,6 +102929,7 @@
       "name": "Roster slot 4",
       "values": [
         "draw",
+        "cloud",
         "barret",
         "tifa",
         "aerith",
@@ -102873,7 +102937,8 @@
         "yuffie",
         "cait_sith",
         "vincent",
-        "cid"
+        "cid",
+        "sephiroth"
       ]
     },
     {
@@ -102884,6 +102949,7 @@
       "name": "Roster slot 5",
       "values": [
         "draw",
+        "cloud",
         "barret",
         "tifa",
         "aerith",
@@ -102891,7 +102957,8 @@
         "yuffie",
         "cait_sith",
         "vincent",
-        "cid"
+        "cid",
+        "sephiroth"
       ]
     },
     {
@@ -102902,6 +102969,7 @@
       "name": "Roster slot 6",
       "values": [
         "draw",
+        "cloud",
         "barret",
         "tifa",
         "aerith",
@@ -102909,7 +102977,8 @@
         "yuffie",
         "cait_sith",
         "vincent",
-        "cid"
+        "cid",
+        "sephiroth"
       ]
     },
     {
@@ -102920,6 +102989,7 @@
       "name": "Roster slot 7",
       "values": [
         "draw",
+        "cloud",
         "barret",
         "tifa",
         "aerith",
@@ -102927,7 +102997,8 @@
         "yuffie",
         "cait_sith",
         "vincent",
-        "cid"
+        "cid",
+        "sephiroth"
       ]
     },
     {
@@ -102938,6 +103009,7 @@
       "name": "Roster slot 8",
       "values": [
         "draw",
+        "cloud",
         "barret",
         "tifa",
         "aerith",
@@ -102945,7 +103017,8 @@
         "yuffie",
         "cait_sith",
         "vincent",
-        "cid"
+        "cid",
+        "sephiroth"
       ]
     },
     {
@@ -102956,6 +103029,7 @@
       "name": "Roster slot 9",
       "values": [
         "draw",
+        "cloud",
         "barret",
         "tifa",
         "aerith",
@@ -102963,7 +103037,28 @@
         "yuffie",
         "cait_sith",
         "vincent",
-        "cid"
+        "cid",
+        "sephiroth"
+      ]
+    },
+    {
+      "default": "draw",
+      "help": "",
+      "key": "roster_slot_10",
+      "kind": "choice",
+      "name": "Roster slot 10",
+      "values": [
+        "draw",
+        "cloud",
+        "barret",
+        "tifa",
+        "aerith",
+        "red_xiii",
+        "yuffie",
+        "cait_sith",
+        "vincent",
+        "cid",
+        "sephiroth"
       ]
     },
     {
@@ -107883,7 +107978,7 @@
       "start_key": null
     }
   ],
-  "version": "f3b72b5fd3adb97d",
+  "version": "868e1c08d381d1cb",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

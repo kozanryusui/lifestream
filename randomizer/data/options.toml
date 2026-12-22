@@ -178,13 +178,13 @@ default = false
 key = "friends_count"
 name = "Party members needed"
 page = "goals"
-help = "Party members to find besides Cloud."
+help = "Characters that must be in the roster."
 visible = 'option.goal == "sephiroth" & option.friends'
 indent = 2
 kind = "range"
-min = 1
-max = 8
-default = 3
+min = 2
+max = 10
+default = 4
 
 # Locations
 
@@ -584,6 +584,14 @@ default = 0
 # Party
 
 [[option]]
+key = "character_cloud"
+name = "Cloud"
+page = "party"
+help = "Cloud can join your party."
+kind = "toggle"
+default = true
+
+[[option]]
 key = "character_barret"
 name = "Barret"
 page = "party"
@@ -651,7 +659,7 @@ default = true
 key = "character_sephiroth"
 name = "Sephiroth"
 page = "party"
-help = "Sephiroth can join your party. He never starts in the roster."
+help = "Sephiroth can join your party."
 kind = "toggle"
 default = true
 
@@ -662,7 +670,7 @@ page = "party"
 help = "Characters at the start; the fewest if random."
 kind = "range"
 min = 1
-max = 9
+max = 10
 default = 1
 
 [[option]]
@@ -682,103 +690,125 @@ visible = "option.roster_size_random"
 indent = 1
 kind = "range"
 min = 1
-max = 9
-default = 9
+max = 10
+default = 10
+
+[[option]]
+key = "roster_slot_1"
+name = "Starting character"
+page = "party"
+value_help = ["A random character leads at the start.", "Cloud leads the party at the start.", "Barret leads the party at the start.", "Tifa leads the party at the start.", "Aerith leads the party at the start.", "Red XIII leads the party at the start.", "Yuffie leads the party at the start.", "Cait Sith leads the party at the start.", "Vincent leads the party at the start.", "Cid leads the party at the start.", "Sephiroth leads the party at the start."]
+kind = "choice"
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
+default = "cloud"
 
 [[option]]
 key = "roster_slot_2"
 name = "Roster slot 2"
 page = "party"
-value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
 visible = "option.roster_size >= 2 | option.roster_size_random & option.roster_size_max >= 2"
 indent = 1
 kind = "choice"
-values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
-labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
 default = "draw"
 
 [[option]]
 key = "roster_slot_3"
 name = "Roster slot 3"
 page = "party"
-value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
 visible = "option.roster_size >= 3 | option.roster_size_random & option.roster_size_max >= 3"
 indent = 1
 kind = "choice"
-values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
-labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
 default = "draw"
 
 [[option]]
 key = "roster_slot_4"
 name = "Roster slot 4"
 page = "party"
-value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
 visible = "option.roster_size >= 4 | option.roster_size_random & option.roster_size_max >= 4"
 indent = 1
 kind = "choice"
-values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
-labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
 default = "draw"
 
 [[option]]
 key = "roster_slot_5"
 name = "Roster slot 5"
 page = "party"
-value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
 visible = "option.roster_size >= 5 | option.roster_size_random & option.roster_size_max >= 5"
 indent = 1
 kind = "choice"
-values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
-labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
 default = "draw"
 
 [[option]]
 key = "roster_slot_6"
 name = "Roster slot 6"
 page = "party"
-value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
 visible = "option.roster_size >= 6 | option.roster_size_random & option.roster_size_max >= 6"
 indent = 1
 kind = "choice"
-values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
-labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
 default = "draw"
 
 [[option]]
 key = "roster_slot_7"
 name = "Roster slot 7"
 page = "party"
-value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
 visible = "option.roster_size >= 7 | option.roster_size_random & option.roster_size_max >= 7"
 indent = 1
 kind = "choice"
-values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
-labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
 default = "draw"
 
 [[option]]
 key = "roster_slot_8"
 name = "Roster slot 8"
 page = "party"
-value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
 visible = "option.roster_size >= 8 | option.roster_size_random & option.roster_size_max >= 8"
 indent = 1
 kind = "choice"
-values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
-labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
 default = "draw"
 
 [[option]]
 key = "roster_slot_9"
 name = "Roster slot 9"
 page = "party"
-value_help = ["A random character joins.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start."]
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
 visible = "option.roster_size >= 9 | option.roster_size_random & option.roster_size_max >= 9"
 indent = 1
 kind = "choice"
-values = ["draw", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
-labels = ["Random", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid"]
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
+default = "draw"
+
+[[option]]
+key = "roster_slot_10"
+name = "Roster slot 10"
+page = "party"
+value_help = ["A random character joins.", "Cloud joins at the start.", "Barret joins at the start.", "Tifa joins at the start.", "Aerith joins at the start.", "Red XIII joins at the start.", "Yuffie joins at the start.", "Cait Sith joins at the start.", "Vincent joins at the start.", "Cid joins at the start.", "Sephiroth joins at the start."]
+visible = "option.roster_size >= 10 | option.roster_size_random & option.roster_size_max >= 10"
+indent = 1
+kind = "choice"
+values = ["draw", "cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid", "sephiroth"]
+labels = ["Random", "Cloud", "Barret", "Tifa", "Aerith", "Red XIII", "Yuffie", "Cait Sith", "Vincent", "Cid", "Sephiroth"]
 default = "draw"
 
 [[option]]

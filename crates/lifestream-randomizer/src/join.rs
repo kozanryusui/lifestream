@@ -508,8 +508,7 @@ pub(crate) fn join_character(
         // Yuffie's join rule selects the global join level, which the
         // original sets in the Mystery Ninja battle. Her item join has no
         // such battle, so she joins at the average level of the other
-        // available characters, as the other characters do. Cloud is always
-        // available, so the average has at least one level.
+        // available characters, as the other characters do.
         let levels: Vec<u32> = memory
             .available_characters()
             .filter(|peer| peer != character)
@@ -527,11 +526,13 @@ pub(crate) fn join_character(
 
 /// Lets the start roster join on the first frame with the catalogs, once per game.
 ///
-/// Cloud gets his default name, the join extras and the levels of
-/// `start_level_bonus`; the roster joins after him and then gets the same
-/// levels, at most up to Cloud's level. The items whose start rule holds
-/// queue for delivery, unless Archipelago sends them as starting items.
-/// The save state records the join, so a load does not repeat it.
+/// The first character starts at Cloud's level of the initial memory plus
+/// the levels of `start_level_bonus`. The others join after it, at the join
+/// levels that follow the characters before them, and then get the same
+/// extra levels, at most up to the level of the first one. The items whose
+/// start rule holds queue for delivery, unless Archipelago sends them as
+/// starting items. The save state records the join, so a load does not
+/// repeat it.
 pub(crate) fn join_start_roster(
     mut session: ResMut<RandomizerSession>,
     definition: Res<RandomizerDefinition>,
@@ -546,57 +547,42 @@ pub(crate) fn join_start_roster(
         return;
     };
     let rules = JoinRules::of(&definition.0, &session.state);
-    set_default_name(&mut memory.memory, &CharacterId::Cloud, &localization);
-    let rng = &mut join_rng(&rules, &CharacterId::Cloud);
-    if let Err(failure) = join_extras(&mut memory.memory, &items, &rules, &CharacterId::Cloud, rng)
-    {
-        error!("Randomizer start roster: {failure:#}");
-    }
-    // Before the roster joins: the join levels of the other characters
-    // follow the levels of the available characters.
     let levels = match session.state.option(&definition.0, "start_level_bonus") {
         Some(OptionValue::Integer(levels)) => u8::try_from(levels.clamp(0, 99)).unwrap_or(0),
         _ => 0,
     };
-    if levels > 0 {
-        if let Err(failure) = growth::raise_levels(
-            &mut memory.memory,
-            &items,
-            &growth_catalog,
-            &CharacterId::Cloud,
-            levels,
-            rng,
-        ) {
-            error!("Randomizer start level: {failure:#}");
-        }
+    let start_level = memory
+        .memory
+        .character_record(&CharacterId::Cloud)
+        .map_or(1, |record| record.level)
+        .saturating_add(levels)
+        .min(99);
+    let roster: Vec<CharacterId> = session.state.roster.iter().map(character_id).collect();
+    // A join level follows the levels of the available characters, so the
+    // characters become available one after the other.
+    for character in roster.iter().skip(1) {
+        memory.memory.set_character_available(character, false);
     }
-    for character in session.state.roster.clone() {
-        let id = character_id(&character);
+    for (index, character) in roster.iter().enumerate() {
         if let Err(failure) = join_character(
             &mut memory.memory,
             (&items, &growth_catalog),
             &rules,
-            &id,
+            character,
             &localization,
         ) {
             error!("Randomizer start roster: {failure:#}");
         }
-    }
-    // The roster gets the extra levels too, up to Cloud's level.
-    let cloud_level = memory
-        .memory
-        .character_record(&CharacterId::Cloud)
-        .map_or(1, |record| record.level);
-    for character in session.state.roster.clone() {
-        let id = character_id(&character);
-        let Some(level) = memory
+        let level = memory
             .memory
-            .character_record(&id)
-            .map(|record| record.level)
-        else {
-            continue;
+            .character_record(character)
+            .map_or(start_level, |record| record.level);
+        let missing = start_level.saturating_sub(level);
+        let raised = if index == 0 {
+            missing
+        } else {
+            levels.min(missing)
         };
-        let raised = levels.min(cloud_level.saturating_sub(level));
         if raised == 0 {
             continue;
         }
@@ -604,13 +590,17 @@ pub(crate) fn join_start_roster(
             &mut memory.memory,
             &items,
             &growth_catalog,
-            &id,
+            character,
             raised,
-            &mut join_rng(&rules, &id),
+            &mut join_rng(&rules, character),
         ) {
             error!("Randomizer start level: {failure:#}");
         }
     }
+    let member = |index: usize| roster.get(index).copied().unwrap_or(CharacterId::None);
+    memory
+        .memory
+        .set_phs_party([member(0), member(1), member(2)]);
     info!("Randomizer start roster joined: {:?}", session.state.roster);
     if session.state.remote.is_none() {
         match Logic::new(&definition.0) {

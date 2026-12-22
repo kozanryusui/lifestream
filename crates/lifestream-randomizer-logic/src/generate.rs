@@ -164,7 +164,7 @@ pub fn location_filled(
 pub struct Generated {
     /// Item id by location id.
     pub placement: BTreeMap<u32, u32>,
-    /// Characters of the start roster after Cloud, in slot order.
+    /// Characters of the start roster in slot order; the first one leads.
     pub roster: Vec<Character>,
     /// Keys of the area key items owned from the start, in definition order.
     pub open_keys: Vec<String>,

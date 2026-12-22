@@ -45,8 +45,8 @@ farm_exit = { mesh = [29, 16], local = [1810, 7459] }
 wild_chocobo = "chocobo_lure & option.encounter_rate >= 1"
 
 # The two-member formation of a world table rolls only with at least two
-# party members: Cloud and one other character.
-multiple_party = "characters >= 1"
+# party members.
+multiple_party = "characters >= 2"
 
 # The game starts in Kalm. Its area is never locked: the start key is owned
 # from the start.

@@ -8,11 +8,11 @@
 //!   map loads with 1999 again ([`set_world_game_moment`])
 //! - disc 3, so the field movies of the late game play from their disc; a
 //!   few fields load with an earlier disc ([`field_disc`])
-//! - PHS shown while more than three characters are available; the world map
+//! - PHS shown while more than one character is available; the world map
 //!   and save points enable it as in the original game, and it is enabled
 //!   while Save is
-//! - Cloud and the start roster as available characters, the first three as
-//!   the party, without materia
+//! - the start roster as available characters, the first three as the party
+//!   and the first one as its leader, without materia
 //! - the randomizer save section with the seed, the options and the placement
 //! - the start flags of the definition (`randomizer/data/start.toml`)
 //! - all six chocobo stables rented
@@ -38,7 +38,6 @@ use lifestream_randomizer_logic::save::SaveState;
 use lifestream_state::{
     BankId, FF7Memory, MateriaStockIndex, PartyMenuCommand, PartyMenuStatus, ScriptWriteGuard,
 };
-use std::iter;
 use std::sync::Arc;
 
 /// Id of the randomizer variant of the `NEW GAME` row.
@@ -166,8 +165,9 @@ const START_SPAWN: FieldSpawn = FieldSpawn {
 /// Number of party materia stock positions.
 const MATERIA_STOCK_SIZE: usize = 200;
 
-/// Lists the characters other than Cloud.
-pub(crate) const OTHER_CHARACTERS: [CharacterId; 8] = [
+/// Lists the characters with a savemap record.
+const RECORD_CHARACTERS: [CharacterId; 9] = [
+    CharacterId::Cloud,
     CharacterId::Barret,
     CharacterId::Tifa,
     CharacterId::Aeris,
@@ -203,26 +203,25 @@ fn prepare(memory: &mut FF7Memory, presets: &[Preset], state: &SaveState) -> Res
     memory.extension.write_guard = ScriptWriteGuard::game_moment();
     sync_phs(memory);
 
-    for character in iter::once(CharacterId::Cloud).chain(OTHER_CHARACTERS) {
+    for character in RECORD_CHARACTERS {
         memory.remove_all_equipped_materia(&character);
     }
     for index in (0..MATERIA_STOCK_SIZE).filter_map(MateriaStockIndex::new) {
         memory.discard_materia(&index);
     }
-    for character in &OTHER_CHARACTERS {
+    for character in &RECORD_CHARACTERS {
         memory.set_character_available(character, false);
+        memory.set_character_locked(character, false);
     }
-    memory.set_character_available(&CharacterId::Cloud, true);
-    // The start roster is available at once; the first two members after
-    // Cloud form the party with him. Their join levels, limits and equipment
-    // follow on the first frame of the game, when the catalogs exist.
+    // The start roster is available at once; the first three members form
+    // the party, and the first one leads. Their join levels, limits and
+    // equipment follow on the first frame of the game, when the catalogs exist.
     let roster: Vec<CharacterId> = state.roster.iter().map(character_id).collect();
     for character in &roster {
         memory.set_character_available(character, true);
     }
     let member = |index: usize| roster.get(index).copied().unwrap_or(CharacterId::None);
-    memory.set_field_party_members([CharacterId::Cloud, member(0), member(1)]);
-    memory.reconcile_menu_party_from_field();
+    memory.set_phs_party([member(0), member(1), member(2)]);
 
     memory.set_save_section(SAVE_SECTION, state)
 }
@@ -324,8 +323,8 @@ pub(crate) fn set_world_game_moment(
     }
 }
 
-/// Shows the PHS command while more than three characters, Cloud included,
-/// are available, so there is someone to swap; hides it otherwise.
+/// Shows the PHS command while more than one character is available, so that
+/// the player can choose the leader; hides it otherwise.
 ///
 /// The original game shows it from the cargo ship on. Whether it can be used
 /// follows the original rules: the world map and save points enable it. The
@@ -333,7 +332,7 @@ pub(crate) fn set_world_game_moment(
 /// is also enabled while Save is.
 fn sync_phs(memory: &mut FF7Memory) {
     let available = memory.available_characters().count();
-    memory.set_menu_command_visible(&PartyMenuCommand::Phs, available > 3);
+    memory.set_menu_command_visible(&PartyMenuCommand::Phs, available > 1);
     if memory.menu_status(&PartyMenuCommand::Save) == PartyMenuStatus::Enabled
         && memory.menu_status(&PartyMenuCommand::Phs) == PartyMenuStatus::Disabled
     {
@@ -341,7 +340,7 @@ fn sync_phs(memory: &mut FF7Memory) {
     }
 }
 
-/// Keeps the PHS command visible while more than three characters are available.
+/// Keeps the PHS command visible while more than one character is available.
 ///
 /// Runs every frame while a session exists; characters join through
 /// received items at any time.

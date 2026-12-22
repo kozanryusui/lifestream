@@ -49,13 +49,12 @@ region = "world_highwind"
 requires = "highwind & event.ultimate_weapon"
 
 # The Corel train party: Cid in front and two more characters (query 40 in
-# the game). Cloud is always in the roster, so one more character than Cid
-# completes it.
+# the game).
 [[event]]
 key = "corel_train_party"
 name = "Corel Train Party"
 region = "mt_corel_front"
-requires = "character_cid & characters >= 2"
+requires = "character_cid & characters >= 3"
 
 # Diamond WEAPON defeated: he stands in front of Midgar once the player owns
 # every placed Huge Materia (the rule of his boss location).

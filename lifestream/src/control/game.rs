@@ -492,8 +492,12 @@ impl GameAccess<'_, '_> {
                         memory.set_character_available(member, true);
                     }
                 }
-                memory.set_party_members(members);
-                memory.set_field_party_members(members);
+                if memory.leader().is_some() {
+                    memory.set_phs_party(members);
+                } else {
+                    memory.set_party_members(members);
+                    memory.set_field_party_members(members);
+                }
                 // Refreshes the derived values that the menus and battles read.
                 party_selection::prepare(memory, &catalog.0);
                 let names: Vec<String> = members

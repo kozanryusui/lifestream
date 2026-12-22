@@ -51,7 +51,6 @@ use lifestream_randomizer_logic::save::{checks_needed, SaveState};
 use lifestream_state::BankId;
 use log::{error, info};
 use std::collections::HashMap;
-use std::iter;
 
 /// Owner id of the statistics window.
 const STATISTICS_OWNER: u16 = 4;
@@ -246,10 +245,7 @@ fn statistics_list(
     if state.remote.is_some() {
         rows.insert(2, value_row("Items received", state.received.to_string()));
     }
-    for character in iter::once(Character::Cloud)
-        .chain(Character::OTHERS)
-        .chain(iter::once(Character::Sephiroth))
-    {
+    for character in Character::ALL {
         let id = character_id(&character);
         if !memory.memory.is_character_available(&id) {
             continue;

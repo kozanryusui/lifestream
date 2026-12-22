@@ -60,7 +60,6 @@ use lifestream_types::{SoundChannel, SoundPan};
 use log::{error, info};
 use rand::rngs::SmallRng;
 use rand::RngExt;
-use std::iter;
 use std::num::NonZeroU16;
 use std::time::Duration;
 
@@ -263,9 +262,8 @@ pub(crate) fn spring(
     })
     .collect();
     let targets: Vec<CharacterId> = if *trap == Trap::LimitReset {
-        iter::once(Character::Cloud)
-            .chain(Character::OTHERS)
-            .chain(iter::once(Character::Sephiroth))
+        Character::ALL
+            .into_iter()
             .map(|character| character_id(&character))
             // Without his playable record, Sephiroth's record is the flashback guest's.
             .filter(|character| {

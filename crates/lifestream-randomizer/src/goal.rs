@@ -19,7 +19,7 @@
 //! | 37 | 1 when the player may enter Junon: the Junon Key is owned ([`JUNON_KEY_QUERY`]) |
 //! | 38 | 1 when the player may enter Costa del Sol: the Costa del Sol Key is owned ([`COSTA_KEY_QUERY`]) |
 //! | 39 | 1 when the player may enter North Corel: the North Corel Key is owned ([`NORTH_COREL_KEY_QUERY`]) |
-//! | 40 | 1 when the Corel train party can form: Cid and two more characters other than Cloud and Tifa are available ([`TRAIN_PARTY_QUERY`]) |
+//! | 40 | 1 when the Corel train party can form: Cid and two more characters are available ([`TRAIN_PARTY_QUERY`]) |
 //! | 41 to 45 | 1 when the prizes of a Gold Saucer minigame are checks: G-Bike, snowboard, submarine, Speed Square, Mog House ([`MINIGAME_QUERIES`]) |
 //! | 46 | Huge Materia that the observatory room shows, 0 to 4 ([`HUGE_MATERIA_ROOM_QUERY`]) |
 //! | 47 | 1 when the master materia merges of the observatory are checks ([`MATERIA_MERGE_QUERY`]) |
@@ -29,6 +29,8 @@
 //! | 52 | 1 when the player ever received the Bahamut and the Neo Bahamut materia ([`BAHAMUT_SET_QUERY`]) |
 //! | 53 | 1 when the player ever received Cloud's Ultima Weapon ([`ULTIMA_WEAPON_QUERY`]) |
 //! | 54 | 1 when the item condition of the Sephiroth goal holds or is off ([`ITEM_HUNT_QUERY`]) |
+//! | 55 | Party leader as its script number, 0 for Cloud ([`LEADER_QUERY`]) |
+//! | 60 to 70 | 1 when the character with the script number 0 to 10 is available ([`FIRST_CHARACTER_QUERY`]) |
 //!
 //! A needed count is 0 when its condition is off; the sub-goals of the
 //! Sephiroth goal count as off with the other goals. Counts above 255 answer 255.
@@ -45,7 +47,9 @@ use bevy::prelude::{DetectChanges, Local, Res, ResMut};
 use lifestream_app::game::GameMemory;
 use lifestream_field::vm::{FieldMasterMateriaCheck, FieldScriptAnswers};
 use lifestream_formats::CharacterId;
-use lifestream_randomizer_logic::definition::{Binding, Definition, Derived, Effect, LocationKind};
+use lifestream_randomizer_logic::definition::{
+    Binding, Character, Definition, Derived, Effect, LocationKind,
+};
 use lifestream_randomizer_logic::generate::item_count;
 use lifestream_randomizer_logic::logic::Logic;
 use lifestream_randomizer_logic::rule::{OptionValue, State};
@@ -254,6 +258,17 @@ pub(crate) const ULTIMA_WEAPON_QUERY: u16 = 53;
 /// The final descent names the condition while it fails.
 pub(crate) const ITEM_HUNT_QUERY: u16 = 54;
 
+/// Query of the party leader as its script number: 0 for Cloud to 8 for Cid,
+/// 10 for Sephiroth.
+pub(crate) const LEADER_QUERY: u16 = 55;
+
+/// Query of the availability of Cloud, 1 or 0; the characters with the next
+/// script numbers follow, up to 70 for Sephiroth.
+///
+/// The roster tests of the scripts see the leader in Cloud's place. These
+/// answers name the real characters.
+pub(crate) const FIRST_CHARACTER_QUERY: u16 = 60;
+
 /// Event whose rule holds the conditions of the Sephiroth goal that open the final descent.
 const DESCENT_EVENT: &str = "sephiroth_defeated";
 
@@ -381,6 +396,15 @@ fn answers(logic: &Logic, session: &RandomizerSession, memory: &FF7Memory) -> Ha
     for (query, option) in MINIGAME_QUERIES {
         answers.insert(query, u8::from(toggle("minigame_checks") && toggle(option)));
     }
+    let leader = memory.leader().unwrap_or(CharacterId::Cloud);
+    answers.insert(LEADER_QUERY, leader.to_raw());
+    for character in Character::ALL {
+        let character = character_id(&character);
+        answers.insert(
+            FIRST_CHARACTER_QUERY + u16::from(character.to_raw()),
+            u8::from(memory.is_character_available(&character)),
+        );
+    }
     let train_members = memory
         .available_characters()
         .filter(|character| *character != CharacterId::Cid)
@@ -393,7 +417,7 @@ fn answers(logic: &Logic, session: &RandomizerSession, memory: &FF7Memory) -> Ha
 }
 
 /// Replaces the query answers and the master materia check when the session
-/// starts, changes or ends.
+/// starts, changes or ends, and when the party leader changes.
 ///
 /// Runs after the session systems of the frame, so the field scripts of the
 /// next frame read the new state. Without a session the check is the
@@ -405,6 +429,7 @@ pub(crate) fn update_goal_answers(
     mut script_answers: ResMut<FieldScriptAnswers>,
     mut master_check: ResMut<FieldMasterMateriaCheck>,
     mut active: Local<bool>,
+    mut leader: Local<Option<CharacterId>>,
 ) {
     let Some(session) = session else {
         if *active {
@@ -414,10 +439,11 @@ pub(crate) fn update_goal_answers(
         }
         return;
     };
-    if *active && !session.is_changed() {
+    if *active && !session.is_changed() && *leader == memory.memory.leader() {
         return;
     }
     *active = true;
+    *leader = memory.memory.leader();
     match Logic::new(&definition.0) {
         Ok(logic) => {
             let answers = answers(&logic, &session, &memory.memory);

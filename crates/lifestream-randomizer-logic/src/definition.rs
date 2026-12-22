@@ -140,13 +140,11 @@ impl Category {
 
 /// Lists the playable characters.
 ///
-/// Character items unlock the characters other than Cloud; Cloud appears as
-/// the owner of limit items only. Sephiroth joins only through his item and
-/// never starts in the roster.
+/// Every character that is on is in the start roster or a character item.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Character {
-    /// Cloud; always in the roster.
+    /// Cloud.
     Cloud,
     /// Barret.
     Barret,
@@ -169,8 +167,9 @@ pub enum Character {
 }
 
 impl Character {
-    /// The characters other than Cloud that the start roster can hold, in roster order.
-    pub const OTHERS: [Character; 8] = [
+    /// The playable characters in roster order.
+    pub const ALL: [Character; 10] = [
+        Character::Cloud,
         Character::Barret,
         Character::Tifa,
         Character::Aerith,
@@ -179,6 +178,7 @@ impl Character {
         Character::CaitSith,
         Character::Vincent,
         Character::Cid,
+        Character::Sephiroth,
     ];
 
     /// Returns the name that option keys and values use, such as `red_xiii`.

@@ -70,7 +70,7 @@ pub fn analyze(generated: &[(&str, &str)]) -> Result<Gates> {
     let all = reached(&logic, &items, &options);
     let mut formation_needs: BTreeMap<u16, Vec<String>> = BTreeMap::new();
     let mut location_needs: BTreeMap<&str, Vec<String>> = BTreeMap::new();
-    for character in Character::OTHERS {
+    for character in Character::ALL {
         let without: HashMap<&str, u32> = items
             .iter()
             .filter(|(key, _)| {

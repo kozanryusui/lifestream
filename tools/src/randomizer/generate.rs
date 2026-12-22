@@ -74,7 +74,7 @@ fn option_set<'d>(logic: &Logic<'d>, set: u64) -> HashMap<&'d str, OptionValue> 
     }
     // The party options must agree with each other: the roster fits the
     // enabled characters, and fixed slots name enabled characters once.
-    let enabled: Vec<&str> = Character::OTHERS
+    let enabled: Vec<&str> = Character::ALL
         .into_iter()
         .map(|character| character.key())
         .filter(|key| {
@@ -83,7 +83,7 @@ fn option_set<'d>(logic: &Logic<'d>, set: u64) -> HashMap<&'d str, OptionValue> 
         .collect();
     for key in ["roster_size", "roster_size_max"] {
         if let Some(OptionValue::Integer(size)) = options.get_mut(key) {
-            *size = (*size).min(i64::try_from(enabled.len()).unwrap_or(0) + 1);
+            *size = (*size).min(i64::try_from(enabled.len()).unwrap_or(0));
         }
     }
     // A random roster size needs its minimum at or below its maximum.
@@ -96,7 +96,7 @@ fn option_set<'d>(logic: &Logic<'d>, set: u64) -> HashMap<&'d str, OptionValue> 
         }
     }
     let mut free = enabled;
-    for slot in 2..=9 {
+    for slot in 1..=10 {
         let key = format!("roster_slot_{slot}");
         let fixed = !free.is_empty() && rng.below(4) == 0;
         let value = if fixed {

@@ -63,8 +63,8 @@ pub struct SaveState {
     /// location kind off. Boss and group goals count them.
     #[serde(default)]
     pub defeated: BTreeSet<u32>,
-    /// Characters of the start roster after Cloud, in slot order. They join
-    /// at the start and are no items.
+    /// Characters of the start roster in slot order; the first one leads. They
+    /// join at the start and are no items.
     #[serde(default)]
     pub roster: Vec<Character>,
     /// Keys of the area key items of the open areas, which the player owns

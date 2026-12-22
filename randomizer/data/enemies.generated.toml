@@ -126,7 +126,7 @@ special = true
 
 [[formation.source]]
 region = "world_kalm"
-requires = "characters >= 1"
+requires = "characters >= 2"
 
 [[formation]]
 id = 38
@@ -707,11 +707,11 @@ special = true
 
 [[formation.source]]
 region = "world_buggy"
-requires = "characters >= 1"
+requires = "characters >= 2"
 
 [[formation.source]]
 region = "world_costa_del_sol"
-requires = "characters >= 1"
+requires = "characters >= 2"
 
 [[formation]]
 id = 92
@@ -1156,11 +1156,11 @@ special = true
 
 [[formation.source]]
 region = "world_buggy"
-requires = "characters >= 1"
+requires = "characters >= 2"
 
 [[formation.source]]
 region = "world_cosmo_canyon"
-requires = "characters >= 1"
+requires = "characters >= 2"
 
 [[formation]]
 id = 133
@@ -1607,11 +1607,11 @@ special = true
 
 [[formation.source]]
 region = "world_materia_cave_wutai"
-requires = "characters >= 1"
+requires = "characters >= 2"
 
 [[formation.source]]
 region = "world_wutai"
-requires = "characters >= 1"
+requires = "characters >= 2"
 
 [[formation]]
 id = 175
@@ -2159,7 +2159,7 @@ special = true
 
 [[formation.source]]
 region = "world_materia_cave_north"
-requires = "characters >= 1"
+requires = "characters >= 2"
 
 [[formation]]
 id = 239

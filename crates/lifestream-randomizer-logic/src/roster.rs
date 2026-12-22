@@ -3,10 +3,10 @@
 //! | Option | Meaning |
 //! | --- | --- |
 //! | `character_<key>` | The character exists in the game |
-//! | `roster_size` | Characters in the roster at the start, Cloud included; the fewest with `roster_size_random` |
+//! | `roster_size` | Characters in the roster at the start; the fewest with `roster_size_random` |
 //! | `roster_size_random` | The size is drawn from `roster_size` to `roster_size_max` |
 //! | `roster_size_max` | The most characters at the start with `roster_size_random` |
-//! | `roster_slot_<n>` | `draw` or the key of a fixed character, for the slots 2 to 9 |
+//! | `roster_slot_<n>` | `draw` or the key of a fixed character, for the slots 1 to 10; slot 1 leads |
 //!
 //! Fixed slots take their character first; random slots then draw from the
 //! enabled characters that no slot holds yet, in slot order. Every enabled
@@ -22,26 +22,24 @@ use std::collections::HashMap;
 /// Value of a roster slot that draws its character.
 pub const RANDOM_SLOT: &str = "draw";
 
-/// Returns whether a character exists in a game with these options; Cloud always does.
+/// Returns whether a character exists in a game with these options.
 pub fn character_enabled(options: &HashMap<&str, OptionValue>, character: &Character) -> bool {
-    *character == Character::Cloud
-        || options.get(format!("character_{}", character.key()).as_str())
-            == Some(&OptionValue::Integer(1))
+    options.get(format!("character_{}", character.key()).as_str()) == Some(&OptionValue::Integer(1))
 }
 
-/// Returns the characters of the start roster after Cloud, in slot order.
+/// Returns the characters of the start roster in slot order.
 ///
 /// A random roster size is drawn first, so games without it keep the draws
 /// of their seed. Fails when `roster_size` is above `roster_size_max` with a
-/// random size, when the roster is larger than the enabled characters plus
-/// Cloud, or when a fixed slot names an unknown or disabled character or one
-/// that another slot holds.
+/// random size, when the roster is larger than the enabled characters, or when
+/// a fixed slot names an unknown or disabled character or one that another
+/// slot holds.
 pub fn draw_roster(
     options: &HashMap<&str, OptionValue>,
     rng: &mut SeedRng,
 ) -> Result<Vec<Character>> {
     let size_option = |key: &str| match options.get(key) {
-        Some(OptionValue::Integer(size)) => usize::try_from(*size).unwrap_or(1).clamp(1, 9),
+        Some(OptionValue::Integer(size)) => usize::try_from(*size).unwrap_or(1).clamp(1, 10),
         _ => 1,
     };
     let mut size = size_option("roster_size");
@@ -52,19 +50,18 @@ pub fn draw_roster(
         }
         size += rng.below(max - size + 1);
     }
-    let enabled: Vec<Character> = Character::OTHERS
+    let enabled: Vec<Character> = Character::ALL
         .into_iter()
         .filter(|character| character_enabled(options, character))
         .collect();
-    if size - 1 > enabled.len() {
+    if size > enabled.len() {
         bail!(
-            "the start roster of {size} needs {} enabled characters besides Cloud, {} are enabled",
-            size - 1,
+            "the start roster of {size} needs {size} enabled characters, {} are enabled",
             enabled.len()
         );
     }
     let mut slots: Vec<Option<Character>> = Vec::new();
-    for slot in 2..=size {
+    for slot in 1..=size {
         let key = format!("roster_slot_{slot}");
         let value = match options.get(key.as_str()) {
             Some(OptionValue::Text(value)) => value.as_str(),
@@ -74,7 +71,7 @@ pub fn draw_roster(
             slots.push(None);
             continue;
         }
-        let Some(character) = Character::OTHERS
+        let Some(character) = Character::ALL
             .into_iter()
             .find(|character| character.key() == value)
         else {

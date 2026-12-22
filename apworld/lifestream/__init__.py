@@ -39,8 +39,9 @@ START_KEY: str | None = next((region["start_key"] for region in DEFINITION.get("
 CHARACTER_GROUP = "Characters"
 VICTORY = "victory"
 
-# Characters other than Cloud in roster order, as the game's Character::OTHERS.
-OTHERS = ["barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid"]
+# Characters in roster order, as the game's Character::ALL.
+CHARACTERS = ["cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_sith", "vincent", "cid",
+              "sephiroth"]
 RANDOM_SLOT = "draw"
 
 
@@ -195,7 +196,7 @@ class LifestreamWorld(World):
         return {**drawn, **dict(zip(triggers, areas))}
 
     def draw_roster(self) -> list[str]:
-        """Draws the characters of the start roster after Cloud, as the game's
+        """Draws the characters of the start roster, as the game's
         `draw_roster`: fixed slots first, then random slots from the enabled
         characters that no slot holds, in slot order. A random roster size
         is drawn from roster_size to roster_size_max."""
@@ -205,12 +206,12 @@ class LifestreamWorld(World):
             if size > most:
                 raise OptionError("Lifestream: option roster_size is above roster_size_max")
             size = self.random.randint(size, most)
-        enabled = [key for key in OTHERS if self.option_value(f"character_{key}") == 1]
-        if size - 1 > len(enabled):
-            raise OptionError(f"Lifestream: the start roster of {size} needs {size - 1} enabled "
-                              f"characters besides Cloud, {len(enabled)} are enabled")
+        enabled = [key for key in CHARACTERS if self.option_value(f"character_{key}") == 1]
+        if size > len(enabled):
+            raise OptionError(f"Lifestream: the start roster of {size} needs {size} enabled "
+                              f"characters, {len(enabled)} are enabled")
         slots: list[str | None] = []
-        for slot in range(2, size + 1):
+        for slot in range(1, size + 1):
             value = self.option_value(f"roster_slot_{slot}")
             if value == RANDOM_SLOT:
                 slots.append(None)

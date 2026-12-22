@@ -165,7 +165,7 @@ fn check_reach(logic: &Logic, problems: &mut Vec<String>) {
     }
     // A location that needs a character must leave the game with it, so its
     // pool rule names the character's option.
-    for character in Character::OTHERS {
+    for character in Character::ALL {
         let option = format!("character_{}", character.key());
         let without: HashMap<&str, u32> = items
             .iter()
