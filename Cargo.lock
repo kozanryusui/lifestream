@@ -3386,6 +3386,7 @@ dependencies = [
  "ciborium",
  "clap",
  "env_logger",
+ "lifestream-api",
  "lifestream-app",
  "lifestream-battle",
  "lifestream-battle-visuals",
@@ -3412,6 +3413,30 @@ dependencies = [
  "lifestream-worldmap",
  "log",
  "rand 0.10.1",
+]
+
+[[package]]
+name = "lifestream-api"
+version = "0.2.0"
+dependencies = [
+ "anyhow",
+ "bevy",
+ "bevy_clipboard",
+ "lifestream-api-protocol",
+ "lifestream-app",
+ "lifestream-battle",
+ "lifestream-formats",
+ "lifestream-localization",
+ "lifestream-media",
+ "lifestream-randomizer",
+ "lifestream-randomizer-logic",
+ "lifestream-state",
+ "lifestream-types",
+ "lifestream-vfs",
+ "log",
+ "rand 0.10.1",
+ "serde_json",
+ "tungstenite",
 ]
 
 [[package]]

@@ -1,4 +1,4 @@
-//! Application preferences own audio levels, physical input bindings and graphics settings.
+//! Application preferences own audio levels, physical input bindings, graphics settings and the stream API access.
 //!
 //! Startup loads a user configuration file. Independent audio, input and
 //! graphics consumers read these values; save slots do not replace them.
@@ -10,7 +10,7 @@ use crate::publication::{publish_file, Publication};
 use crate::user_dirs;
 
 use anyhow::Context;
-use bevy::prelude::{App, DetectChanges, Last, Real, Res, ResMut, Resource, Time};
+use bevy::prelude::{App, DetectChanges, Last, Message, Real, Res, ResMut, Resource, Time};
 use lifestream_vfs::Language;
 use log::warn;
 use serde::{Deserialize, Serialize};
@@ -39,6 +39,9 @@ pub struct Preferences {
     /// command line names no game path.
     #[serde(default)]
     pub game_path: Option<PathBuf>,
+    /// Local server for stream tools.
+    #[serde(default)]
+    pub stream_api: StreamApiPreferences,
 }
 
 impl Default for Preferences {
@@ -52,9 +55,54 @@ impl Default for Preferences {
             graphics: GraphicsPreferences::default(),
             language: Language::default(),
             game_path: None,
+            stream_api: StreamApiPreferences::default(),
         }
     }
 }
+
+/// Stores the settings of the stream API server.
+///
+/// The API plugin starts, stops and moves the server when they change.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StreamApiPreferences {
+    /// What connected programs can do.
+    pub access: StreamApiAccess,
+    /// TCP port on the local computer. Options does not show it.
+    pub port: u16,
+}
+
+impl Default for StreamApiPreferences {
+    /// Starts without a server.
+    fn default() -> Self {
+        Self {
+            access: StreamApiAccess::Off,
+            port: 7778,
+        }
+    }
+}
+
+/// Selects what programs can do through the stream API.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StreamApiAccess {
+    /// No server runs.
+    Off,
+    /// Programs read the game state and events.
+    ReadOnly,
+    /// Programs also request actions.
+    Actions,
+}
+
+impl StreamApiAccess {
+    /// Every value in the order of the Options row.
+    pub const ALL: [Self; 3] = [Self::Off, Self::ReadOnly, Self::Actions];
+}
+
+/// Asks the API plugin to copy the access token of the stream API to the clipboard.
+///
+/// Options writes it, so the token never shows on the screen.
+#[derive(Message, Debug, Clone)]
+pub struct CopyStreamApiToken;
 
 /// Stores the window presentation and multisampling the player selected in Options.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -373,7 +421,8 @@ pub fn register(app: &mut App) {
             Vec::new()
         }
     };
-    app.insert_resource(preferences)
+    app.add_message::<CopyStreamApiToken>()
+        .insert_resource(preferences)
         .insert_resource(PreferenceFile {
             path,
             saved,

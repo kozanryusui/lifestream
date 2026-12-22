@@ -30,6 +30,7 @@
 | Engine | [lifestream-ui](lifestream-ui/src/README.md) | UI toolkit: cameras, windows, text, gauges, dialogs and fades |
 | Engine | `lifestream-randomizer` | Randomizer plugin: main screen variant, start profile, field patches, location checks and item grants |
 | Engine | [lifestream-localization](lifestream-localization/src/README.md) | Executable and Lifestream text of each language |
+| Engine | `lifestream-api` | Stream API: WebSocket server, access token, game state topics, events and the action queue |
 | Scene | [lifestream-field](lifestream-field/src/README.md) | Field exploration and field VM hosting |
 | Scene | [lifestream-worldmap](lifestream-worldmap/src/README.md) | World map simulation and world VM hosting |
 | Scene | [lifestream-battle](lifestream-battle/src/README.md) | Battle simulation, presentation and the effect engine |

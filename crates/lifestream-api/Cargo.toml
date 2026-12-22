@@ -1,0 +1,30 @@
+[package]
+name = "lifestream-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+lifestream-api-protocol = { path = "../lifestream-api-protocol" }
+lifestream-app = { path = "../lifestream-app" }
+lifestream-battle = { path = "../lifestream-battle" }
+lifestream-formats = { path = "../lifestream-formats" }
+lifestream-localization = { path = "../lifestream-localization" }
+lifestream-media = { path = "../lifestream-media" }
+lifestream-randomizer = { path = "../lifestream-randomizer" }
+lifestream-randomizer-logic = { path = "../lifestream-randomizer-logic" }
+lifestream-state = { path = "../lifestream-state" }
+lifestream-types = { path = "../lifestream-types" }
+lifestream-vfs = { path = "../lifestream-vfs" }
+anyhow = { workspace = true }
+bevy = { workspace = true }
+bevy_clipboard = { version = "0.20", features = ["system_clipboard"] }
+log = { workspace = true }
+rand = { workspace = true }
+serde_json = { workspace = true }
+tungstenite = { version = "0.29", default-features = false, features = ["handshake"] }
+
+[lints]
+workspace = true

@@ -111,22 +111,26 @@ pub struct CarryOverText {
 pub struct OptionsText {
     /// Screen title.
     pub title: &'static str,
-    /// Row labels in display order: display, aspect ratio, resolution, anti-aliasing, frame rate, language.
-    pub rows: [&'static str; 6],
+    /// Row labels in display order: display, aspect ratio, resolution, anti-aliasing, frame rate, stream API, language.
+    pub rows: [&'static str; 7],
     /// Help lines of the rows in display order.
-    pub help: [&'static str; 6],
+    pub help: [&'static str; 7],
     /// Windowed display value.
     pub windowed: &'static str,
     /// Borderless display value.
     pub borderless: &'static str,
     /// Aspect ratio value that follows the monitor.
     pub monitor: &'static str,
-    /// Anti-aliasing value without smoothing.
+    /// Anti-aliasing value without smoothing and stream API value without a server.
     pub off: &'static str,
     /// Frame rate value without a limit.
     pub unlimited: &'static str,
     /// Frame rate value that limits drawing to 30 frames per second, and to 15 in battles.
     pub original: &'static str,
+    /// Stream API value that lets programs read the game state.
+    pub read_only: &'static str,
+    /// Stream API value that also lets programs run actions.
+    pub read_and_actions: &'static str,
     /// Lines of the message box that rejects a language without installed files.
     /// Names of the languages in [`lifestream_vfs::Language::ALL`] order, in characters that the font shows.
     pub language_names: [&'static str; 5],

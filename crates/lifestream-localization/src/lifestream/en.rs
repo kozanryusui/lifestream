@@ -50,6 +50,7 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
             "Resolution",
             "Anti-aliasing",
             "Frame rate",
+            "Stream API",
             "Language",
         ],
         help: [
@@ -58,6 +59,7 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
             "Selects the window size.",
             "Selects the edge smoothing.",
             "Selects the frames per second.",
+            "API for stream tools. OK copies its token.",
             "Game language",
         ],
         windowed: "Windowed",
@@ -66,6 +68,8 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
         off: "Off",
         unlimited: "Unlimited",
         original: "Original",
+        read_only: "Read only",
+        read_and_actions: "Read and actions",
         language_names: ["English", "Français", "Deutsch", "Español", "Japanese"],
         language_unavailable: [
             "This language is not installed.",

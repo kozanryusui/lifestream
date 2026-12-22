@@ -1,4 +1,4 @@
-//! Options edits the graphics and language preferences in a screen modeled after Config.
+//! Options edits the graphics, stream API and language preferences in a screen modeled after Config.
 //!
 //! The title screen and Config open it through [`open`]. While [`OptionsMenu`]
 //! exists, the screen owns menu input; its hosts skip their own input
@@ -12,6 +12,7 @@
 //! | Resolution | Resolutions of the aspect ratio that fit the primary monitor | Step the value; inactive in borderless mode |
 //! | Anti-aliasing | Levels in [`SupportedAntiAliasing`] | Step the value |
 //! | Frame rate | [`FrameRate`](lifestream_app::preferences::FrameRate) values Unlimited and Original | Select the value |
+//! | Stream API | [`StreamApiAccess::ALL`](lifestream_app::preferences::StreamApiAccess::ALL) | Step the value; OK copies the access token to the clipboard |
 //! | Language | [`Language::ALL`] | Move the hand; OK selects, and the next scene change applies it |
 //!
 //! OK on a language that the game data does not hold plays the error sound and
@@ -95,18 +96,21 @@ enum OptionsRow {
     AntiAliasing,
     /// Selects the limit of the drawn frames per second.
     FrameRate,
+    /// Selects the access of stream tools.
+    StreamApi,
     /// Selects the game language.
     Language,
 }
 
 impl OptionsRow {
     /// Rows in display order.
-    const ALL: [Self; 6] = [
+    const ALL: [Self; 7] = [
         Self::Display,
         Self::AspectRatio,
         Self::Resolution,
         Self::AntiAliasing,
         Self::FrameRate,
+        Self::StreamApi,
         Self::Language,
     ];
 
@@ -118,7 +122,8 @@ impl OptionsRow {
             Self::Resolution => 2,
             Self::AntiAliasing => 3,
             Self::FrameRate => 4,
-            Self::Language => 5,
+            Self::StreamApi => 5,
+            Self::Language => 6,
         }
     }
 

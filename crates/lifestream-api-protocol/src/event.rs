@@ -16,9 +16,11 @@ pub enum Event {
         /// Names of the enemies, one entry per enemy.
         enemies: Vec<String>,
     },
-    /// The party won the battle.
+    /// The party won the battle. Fights that follow each other without a
+    /// break count as one battle.
     BattleWon {
-        /// Formation id of the original game.
+        /// Formation id of the original game. The last one of fights that
+        /// follow each other.
         formation: u16,
     },
     /// The battle ended without a victory and without a game over, for

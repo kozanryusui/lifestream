@@ -52,6 +52,7 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
             "解像度",
             "アンチエイリアス",
             "フレームレート",
+            "ストリームAPI",
             "言語",
         ],
         help: [
@@ -60,6 +61,7 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
             "ウィンドウの大きさを選びます。",
             "ふちのなめらかさを選びます。",
             "画面のフレームレートを選びます。",
+            "OKでAPIのトークンをコピーします。",
             "ゲームの言語",
         ],
         windowed: "ウィンドウ",
@@ -68,6 +70,8 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
         off: "オフ",
         unlimited: "せいげんなし",
         original: "オリジナル",
+        read_only: "よみとりのみ",
+        read_and_actions: "よみとりとアクション",
         language_names: ["英語", "フランス語", "ドイツ語", "スペイン語", "日本語"],
         language_unavailable: [
             "この言語はインストールされていません。",

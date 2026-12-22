@@ -1,7 +1,8 @@
 //! Options content draws in 640-by-480 menu coordinates with the Config layout.
 //!
 //! Row labels start at `(62, 79 + 40 * row)` and values at x `264`, like the
-//! Config rows. The aspect ratio and resolution rows show the current value only. Anti-aliasing values use the 104-pixel Config stride; the
+//! Config rows. The aspect ratio, resolution and stream API
+//! rows show the current value only. Anti-aliasing values use the 104-pixel Config stride; the
 //! display and frame rate values use 136 pixels, because `Windowed` and
 //! `Unlimited` are wider than 104 pixels.
 //! Language values fill two lines of two columns with the display stride, so
@@ -11,7 +12,9 @@
 //! [`FontColor::Normal`].
 
 use super::{anti_aliasing_levels, shown_anti_aliasing, OptionsMenu, OptionsRow};
-use lifestream_app::preferences::{AntiAliasing, AspectRatio, DisplayMode, FrameRate, Preferences};
+use lifestream_app::preferences::{
+    AntiAliasing, AspectRatio, DisplayMode, FrameRate, Preferences, StreamApiAccess,
+};
 use lifestream_app::vfs::VFS;
 use lifestream_render::graphics::SupportedAntiAliasing;
 use lifestream_ui::{
@@ -174,6 +177,14 @@ pub(super) fn render(
                 }),
                 136,
             ),
+            OptionsRow::StreamApi => {
+                let label = match preferences.stream_api.access {
+                    StreamApiAccess::Off => text.off,
+                    StreamApiAccess::ReadOnly => text.read_only,
+                    StreamApiAccess::Actions => text.read_and_actions,
+                };
+                (vec![label.to_string()], Some(0), 0)
+            }
             OptionsRow::Language => (
                 ui.text
                     .lifestream

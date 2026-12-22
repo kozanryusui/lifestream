@@ -6,7 +6,9 @@ use super::{
 };
 use crate::input::MenuInput;
 use lifestream_app::player_input::InputButton;
-use lifestream_app::preferences::{AspectRatio, DisplayMode, FrameRate, Preferences};
+use lifestream_app::preferences::{
+    AspectRatio, CopyStreamApiToken, DisplayMode, FrameRate, Preferences, StreamApiAccess,
+};
 use lifestream_app::vfs::VFS;
 use lifestream_media::audio::{PlaySound, SoundEffect};
 use lifestream_render::graphics::SupportedAntiAliasing;
@@ -30,6 +32,7 @@ pub(super) fn input(
     supported: Option<Res<SupportedAntiAliasing>>,
     monitors: Query<&Monitor, With<PrimaryMonitor>>,
     mut sounds: MessageWriter<PlaySound>,
+    mut tokens: MessageWriter<CopyStreamApiToken>,
     vfs: Res<VFS>,
 ) {
     if menu.notice {
@@ -62,6 +65,11 @@ pub(super) fn input(
             sounds.write(PlaySound::menu(SoundEffect::Error));
         }
         menu.dirty = true;
+        return;
+    }
+    if menu.row == OptionsRow::StreamApi && input.was_pressed(InputButton::Ok) {
+        tokens.write(CopyStreamApiToken);
+        sounds.write(PlaySound::menu(SoundEffect::Confirm));
         return;
     }
     let vertical = if input.was_pressed_or_repeated(InputButton::Up) {
@@ -168,6 +176,22 @@ pub(super) fn input(
             (graphics.frame_rate != frame_rate).then(|| {
                 preferences.graphics.frame_rate = frame_rate;
             })
+        }
+        OptionsRow::StreamApi => {
+            let values = &StreamApiAccess::ALL;
+            let access = preferences.stream_api.access;
+            let index = values
+                .iter()
+                .position(|value| *value == access)
+                .unwrap_or(0)
+                .saturating_add_signed(isize::from(horizontal))
+                .min(values.len().saturating_sub(1));
+            values
+                .get(index)
+                .filter(|value| **value != access)
+                .map(|value| {
+                    preferences.stream_api.access = *value;
+                })
         }
         OptionsRow::Language => {
             let column = menu.language_column(&preferences.language);

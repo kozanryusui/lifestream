@@ -17,6 +17,7 @@ bevy_debug = ["bevy/debug"]
 dev-tools = ["lifestream-battle/dev-tools", "lifestream-field/dev-tools"]
 
 [dependencies]
+lifestream-api = { path = "../crates/lifestream-api" }
 lifestream-types = { path = "../crates/lifestream-types" }
 lifestream-menu = { path = "../crates/lifestream-menu" }
 lifestream-randomizer = { path = "../crates/lifestream-randomizer" }

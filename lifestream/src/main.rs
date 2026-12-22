@@ -16,6 +16,7 @@ use lifestream::{
     ChocoboStartup, IntegrationPlugin, StartupCredits, StartupEncounter, StartupGame,
     StartupMinigame,
 };
+use lifestream_api::StreamApiPlugin;
 use lifestream_app::game::GamePlugin;
 use lifestream_app::language::LanguagePlugin;
 use lifestream_app::player_input::PlayerInputPlugin;
@@ -246,6 +247,7 @@ fn main() -> Result<()> {
         .add_plugins(AttractPlugin)
         .add_plugins(BattlePlugin)
         .add_plugins(BattleVisualsPlugin)
+        .add_plugins(StreamApiPlugin)
         .add_plugins(IntegrationPlugin)
         .add_plugins(UiPlugin)
         .add_plugins(GraphicsPlugin)

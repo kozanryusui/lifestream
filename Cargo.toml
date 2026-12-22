@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "crates/lifestream-api",
     "crates/lifestream-api-protocol",
     "crates/lifestream-app",
     "crates/lifestream-battle",

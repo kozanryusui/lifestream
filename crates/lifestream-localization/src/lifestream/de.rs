@@ -50,6 +50,7 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
             "Auflösung",
             "Kantenglättung",
             "Bildrate",
+            "Stream-API",
             "Sprache",
         ],
         help: [
@@ -58,6 +59,7 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
             "Wählt die Fenstergröße.",
             "Wählt die Kantenglättung.",
             "Wählt die Bilder pro Sekunde.",
+            "API für Stream-Tools. OK kopiert das Token.",
             "Spielsprache",
         ],
         windowed: "Fenster",
@@ -66,6 +68,8 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
         off: "Aus",
         unlimited: "Unbegrenzt",
         original: "Original",
+        read_only: "Nur lesen",
+        read_and_actions: "Lesen und Aktionen",
         language_names: ["English", "Français", "Deutsch", "Español", "Japanisch"],
         language_unavailable: [
             "Diese Sprache ist nicht installiert.",
