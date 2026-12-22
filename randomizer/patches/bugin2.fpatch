@@ -17,6 +17,7 @@
 # on entry does not play (Bank2U8[170] bit 1, start.toml).
 
 .flag moon_given at bank5[189] bit 3
+.var here: u8 at temp[252]
 
 entity directr {
     entry main {
@@ -48,7 +49,8 @@ entity BULINE {
                 window.layout(window=1, x=80, y=16, width=241, height=57)
                 dialog.show(window=1, text=49)
             } else {
-                if roster contains RedXIII {
+                host.query(query=64, into=here)
+                if here == 1 {
                     window.layout(window=3, x=130, y=16, width=125, height=41)
                     dialog.show(window=3, text=41)
                     host.signal(id=3065)

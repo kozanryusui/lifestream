@@ -27,7 +27,7 @@ use lifestream_formats::{CharacterId, KeyItemId, MateriaId};
 use lifestream_localization::Localization;
 use lifestream_media::audio::PlaySound;
 use lifestream_randomizer_logic::definition::{
-    Character, Definition, Effect, Item, Vehicle, MAX_GP, STABLE_SIGNAL_BASE,
+    Character, Definition, Effect, Item, Vehicle, MAX_GP, STABLE_SIGNAL_BASE, STATE_SIGNAL_BASE,
 };
 use lifestream_randomizer_logic::rule::OptionValue;
 use lifestream_randomizer_logic::save::SaveState;
@@ -183,7 +183,7 @@ fn adopt_leader(memory: &mut FF7Memory, state: &mut SaveState) {
 /// The climb down to Sector 6 (`md0.fpatch`) sends it after a jump from the
 /// Highwind into Midgar, so the player finds the Highwind at the world map
 /// exit instead of over the raid area.
-const HIGHWIND_PARK_SIGNAL: u16 = 58900;
+const HIGHWIND_PARK_SIGNAL: u16 = STATE_SIGNAL_BASE;
 
 /// Parking position of the Highwind on the wasteland 800 units east of the
 /// Midgar exit (world arrival 1, mesh (22, 15), local (5412, 445)).
@@ -194,11 +194,23 @@ const HIGHWIND_PARKING: VehiclePlacement = VehiclePlacement {
     heading: 0,
 };
 
+/// `SIGNAL` id that rests the party of the player before a scene with a
+/// party of its own ([`FF7Memory::rest_party`]).
+///
+/// The field patches send it before fights with a certain character. The
+/// party changes before the next script frame.
+const REST_PARTY_SIGNAL: u16 = STATE_SIGNAL_BASE + 1;
+
+/// `SIGNAL` id that ends a scene with a party of its own and returns the
+/// party of the player.
+const RETURN_PARTY_SIGNAL: u16 = STATE_SIGNAL_BASE + 2;
+
 /// Marks reported locations as checked and grants their placed items.
 ///
 /// Runs while a session exists. A location reports once; later signals of a
 /// checked location change nothing. [`HIGHWIND_PARK_SIGNAL`] moves the
-/// Highwind instead.
+/// Highwind instead, and [`REST_PARTY_SIGNAL`] and [`RETURN_PARTY_SIGNAL`]
+/// change the party.
 pub(crate) fn handle_signals(
     mut signals: MessageReader<FieldScriptSignal>,
     mut session: ResMut<RandomizerSession>,
@@ -215,6 +227,14 @@ pub(crate) fn handle_signals(
                 Ok(()) => info!("Randomizer parks the Highwind at the Midgar exit"),
                 Err(failure) => error!("Highwind parking: {failure:#}"),
             }
+            continue;
+        }
+        if signal.id == REST_PARTY_SIGNAL {
+            memory.memory.rest_party();
+            continue;
+        }
+        if signal.id == RETURN_PARTY_SIGNAL {
+            memory.memory.return_party();
             continue;
         }
         // Stables and hint sites report through their own signals.

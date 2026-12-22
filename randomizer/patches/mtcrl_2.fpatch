@@ -18,10 +18,6 @@
 
 .flag train_started at bank5[144] bit 3
 .flag train_done at bank5[144] bit 0
-.var party_1: u8 at bank5[181]
-.var party_2: u8 at bank5[182]
-.var party_3: u8 at bank5[183]
-.var leader_kept: u8 at bank5[185]
 .var leader: u8 at bank2[9]
 .var train_party: u8 at temp[30]
 
@@ -76,8 +72,10 @@ entity cid {
             battle.start(formation=813)
             call(g_sol_1.slot4, priority=6)
             call(g_sol_2.slot4, priority=6)
-            party.read(into=(party_1, party_2, party_3))
-            leader_kept = leader
+            # Signal 58901 rests the party of the player and its leader, so
+            # that the scripts of the train know every member by name.
+            host.signal(id=58901)
+            wait(frames=2)
             # The menu keeps the slots of remaining members; clearing the party
             # first puts Cid in the first menu slot as well.
             party.set(members=(empty, empty, empty))

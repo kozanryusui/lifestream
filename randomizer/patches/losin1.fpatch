@@ -4,6 +4,7 @@
 .accept init 41b4bbd92c5c904e # ./ff7 en
 .model aerith from ancnt1 8
 .dialog aerith_task "{Character_3}\n“There is something I must do here.”"
+.dialog aerith_task_alone "{Character_0}\n“There is something I must do here.”"
 
 # The spiral house of the Forgotten Capital. The Comet materia (mate) gives
 # its check; its original flag (Bank5U8[81] bit 1) marks it.
@@ -24,6 +25,8 @@
 #   three triangles unlocked) and she leaves, because she stands on the
 #   only way onto the stairs; then the screen fades back. The init does not
 #   show her once the stairs are open.
+# - When Aerith leads the party, the entity is invisible, and a contact with
+#   it does the same.
 #
 # With the stairs open, the field starts with the open stairs: the plain
 # background of the init (state 1 bit 1) replaces the closed one (state 2
@@ -35,6 +38,8 @@
 # (atan2(-21, -40) - 3π/2) * 256 / 2π, modulo 256, is 212.
 .const toward_floor = 212
 .var materia_result: u8 at bank4[31]
+.var here: u8 at temp[252]
+.var leads: u8 at temp[253]
 
 entity mate {
     entry talk {
@@ -73,15 +78,27 @@ entity aerith new {
             interaction.enabled(value=false)
             collision.enabled(value=false)
             model.visible(value=false)
-            if roster contains Aerith {
+            host.query(query=63, into=here)
+            host.query(query=55, into=leads)
+            if here == 1 {
                 if not stairs_open {
                     place(x=-188, y=-74, z=69, triangle=58)
                     face(angle=toward_floor)
                     interaction.enabled(value=true)
                     collision.enabled(value=true)
-                    model.visible(value=true)
+                    if leads != 3 {
+                        model.visible(value=true)
+                    }
                 }
             }
+        }
+    }
+    entry contact {
+        start {
+            if leads == 3 {
+                request(aerith.talk, priority=1)
+            }
+            return
         }
     }
     entry talk {
@@ -92,7 +109,11 @@ entity aerith new {
             player.enabled(value=false)
             menu.enabled(value=false)
             window.layout(window=1, x=16, y=10, width=230, height=41)
-            dialog.show(window=1, text=aerith_task)
+            if leads == 3 {
+                dialog.show(window=1, text=aerith_task_alone)
+            } else {
+                dialog.show(window=1, text=aerith_task)
+            }
             fade(color=rgb8(255, 255, 255), mode=cover_add, step=8)
             fade.wait()
             set stairs_open

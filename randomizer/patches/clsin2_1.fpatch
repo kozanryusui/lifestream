@@ -8,9 +8,12 @@
 # Sephiroth (character 10) gets his own test before each of the four chains,
 # so he stays in the party. He has no entity in this field, so the walk of
 # the participant into the arena does not show for him.
+#
+# After the Special Battle, signal 58902 returns the party that coloin1 rested.
 
 .var companion_1: u8 at bank2[83]
 .var companion_2: u8 at bank2[84]
+.var special_battle: u8 at bank3[151]
 
 entity dic {
     entry main {
@@ -32,6 +35,13 @@ entity dic {
         before opcode.IFUBL(left=84, right=3, nth=2) {
             if companion_2 == 10 {
                 party.add(character=Sephiroth)
+            }
+        }
+        # The party of the player rests during the Special Battle.
+        before field.enter(field=500) {
+            if special_battle == 1 {
+                host.signal(id=58902)
+                wait(frames=2)
             }
         }
     }

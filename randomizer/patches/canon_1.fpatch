@@ -1,6 +1,7 @@
 .language field_patch 1
 .field canon_1
 .accept box 39406fb02ffe8fdf # ./ff7 en
+.var here: u8 at temp[252]
 
 # The way up the Sister Ray. The box with the Missing Score is check 1014
 # with the flag of the original (Bank5U8[146] bit 4). The original shows it
@@ -11,7 +12,8 @@
 entity box {
     entry init {
         after model.visible(value=0) {
-            if roster contains Barret {
+            host.query(query=61, into=here)
+            if here == 1 {
                 interaction.enabled(value=true)
                 collision.enabled(value=true)
                 model.visible(value=true)

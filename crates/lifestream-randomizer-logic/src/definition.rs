@@ -181,6 +181,18 @@ impl Character {
         Character::Sephiroth,
     ];
 
+    /// The character groups that a rule can need one member of: each character
+    /// alone, and the wearers of the costume that opens Corneo's mansion.
+    ///
+    /// A location that needs a group leaves the game when the options of all
+    /// its members are off.
+    pub fn needed_groups() -> impl Iterator<Item = Vec<Character>> {
+        Self::ALL
+            .into_iter()
+            .map(|character| vec![character])
+            .chain([vec![Character::Cloud, Character::Tifa, Character::Aerith]])
+    }
+
     /// Returns the name that option keys and values use, such as `red_xiii`.
     pub fn key(&self) -> &'static str {
         match self {
@@ -1064,6 +1076,10 @@ pub const HINT_SIGNAL_BASE: u16 = 60000;
 /// First `SIGNAL` id of the chocobo stables, below the hint signals;
 /// location ids stay below it.
 pub const STABLE_SIGNAL_BASE: u16 = 59000;
+
+/// First `SIGNAL` id of the signals that change the game state instead of
+/// reporting a site, below the stable signals.
+pub const STATE_SIGNAL_BASE: u16 = 58900;
 
 /// Holds the whole randomizer definition.
 #[derive(Clone, Debug, Default)]

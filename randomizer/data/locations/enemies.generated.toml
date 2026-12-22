@@ -21,7 +21,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_16"
 binding = { enemy = { enemies = [16] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_guard_hound"
@@ -31,7 +31,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_17"
 binding = { enemy = { enemies = [17] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_mono_drive"
@@ -41,7 +41,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_18"
 binding = { enemy = { enemies = [18] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_grunt"
@@ -51,7 +51,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_19"
 binding = { enemy = { enemies = [19] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_1st_ray"
@@ -61,7 +61,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_20"
 binding = { enemy = { enemies = [20] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_sweeper"
@@ -71,7 +71,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_21"
 binding = { enemy = { enemies = [21] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_grashtrike"
@@ -191,7 +191,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_38"
 binding = { enemy = { enemies = [38] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_ceasar"
@@ -201,7 +201,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_39"
 binding = { enemy = { enemies = [39] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_eligor"
@@ -211,7 +211,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_40"
 binding = { enemy = { enemies = [40] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_ghost"
@@ -221,7 +221,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_41"
 binding = { enemy = { enemies = [41] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_cripshay"
@@ -231,7 +231,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_42"
 binding = { enemy = { enemies = [42] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_deenglow"
@@ -241,7 +241,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_43"
 binding = { enemy = { enemies = [43] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_hell_house"
@@ -261,7 +261,7 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_46 | event.enemy_47"
 binding = { enemy = { enemies = [46, 47] } }
-pool = "option.encounter_rate >= 1"
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
 
 [[location]]
 key = "enemy_warning_board"

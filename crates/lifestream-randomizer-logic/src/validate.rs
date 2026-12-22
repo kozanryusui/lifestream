@@ -10,7 +10,7 @@
 //! in `tools randomizer build`.
 
 use crate::definition::{
-    Binding, Definition, Effect, OptionKind, HINT_SIGNAL_BASE, MAX_GP, STABLE_SIGNAL_BASE,
+    Binding, Definition, Effect, OptionKind, HINT_SIGNAL_BASE, MAX_GP, STATE_SIGNAL_BASE,
 };
 use crate::generate::closed_entrances;
 use crate::logic::Logic;
@@ -349,11 +349,11 @@ pub fn validate(definition: &Definition) -> Result<()> {
                 ));
             }
         }
-        if location.id == 0 || location.id >= u32::from(STABLE_SIGNAL_BASE) {
+        if location.id == 0 || location.id >= u32::from(STATE_SIGNAL_BASE) {
             problems.push(format!(
                 "location {} needs an id from 1 to {}, below the stable and hint signals",
                 location.key,
-                STABLE_SIGNAL_BASE - 1
+                STATE_SIGNAL_BASE - 1
             ));
         }
         if let Binding::Battle(battle) = &location.binding {

@@ -40,7 +40,8 @@ struct ModelAssets<'w> {
 /// Rebuilds the models whose figure depends on a changed leader.
 ///
 /// Runs at the start of the fixed field frame, before the scripts. A model
-/// whose files do not load keeps its old figure.
+/// whose files do not load keeps its old figure. A scene that rests the party
+/// of the player keeps the figures of the loaded field.
 fn field_models_recast(
     mut commands: Commands,
     vfs: Res<VFS>,
@@ -55,7 +56,7 @@ fn field_models_recast(
         Option<&mut FieldScriptVisibility>,
     )>,
 ) {
-    if memory.memory.leader() == field.cast.leader {
+    if memory.memory.party_rests() || memory.memory.leader() == field.cast.leader {
         return;
     }
     let cast = FieldCast::new(&field.fld, &memory.memory);

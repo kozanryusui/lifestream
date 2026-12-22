@@ -9,10 +9,24 @@
 //! Field party slots hold script identities, because scripts also read and
 //! write these bytes as variables. The menu party, records, PHS availability
 //! and PHS locks hold real identities. Without a leader value both are equal.
+//!
+//! Scenes that put a certain character into the party rest the party of the
+//! player first ([`FF7Memory::rest_party`]). Cloud then leads, so that every
+//! script identity is the real one, until [`FF7Memory::return_party`].
 
 use crate::FF7Memory;
 use lifestream_formats::{CharacterId, PARTY_SLOT_COUNT};
+use serde::{Deserialize, Serialize};
 use std::array;
+
+/// Holds the leader and the party of the player during a scene.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct RestingParty {
+    /// Party leader.
+    leader: CharacterId,
+    /// Members in PHS order, as real identities.
+    members: [CharacterId; PARTY_SLOT_COUNT],
+}
 
 /// Returns whether a party slot holds a character.
 fn is_member(member: &CharacterId) -> bool {
@@ -25,6 +39,39 @@ impl FF7Memory {
     /// The leader stays set while scripts take the character out of the party.
     pub fn leader(&self) -> Option<CharacterId> {
         self.extension.leader
+    }
+
+    /// Returns whether the party of the player rests during a scene.
+    pub fn party_rests(&self) -> bool {
+        self.extension.resting_party.is_some()
+    }
+
+    /// Stores the leader and the party of the player and makes Cloud the leader.
+    ///
+    /// The members stay. Changes nothing while a party rests already or when
+    /// Cloud always leads.
+    pub fn rest_party(&mut self) {
+        let Some(leader) = self.extension.leader else {
+            return;
+        };
+        if self.party_rests() {
+            return;
+        }
+        let members = self.phs_party();
+        self.extension.resting_party = Some(RestingParty { leader, members });
+        self.extension.leader = Some(CharacterId::Cloud);
+        self.set_field_party_members(members);
+    }
+
+    /// Returns the stored leader and party after a scene; changes nothing
+    /// without a resting party.
+    pub fn return_party(&mut self) {
+        let Some(party) = self.extension.resting_party.take() else {
+            return;
+        };
+        self.extension.leader = Some(party.leader);
+        self.set_field_party_members(party.members.map(|member| self.seat(member)));
+        self.reconcile_menu_party_from_field();
     }
 
     /// Translates between a script identity and the real identity.
@@ -65,12 +112,13 @@ impl FF7Memory {
     ///
     /// The members are real identities in PHS order. The character in the
     /// first slot becomes the leader. The leader stays when that slot is empty,
-    /// and while the leader is locked or not available, which is how scripts
-    /// split the party. Menu members that stay keep their battle positions.
+    /// while the leader is locked or not available, which is how scripts split
+    /// the party, and while the party of the player rests. Menu members that stay keep their battle positions.
     pub fn set_phs_party(&mut self, members: [CharacterId; PARTY_SLOT_COUNT]) {
-        let held = self.extension.leader.is_some_and(|leader| {
-            self.is_character_locked(&leader) || !self.is_character_available(&leader)
-        });
+        let held = self.party_rests()
+            || self.extension.leader.is_some_and(|leader| {
+                self.is_character_locked(&leader) || !self.is_character_available(&leader)
+            });
         if is_member(&members[0]) && !held {
             self.extension.leader = Some(members[0]);
         }

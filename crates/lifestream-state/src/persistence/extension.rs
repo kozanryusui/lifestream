@@ -14,6 +14,7 @@
 use crate::catalog::ExtItemId;
 use crate::character::RecordSlot;
 use crate::inventory::extended::ExtendedStack;
+use crate::party::leader::RestingParty;
 use crate::{
     new_game_plus::CarriedCharacter, EquipmentCategory, FF7Memory, PcSaveSlotIndex,
     ScriptWriteGuard,
@@ -68,6 +69,9 @@ pub struct SaveExtension {
     /// always leads. [`FF7Memory::seat`] applies it to script identities.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) leader: Option<CharacterId>,
+    /// Leader and party that return after a scene with a party of its own.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) resting_party: Option<RestingParty>,
     /// Extended equipment of the inventory with its counts.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(crate) extended_items: Vec<ExtendedStack>,
@@ -112,6 +116,7 @@ impl SaveExtension {
             && self.listed_key_items.is_empty()
             && self.sephiroth.is_none()
             && self.leader.is_none()
+            && self.resting_party.is_none()
             && self.extended_items.is_empty()
             && self.equipped.is_empty()
     }

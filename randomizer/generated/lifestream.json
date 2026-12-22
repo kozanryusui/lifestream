@@ -1521,10 +1521,44 @@
       "key": "enemy_16",
       "name": "Enemy 16",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -1671,10 +1705,44 @@
       "key": "enemy_17",
       "name": "Enemy 17",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -1788,10 +1856,44 @@
       "key": "enemy_18",
       "name": "Enemy 18",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -2037,10 +2139,44 @@
       "key": "enemy_19",
       "name": "Enemy 19",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -2418,10 +2554,44 @@
       "key": "enemy_20",
       "name": "Enemy 20",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -2568,10 +2738,44 @@
       "key": "enemy_21",
       "name": "Enemy 21",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -4474,10 +4678,44 @@
       "key": "enemy_38",
       "name": "Enemy 38",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -4591,10 +4829,44 @@
       "key": "enemy_39",
       "name": "Enemy 39",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -4675,10 +4947,44 @@
       "key": "enemy_40",
       "name": "Enemy 40",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -4726,10 +5032,44 @@
       "key": "enemy_41",
       "name": "Enemy 41",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -4810,10 +5150,44 @@
       "key": "enemy_42",
       "name": "Enemy 42",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -4861,10 +5235,44 @@
       "key": "enemy_43",
       "name": "Enemy 43",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -5179,10 +5587,44 @@
       "key": "enemy_46",
       "name": "Enemy 46",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -5362,10 +5804,44 @@
       "key": "enemy_47",
       "name": "Enemy 47",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Kalm",
       "rule": {
@@ -47042,10 +47518,44 @@
       "held": false,
       "id": 301,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47090,10 +47600,44 @@
       "held": false,
       "id": 302,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47139,10 +47683,44 @@
       "held": false,
       "id": 303,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47187,10 +47765,44 @@
       "held": false,
       "id": 304,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47235,10 +47847,44 @@
       "held": false,
       "id": 305,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47284,10 +47930,44 @@
       "held": false,
       "id": 306,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47332,10 +48012,44 @@
       "held": false,
       "id": 307,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47381,10 +48095,44 @@
       "held": false,
       "id": 308,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47429,10 +48177,44 @@
       "held": false,
       "id": 309,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47477,10 +48259,44 @@
       "held": false,
       "id": 310,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47526,10 +48342,44 @@
       "held": false,
       "id": 311,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47574,10 +48424,44 @@
       "held": false,
       "id": 312,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47622,10 +48506,44 @@
       "held": false,
       "id": 313,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47670,10 +48588,44 @@
       "held": false,
       "id": 314,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47718,10 +48670,44 @@
       "held": false,
       "id": 315,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47767,10 +48753,44 @@
       "held": false,
       "id": 316,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47816,10 +48836,44 @@
       "held": false,
       "id": 317,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47864,10 +48918,44 @@
       "held": false,
       "id": 318,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47913,10 +49001,44 @@
       "held": false,
       "id": 319,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -47961,10 +49083,44 @@
       "held": false,
       "id": 320,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -48010,10 +49166,44 @@
       "held": false,
       "id": 321,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -48059,10 +49249,44 @@
       "held": false,
       "id": 322,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -48107,10 +49331,44 @@
       "held": false,
       "id": 323,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50038,10 +51296,44 @@
       "held": false,
       "id": 388,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50087,10 +51379,44 @@
       "held": false,
       "id": 389,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50135,10 +51461,44 @@
       "held": false,
       "id": 390,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50183,10 +51543,44 @@
       "held": false,
       "id": 391,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50232,10 +51626,44 @@
       "held": false,
       "id": 396,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50280,10 +51708,44 @@
       "held": false,
       "id": 397,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50328,10 +51790,44 @@
       "held": false,
       "id": 398,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50377,10 +51873,44 @@
       "held": false,
       "id": 399,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50425,10 +51955,44 @@
       "held": false,
       "id": 400,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50473,10 +52037,44 @@
       "held": false,
       "id": 401,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50522,10 +52120,44 @@
       "held": false,
       "id": 404,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50571,10 +52203,44 @@
       "held": false,
       "id": 405,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50620,10 +52286,44 @@
       "held": false,
       "id": 406,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50669,10 +52369,44 @@
       "held": false,
       "id": 407,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -50718,10 +52452,44 @@
       "held": false,
       "id": 408,
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "rule": {
         "children": [
@@ -85676,20 +87444,41 @@
       "kind": "original",
       "name": "Gold Saucer Special Battle: Final Attack",
       "pool": {
-        "args": {},
-        "filtered_resolution": false,
-        "options": [],
-        "rule": "True_"
-      },
-      "region": "Gold Saucer",
-      "rule": {
         "args": {
-          "count": 1,
-          "item_name": "Ultima Weapon"
+          "at_least": false,
+          "negated": false,
+          "option": "character_cloud",
+          "value": null
         },
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "Option"
+      },
+      "region": "Gold Saucer",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Ultima Weapon"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Cloud"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "shuffled": false,
       "vanilla": "Final Attack Materia"
@@ -85702,20 +87491,41 @@
       "kind": "original",
       "name": "Gold Saucer Special Battle: Autograph",
       "pool": {
-        "args": {},
-        "filtered_resolution": false,
-        "options": [],
-        "rule": "True_"
-      },
-      "region": "Gold Saucer",
-      "rule": {
         "args": {
-          "count": 1,
-          "item_name": "Ultima Weapon"
+          "at_least": false,
+          "negated": false,
+          "option": "character_cloud",
+          "value": null
         },
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "Option"
+      },
+      "region": "Gold Saucer",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Ultima Weapon"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Cloud"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "shuffled": false,
       "vanilla": "Autograph"
@@ -85728,20 +87538,41 @@
       "kind": "original",
       "name": "Gold Saucer Special Battle: Combat Diary",
       "pool": {
-        "args": {},
-        "filtered_resolution": false,
-        "options": [],
-        "rule": "True_"
-      },
-      "region": "Gold Saucer",
-      "rule": {
         "args": {
-          "count": 1,
-          "item_name": "Ultima Weapon"
+          "at_least": false,
+          "negated": false,
+          "option": "character_cloud",
+          "value": null
         },
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "Option"
+      },
+      "region": "Gold Saucer",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Ultima Weapon"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Cloud"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "shuffled": false,
       "vanilla": "Combat Diary"
@@ -85754,20 +87585,41 @@
       "kind": "original",
       "name": "Gold Saucer Special Battle: Gambler",
       "pool": {
-        "args": {},
-        "filtered_resolution": false,
-        "options": [],
-        "rule": "True_"
-      },
-      "region": "Gold Saucer",
-      "rule": {
         "args": {
-          "count": 1,
-          "item_name": "Ultima Weapon"
+          "at_least": false,
+          "negated": false,
+          "option": "character_cloud",
+          "value": null
         },
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "Option"
+      },
+      "region": "Gold Saucer",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Ultima Weapon"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Cloud"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "shuffled": false,
       "vanilla": "Gambler"
@@ -85780,20 +87632,41 @@
       "kind": "original",
       "name": "Gold Saucer Special Battle: Ribbon",
       "pool": {
-        "args": {},
-        "filtered_resolution": false,
-        "options": [],
-        "rule": "True_"
-      },
-      "region": "Gold Saucer",
-      "rule": {
         "args": {
-          "count": 1,
-          "item_name": "Ultima Weapon"
+          "at_least": false,
+          "negated": false,
+          "option": "character_cloud",
+          "value": null
         },
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "Option"
+      },
+      "region": "Gold Saucer",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Ultima Weapon"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Cloud"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "shuffled": false,
       "vanilla": "Ribbon"
@@ -93860,10 +95733,44 @@
       "kind": "original",
       "name": "Sewer: Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -93883,10 +95790,44 @@
       "kind": "original",
       "name": "Sewer: Steal Materia",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -93906,10 +95847,44 @@
       "kind": "original",
       "name": "Sector 7 Station: Hi-Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -93929,10 +95904,44 @@
       "kind": "original",
       "name": "Sector 7 Station: Echo Screen",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -93952,10 +95961,44 @@
       "kind": "original",
       "name": "Sector 7 Station: Hi-Potion 2",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -93975,10 +96018,44 @@
       "kind": "original",
       "name": "Sector 7 Station: Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -93998,10 +96075,44 @@
       "kind": "original",
       "name": "Sector 7 Station: Potion 2",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -94021,10 +96132,44 @@
       "kind": "original",
       "name": "Sector 7 Train Yard: Ether",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -94044,10 +96189,44 @@
       "kind": "original",
       "name": "Sector 7 Train Yard: Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -94067,10 +96246,44 @@
       "kind": "original",
       "name": "Sector 7 Train Yard: Hi-Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -94090,10 +96303,44 @@
       "kind": "original",
       "name": "Sector 7 Beginner's Hall: All Materia",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -94113,10 +96360,44 @@
       "kind": "original",
       "name": "Sector 7 Beginner's Hall: Ether",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -94136,10 +96417,44 @@
       "kind": "original",
       "name": "Sector 7 Beginner's Hall: Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -94159,10 +96474,44 @@
       "kind": "original",
       "name": "Mako Reactor 1 Platform: Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Mako Reactor 1",
       "rule": {
@@ -94182,10 +96531,44 @@
       "kind": "original",
       "name": "Mako Reactor 1 Platform: Potion 2",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Mako Reactor 1",
       "rule": {
@@ -94205,10 +96588,44 @@
       "kind": "original",
       "name": "Mako Reactor 1: Phoenix Down",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Mako Reactor 1",
       "rule": {
@@ -94228,10 +96645,44 @@
       "kind": "original",
       "name": "Mako Reactor 1: Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Mako Reactor 1",
       "rule": {
@@ -94251,10 +96702,44 @@
       "kind": "original",
       "name": "Mako Reactor 1: Restore Materia",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Mako Reactor 1",
       "rule": {
@@ -94274,10 +96759,44 @@
       "kind": "original",
       "name": "Sector 8: Potion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Mako Reactor 1",
       "rule": {
@@ -94435,10 +96954,44 @@
       "kind": "original",
       "name": "Corneo Mansion: Phoenix Down",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Corneo Mansion",
       "rule": {
@@ -94458,10 +97011,44 @@
       "kind": "original",
       "name": "Corneo Mansion: Ether",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Corneo Mansion",
       "rule": {
@@ -94481,10 +97068,44 @@
       "kind": "original",
       "name": "Corneo Mansion: Hyper",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Corneo Mansion",
       "rule": {
@@ -94978,10 +97599,44 @@
       "kind": "shop",
       "name": "Sector 7 Weapon Shop: Check 1",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -95001,15 +97656,62 @@
       "kind": "shop",
       "name": "Sector 7 Weapon Shop: Check 2",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "shop_slots",
-          "value": 2
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "shop_slots",
+              "value": 2
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Sector 7",
       "rule": {
@@ -95029,15 +97731,62 @@
       "kind": "shop",
       "name": "Sector 7 Weapon Shop: Check 3",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "shop_slots",
-          "value": 3
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "shop_slots",
+              "value": 3
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Sector 7",
       "rule": {
@@ -95057,10 +97806,44 @@
       "kind": "shop",
       "name": "Sector 7 Item Shop: Check 1",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -95080,15 +97863,62 @@
       "kind": "shop",
       "name": "Sector 7 Item Shop: Check 2",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "shop_slots",
-          "value": 2
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "shop_slots",
+              "value": 2
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Sector 7",
       "rule": {
@@ -95108,15 +97938,62 @@
       "kind": "shop",
       "name": "Sector 7 Item Shop: Check 3",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "shop_slots",
-          "value": 3
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "shop_slots",
+              "value": 3
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Sector 7",
       "rule": {
@@ -95303,10 +98180,44 @@
       "kind": "boss",
       "name": "Boss: Aps",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -95326,10 +98237,44 @@
       "kind": "boss",
       "name": "Boss: Reno",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Sector 7",
       "rule": {
@@ -95349,10 +98294,44 @@
       "kind": "boss",
       "name": "Boss: Guard Scorpion",
       "pool": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_cloud",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_tifa",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "character_aerith",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Or"
       },
       "region": "Mako Reactor 1",
       "rule": {
@@ -95400,15 +98379,62 @@
       "kind": "enemy",
       "name": "Enemy: MP",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -95431,15 +98457,62 @@
       "kind": "enemy",
       "name": "Enemy: Guard Hound",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -95462,15 +98535,62 @@
       "kind": "enemy",
       "name": "Enemy: Mono Drive",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -95493,15 +98613,62 @@
       "kind": "enemy",
       "name": "Enemy: Grunt",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -95524,15 +98691,62 @@
       "kind": "enemy",
       "name": "Enemy: 1st Ray",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -95555,15 +98769,62 @@
       "kind": "enemy",
       "name": "Enemy: Sweeper",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -96069,15 +99330,62 @@
       "kind": "enemy",
       "name": "Enemy: Sahagin",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -96100,15 +99408,62 @@
       "kind": "enemy",
       "name": "Enemy: Ceasar",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -96131,15 +99486,62 @@
       "kind": "enemy",
       "name": "Enemy: Eligor",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -96162,15 +99564,62 @@
       "kind": "enemy",
       "name": "Enemy: Ghost",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -96193,15 +99642,62 @@
       "kind": "enemy",
       "name": "Enemy: Cripshay",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -96224,15 +99720,62 @@
       "kind": "enemy",
       "name": "Enemy: Deenglow",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -96302,15 +99845,62 @@
       "kind": "enemy",
       "name": "Enemy: Aero Combatant",
       "pool": {
-        "args": {
-          "at_least": true,
-          "negated": false,
-          "option": "encounter_rate",
-          "value": 1
-        },
+        "children": [
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_cloud",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_tifa",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "character_aerith",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Option"
+        "rule": "And"
       },
       "region": "Random Encounters",
       "rule": {
@@ -104446,6 +108036,40 @@
                 "filtered_resolution": false,
                 "options": [],
                 "rule": "Or"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "count": 1,
+                      "item_name": "Cloud"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Has"
+                  },
+                  {
+                    "args": {
+                      "count": 1,
+                      "item_name": "Tifa"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Has"
+                  },
+                  {
+                    "args": {
+                      "count": 1,
+                      "item_name": "Aerith"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Has"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Or"
               }
             ],
             "filtered_resolution": false,
@@ -107978,7 +111602,7 @@
       "start_key": null
     }
   ],
-  "version": "868e1c08d381d1cb",
+  "version": "186770467ee52dbe",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

@@ -17,16 +17,20 @@
 # up?". Sure! lets Barret throw Cloud up (his clip 5 at double speed): Cloud
 # jumps onto the crane (walkmesh triangle 82) and climbs the ladder to the
 # hook (triangle 83, out of sight), which enters the Sector 5 mission at the
-# door of tunnel_3. The door of tunnel_3 leads back onto the hook: the player
+# door of tunnel_3. When Barret leads the party, he stands there invisible, a
+# contact asks, and he jumps up himself. The door of tunnel_3 leads back onto the hook: the player
 # climbs the ladder down, and Cloud jumps to the ground (triangle 15). The fall through the broken bridge of the Air
 # Buster fight (southmk2) also arrives on the hook, with a long jump to the
 # ground.
 
 .dialog going_up "{Character_1}\n“Going up?”\n\tSure!\n\tNah."
+.dialog going_up_alone "{Character_0}\n“Going up?”\n\tSure!\n\tNah."
 .var answer: u8 at temp[20]
 .var previous: u16 at temp[30]
 
 .flag sector_5_key at bank1[67] bit 5
+.var here: u8 at temp[252]
+.var leads: u8 at temp[253]
 
 entity dir {
     entry main {
@@ -51,18 +55,51 @@ entity Wire {
 entity ba {
     entry init {
         after character.bind(character=1) {
-            if roster contains Barret {
+            host.query(query=61, into=here)
+            host.query(query=55, into=leads)
+            if here == 1 {
                 place(x=1000, y=-2600, z=0, triangle=15)
                 face(angle=270)
                 animation.loop(clip=0)
                 interaction.enabled(value=true)
                 collision.enabled(value=true)
-                model.visible(value=true)
+                if leads != 1 {
+                    model.visible(value=true)
+                }
             }
+        }
+    }
+    entry contact own {
+        start {
+            if leads == 1 {
+                request(ba.slot4, priority=6)
+            }
+            return
+        }
+    }
+    # The leader Barret asks himself and jumps without a throw.
+    entry slot4 own {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            window.layout(window=0, x=8, y=8, width=104, height=73)
+            answer = 3
+            dialog.choice(window=0, text=going_up_alone, first=2, last=3, into=answer)
+            if answer == 2 {
+                start(cl.slot4, priority=6)
+                return
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
         }
     }
     entry talk own {
         start {
+            if leads == 1 {
+                request(ba.slot4, priority=6)
+                return
+            }
             player.enabled(value=false)
             menu.enabled(value=false)
             turn(entity=cl, frames=10, direction=closest)

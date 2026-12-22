@@ -1317,7 +1317,7 @@ to = "shinra_building"
 [[exit]]
 from = "sector5"
 to = "corneo_mansion"
-requires = "(cotton_dress | satin_dress | silk_dress) & (wig | dyed_wig | blonde_wig)\n    & (glass_tiara | ruby_tiara | diamond_tiara)"
+requires = "(cotton_dress | satin_dress | silk_dress) & (wig | dyed_wig | blonde_wig)\n    & (glass_tiara | ruby_tiara | diamond_tiara)\n    & (character_cloud | character_tifa | character_aerith)"
 
 [[exit]]
 from = "sector5"

@@ -2,11 +2,11 @@
 //!
 //! [`analyze`] parses the definition with the generated texts in place of
 //! their files and reaches with every item and every toggle on, once per
-//! character without the items of that character, as `tools randomizer build`
-//! checks the pool rules. A formation or an enemy location that a character
-//! is needed for gets the option of that character as its pool rule. The
-//! formation then leaves the enemy shuffle and the location leaves the game
-//! when the character is switched off.
+//! character group without the items of its members, as `tools randomizer build`
+//! checks the pool rules. A formation or an enemy location that a group is
+//! needed for gets the options of its members as its pool rule. The formation
+//! then leaves the enemy shuffle and the location leaves the game when all of
+//! them are switched off.
 
 use lifestream_randomizer_logic::definition::{Character, Definition, Effect, LocationKind, FILES};
 use lifestream_randomizer_logic::generate::item_count;
@@ -68,27 +68,36 @@ pub fn analyze(generated: &[(&str, &str)]) -> Result<Gates> {
         })
         .collect();
     let all = reached(&logic, &items, &options);
+    // The single characters come first; what needs one of them needs no other
+    // member of its group.
     let mut formation_needs: BTreeMap<u16, Vec<String>> = BTreeMap::new();
     let mut location_needs: BTreeMap<&str, Vec<String>> = BTreeMap::new();
-    for character in Character::ALL {
+    for group in Character::needed_groups() {
         let without: HashMap<&str, u32> = items
             .iter()
             .filter(|(key, _)| {
                 !definition.items.iter().any(|item| {
                     item.key == **key
-                        && matches!(&item.effect, Effect::Character(owner) if *owner == character)
+                        && matches!(&item.effect, Effect::Character(owner) if group.contains(owner))
                 })
             })
             .map(|(key, count)| (*key, *count))
             .collect();
         let state = reached(&logic, &without, &options);
-        let option = format!("option.character_{}", character.key());
+        let members: Vec<String> = group
+            .iter()
+            .map(|character| format!("option.character_{}", character.key()))
+            .collect();
+        let option = match members.as_slice() {
+            [member] => member.clone(),
+            _ => format!("({})", members.join(" | ")),
+        };
         for (formation, rule) in definition.formations.iter().zip(&logic.formation_rules) {
             if rule.holds(&all) && !rule.holds(&state) {
-                formation_needs
-                    .entry(formation.id)
-                    .or_default()
-                    .push(option.clone());
+                let needs = formation_needs.entry(formation.id).or_default();
+                if group.len() == 1 || needs.is_empty() {
+                    needs.push(option.clone());
+                }
             }
         }
         for location in definition
@@ -100,10 +109,10 @@ pub fn analyze(generated: &[(&str, &str)]) -> Result<Gates> {
                     && !state.locations.contains(location.key.as_str())
             })
         {
-            location_needs
-                .entry(location.key.as_str())
-                .or_default()
-                .push(option.clone());
+            let needs = location_needs.entry(location.key.as_str()).or_default();
+            if group.len() == 1 || needs.is_empty() {
+                needs.push(option.clone());
+            }
         }
     }
     Ok(Gates {

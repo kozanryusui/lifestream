@@ -17,7 +17,8 @@
 #
 # Only the characters in the roster stand here. Each gives one gift once, a
 # check with its own flag (Bank3U8[142] bits 0 to 6; the original gift
-# depends on the path of the party split).
+# depends on the path of the party split). The entity of the party leader is
+# invisible and gives its gift on a contact.
 #
 # The line to the final descent (l2) checks the goal first. While a
 # condition is unmet, Cloud names it and the descent does not start; with a
@@ -51,6 +52,8 @@
 .flag cait_gift at bank3[142] bit 4
 .flag yufi_gift at bank3[142] bit 5
 .flag vincent_gift at bank3[142] bit 6
+.var here: u8 at temp[252]
+.var leads: u8 at temp[253]
 
 entity dic {
     entry init {
@@ -181,11 +184,11 @@ entity dic {
             if answer == 2 {
                 return
             }
-            # Query 11 counts the available characters besides Cloud. The
+            # Query 11 counts the available characters. The
             # party select closes only on a party of three, so it opens only
             # when there is a choice: more than three characters in all.
             host.query(query=11, into=have)
-            if have > 2 {
+            if have > 3 {
                 menu.open(screen=party_select)
             }
             fade(color=rgb8(255, 255, 255), mode=cover_add, step=4)
@@ -199,12 +202,36 @@ entity dic {
 entity ballet {
     entry init {
         after model.visible(value=1) {
-            if roster contains Barret {
+            host.query(query=61, into=here)
+            if here == 1 {
             } else {
                 interaction.enabled(value=false)
                 collision.enabled(value=false)
                 model.visible(value=false)
             }
+        }
+    }
+    entry main {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 1 {
+                model.visible(value=false)
+                if not ballet_gift {
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                }
+            }
+        }
+    }
+    entry contact own {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 1 {
+                if not ballet_gift {
+                    request(ballet.talk, priority=1)
+                }
+            }
+            return
         }
     }
     entry talk {
@@ -213,13 +240,20 @@ entity ballet {
             menu.enabled(value=false)
             turn(entity=cloud, frames=8, direction=closest)
             if not ballet_gift {
-                window.layout(window=1, x=30, y=100, width=240, height=57)
-                dialog.show(window=1, text=8)
+                host.query(query=55, into=leads)
+                if leads != 1 {
+                    window.layout(window=1, x=30, y=100, width=240, height=57)
+                    dialog.show(window=1, text=8)
+                }
                 host.signal(id=3239)
                 sound.play(sound=360)
                 window.layout(window=1, x=60, y=100, width=200, height=25)
                 dialog.show(window=1, text=9)
                 set ballet_gift
+                if leads == 1 {
+                    interaction.enabled(value=false)
+                    collision.enabled(value=false)
+                }
             } else {
                 window.layout(window=1, x=30, y=100, width=240, height=57)
                 dialog.show(window=1, text=12)
@@ -235,12 +269,36 @@ entity ballet {
 entity tifa {
     entry init {
         after model.visible(value=1) {
-            if roster contains Tifa {
+            host.query(query=62, into=here)
+            if here == 1 {
             } else {
                 interaction.enabled(value=false)
                 collision.enabled(value=false)
                 model.visible(value=false)
             }
+        }
+    }
+    entry main {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 2 {
+                model.visible(value=false)
+                if not tifa_gift {
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                }
+            }
+        }
+    }
+    entry contact own {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 2 {
+                if not tifa_gift {
+                    request(tifa.talk, priority=1)
+                }
+            }
+            return
         }
     }
     entry talk {
@@ -249,13 +307,20 @@ entity tifa {
             menu.enabled(value=false)
             turn(entity=cloud, frames=8, direction=closest)
             if not tifa_gift {
-                window.layout(window=1, x=30, y=100, width=240, height=57)
-                dialog.show(window=1, text=3)
+                host.query(query=55, into=leads)
+                if leads != 2 {
+                    window.layout(window=1, x=30, y=100, width=240, height=57)
+                    dialog.show(window=1, text=3)
+                }
                 host.signal(id=3240)
                 sound.play(sound=360)
                 window.layout(window=1, x=60, y=100, width=200, height=25)
                 dialog.show(window=1, text=30)
                 set tifa_gift
+                if leads == 2 {
+                    interaction.enabled(value=false)
+                    collision.enabled(value=false)
+                }
             } else {
                 window.layout(window=1, x=30, y=100, width=240, height=57)
                 dialog.show(window=1, text=7)
@@ -271,12 +336,36 @@ entity tifa {
 entity red {
     entry init {
         after model.visible(value=1) {
-            if roster contains RedXIII {
+            host.query(query=64, into=here)
+            if here == 1 {
             } else {
                 interaction.enabled(value=false)
                 collision.enabled(value=false)
                 model.visible(value=false)
             }
+        }
+    }
+    entry main {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 4 {
+                model.visible(value=false)
+                if not red_gift {
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                }
+            }
+        }
+    }
+    entry contact own {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 4 {
+                if not red_gift {
+                    request(red.talk, priority=1)
+                }
+            }
+            return
         }
     }
     entry talk {
@@ -285,13 +374,20 @@ entity red {
             menu.enabled(value=false)
             turn(entity=cloud, frames=8, direction=closest)
             if not red_gift {
-                window.layout(window=1, x=30, y=100, width=240, height=57)
-                dialog.show(window=1, text=13)
+                host.query(query=55, into=leads)
+                if leads != 4 {
+                    window.layout(window=1, x=30, y=100, width=240, height=57)
+                    dialog.show(window=1, text=13)
+                }
                 host.signal(id=3241)
                 sound.play(sound=360)
                 window.layout(window=1, x=60, y=100, width=200, height=25)
                 dialog.show(window=1, text=15)
                 set red_gift
+                if leads == 4 {
+                    interaction.enabled(value=false)
+                    collision.enabled(value=false)
+                }
             } else {
                 window.layout(window=1, x=30, y=100, width=240, height=57)
                 dialog.show(window=1, text=18)
@@ -307,12 +403,36 @@ entity red {
 entity cid {
     entry init {
         after model.visible(value=1) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
             } else {
                 interaction.enabled(value=false)
                 collision.enabled(value=false)
                 model.visible(value=false)
             }
+        }
+    }
+    entry main {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 8 {
+                model.visible(value=false)
+                if not cid_gift {
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                }
+            }
+        }
+    }
+    entry contact own {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 8 {
+                if not cid_gift {
+                    request(cid.talk, priority=1)
+                }
+            }
+            return
         }
     }
     entry talk {
@@ -321,13 +441,20 @@ entity cid {
             menu.enabled(value=false)
             turn(entity=cloud, frames=8, direction=closest)
             if not cid_gift {
-                window.layout(window=1, x=30, y=100, width=240, height=57)
-                dialog.show(window=1, text=19)
+                host.query(query=55, into=leads)
+                if leads != 8 {
+                    window.layout(window=1, x=30, y=100, width=240, height=57)
+                    dialog.show(window=1, text=19)
+                }
                 host.signal(id=3242)
                 sound.play(sound=360)
                 window.layout(window=1, x=60, y=100, width=200, height=25)
                 dialog.show(window=1, text=21)
                 set cid_gift
+                if leads == 8 {
+                    interaction.enabled(value=false)
+                    collision.enabled(value=false)
+                }
             } else {
                 window.layout(window=1, x=30, y=100, width=240, height=57)
                 dialog.show(window=1, text=23)
@@ -343,12 +470,36 @@ entity cid {
 entity cait {
     entry init {
         after model.visible(value=1) {
-            if roster contains CaitSith {
+            host.query(query=66, into=here)
+            if here == 1 {
             } else {
                 interaction.enabled(value=false)
                 collision.enabled(value=false)
                 model.visible(value=false)
             }
+        }
+    }
+    entry main {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 6 {
+                model.visible(value=false)
+                if not cait_gift {
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                }
+            }
+        }
+    }
+    entry contact own {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 6 {
+                if not cait_gift {
+                    request(cait.talk, priority=1)
+                }
+            }
+            return
         }
     }
     entry talk {
@@ -357,13 +508,20 @@ entity cait {
             menu.enabled(value=false)
             turn(entity=cloud, frames=8, direction=closest)
             if not cait_gift {
-                window.layout(window=1, x=30, y=100, width=240, height=57)
-                dialog.show(window=1, text=24)
+                host.query(query=55, into=leads)
+                if leads != 6 {
+                    window.layout(window=1, x=30, y=100, width=240, height=57)
+                    dialog.show(window=1, text=24)
+                }
                 host.signal(id=3243)
                 sound.play(sound=360)
                 window.layout(window=1, x=60, y=100, width=200, height=25)
                 dialog.show(window=1, text=25)
                 set cait_gift
+                if leads == 6 {
+                    interaction.enabled(value=false)
+                    collision.enabled(value=false)
+                }
             } else {
                 window.layout(window=1, x=30, y=100, width=240, height=57)
                 dialog.show(window=1, text=28)
@@ -380,12 +538,37 @@ entity yufi {
     entry init {
         # The init shows Yuffie only while she is available.
         after character.bind(character=5) {
-            if roster contains Yuffie {
+            host.query(query=65, into=here)
+            if here == 1 {
             } else {
                 interaction.enabled(value=false)
                 collision.enabled(value=false)
                 model.visible(value=false)
             }
+        }
+    }
+    entry main {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 5 {
+                model.visible(value=false)
+                if not yufi_gift {
+                    place(x=-309, y=201, z=-309, triangle=25)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                }
+            }
+        }
+    }
+    entry contact own {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 5 {
+                if not yufi_gift {
+                    request(yufi.talk, priority=1)
+                }
+            }
+            return
         }
     }
     entry talk {
@@ -394,13 +577,20 @@ entity yufi {
             menu.enabled(value=false)
             turn(entity=cloud, frames=8, direction=closest)
             if not yufi_gift {
-                window.layout(window=1, x=30, y=100, width=240, height=57)
-                dialog.show(window=1, text=43)
+                host.query(query=55, into=leads)
+                if leads != 5 {
+                    window.layout(window=1, x=30, y=100, width=240, height=57)
+                    dialog.show(window=1, text=43)
+                }
                 host.signal(id=3244)
                 sound.play(sound=360)
                 window.layout(window=1, x=60, y=100, width=200, height=25)
                 dialog.show(window=1, text=46)
                 set yufi_gift
+                if leads == 5 {
+                    interaction.enabled(value=false)
+                    collision.enabled(value=false)
+                }
             } else {
                 window.layout(window=1, x=30, y=100, width=240, height=57)
                 dialog.show(window=1, text=50)
@@ -417,12 +607,37 @@ entity vincent {
     entry init {
         # The init shows Vincent only while he is available.
         after character.bind(character=7) {
-            if roster contains Vincent {
+            host.query(query=67, into=here)
+            if here == 1 {
             } else {
                 interaction.enabled(value=false)
                 collision.enabled(value=false)
                 model.visible(value=false)
             }
+        }
+    }
+    entry main {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 7 {
+                model.visible(value=false)
+                if not vincent_gift {
+                    place(x=-276, y=326, z=-311, triangle=48)
+                    interaction.enabled(value=true)
+                    collision.enabled(value=true)
+                }
+            }
+        }
+    }
+    entry contact own {
+        start {
+            host.query(query=55, into=leads)
+            if leads == 7 {
+                if not vincent_gift {
+                    request(vincent.talk, priority=1)
+                }
+            }
+            return
         }
     }
     entry talk {
@@ -431,13 +646,20 @@ entity vincent {
             menu.enabled(value=false)
             turn(entity=cloud, frames=8, direction=closest)
             if not vincent_gift {
-                window.layout(window=1, x=30, y=100, width=240, height=57)
-                dialog.show(window=1, text=29)
+                host.query(query=55, into=leads)
+                if leads != 7 {
+                    window.layout(window=1, x=30, y=100, width=240, height=57)
+                    dialog.show(window=1, text=29)
+                }
                 host.signal(id=3245)
                 sound.play(sound=360)
                 window.layout(window=1, x=60, y=100, width=200, height=25)
                 dialog.show(window=1, text=32)
                 set vincent_gift
+                if leads == 7 {
+                    interaction.enabled(value=false)
+                    collision.enabled(value=false)
+                }
             } else {
                 window.layout(window=1, x=30, y=100, width=240, height=57)
                 dialog.show(window=1, text=34)

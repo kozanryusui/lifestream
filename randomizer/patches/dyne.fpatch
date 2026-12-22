@@ -5,7 +5,7 @@
 
 # Dyne's fight at the end of the Corel Prison. Dyne stands at the far end
 # while Barret is available and the fight is not done (Bank5U8[189] bit 0).
-# Talking to him stores the party, Barret fights alone with full HP and MP
+# Talking to him rests the party, Barret fights alone with full HP and MP
 # (formation 527, a boss check), and the party comes back. Then Dyne is gone
 # and the player has control. The scene of the original, its lines, the
 # pendant and the jump to Dyne's house are not used. A lost fight ends the
@@ -17,14 +17,13 @@
 # their songs.
 
 .flag dyne_done at bank5[189] bit 0
-.var party_1: u8 at temp[3]
-.var party_2: u8 at temp[4]
-.var party_3: u8 at temp[5]
+.var here: u8 at temp[252]
 
 entity dyne {
     entry init {
         after place() {
-            if roster contains Barret {
+            host.query(query=61, into=here)
+            if here == 1 {
                 if dyne_done {
                     interaction.enabled(value=false)
                     collision.enabled(value=false)
@@ -41,18 +40,18 @@ entity dyne {
         start {
             player.enabled(value=false)
             menu.enabled(value=false)
-            party.read(into=(party_1, party_2, party_3))
-            # The menu keeps the slots of remaining members; clearing the
-            # party first restores the menu order as well.
-            party.set(members=(empty, empty, empty))
+            # Signal 58901 rests the party of the player and its leader.
+            host.signal(id=58901)
+            wait(frames=2)
             party.set(members=(Barret, empty, empty))
             party.restore(form=3)
             battle.mode(victory_music=false, victory_pose=false)
             music.play(track=0)
             music.volume(value=127)
             battle.start(formation=527)
-            party.set(members=(empty, empty, empty))
-            party.set(members=(party_1, party_2, party_3))
+            # Signal 58902 returns the party of the player.
+            host.signal(id=58902)
+            wait(frames=2)
             set dyne_done
             interaction.enabled(value=false)
             collision.enabled(value=false)

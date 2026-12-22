@@ -9,7 +9,9 @@
 # without its scenes (start.toml), which also hides the doorman and opens the
 # door (walkmesh triangle 5). Here the door opens with a costume of a dress
 # (key items 0 to 2), a wig (3 to 5) and a tiara (6 to 8), whatever their
-# quality. With the costume the doorman lets Cloud in; without it the door
+# quality, and with Cloud, Tifa or Aerith in the roster to wear it. The first
+# of them appears in the dress, whoever leads. With the costume the doorman
+# lets the party in; without it the door
 # stays locked and the doorman refuses. The field runs at game moment 192
 # (start.rs), where the field shows Cloud dressed (CLOUD2) when the bits
 # dress_on and wig_on are set. The costume sets both bits and clears them
@@ -20,6 +22,8 @@
 .var costume: u8 at temp[30]
 .flag dress_on at bank2[162] bit 0
 .flag wig_on at bank2[162] bit 1
+.var here: u8 at temp[252]
+.var wearer: u8 at temp[253]
 
 entity cloud {
     entry init {
@@ -34,6 +38,17 @@ entity cloud {
                         costume = 1
                     }
                 }
+            }
+            # One of Cloud, Tifa and Aerith (queries 60, 62 and 63) wears it.
+            wearer = 0
+            host.query(query=60, into=here)
+            wearer += here wrap
+            host.query(query=62, into=here)
+            wearer += here wrap
+            host.query(query=63, into=here)
+            wearer += here wrap
+            if wearer == 0 {
+                costume = 0
             }
             clear dress_on
             clear wig_on

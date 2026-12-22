@@ -27,7 +27,7 @@
 //! | 50 | 1 when the player may climb Gaea's Cliff: the Gaea's Cliff Key is owned ([`GAEAS_CLIFF_KEY_QUERY`]) |
 //! | 51 | 1 when the player may enter the Whirlwind Maze: the Whirlwind Maze Key is owned ([`WHIRLWIND_MAZE_KEY_QUERY`]) |
 //! | 52 | 1 when the player ever received the Bahamut and the Neo Bahamut materia ([`BAHAMUT_SET_QUERY`]) |
-//! | 53 | 1 when the player ever received Cloud's Ultima Weapon ([`ULTIMA_WEAPON_QUERY`]) |
+//! | 53 | 1 when Cloud is available and the player ever received his Ultima Weapon ([`ULTIMA_WEAPON_QUERY`]) |
 //! | 54 | 1 when the item condition of the Sephiroth goal holds or is off ([`ITEM_HUNT_QUERY`]) |
 //! | 55 | Party leader as its script number, 0 for Cloud ([`LEADER_QUERY`]) |
 //! | 60 to 70 | 1 when the character with the script number 0 to 10 is available ([`FIRST_CHARACTER_QUERY`]) |
@@ -244,11 +244,11 @@ pub(crate) const WHIRLWIND_MAZE_KEY_QUERY: u16 = 51;
 /// logic.
 pub(crate) const BAHAMUT_SET_QUERY: u16 = 52;
 
-/// Query of the Gold Saucer Special Battle: 1 when the player ever received
-/// Cloud's Ultima Weapon, else 0.
+/// Query of the Gold Saucer Special Battle: 1 when Cloud is available and the
+/// player ever received his Ultima Weapon, else 0.
 ///
-/// Received items count in the save state, so an equipped or sold weapon
-/// still counts, as in the logic.
+/// The battle is Cloud's alone. Received items count in the save state, so an
+/// equipped or sold weapon still counts, as in the logic.
 pub(crate) const ULTIMA_WEAPON_QUERY: u16 = 53;
 
 /// Query of the item condition of the Sephiroth goal: 1 when the checked
@@ -391,7 +391,10 @@ fn answers(logic: &Logic, session: &RandomizerSession, memory: &FF7Memory) -> Ha
         BAHAMUT_SET_QUERY,
         u8::from(count("bahamut") > 0 && count("neo_bahamut") > 0),
     );
-    answers.insert(ULTIMA_WEAPON_QUERY, u8::from(count("ultima_weapon") > 0));
+    answers.insert(
+        ULTIMA_WEAPON_QUERY,
+        u8::from(count("ultima_weapon") > 0 && count("character_cloud") > 0),
+    );
     answers.insert(ITEM_HUNT_QUERY, u8::from(items_met));
     for (query, option) in MINIGAME_QUERIES {
         answers.insert(query, u8::from(toggle("minigame_checks") && toggle(option)));

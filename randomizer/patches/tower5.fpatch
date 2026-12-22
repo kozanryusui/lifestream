@@ -20,7 +20,9 @@
 # the original. After the Godo fight, Godo gives the Leviathan check
 # (Bank5U8[142] bit 1). After each fight the restored party stays where it
 # stood; the original loads the floor again for its scene after the fight.
-# The questions, the lines at the floor entrances and the scenes after the
+# Signal 58901 rests the party of the player and its leader before each fight,
+# so Yuffie can also fight as the leader, and signal 58902 returns it. The
+# questions, the lines at the floor entrances and the scenes after the
 # fights are not used. Without
 # Yuffie in the roster, the guard sends the party out at the entrance of the
 # first floor (entity16, one of two entities named exit).
@@ -33,12 +35,14 @@
 .flag godo_won at bank5[139] bit 4
 .flag leviathan_taken at bank5[142] bit 1
 .var fight_result: u16 at temp[20]
+.var here: u8 at temp[252]
 
 entity entity16 {
     entry contact {
         start {
             if pagoda_floor == 0 {
-                if roster contains Yuffie {
+                host.query(query=65, into=here)
+                if here == 1 {
                 } else {
                     player.enabled(value=false)
                     menu.enabled(value=false)
@@ -57,14 +61,19 @@ entity goriki {
         start {
             if pagoda_floor == 0 {
                 if not gorky_won {
-                    if roster contains Yuffie {
+                    host.query(query=65, into=here)
+                    if here == 1 {
                         player.enabled(value=false)
                         menu.enabled(value=false)
+                        host.signal(id=58901)
+                        wait(frames=2)
                         call(init.slot4, priority=6)
                         battle.mode(escape=false, game_over=false)
                         battle.start(formation=623)
                         battle.result(into=fight_result)
                         call(init.slot5, priority=6)
+                        host.signal(id=58902)
+                        wait(frames=2)
                         if fight_result & 1 {
                         } else {
                             set gorky_won
@@ -85,14 +94,19 @@ entity shake {
         start {
             if pagoda_floor == 1 {
                 if not shake_won {
-                    if roster contains Yuffie {
+                    host.query(query=65, into=here)
+                    if here == 1 {
                         player.enabled(value=false)
                         menu.enabled(value=false)
+                        host.signal(id=58901)
+                        wait(frames=2)
                         call(init.slot4, priority=6)
                         battle.mode(escape=false, game_over=false)
                         battle.start(formation=624)
                         battle.result(into=fight_result)
                         call(init.slot5, priority=6)
+                        host.signal(id=58902)
+                        wait(frames=2)
                         if fight_result & 1 {
                         } else {
                             set shake_won
@@ -113,14 +127,19 @@ entity tiehofu {
         start {
             if pagoda_floor == 2 {
                 if not chekhov_won {
-                    if roster contains Yuffie {
+                    host.query(query=65, into=here)
+                    if here == 1 {
                         player.enabled(value=false)
                         menu.enabled(value=false)
+                        host.signal(id=58901)
+                        wait(frames=2)
                         call(init.slot4, priority=6)
                         battle.mode(escape=false, game_over=false)
                         battle.start(formation=625)
                         battle.result(into=fight_result)
                         call(init.slot5, priority=6)
+                        host.signal(id=58902)
+                        wait(frames=2)
                         if fight_result & 1 {
                         } else {
                             set chekhov_won
@@ -141,14 +160,19 @@ entity sutanif {
         start {
             if pagoda_floor == 3 {
                 if not staniv_won {
-                    if roster contains Yuffie {
+                    host.query(query=65, into=here)
+                    if here == 1 {
                         player.enabled(value=false)
                         menu.enabled(value=false)
+                        host.signal(id=58901)
+                        wait(frames=2)
                         call(init.slot4, priority=6)
                         battle.mode(escape=false, game_over=false)
                         battle.start(formation=626)
                         battle.result(into=fight_result)
                         call(init.slot5, priority=6)
+                        host.signal(id=58902)
+                        wait(frames=2)
                         if fight_result & 1 {
                         } else {
                             set staniv_won
@@ -168,14 +192,19 @@ entity godoh {
     entry talk {
         start {
             if not godo_won {
-                if roster contains Yuffie {
+                host.query(query=65, into=here)
+                if here == 1 {
                     player.enabled(value=false)
                     menu.enabled(value=false)
+                    host.signal(id=58901)
+                    wait(frames=2)
                     call(init.slot4, priority=6)
                     battle.mode(escape=false, victory_music=false, victory_pose=false, game_over=false)
                     battle.start(formation=628)
                     battle.result(into=fight_result)
                     call(init.slot5, priority=6)
+                    host.signal(id=58902)
+                    wait(frames=2)
                     if fight_result & 1 {
                         player.enabled(value=true)
                         menu.enabled(value=true)

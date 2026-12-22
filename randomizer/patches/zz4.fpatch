@@ -14,7 +14,8 @@
 # has a new flag (Bank5U8[190] bit 3). The original needs Vincent in the
 # party; a Vincent of the roster joins the party in slot 2 for the scene,
 # and the party of the player comes back after it. The crystal also gives
-# the checks on a talk.
+# the checks on a talk. When Vincent leads the party, only the talk gives
+# them.
 
 .flag death_penalty_taken at bank1[51] bit 4
 .flag chaos_taken at bank5[190] bit 3
@@ -22,12 +23,20 @@
 .var member_2: u8 at temp[241]
 .var member_3: u8 at temp[242]
 .var in_party: u8 at temp[243]
+.var here: u8 at temp[252]
+.var leads: u8 at temp[253]
 
 entity l2 {
     entry init {
         after line.set(y1=502) {
             line.enabled(value=false)
-            if roster contains Vincent {
+            # Vincent has no scene when he is the player himself.
+            host.query(query=55, into=leads)
+            host.query(query=67, into=here)
+            if leads == 7 {
+                here = 0
+            }
+            if here == 1 {
                 if not death_penalty_taken {
                     line.enabled(value=true)
                 }
@@ -69,7 +78,8 @@ entity l2 {
 entity buki {
     entry init {
         after model.visible(value=0) {
-            if roster contains Vincent {
+            host.query(query=67, into=here)
+            if here == 1 {
                 if not death_penalty_taken {
                     interaction.enabled(value=true)
                     collision.enabled(value=true)

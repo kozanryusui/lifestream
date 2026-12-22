@@ -34,7 +34,7 @@ use lifestream_formats::{Scene, FLD};
 use lifestream_lang::field::lower::Op;
 use lifestream_lang::field::patch::{self, decode_entity, entity_index, Patch};
 use lifestream_randomizer_logic::definition::{
-    Binding, Character, Definition, Effect, HINT_SIGNAL_BASE,
+    Binding, Character, Definition, Effect, HINT_SIGNAL_BASE, STABLE_SIGNAL_BASE, STATE_SIGNAL_BASE,
 };
 use lifestream_randomizer_logic::export::to_json;
 use lifestream_randomizer_logic::generate::item_count;
@@ -43,9 +43,10 @@ use lifestream_randomizer_logic::patches::PATCH_FILES;
 use lifestream_randomizer_logic::rule::{OptionValue, Rule};
 use lifestream_randomizer_logic::validate::validate;
 use lifestream_vfs::{VFSPath, STEAM, VFS};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::iter;
+use std::ops::Range;
 use std::path::PathBuf;
 
 /// Build command line arguments.
@@ -119,7 +120,10 @@ fn check_patch_files(
     Ok(())
 }
 
-/// Returns the `SIGNAL` ids in the code of an entity.
+/// Signals that change the game state and report no site.
+const STATE_SIGNALS: Range<u16> = STATE_SIGNAL_BASE..STABLE_SIGNAL_BASE;
+
+/// Returns the `SIGNAL` ids in the code of an entity that report a site.
 fn signals(field: &FLD, entity: &str) -> Result<BTreeSet<u32>> {
     let index = entity_index(field, entity)
         .with_context(|| format!("field {} entity {entity}", field.name))?;
@@ -127,9 +131,10 @@ fn signals(field: &FLD, entity: &str) -> Result<BTreeSet<u32>> {
         .ops
         .iter()
         .filter_map(|op| match op {
-            Op::Instruction(instruction) if instruction.mnemonic == "SIGNAL" => {
-                instruction.value("id").map(u32::from)
-            }
+            Op::Instruction(instruction) if instruction.mnemonic == "SIGNAL" => instruction
+                .value("id")
+                .filter(|id| !STATE_SIGNALS.contains(id))
+                .map(u32::from),
             _ => None,
         })
         .collect())
@@ -163,16 +168,16 @@ fn check_reach(logic: &Logic, problems: &mut Vec<String>) {
             ));
         }
     }
-    // A location that needs a character must leave the game with it, so its
-    // pool rule names the character's option.
-    for character in Character::ALL {
-        let option = format!("character_{}", character.key());
+    // A location that needs a character group must leave the game with it, so
+    // its pool rule names the options of the members.
+    let mut needed: HashSet<&str> = HashSet::new();
+    for group in Character::needed_groups() {
         let without: HashMap<&str, u32> = items
             .iter()
             .filter(|(key, _)| {
                 !definition.items.iter().any(|item| {
                     item.key == **key
-                        && matches!(&item.effect, Effect::Character(owner) if *owner == character)
+                        && matches!(&item.effect, Effect::Character(owner) if group.contains(owner))
                 })
             })
             .map(|(key, count)| (*key, *count))
@@ -182,16 +187,24 @@ fn check_reach(logic: &Logic, problems: &mut Vec<String>) {
             if reach.locations.contains(location.key.as_str()) {
                 continue;
             }
-            let mut named = false;
-            pool.visit(&mut |part| {
-                named |= matches!(part, Rule::Option { option: name, .. } if *name == option);
-            });
-            if !named {
-                problems.push(format!(
-                    "location {} needs {} but its pool rule lacks option.{option}",
-                    location.key,
-                    character.key()
-                ));
+            // The single characters come first; a location that needs one of
+            // them needs no other member of its group.
+            if !needed.insert(location.key.as_str()) && group.len() > 1 {
+                continue;
+            }
+            for character in &group {
+                let option = format!("character_{}", character.key());
+                let mut named = false;
+                pool.visit(&mut |part| {
+                    named |= matches!(part, Rule::Option { option: name, .. } if *name == option);
+                });
+                if !named {
+                    problems.push(format!(
+                        "location {} needs {} but its pool rule lacks option.{option}",
+                        location.key,
+                        character.key()
+                    ));
+                }
             }
         }
     }

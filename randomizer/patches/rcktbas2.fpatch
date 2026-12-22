@@ -17,11 +17,13 @@
 .flag squad_done at bank2[133] bit 1
 .flag rude_done at bank2[133] bit 2
 .flag capsule_open at bank2[134] bit 6
+.var here: u8 at temp[252]
 
 entity door {
     entry init {
         after background.show(state=1, bit=0) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     triangle.lock(triangle=22, value=true)
                     triangle.lock(triangle=26, value=true)
@@ -34,7 +36,8 @@ entity door {
     }
     entry talk {
         replace background.hide(state=1, bit=0) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if squad_done {
                     background.hide(state=1, bit=0)
                 }

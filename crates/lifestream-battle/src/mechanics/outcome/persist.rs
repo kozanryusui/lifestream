@@ -208,25 +208,30 @@ pub(super) fn apply(
     Ok(())
 }
 
-/// Teaches Cloud every assigned Limit attack, selects level 4 and clears his gauge.
+/// Teaches Cloud every assigned Limit attack, selects the highest level and
+/// clears the gauge, for the final duel.
 ///
 /// Applies only while Cloud is in the active party, as the final battle's
-/// result sync does.
+/// result sync does. In a game with another party leader, the leader fights
+/// the duel and learns the attacks.
 fn complete_cloud_limits(world: &mut World) {
     world.resource_scope(|world, mut memory: Mut<GameMemory>| {
         let Some(catalog) = world.get_resource::<ItemCatalog>() else {
             return;
         };
+        let character = memory.memory.seat(CharacterId::Cloud);
         let slots = [
             ActivePartySlot::First,
             ActivePartySlot::Second,
             ActivePartySlot::Third,
         ];
-        let Some(slot) = slots.into_iter().find(|slot| {
-            memory.memory.party_members().get(slot.index()) == Some(&CharacterId::Cloud)
-        }) else {
+        let Some(slot) = slots
+            .into_iter()
+            .find(|slot| memory.memory.party_members().get(slot.index()) == Some(&character))
+        else {
             return;
         };
+        let mut highest = None;
         for level in [
             LimitLevel::First,
             LimitLevel::Second,
@@ -239,15 +244,16 @@ fn complete_cloud_limits(world: &mut World) {
                 LimitAttackSlot::Third,
             ] {
                 if catalog
-                    .limit_attack(&CharacterId::Cloud, &level, &position)
+                    .limit_attack(&character, &level, &position)
                     .is_some()
                 {
-                    memory
-                        .memory
-                        .learn_limit(&CharacterId::Cloud, &level, &position);
+                    memory.memory.learn_limit(&character, &level, &position);
+                    highest = Some(level);
                 }
             }
         }
-        memory.memory.select_limit_level(&slot, &LimitLevel::Fourth);
+        if let Some(level) = highest {
+            memory.memory.select_limit_level(&slot, &level);
+        }
     });
 }

@@ -22,6 +22,7 @@
 .flag final_heaven_taken at bank4[1] bit 0
 .flag elemental_taken at bank4[1] bit 2
 .var materia_result: u8 at bank4[31]
+.var here: u8 at temp[252]
 
 entity mant {
     entry init {
@@ -69,7 +70,8 @@ entity piano {
                 set elemental_taken
                 sound.play(sound=490)
             }
-            if roster contains Tifa {
+            host.query(query=62, into=here)
+            if here == 1 {
                 if not final_heaven_taken {
                     sound.play(sound=490)
                     window.layout(window=0, x=76, y=50, width=167, height=25)

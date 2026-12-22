@@ -4,6 +4,8 @@
 .accept oyaji1 41787e30ecf7919e # ./ff7 en
 .accept red af8241dfdb0b86cd # ./ff7 en
 .model yuffie from del2 4
+.var here: u8 at temp[252]
+.var leads: u8 at temp[253]
 
 # The streets of Costa del Sol with the materia shop. In the original,
 # Yuffie takes over its counter and sells shop 27 while she is in the roster,
@@ -16,7 +18,8 @@
 # counter shop of the shopkeeper (oyaji1 slot 3) or the talk of the original
 # Yuffie; both lead to the shop 27 of the new Yuffie then, and the counter
 # shop sells shop 61 otherwise. Beside the counter, the shopkeeper sells
-# shop 61 when spoken to.
+# shop 61 when spoken to. While Yuffie leads the party, the new Yuffie is
+# invisible, and the player buys from shop 27 at the counter.
 #
 # Red XIII rests in the street while he is not in the party and the party
 # has not left Costa del Sol; the original does not check that he has
@@ -49,12 +52,16 @@ entity yuffie_shop new {
             interaction.enabled(value=false)
             collision.enabled(value=false)
             model.visible(value=false)
-            if roster contains Yuffie {
+            host.query(query=65, into=here)
+            if here == 1 {
                 place(x=620, y=2228, z=0, triangle=69)
                 face(steps=248)
                 interaction.enabled(value=true)
                 collision.enabled(value=true)
-                model.visible(value=true)
+                host.query(query=55, into=leads)
+                if leads != 5 {
+                    model.visible(value=true)
+                }
             }
         }
     }
@@ -78,7 +85,8 @@ entity oyaji1 {
         # After the placement of the original code, which puts him at the
         # counter while Yuffie is in the party or the party has left.
         before animation.play(clip=1, first=0, last=14) {
-            if roster contains Yuffie {
+            host.query(query=65, into=here)
+            if here == 1 {
                 place(x=826, y=2046, z=0, triangle=34)
                 face(steps=216)
             }
@@ -86,7 +94,8 @@ entity oyaji1 {
     }
     entry slot3 {
         start {
-            if roster contains Yuffie {
+            host.query(query=65, into=here)
+            if here == 1 {
                 call(yuffie_shop.talk, priority=1)
                 return
             }

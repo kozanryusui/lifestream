@@ -30,12 +30,14 @@
 
 .flag squad_done at bank2[133] bit 1
 .flag capsule_open at bank2[134] bit 6
+.var here: u8 at temp[252]
 
 entity hei1 {
     entry init {
         # The second hide is the branch of the other game moments.
         after model.visible(value=0, nth=2) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     place(x=-1418, y=5732, z=0, triangle=6)
                     face(angle=180)
@@ -52,7 +54,8 @@ entity hei2 {
     entry init {
         # The second hide is the branch of the other game moments.
         after model.visible(value=0, nth=2) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     place(x=-1590, y=5733, z=0, triangle=134)
                     face(angle=180)
@@ -69,7 +72,8 @@ entity hei3 {
     entry init {
         # The second hide is the branch of the other game moments.
         after model.visible(value=0, nth=2) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     place(x=-1171, y=4933, z=690, triangle=87)
                     face(angle=135)
@@ -86,7 +90,8 @@ entity hei4 {
     entry init {
         # The second hide is the branch of the other game moments.
         after model.visible(value=0, nth=2) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     place(x=-1143, y=5016, z=688, triangle=98)
                     face(angle=0)
@@ -103,7 +108,8 @@ entity hei5 {
     entry init {
         # The second hide is the branch of the other game moments.
         after model.visible(value=0, nth=2) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     place(x=-1491, y=4913, z=689, triangle=87)
                     face(angle=180)
@@ -120,7 +126,8 @@ entity hei6 {
     entry init {
         # The second hide is the branch of the other game moments.
         after model.visible(value=0, nth=2) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     place(x=-1405, y=4913, z=689, triangle=87)
                     face(angle=180)
@@ -137,7 +144,8 @@ entity leader {
     entry init {
         # The second hide is the branch of the other game moments.
         after model.visible(value=0, nth=2) {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     place(x=-1274, y=4936, z=687, triangle=87)
                     face(angle=90)
@@ -153,7 +161,8 @@ entity leader {
 entity bat1 {
     entry near {
         start {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     request(cloud.slot4, priority=6)
                 }
@@ -166,7 +175,8 @@ entity bat1 {
 entity bat2 {
     entry near {
         start {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     request(cloud.slot4, priority=6)
                 }
@@ -179,7 +189,8 @@ entity bat2 {
 entity bat3 {
     entry near {
         start {
-            if roster contains Cid {
+            host.query(query=68, into=here)
+            if here == 1 {
                 if not squad_done {
                     request(cloud.slot4, priority=6)
                 }

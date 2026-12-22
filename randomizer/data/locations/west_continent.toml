@@ -363,7 +363,7 @@ kind = "original"
 vanilla = "w_summon"
 binding = { site = { field = "coloin1", entity = "lent1", reward = 9, patch = "coloin1" } }
 
-# The Special Battle opens with Cloud's Ultima Weapon; every win gives the
+# The Special Battle opens with Cloud and his Ultima Weapon; every win gives the
 # five prizes.
 
 [[location]]
@@ -373,7 +373,8 @@ name = "Gold Saucer Special Battle: Final Attack"
 region = "gold_saucer"
 kind = "original"
 vanilla = "final_attack"
-requires = "ultima_weapon"
+requires = "ultima_weapon & character_cloud"
+pool = "option.character_cloud"
 binding = { site = { field = "coloin1", entity = "dic", patch = "coloin1" } }
 
 [[location]]
@@ -383,7 +384,8 @@ name = "Gold Saucer Special Battle: Autograph"
 region = "gold_saucer"
 kind = "original"
 vanilla = "autograph"
-requires = "ultima_weapon"
+requires = "ultima_weapon & character_cloud"
+pool = "option.character_cloud"
 binding = { site = { field = "coloin1", entity = "dic", reward = 1, patch = "coloin1" } }
 
 [[location]]
@@ -393,7 +395,8 @@ name = "Gold Saucer Special Battle: Combat Diary"
 region = "gold_saucer"
 kind = "original"
 vanilla = "combat_diary"
-requires = "ultima_weapon"
+requires = "ultima_weapon & character_cloud"
+pool = "option.character_cloud"
 binding = { site = { field = "coloin1", entity = "dic", reward = 2, patch = "coloin1" } }
 
 [[location]]
@@ -403,7 +406,8 @@ name = "Gold Saucer Special Battle: Gambler"
 region = "gold_saucer"
 kind = "original"
 vanilla = "gambler"
-requires = "ultima_weapon"
+requires = "ultima_weapon & character_cloud"
+pool = "option.character_cloud"
 binding = { site = { field = "coloin1", entity = "dic", reward = 3, patch = "coloin1" } }
 
 [[location]]
@@ -413,7 +417,8 @@ name = "Gold Saucer Special Battle: Ribbon"
 region = "gold_saucer"
 kind = "original"
 vanilla = "ribbon"
-requires = "ultima_weapon"
+requires = "ultima_weapon & character_cloud"
+pool = "option.character_cloud"
 binding = { site = { field = "coloin1", entity = "dic", reward = 4, patch = "coloin1" } }
 
 # Corel Prison. The boss and shop checks continue the numbering of the boss

@@ -15,8 +15,9 @@
 # instead. The anchors name the last copy of each instruction, which belongs
 # to the table of the late game moment.
 #
-# The Special Battle opens when the player received Cloud's Ultima Weapon
-# (query 53). The tests of the original (Ultimate WEAPON defeated, Omnislash
+# The Special Battle opens when Cloud is available and the player received
+# his Ultima Weapon (query 53). Cloud fights it alone, whoever leads: signal
+# 58901 rests the party of the player, and clsin2_1 returns it. The tests of the original (Ultimate WEAPON defeated, Omnislash
 # and W-Summon bought, 10 GP, the item test) are removed, and the battle
 # costs no GP: the special flag (Bank3U8[151]) adds the 10 GP back that the
 # registration takes. Every win gives the five prizes as checks (locations
@@ -34,6 +35,7 @@
 .var companion_2: u8 at bank2[84]
 .var potion_row: u8 at temp[250]
 .var gp: u16 at bank2[74]
+.var special_battle: u8 at bank3[151]
 .var special_wins: u8 at bank3[152]
 .var special_ready: u8 at temp[14]
 .var materia_result: u8 at bank4[31]
@@ -330,9 +332,20 @@ entity s2 {
         }
         after opcode.SETBYTE(address=151, value=1, nth=1) {
             gp += 10 wrap
+            host.signal(id=58901)
+            wait(frames=2)
         }
         after opcode.SETBYTE(address=151, value=1, nth=2) {
             gp += 10 wrap
+            host.signal(id=58901)
+            wait(frames=2)
+        }
+        # The fight of the Special Battle is Cloud's.
+        before field.enter() {
+            if special_battle == 1 {
+                party.set(members=(empty, empty, empty))
+                party.set(members=(Cloud, empty, empty))
+            }
         }
     }
 }

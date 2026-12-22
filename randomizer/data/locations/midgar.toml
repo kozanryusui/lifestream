@@ -538,6 +538,7 @@ id = 1062
 name = "Sewer: Potion"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "colne_b1", entity = "po0", patch = "colne_b1" } }
 
@@ -547,6 +548,7 @@ id = 1063
 name = "Sewer: Steal Materia"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "steal"
 binding = { site = { field = "colne_b1", entity = "mtr", patch = "colne_b1" } }
 
@@ -556,6 +558,7 @@ id = 1064
 name = "Sector 7 Station: Hi-Potion"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "hi_potion"
 binding = { site = { field = "mds7st1", entity = "doram", patch = "mds7st1" } }
 
@@ -565,6 +568,7 @@ id = 1065
 name = "Sector 7 Station: Echo Screen"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "echo_screen"
 binding = { site = { field = "mds7st1", entity = "fukuro", patch = "mds7st1" } }
 
@@ -574,6 +578,7 @@ id = 1066
 name = "Sector 7 Station: Hi-Potion 2"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "hi_potion"
 binding = { site = { field = "mds7st1", entity = "bin01", patch = "mds7st1" } }
 
@@ -583,6 +588,7 @@ id = 1067
 name = "Sector 7 Station: Potion"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "mds7st1", entity = "bin02", patch = "mds7st1" } }
 
@@ -592,6 +598,7 @@ id = 1068
 name = "Sector 7 Station: Potion 2"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "mds7st1", entity = "bin03", patch = "mds7st1" } }
 
@@ -601,6 +608,7 @@ id = 1069
 name = "Sector 7 Train Yard: Ether"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "ether"
 binding = { site = { field = "mds7st2", entity = "doram", patch = "mds7st2" } }
 
@@ -610,6 +618,7 @@ id = 1070
 name = "Sector 7 Train Yard: Potion"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "mds7st2", entity = "fukuro", patch = "mds7st2" } }
 
@@ -619,6 +628,7 @@ id = 1071
 name = "Sector 7 Train Yard: Hi-Potion"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "hi_potion"
 binding = { site = { field = "mds7st2", entity = "bin04", patch = "mds7st2" } }
 
@@ -628,6 +638,7 @@ id = 1072
 name = "Sector 7 Beginner's Hall: All Materia"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "all"
 binding = { site = { field = "mds7_w2", entity = "mtra", patch = "mds7_w2" } }
 
@@ -637,6 +648,7 @@ id = 1073
 name = "Sector 7 Beginner's Hall: Ether"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "ether"
 binding = { site = { field = "mds7_w2", entity = "takara", patch = "mds7_w2" } }
 
@@ -646,6 +658,7 @@ id = 1074
 name = "Sector 7 Beginner's Hall: Potion"
 region = "sector7"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "mds7_w2", entity = "man1", patch = "mds7_w2" } }
 
@@ -655,6 +668,7 @@ id = 1075
 name = "Mako Reactor 1 Platform: Potion"
 region = "reactor1"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "md1stin", entity = "gu0", variants = ["gu1", "guadd"], patch = "md1stin" } }
 
@@ -664,6 +678,7 @@ id = 1076
 name = "Mako Reactor 1 Platform: Potion 2"
 region = "reactor1"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "md1stin", entity = "gu0", variants = ["gu1", "guadd"], reward = 1, patch = "md1stin" } }
 
@@ -673,6 +688,7 @@ id = 1077
 name = "Mako Reactor 1: Phoenix Down"
 region = "reactor1"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "phoenix_down"
 binding = { site = { field = "nmkin_1", entity = "fe0", patch = "nmkin_1" } }
 
@@ -682,6 +698,7 @@ id = 1078
 name = "Mako Reactor 1: Potion"
 region = "reactor1"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "nmkin_3", entity = "po0", patch = "nmkin_3" } }
 
@@ -691,6 +708,7 @@ id = 1079
 name = "Mako Reactor 1: Restore Materia"
 region = "reactor1"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "restore"
 binding = { site = { field = "nmkin_5", entity = "cl", patch = "nmkin_5" } }
 
@@ -700,6 +718,7 @@ id = 1084
 name = "Sector 8: Potion"
 region = "reactor1"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "potion"
 binding = { site = { field = "md8_3", entity = "p", patch = "md8_3" } }
 
@@ -759,6 +778,7 @@ id = 1056
 name = "Corneo Mansion: Phoenix Down"
 region = "corneo_mansion"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "phoenix_down"
 binding = { site = { field = "colne_3", entity = "TAKARA", patch = "colne_3" } }
 
@@ -768,6 +788,7 @@ id = 1057
 name = "Corneo Mansion: Ether"
 region = "corneo_mansion"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "ether"
 binding = { site = { field = "colne_4", entity = "TAKARA", patch = "colne_4" } }
 
@@ -777,6 +798,7 @@ id = 1058
 name = "Corneo Mansion: Hyper"
 region = "corneo_mansion"
 kind = "original"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "hyper"
 binding = { site = { field = "colne_6", entity = "TAKARA", patch = "colne_6" } }
 
@@ -942,6 +964,7 @@ id = 1319
 name = "Sector 7 Weapon Shop: Check 1"
 region = "sector7"
 kind = "shop"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 binding = { shop = { shop = 0, slot = 0 } }
 
 [[location]]
@@ -950,7 +973,7 @@ id = 1320
 name = "Sector 7 Weapon Shop: Check 2"
 region = "sector7"
 kind = "shop"
-pool = "option.shop_slots >= 2"
+pool = "option.shop_slots >= 2 & (option.character_cloud | option.character_tifa | option.character_aerith)"
 binding = { shop = { shop = 0, slot = 1 } }
 
 [[location]]
@@ -959,7 +982,7 @@ id = 1321
 name = "Sector 7 Weapon Shop: Check 3"
 region = "sector7"
 kind = "shop"
-pool = "option.shop_slots >= 3"
+pool = "option.shop_slots >= 3 & (option.character_cloud | option.character_tifa | option.character_aerith)"
 binding = { shop = { shop = 0, slot = 2 } }
 
 [[location]]
@@ -968,6 +991,7 @@ id = 1322
 name = "Sector 7 Item Shop: Check 1"
 region = "sector7"
 kind = "shop"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 binding = { shop = { shop = 2, slot = 0 } }
 
 [[location]]
@@ -976,7 +1000,7 @@ id = 1323
 name = "Sector 7 Item Shop: Check 2"
 region = "sector7"
 kind = "shop"
-pool = "option.shop_slots >= 2"
+pool = "option.shop_slots >= 2 & (option.character_cloud | option.character_tifa | option.character_aerith)"
 binding = { shop = { shop = 2, slot = 1 } }
 
 [[location]]
@@ -985,7 +1009,7 @@ id = 1324
 name = "Sector 7 Item Shop: Check 3"
 region = "sector7"
 kind = "shop"
-pool = "option.shop_slots >= 3"
+pool = "option.shop_slots >= 3 & (option.character_cloud | option.character_tifa | option.character_aerith)"
 binding = { shop = { shop = 2, slot = 2 } }
 
 [[location]]
@@ -1059,6 +1083,7 @@ id = 1208
 name = "Boss: Aps"
 region = "sector7"
 kind = "boss"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "phoenix_down"
 binding = { battle = { formation = 386, context = "colne_b1" } }
 
@@ -1068,6 +1093,7 @@ id = 1209
 name = "Boss: Reno"
 region = "sector7"
 kind = "boss"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "ether"
 binding = { battle = { formation = 412, context = "pillar_3" } }
 
@@ -1077,6 +1103,7 @@ id = 1210
 name = "Boss: Guard Scorpion"
 region = "reactor1"
 kind = "boss"
+pool = "option.character_cloud | option.character_tifa | option.character_aerith"
 vanilla = "assault_gun"
 binding = { battle = { formation = 324, context = "nmkin_5" } }
 

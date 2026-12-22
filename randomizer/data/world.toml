@@ -717,7 +717,8 @@ reason = "Corneo Mansion entrance with the costume"
 from = "sector5"
 to = "corneo_mansion"
 requires = """(cotton_dress | satin_dress | silk_dress) & (wig | dyed_wig | blonde_wig)
-    & (glass_tiara | ruby_tiara | diamond_tiara)"""
+    & (glass_tiara | ruby_tiara | diamond_tiara)
+    & (character_cloud | character_tifa | character_aerith)"""
 
 [[exit]]
 reason = "Corneo Mansion exit"
