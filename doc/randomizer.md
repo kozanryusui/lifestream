@@ -31,11 +31,26 @@ options window opens with a page per topic and a Seed page:
 | Presets | `randomizer/presets` in the user configuration folder (`~/.config/lifestream` on Linux, `%APPDATA%\lifestream` on Windows) |
 | Spoiler logs | `randomizer/spoilers/<seed>.txt` in the user data folder (`~/.local/share/lifestream` on Linux, `%APPDATA%\lifestream` on Windows) |
 
-A randomizer game starts in the town square of Kalm, with the world in its
-late-game state. The start roster is available, all chocobo stables are
+A randomizer game starts in Kalm or in another town (see [Start](#start)),
+with the world in its late-game state. The start roster is available, all chocobo stables are
 rented, and the scenes and tutorials that would block the way are done.
 
 ## Options
+
+### Start
+
+- Start location: Kalm (the default), another town, Sector 5 of Midgar, or a
+  random one. With Random, a list below the option turns each location on or
+  off for the draw. The spoiler log names the location.
+- You own the area key of your start location from the beginning, so you can
+  always come back in. In Sector 5 this is the Midgar Key. The gate between
+  Sector 5 and the world map also needs the Key to Sector 5. With the
+  Batteries and the Highwind, the Midgar Raid is a second way out and back.
+- The Highwind waits near the start location. The Tiny Bronco waits on
+  a shore that you can walk to, where there is one. The Buggy waits on the
+  western continent, near a start there. The submarine waits at Junon.
+- From some towns you can reach only a few locations without a vehicle, such
+  as Mideel, Icicle Inn or Bone Village.
 
 ### Goals
 
@@ -67,8 +82,8 @@ party members.
 - Entrance shuffle: the world map entrances of towns and dungeons lead into
   other towns and dungeons. When you leave, you come out at the entrance you
   went in by. An area keeps its key: the entrance that leads to it needs that
-  area's key. Kalm, Midgar, the Chocobo Farm and the vehicle entrances stay
-  in place. Junon and Costa del Sol take you in on foot only. The desert
+  area's key. The start location, Midgar, the Chocobo Farm and the vehicle
+  entrances stay in place. Junon and Costa del Sol take you in on foot only. The desert
   entrance of the Corel Prison takes the Buggy or the gold chocobo: it leads
   to an area that has no other way in, and you leave on the vehicle that you
   came with. The spoiler log lists where each entrance leads.

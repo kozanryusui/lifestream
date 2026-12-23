@@ -23,7 +23,8 @@ reads these files at runtime; nothing here contains original game data.
 | --- | --- |
 | `data/items.toml` | Items and their effects |
 | `data/regions.toml` | Town and dungeon regions, the exit rules inside them and their fields with random encounters |
-| `data/world.toml` | Inputs of the world map graph: start region, land region names, entrances with their rules, vehicles, chocobos, manual cases; field tables and excluded fields of the enemies |
+| `data/start_locations.toml` | Towns where a game can begin: region, area key and start position |
+| `data/world.toml` | Inputs of the world map graph: start region, land region names, entrances with their rules, vehicles with their positions per start location, chocobos, manual cases; field tables and excluded fields of the enemies |
 | `data/world.generated.toml` | World map regions, exits and encounter areas that `tools randomizer world` writes from `world.toml` and the terrain |
 | `data/enemies.generated.toml` | Regions per enemy whose random encounters contain it, from the same command, the world encounter tables and the `fields` of `regions.toml` |
 | `data/locations/*.toml` | Locations per survey region |
