@@ -53,6 +53,8 @@ pub(crate) struct ModelAssets {
     pub(super) palettes: Vec<Option<IndexedTexture>>,
     /// Package-owned presentation metadata, authoritative until model replacement.
     pub(super) metadata: Option<ActorMetadata>,
+    /// Motion joint of a symmetric ring, see [`MotionJoint::ring`](super::motion::MotionJoint::ring).
+    pub(super) ring_joint: Option<usize>,
 }
 
 /// Binds a mesh group to its source joint.
@@ -89,6 +91,7 @@ pub(super) fn register(
         textures,
         palettes: model.palettes,
         metadata: model.metadata,
+        ring_joint: model.ring_joint,
     }
 }
 

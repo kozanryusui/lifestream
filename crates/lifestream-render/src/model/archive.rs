@@ -8,7 +8,7 @@
 //! native `(x, -y, -z)`.
 
 use super::{
-    animation::{self, ClipEnd},
+    animation,
     part::{resource_filename, rigid_parts, RigidPart},
     skeleton::Skeleton,
     texture::image_from_tex,
@@ -164,7 +164,7 @@ impl<'a> ArchiveLoader<'a> {
         for name in clips {
             let clip: A = self.parsed(name)?;
             frames.push(clip.frames.len());
-            let converted = animation::convert(&clip, 1.0, namespace, ClipEnd::LoopClosure)?;
+            let converted = animation::convert(&clip, 1.0, namespace)?;
             nodes.push(graph.add_clip(stores.clips.add(converted), 1.0, graph.root));
         }
         Ok(SkeletonModel {

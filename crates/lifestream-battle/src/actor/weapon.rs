@@ -82,6 +82,7 @@ pub(super) fn spawn(
                 track: Some(motion.clone()),
                 index: 0,
                 offset: Vec3::ZERO,
+                ring: false,
             },
         ))
         .id();

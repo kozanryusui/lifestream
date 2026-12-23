@@ -9,7 +9,7 @@ use crate::Field;
 use bevy::prelude::*;
 use lifestream_app::vfs::VFS;
 use lifestream_formats::fld::ModelData;
-use lifestream_render::model::animation::{self, ClipEnd};
+use lifestream_render::model::animation;
 use lifestream_render::model::figure::Figure;
 use log::{debug, error, warn};
 
@@ -121,7 +121,7 @@ pub(super) fn field_model_clips(
         };
         debug!("Loaded A file {}.a for model {}", a_name, model.name);
 
-        let animation_clip = match animation::convert(&a, 1.0, namespace, ClipEnd::Authored) {
+        let animation_clip = match animation::convert(&a, 1.0, namespace) {
             Ok(clip) => clip,
             Err(error) => {
                 warn!(

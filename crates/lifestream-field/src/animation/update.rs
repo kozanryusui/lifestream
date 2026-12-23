@@ -103,8 +103,9 @@ pub(super) fn field_animation_step(
 
 /// Seeks the paused players to the frame between the last two fixed ticks in `Update`.
 ///
-/// A clip that wrapped during the last tick shows its new frame without
-/// interpolation, so the pose does not sweep back through the clip.
+/// A clip that wrapped during the last tick still shows its last frame for that
+/// tick. A forward wrap from the clip's end blends into the first pose, which
+/// the clip repeats after its last frame; other wraps hold the frame.
 pub(super) fn field_animation_sample(
     time: Res<Time<Fixed>>,
     mut field_models: Query<(
@@ -124,8 +125,18 @@ pub(super) fn field_animation_sample(
         };
         let frame = &animation_state.frame;
         let wrapped = (frame.current - frame.previous) * animation_state.current_speed < 0.0;
+        let clip_end = animation_state
+            .active_animation_id
+            .and_then(|id| animation_list.last_frames.get(usize::from(id)))
+            .map(|last_frame| f32::from(*last_frame));
         let frame = if wrapped {
-            frame.current
+            if animation_state.current_speed > 0.0 && clip_end == Some(animation_state.last_frame) {
+                frame
+                    .previous
+                    .lerp(animation_state.last_frame + 1.0, fraction)
+            } else {
+                frame.previous
+            }
         } else {
             frame.sample(fraction)
         };

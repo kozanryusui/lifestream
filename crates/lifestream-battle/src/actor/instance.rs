@@ -98,6 +98,7 @@ pub(super) fn spawn(
         track: None,
         index: 0,
         offset: Vec3::ZERO,
+        ring: false,
     });
     for (index, (entity, joint)) in joints.iter().zip(&actor.skeleton.joints).enumerate() {
         let Some(rotation) = first.rotations.get(index.saturating_add(1)) else {
@@ -120,6 +121,7 @@ pub(super) fn spawn(
                 track: None,
                 index: index.saturating_add(1),
                 offset: joint.translation,
+                ring: actor.ring_joint == Some(index.saturating_add(1)),
             },
         ));
     }

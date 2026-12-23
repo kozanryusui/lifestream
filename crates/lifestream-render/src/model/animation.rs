@@ -14,14 +14,6 @@ use lifestream_formats::{A, MODEL_FPS};
 use log::warn;
 use std::iter;
 
-/// Selects how the authored pose sequence ends.
-pub enum ClipEnd {
-    /// Ends at the last authored pose; static clips last one source frame.
-    Authored,
-    /// Adds the first pose after the last for interpolation across a loop seam.
-    LoopClosure,
-}
-
 /// Identifies a root or source joint within a model's animation namespace.
 pub fn target(namespace: &str, joint: Option<usize>) -> AnimationTargetId {
     let name = match joint {
@@ -71,14 +63,13 @@ fn rotation(order: [u8; 3], a: f32, b: f32, c: f32) -> Quat {
 
 /// Builds curves in seconds with scaled root translation and authored joint rotations.
 ///
+/// The first pose follows the last again for interpolation across a loop seam.
 /// Clips may address more or fewer joints than an instance; unmatched targets do
 /// not animate a bone. Invalid axis orders retain the field loader's YXZ fallback.
-pub fn convert(source: &A, scale: f32, namespace: &str, end: ClipEnd) -> Result<AnimationClip> {
+pub fn convert(source: &A, scale: f32, namespace: &str) -> Result<AnimationClip> {
     let first = source.frames.first().context("empty model animation")?;
     let mut frames: Vec<_> = source.frames.iter().collect();
-    if frames.len() == 1 || matches!(end, ClipEnd::LoopClosure) {
-        frames.push(first);
-    }
+    frames.push(first);
     let mut translations = Vec::with_capacity(frames.len());
     for (index, frame) in frames.iter().enumerate() {
         let p = &frame.root_joint_translation;

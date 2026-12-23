@@ -109,6 +109,8 @@ pub(crate) struct MotionJoint {
     pub index: usize,
     /// Skeleton-owned parent-local offset in Bevy battle world units.
     pub offset: Vec3,
+    /// Whether the joint turns a symmetric ring that jumps back without a visible turn.
+    pub ring: bool,
 }
 
 /// Converts a complete motion at the supplied skeleton size.
@@ -328,17 +330,15 @@ pub(crate) fn advance(
                 Vec3::ONE
             },
         };
-        // Targeted fix for the card ring of Joker and Death Dealer (model
-        // `ml`, enemy 323, joint 23); it applies to every joint, so check it
-        // first when other models show a joint that stops blending.
-        //
-        // The original shows each frame without blending. The ring of ten
-        // cards turns 104 units a frame and returns from 311 to 0, which the
-        // symmetric ring shows the same. A step that reverses the previous
-        // step and is more than twice as large is such a jump, so it shows
-        // without interpolation instead of turning backward.
+        // The original shows each frame without blending. The card ring of
+        // Joker and Death Dealer turns 104 units a frame and returns from 311
+        // to 0, which the symmetric ring shows the same. A step that reverses
+        // the previous step and is more than twice as large is such a jump, so
+        // it shows without interpolation instead of turning backward. Other
+        // joints reverse as part of their motion and always interpolate.
         let step = shortest(*rotation * samples.previous.rotation.inverse());
-        if earlier.length() > REVERSAL_MIN_STEP
+        if binding.ring
+            && earlier.length() > REVERSAL_MIN_STEP
             && earlier.dot(step) < 0.0
             && step.length() > 2.0 * earlier.length()
         {

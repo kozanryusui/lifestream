@@ -7,7 +7,7 @@ use super::source;
 use super::{ModelAssets, ModelCatalog, WorldModel};
 use crate::catalog::models;
 use lifestream_render::model::{
-    animation::{self, ClipEnd},
+    animation,
     figure::{usual, Action, Figure},
     part::{resource_filename, rigid_parts, RigidPart},
     skeleton::Skeleton,
@@ -196,12 +196,7 @@ fn load_definition(
         source::check_animation(&skeleton, clip)
             .with_context(|| format!("{} clip {index}", resource.skeleton))?;
         frames.push(clip.frames.len());
-        clips.push(animation::convert(
-            clip,
-            scale,
-            "world",
-            ClipEnd::LoopClosure,
-        )?);
+        clips.push(animation::convert(clip, scale, "world")?);
     }
     Ok(ModelDefinition {
         skeleton: bones,

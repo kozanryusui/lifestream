@@ -54,6 +54,8 @@ pub(crate) struct ActorModel {
     pub(super) animation: PreparedAnimation,
     /// Package-owned presentation metadata; absence means no actor metadata.
     pub(super) metadata: Option<ActorMetadata>,
+    /// Motion joint of a symmetric ring, see [`MotionJoint::ring`](super::motion::MotionJoint::ring).
+    pub(super) ring_joint: Option<usize>,
 }
 
 /// Supplies actor presentation values converted from its model metadata.
@@ -92,6 +94,12 @@ pub(crate) struct ActorPart {
     pub texture: Option<usize>,
 }
 
+/// Model of Joker and Death Dealer, whose cards turn as a ring.
+const CARD_RING_MODEL: u16 = 323;
+
+/// Motion joint of the card ring in [`CARD_RING_MODEL`].
+const CARD_RING_JOINT: usize = 23;
+
 /// Loads an actor package with the caller-selected initial body motion.
 ///
 /// Party packages also load the motion banks of `limit_effects`.
@@ -111,14 +119,16 @@ pub(super) fn prepare(
     } else {
         ActorRole::Enemy
     };
-    load(
+    let mut model = load(
         vfs,
         ModelPackage::actor(number)?,
         layout,
         role,
         slot,
         limit_effects,
-    )
+    )?;
+    model.ring_joint = (number == CARD_RING_MODEL).then_some(CARD_RING_JOINT);
+    Ok(model)
 }
 
 /// Loads a named auxiliary package with its eight-slot actor script layout.
@@ -295,5 +305,6 @@ fn load(
         parts,
         animation,
         metadata,
+        ring_joint: None,
     })
 }
