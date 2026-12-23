@@ -158,6 +158,14 @@ const MAGIC_PER_LEVEL: f32 = 1.79;
 /// Strength growth per level when strengthening, as [`DEFENSE_PER_LEVEL`].
 const STRENGTH_PER_LEVEL: f32 = 2.13;
 
+/// Enemies whose level in the scene data is far below their strength, with the
+/// level that the level scaling takes as their own: Ruby Weapon (level 59) and
+/// its tentacles (level 37).
+///
+/// From their scene levels, a scaling toward level 99 would give Ruby Weapon
+/// about 3.5 million HP. At level 99 they keep the stats of the scene data.
+const RATED_LEVELS: [(u16, u8); 2] = [(11, 99), (12, 99)];
+
 /// Returns the typical magic attack power of an enemy of `level` as a factor.
 ///
 /// Magic damage grows with level plus Magic only, and the enemies of the scene
@@ -204,21 +212,23 @@ fn typical_gil(level: f32) -> f32 {
 /// Moves an enemy toward the anchor level of [`LevelScaling`] and scales its
 /// stats, and with [`LevelScaling::rewards`] its EXP, AP and gil.
 ///
-/// `exemption` keeps the enemy out of the directions it names.
+/// `level` is the level that the stats of the enemy stand for: its own level
+/// or that of [`RATED_LEVELS`]. `exemption` keeps the enemy out of the
+/// directions it names.
 fn scale_to_level(
+    level: u8,
     combat: &mut CombatBundle,
     rewards: &mut EnemyRewards,
     scaling: &LevelScaling,
     exemption: Option<&ScalingExemption>,
 ) {
-    let level = combat.stats.level;
     if level == 0 {
         return;
     }
     let anchor = scaling.anchor.clamp(1, 99);
     let share = if anchor > level && !exemption.is_some_and(|exempt| exempt.strengthen) {
         scaling.strengthen_percent
-    } else if anchor < level && !exemption.is_some_and(|exempt| exempt.weaken) {
+    } else if anchor <= level && !exemption.is_some_and(|exempt| exempt.weaken) {
         scaling.weaken_percent
     } else {
         0
@@ -383,7 +393,17 @@ pub(crate) fn formation_view(
                 .exemptions
                 .iter()
                 .find(|exemption| exemption.formation == id.value);
-            scale_to_level(&mut member.combat, &mut member.rewards, scaling, exemption);
+            let level = RATED_LEVELS
+                .iter()
+                .find(|(enemy, _)| *enemy == enemy_id)
+                .map_or(member.combat.stats.level, |(_, level)| *level);
+            scale_to_level(
+                level,
+                &mut member.combat,
+                &mut member.rewards,
+                scaling,
+                exemption,
+            );
         }
         let stat_percent = if enemy_stats.bosses.contains(&id.value) {
             enemy_stats.boss_percent
