@@ -154,7 +154,6 @@ fn forward_encounters(
     stack: Res<State<SceneStack>>,
     mut scenes: MessageWriter<SceneRequest>,
     mut music: MessageWriter<AudioCommandMessage>,
-    mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<UiColorMaterial>>,
     mut memory: ResMut<GameMemory>,
     (field, switch): (FieldBattleSource, Option<Res<PartySwitchBattle>>),
@@ -206,7 +205,6 @@ fn forward_encounters(
         }
         let started = swirl::start(
             &mut commands,
-            &mut meshes,
             &mut materials,
             source.clone(),
             request.formation,

@@ -1,8 +1,9 @@
 //! Plays the battle swirl between a field or world encounter and battle acceptance.
 //!
-//! Encounter forwarding starts [`BattleSwirl`]. The swirl captures the window
-//! and draws the capture each 60 Hz call as a turned and zoomed 10 by 8 quad
-//! grid. The screen is not cleared between calls: every
+//! Encounter forwarding starts [`BattleSwirl`]. The swirl captures the
+//! [`GameArea`] of the window and draws the capture each 60 Hz call as a turned
+//! and zoomed 10 by 8 quad grid. The grid covers the visible part of the
+//! interface frame, so it keeps the place and size of the source scene. The screen is not cleared between calls: every
 //! grid draw blends at alpha `0x40 / 0xff` (about 25 %) over the preceding
 //! screen, so earlier poses stay visible and smear into a trail. Black capture
 //! pixels are transparent while the grid turns. After the last update the swirl
@@ -60,7 +61,7 @@ use lifestream_app::game::encounter::EncounterRules;
 use lifestream_media::audio::{PlaySound, SoundEffect};
 use lifestream_render::layer::{display_compositing, UiPlane};
 use lifestream_ui::{
-    camera::{UI_HEIGHT, UI_WIDTH},
+    camera::{GameArea, UiFrame, UI_HEIGHT, UI_WIDTH},
     color::UiColorMaterial,
 };
 
@@ -71,7 +72,7 @@ use bevy::{
     mesh::{Indices, PrimitiveTopology},
     prelude::*,
     render::{
-        render_resource::{TextureFormat, TextureUsages},
+        render_resource::{Extent3d, TextureDimension, TextureFormat, TextureUsages},
         view::screenshot::{Screenshot, ScreenshotCaptured},
     },
     sprite_render::{AlphaMode2d, MeshMaterial2d},
@@ -90,7 +91,9 @@ const COLUMNS: u32 = 10;
 /// Grid quad rows.
 const ROWS: u32 = 8;
 
-/// Edge length of a grid quad in logical pixels.
+/// Edge length of a grid quad in logical pixels of the 320 by 240 frame.
+///
+/// A larger visible area stretches the quads by its size over the frame size.
 const CELL: f32 = 32.0;
 
 /// Width of each captured screen half in logical pixels; the grid samples
@@ -185,6 +188,8 @@ struct Feedback {
     base_material: Handle<UiColorMaterial>,
     /// Grid entities; the first `n` draw the `n` pending calls of a frame.
     grids: Vec<GridSlot>,
+    /// Visible interface frame at the capture, which the grid covers.
+    frame: UiFrame,
 }
 
 /// Owns the swirl from encounter forwarding until battle acceptance or failure.
@@ -222,7 +227,6 @@ pub struct BattleSwirl {
 /// pushes the battle scene with [`SceneRequest::Push`].
 pub fn start(
     commands: &mut Commands,
-    meshes: &mut Assets<Mesh>,
     materials: &mut Assets<UiColorMaterial>,
     source: Scene,
     formation: u16,
@@ -240,16 +244,9 @@ pub fn start(
             Transform::from_xyz(0.0, 0.0, SWIRL_Z),
             // The overlay stays hidden until the capture arrives, so the capture shows the source.
             Visibility::Hidden,
-            layer.clone(),
+            layer,
         ))
         .id();
-    commands.spawn((
-        Mesh2d(meshes.add(Rectangle::new(UI_WIDTH, UI_HEIGHT))),
-        MeshMaterial2d(display.clone()),
-        Transform::from_xyz(UI_WIDTH / 2.0, UI_HEIGHT / 2.0, 0.0),
-        layer,
-        ChildOf(root),
-    ));
     commands
         .spawn(Screenshot::primary_window())
         .observe(captured);
@@ -270,6 +267,40 @@ pub fn start(
     }
 }
 
+/// Returns the part of an RGBA8 window capture that `area` covers.
+///
+/// Returns the whole capture when the area has no size or leaves the capture.
+fn crop(capture: Image, area: &GameArea) -> Image {
+    let size = capture.size();
+    let end = area.position + area.size;
+    if area.size == size || area.size.min_element() == 0 || end.cmpgt(size).any() {
+        return capture;
+    }
+    let Some(data) = &capture.data else {
+        return capture;
+    };
+    let bytes = |pixels: u32| pixels as usize * 4;
+    let cropped = data
+        .chunks_exact(bytes(size.x))
+        .skip(area.position.y as usize)
+        .take(area.size.y as usize)
+        .filter_map(|row| row.get(bytes(area.position.x)..bytes(end.x)))
+        .flatten()
+        .cloned()
+        .collect();
+    Image::new(
+        Extent3d {
+            width: area.size.x,
+            height: area.size.y,
+            depth_or_array_layers: 1,
+        },
+        TextureDimension::D2,
+        cropped,
+        TextureFormat::Rgba8UnormSrgb,
+        capture.asset_usage,
+    )
+}
+
 /// Stores the window capture, creates the screen feedback, shows the overlay and
 /// releases the source scene cameras.
 ///
@@ -278,6 +309,7 @@ pub fn start(
 fn captured(
     event: On<ScreenshotCaptured>,
     swirl: Option<ResMut<BattleSwirl>>,
+    area: Res<GameArea>,
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -297,13 +329,28 @@ fn captured(
     // The opaque overlay covers the window from this frame on, so the source
     // stops drawing in the same frame.
     commands.remove_resource::<SceneCameraHold>();
-    let Some(mut plain) = event.image.convert(TextureFormat::Rgba8UnormSrgb) else {
+    let Some(frame) =
+        UiFrame::new(area.logical_size()).or_else(|| UiFrame::new(Vec2::new(UI_WIDTH, UI_HEIGHT)))
+    else {
+        return;
+    };
+    let quad = meshes.add(Rectangle::from_size(frame.size));
+    let center = Vec2::new(frame.left(), frame.bottom_shift()) + frame.size / 2.0;
+    commands.spawn((
+        Mesh2d(quad.clone()),
+        MeshMaterial2d(swirl.display.clone()),
+        Transform::from_translation(center.extend(0.0)),
+        RenderLayers::layer(UiPlane::Global.id()),
+        ChildOf(swirl.root),
+    ));
+    let Some(plain) = event.image.convert(TextureFormat::Rgba8UnormSrgb) else {
         warn!(
             "Battle swirl cannot convert the window capture format {:?}",
             event.image.texture_descriptor.format
         );
         return;
     };
+    let mut plain = crop(plain, &area);
     plain.asset_usage = RenderAssetUsages::RENDER_WORLD;
     let mut keyed = plain.clone();
     if let Some(data) = &mut keyed.data {
@@ -341,12 +388,12 @@ fn captured(
             RenderTarget::Image(targets[0].clone().into()),
             Projection::Orthographic(OrthographicProjection {
                 scaling_mode: ScalingMode::Fixed {
-                    width: UI_WIDTH,
-                    height: UI_HEIGHT,
+                    width: frame.size.x,
+                    height: frame.size.y,
                 },
                 ..OrthographicProjection::default_2d()
             }),
-            Transform::from_xyz(UI_WIDTH / 2.0, UI_HEIGHT / 2.0, 0.0),
+            Transform::from_translation(center.extend(0.0)),
             display_compositing(),
             Tonemapping::Linear,
             layer.clone(),
@@ -359,9 +406,9 @@ fn captured(
         ..default()
     });
     commands.spawn((
-        Mesh2d(meshes.add(Rectangle::new(UI_WIDTH, UI_HEIGHT))),
+        Mesh2d(quad),
         MeshMaterial2d(base_material.clone()),
-        Transform::from_xyz(UI_WIDTH / 2.0, UI_HEIGHT / 2.0, 0.0),
+        Transform::from_translation(center.extend(0.0)),
         layer,
         ChildOf(swirl.root),
     ));
@@ -374,6 +421,7 @@ fn captured(
         camera,
         base_material,
         grids: Vec::new(),
+        frame,
     });
 }
 
@@ -492,7 +540,7 @@ pub(crate) fn present(
     }
     let layer = RenderLayers::layer(UiPlane::SwirlFeedback.id());
     while feedback.grids.len() < draws.len() {
-        let mesh = meshes.add(grid_mesh());
+        let mesh = meshes.add(grid_mesh(&feedback.frame));
         let material = materials.add(UiColorMaterial::default());
         // Later draws sit nearer to the camera, so they blend over earlier draws.
         let depth = feedback.grids.len() as f32 + 1.0;
@@ -513,7 +561,10 @@ pub(crate) fn present(
     }
     for (draw, slot) in draws.iter().zip(&feedback.grids) {
         if let Some(mut mesh) = meshes.get_mut(&slot.mesh) {
-            mesh.insert_attribute(Mesh::ATTRIBUTE_POSITION, grid_positions(&draw.pose));
+            mesh.insert_attribute(
+                Mesh::ATTRIBUTE_POSITION,
+                grid_positions(&draw.pose, &feedback.frame),
+            );
         }
         // Textured quads modulate by `min(2 * byte, 0xff) / 0xff`, so `0x80` and
         // above leave the capture unchanged. The byte wraps like the original
@@ -584,10 +635,12 @@ pub(crate) fn finish(
     }
 }
 
-/// Lists the grid points in logical pixels from the top-left corner, row by row.
-fn grid_points() -> impl Iterator<Item = Vec2> {
-    (0..=ROWS).flat_map(|row| {
-        (0..=COLUMNS).map(move |column| Vec2::new(column as f32 * CELL, row as f32 * CELL))
+/// Lists the grid points over `frame` in frame coordinates with Y down, row by row.
+fn grid_points(frame: &UiFrame) -> impl Iterator<Item = Vec2> {
+    let origin = Vec2::new(frame.left(), frame.top);
+    let cell = frame.size / Vec2::new(UI_WIDTH, UI_HEIGHT) * CELL;
+    (0..=ROWS).flat_map(move |row| {
+        (0..=COLUMNS).map(move |column| origin + cell * Vec2::new(column as f32, row as f32))
     })
 }
 
@@ -595,11 +648,11 @@ fn grid_points() -> impl Iterator<Item = Vec2> {
 ///
 /// Quads list their corners as top-left, top-right, bottom-left and
 /// bottom-right, row by row.
-fn grid_positions(pose: &SwirlPose) -> Vec<[f32; 3]> {
+fn grid_positions(pose: &SwirlPose, frame: &UiFrame) -> Vec<[f32; 3]> {
     let angle = Angle(pose.angle).radians();
     let zoom = Q12(pose.zoom).to_f32();
     let (sin, cos) = angle.sin_cos();
-    let points: Vec<[f32; 3]> = grid_points()
+    let points: Vec<[f32; 3]> = grid_points(frame)
         .map(|point| {
             let offset = (point - PIVOT) * zoom;
             // Screen Y points down, so a positive angle turns clockwise on screen.
@@ -630,7 +683,7 @@ fn grid_positions(pose: &SwirlPose) -> Vec<[f32; 3]> {
 /// in one of the two 160-pixel capture halves; the first quad of the right
 /// half starts at texel 1. The bottom row reaches past the 240-pixel capture
 /// and samples its clamped bottom edge.
-fn grid_mesh() -> Mesh {
+fn grid_mesh(frame: &UiFrame) -> Mesh {
     let mut uvs = Vec::with_capacity((COLUMNS * ROWS * 4) as usize);
     let mut indices = Vec::with_capacity((COLUMNS * ROWS * 6) as usize);
     for row in 0..ROWS {
@@ -655,11 +708,14 @@ fn grid_mesh() -> Mesh {
             ]);
         }
     }
-    let positions = grid_positions(&SwirlPose {
-        angle: 0,
-        zoom: INITIAL_ZOOM,
-        brightness: FULL_BRIGHTNESS,
-    });
+    let positions = grid_positions(
+        &SwirlPose {
+            angle: 0,
+            zoom: INITIAL_ZOOM,
+            brightness: FULL_BRIGHTNESS,
+        },
+        frame,
+    );
     Mesh::new(
         PrimitiveTopology::TriangleList,
         RenderAssetUsages::RENDER_WORLD | RenderAssetUsages::MAIN_WORLD,
