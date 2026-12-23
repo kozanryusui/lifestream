@@ -49,6 +49,9 @@
 # Aerith and Sephiroth, who cannot be in the roster there. The patch does
 # the same for them (characters 3 and 10).
 #
+# The select of the third party opens with the size of the second one (mode
+# 7), so it takes three members too; mode 8 of the original takes two.
+#
 # With one party, the roster holds at most three characters. HEN script 3
 # clears the party and adds Cloud, then every character of the roster joins
 # him in place of the party select.
@@ -235,6 +238,11 @@ entity HEN {
             }
         }
     }
+    entry slot5 {
+        replace menu.open(nth=1) {
+            menu.open(screen=party_select, mode=7)
+        }
+    }
 }
 
 # Cloud names the character of the reunion line: Barret, Cid or Tifa.
@@ -311,6 +319,9 @@ entity AD3 {
         replace roster.available(character=2, value=1) {
             if has_tifa {
                 roster.available(character=Tifa, value=true)
+            }
+            if has_aerith {
+                roster.available(character=Aerith, value=true)
             }
         }
         replace roster.available(character=4, value=1) {

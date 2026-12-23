@@ -39,6 +39,7 @@
 .var answer: u8 at temp[46]
 .flag has_barret at bank5[196] bit 0
 .flag has_tifa at bank5[196] bit 1
+.flag has_aerith at bank5[196] bit 2
 .flag has_red at bank5[196] bit 3
 .flag has_yuffie at bank5[196] bit 4
 .flag has_cait at bank5[196] bit 5
@@ -74,6 +75,9 @@ entity dic {
         replace roster.available(character=2, value=1, nth=2) {
             if has_tifa {
                 roster.available(character=Tifa, value=true)
+            }
+            if has_aerith {
+                roster.available(character=Aerith, value=true)
             }
         }
         replace roster.available(character=2, value=1, nth=1) {
