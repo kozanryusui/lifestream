@@ -32,7 +32,8 @@ pub(crate) struct ProgramId {
 ///
 /// Enemy installation inserts it from the formation's child stream flag. AI setup
 /// latches it again from the flag after the setup scripts; later flag writes do
-/// not change it. Child stream starts consume it.
+/// not change it. The display restore of a revived enemy also inserts it. Child
+/// stream starts read it.
 #[derive(Component)]
 pub(crate) struct ChildStreams;
 

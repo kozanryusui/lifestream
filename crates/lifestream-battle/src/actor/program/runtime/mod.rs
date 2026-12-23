@@ -563,6 +563,9 @@ fn run(
                     .get_mut(actor)
                     .context("actor display state is absent")?
                     .eligible = true;
+                // A revived enemy accepts child streams again, as Hojo's samples do
+                // for the red fade of his death.
+                params.commands.entity(actor).insert(ChildStreams);
                 continue;
             }
             ProgramYield::Control { operation } => {
