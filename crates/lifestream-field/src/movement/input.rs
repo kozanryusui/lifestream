@@ -1,6 +1,8 @@
 //! Player-input handling and VM-driven movement gating for field models.
 //!
-//! Direction buttons move the player along the field's control direction.
+//! Direction buttons move the player along the field's control direction. A held
+//! page button turns that direction by 45 degrees: page next clockwise, page
+//! previous counterclockwise. The stick ignores the page buttons.
 //! Left stick tilt moves the player relative to the camera's horizontal axes,
 //! at a speed scaled by the tilt.
 //!
@@ -203,9 +205,18 @@ pub(super) fn field_movement_input(
         return;
     }
 
+    // Control space has Up on X and Left on Y, so a positive turn is
+    // counterclockwise on screen. Page next wins when both are held.
+    let turn = if input.is_movement_held(InputButton::PageNext) {
+        -FRAC_PI_4
+    } else if input.is_movement_held(InputButton::PagePrevious) {
+        FRAC_PI_4
+    } else {
+        0.0
+    };
     let direction = control_direction
         .rotation
-        .mul_vec3(Vec3::new(target_x, target_y, 0.0).normalize());
+        .mul_vec3(Quat::from_rotation_z(turn) * Vec3::new(target_x, target_y, 0.0).normalize());
     commands.entity(entity).insert(FieldMovement {
         direction,
         speed,
