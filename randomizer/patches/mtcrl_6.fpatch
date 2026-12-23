@@ -1,0 +1,41 @@
+.language field_patch 1
+.field mtcrl_6
+.accept AD 10e0c60d8863bdb2 # ./ff7 en
+.accept border4 790531fc14eb7e86 # ./ff7 en
+
+# The drawbridge of Mt. Corel. While it is up (Bank2U8[222] bit 5 clear), the
+# original locks only the half of the gap next to the mountain (walkmesh
+# triangles 140 and 6), because the story never comes from North Corel before
+# the bridge is down. In a randomizer game the party can, and could walk onto
+# the open half (triangles 94 and 93). The start of the field now locks these
+# too, and the shack switch frees them with the others.
+#
+# A party that saved on the open half before this change stays free there.
+
+.var leader_x: i16 at temp[40]
+.var leader_y: i16 at temp[42]
+.var leader_z: i16 at temp[44]
+.var leader_triangle: u16 at temp[46]
+
+entity AD {
+    entry main {
+        after triangle.lock(triangle=6, value=1) {
+            position.read(party_slot=0, x=leader_x, y=leader_y, z=leader_z, triangle=leader_triangle)
+            if leader_triangle != 93 {
+                if leader_triangle != 94 {
+                    triangle.lock(triangle=93, value=true)
+                    triangle.lock(triangle=94, value=true)
+                }
+            }
+        }
+    }
+}
+
+entity border4 {
+    entry slot5 {
+        after triangle.lock(triangle=6, value=0) {
+            triangle.lock(triangle=93, value=false)
+            triangle.lock(triangle=94, value=false)
+        }
+    }
+}

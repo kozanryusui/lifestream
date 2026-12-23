@@ -209,6 +209,10 @@ pub const PATCH_FILES: &[(&str, &str)] = &[
         include_str!("../../../randomizer/patches/mtcrl_5.fpatch"),
     ),
     (
+        "mtcrl_6",
+        include_str!("../../../randomizer/patches/mtcrl_6.fpatch"),
+    ),
+    (
         "mtcrl_7",
         include_str!("../../../randomizer/patches/mtcrl_7.fpatch"),
     ),
