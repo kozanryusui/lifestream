@@ -22,6 +22,7 @@
 //! | Left, Right | Step a choice or range value; clamps |
 //! | Page previous, page next | Select the page; wraps |
 //! | OK | Activates an action row; opens the text entry of a text row |
+//! | Switch, Menu | Reported to the owner only |
 //! | Cancel | Closes the screen, or reports it ([`OptionListCancel::Report`]) |
 //!
 //! The title screen and the party menu skip their input while the list is open.
@@ -123,10 +124,13 @@ pub struct OptionListRow {
     pub hidden: bool,
     /// Indent steps of the label, for rows that belong to the row above.
     pub indent: u8,
+    /// Color of the label and the value on a screen; `None` for the colors
+    /// of the Config menu, which depend on the value and the selection.
+    pub color: Option<FontColor>,
 }
 
 impl OptionListRow {
-    /// Returns a shown row without indent.
+    /// Returns a shown row without indent and own color.
     pub fn new(key: &str, label: &str, help: &str, value: OptionListValue) -> Self {
         Self {
             key: key.to_string(),
@@ -135,6 +139,7 @@ impl OptionListRow {
             value,
             hidden: false,
             indent: 0,
+            color: None,
         }
     }
 }
@@ -265,6 +270,12 @@ pub enum OptionListEventKind {
     Changed,
     /// The player pressed OK on an action row.
     Activated,
+    /// The player pressed Switch; `key` is the selected row. The list does
+    /// not react to it.
+    Switched,
+    /// The player pressed Menu; `key` is the selected row. The list does not
+    /// react to it.
+    Menu,
     /// The player closed the list; `key` is empty. A list below it is open again.
     Closed,
     /// The player pressed Cancel on a list that stays open

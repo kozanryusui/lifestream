@@ -186,17 +186,15 @@ fn character_name(character: &Character) -> &'static str {
 
 /// Returns a row that shows a value.
 fn value_row(label: &str, value: String) -> OptionListRow {
-    OptionListRow {
-        key: String::new(),
-        label: label.to_string(),
-        help: String::new(),
-        hidden: false,
-        indent: 0,
-        value: OptionListValue::Choice {
+    OptionListRow::new(
+        "",
+        label,
+        "",
+        OptionListValue::Choice {
             values: vec![value],
             selected: 0,
         },
-    }
+    )
 }
 
 /// Returns an action row.

@@ -2,7 +2,8 @@
 //!
 //! The page name and its number stand at the top of the list window, the
 //! rows below it with labels at x `62` and values at x `400`. The selected
-//! row has a white value, the others [`FontColor::Normal`]. Hidden rows do
+//! row has a white value, the others [`FontColor::Normal`]; a row with its own
+//! color shows it in both columns. Hidden rows do
 //! not show; indented rows move their label and the hand right by
 //! [`INDENT_STEP`] per step. Pages with more
 //! rows than [`VISIBLE_ROWS`] scroll with the selection; blinking arrows
@@ -175,7 +176,7 @@ pub(super) fn render(
         };
         label(
             &row.label,
-            label_color,
+            row.color.unwrap_or(label_color),
             62 + indent,
             y,
             LABEL_WIDTH - indent,
@@ -201,7 +202,7 @@ pub(super) fn render(
         } else {
             FontColor::Normal
         };
-        label(&value, color, VALUE_X, y, VALUE_WIDTH);
+        label(&value, row.color.unwrap_or(color), VALUE_X, y, VALUE_WIDTH);
     }
     let hand_y = FIRST_ROW_Y + ROW_STEP * selected_position.saturating_sub(top) as i16 + 4;
     let hand_x = 6 + INDENT_STEP

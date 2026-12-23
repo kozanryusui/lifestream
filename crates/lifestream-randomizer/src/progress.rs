@@ -22,6 +22,55 @@ use lifestream_state::{BankId, FF7Memory};
 use log::error;
 use std::collections::BTreeSet;
 
+/// Tracker areas in the order in which the story visits them, after the
+/// world map. An area without an entry follows the others.
+const AREA_ORDER: [&str; 36] = [
+    "World Map",
+    "Midgar",
+    "Kalm",
+    "Chocobo Farm",
+    "Mythril Mine",
+    "Fort Condor",
+    "Junon",
+    "Old Man's House",
+    "Cargo Ship",
+    "Costa del Sol",
+    "Mt. Corel",
+    "North Corel",
+    "Gold Saucer",
+    "Corel Prison",
+    "Gongaga",
+    "Cosmo Canyon",
+    "Nibelheim",
+    "Mt. Nibel",
+    "Rocket Town",
+    "Wutai",
+    "Weapon Seller",
+    "Temple of the Ancients",
+    "Bone Village",
+    "Forgotten Capital",
+    "Icicle Inn",
+    "Great Glacier",
+    "Gaea's Cliff",
+    "Whirlwind Maze",
+    "Mideel",
+    "Gelnika",
+    "Lucrecia's Cave",
+    "Ancient Forest",
+    "Chocobo Sage",
+    "Materia Caves",
+    "Northern Cave",
+    "Random Encounters",
+];
+
+/// Returns the position of an area in the lists of the tracker.
+pub(crate) fn area_rank(area: &str) -> usize {
+    AREA_ORDER
+        .iter()
+        .position(|name| *name == area)
+        .unwrap_or(AREA_ORDER.len())
+}
+
 /// Counts something against a target.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ProgressCount {
@@ -44,7 +93,7 @@ pub struct RandomizerProgress {
     pub goal_reached: bool,
     /// Conditions of the goal.
     pub conditions: Vec<ProgressCount>,
-    /// Checked locations per tracker area, in definition order.
+    /// Checked locations per tracker area, in story order.
     pub areas: Vec<ProgressCount>,
     /// Names and counts of the owned progression items, in definition order.
     pub items: Vec<(String, u32)>,
@@ -162,7 +211,7 @@ pub(crate) fn area_name(definition: &Definition, location: &Location) -> String 
         .map_or(location.region.clone(), |region| region.group.clone())
 }
 
-/// Returns the checked and all filled locations per area.
+/// Returns the checked and all filled locations per area, in story order.
 ///
 /// `areas` holds the area of each location of the definition in its order.
 pub(crate) fn area_counts(
@@ -189,6 +238,7 @@ pub(crate) fn area_counts(
             }),
         }
     }
+    counts.sort_by_key(|count| area_rank(&count.name));
     counts
 }
 

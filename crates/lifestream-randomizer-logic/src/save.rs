@@ -118,6 +118,9 @@ pub struct SaveState {
     /// their areas.
     #[serde(default)]
     pub found_entrances: BTreeSet<u8>,
+    /// Ids of the locations that the player hid in the tracker lists.
+    #[serde(default)]
+    pub hidden_checks: BTreeSet<u32>,
     /// Archipelago connection and the items of other worlds; `None` for local games.
     #[serde(default)]
     pub remote: Option<RemoteGame>,

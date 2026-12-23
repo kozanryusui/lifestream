@@ -17,6 +17,14 @@
 //! a player who does not want spoilers can use the other pages. OK on an
 //! enemy lists the reachable regions whose random encounters contain it.
 //!
+//! Areas, checks and shops follow the order of the story, with the world map
+//! first and the bosses of an area after its other checks. An area without
+//! unchecked locations is green.
+//!
+//! In both lists, Switch hides the selected entry or shows it again, and
+//! Menu shows or omits the hidden entries, which are grey. The save keeps the
+//! hidden entries.
+//!
 //! The reachable set uses the same logic as the generators, with the items
 //! of [`owned_items`]. Locations of kinds that do not take part hold no item
 //! and do not show. Each list that OK opens shows above the list below it,
@@ -24,7 +32,8 @@
 
 use crate::goal::{owned_items, session_options};
 use crate::progress::{
-    area_counts, area_name, counted_conditions, goal_name, hunted_weapons, location_areas,
+    area_counts, area_name, area_rank, counted_conditions, goal_name, hunted_weapons,
+    location_areas,
 };
 use crate::session::RandomizerSession;
 use crate::RandomizerDefinition;
@@ -36,6 +45,7 @@ use lifestream_app::player_input::InputButton;
 use lifestream_app::resource::ItemCatalog;
 use lifestream_battle::checks::EnemyStatParameters;
 use lifestream_field::vm::FieldScriptAnswers;
+use lifestream_media::audio::{PlaySound, SoundEffect};
 use lifestream_menu::actions::{PartyMenuAction, PartyMenuActionBinding, PartyMenuActions};
 use lifestream_menu::option_list::{
     OpenOptionList, OptionList, OptionListCancel, OptionListEvent, OptionListEventKind,
@@ -45,9 +55,11 @@ use lifestream_menu::{ShopData, ShopExtensions, ShopOffer};
 use lifestream_randomizer_logic::definition::{Binding, Definition, LocationKind};
 use lifestream_randomizer_logic::logic::Logic;
 use lifestream_randomizer_logic::rule::{Rule, State};
+use lifestream_randomizer_logic::save::SAVE_SECTION;
 use lifestream_state::FF7Memory;
+use lifestream_ui::resources::FontColor;
 use log::error;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::iter;
 
 /// Action id of the tracker on the party menu.
@@ -64,12 +76,15 @@ const ENEMIES_OWNER: u16 = 9;
 const ENEMY_AREAS_OWNER: u16 = 10;
 /// Prefix of the row keys of the Shops page; the shop id follows.
 const SHOP_ROW: &str = "shop:";
+/// Help text of the rows that open the reachable check and enemy lists.
+const HIDE_HELP: &str = "[SWITCH] hides an entry, [MENU] shows hidden ones.";
 /// Row key of the Reachable page.
 const CHECKS_ROW: &str = "reveal:checks";
 /// Row key of the Enemies page.
 const ENEMIES_ROW: &str = "reveal:enemies";
-/// Prefix of the row keys of the enemy list; the enemy id follows.
-const ENEMY_ROW: &str = "enemy:";
+/// Prefix of the row keys of the reachable check and enemy lists; the
+/// location id follows.
+const CHECK_ROW: &str = "check:";
 
 /// Holds the lists of the open tracker that OK opens above it.
 pub(crate) struct TrackerLists {
@@ -77,8 +92,46 @@ pub(crate) struct TrackerLists {
     checks: OptionList,
     /// Reachable unchecked enemy locations.
     enemies: OptionList,
-    /// Reachable regions that contain the enemy, by enemy id.
-    enemy_areas: BTreeMap<u16, OptionList>,
+    /// Reachable regions that contain the enemy, by enemy location id.
+    enemy_areas: BTreeMap<u32, OptionList>,
+    /// Whether the lists show the hidden entries.
+    show_hidden: bool,
+}
+
+/// Returns the location id of a row of the reachable check and enemy lists.
+fn check_row_location(key: &str) -> Option<u32> {
+    key.strip_prefix(CHECK_ROW)?.parse().ok()
+}
+
+/// Sets the rows of a reachable check or enemy list from the hidden
+/// locations, and moves the selection to a shown row.
+fn refresh_hidden_rows(list: &mut OptionList, hidden: &BTreeSet<u32>, show_hidden: bool) {
+    let selected = list.row;
+    let Some(page) = list.pages.first_mut() else {
+        return;
+    };
+    for row in &mut page.rows {
+        let is_hidden = check_row_location(&row.key).is_some_and(|id| hidden.contains(&id));
+        row.hidden = is_hidden && !show_hidden;
+        row.color = Some(if is_hidden {
+            FontColor::Normal
+        } else {
+            FontColor::White
+        });
+    }
+    let has_checks = page
+        .rows
+        .iter()
+        .any(|row| !row.key.is_empty() && !row.hidden);
+    // The row without a key tells that the list is empty.
+    for row in page.rows.iter_mut().filter(|row| row.key.is_empty()) {
+        row.hidden = has_checks;
+    }
+    let shown = |index: &usize| page.rows.get(*index).is_some_and(|row| !row.hidden);
+    list.row = (selected..page.rows.len())
+        .find(shown)
+        .or_else(|| (0..selected).rev().find(shown))
+        .unwrap_or(0);
 }
 
 /// Returns a list of a page; `empty` is the label of the only row when
@@ -112,17 +165,15 @@ const SHOPS_PAGE: &str = "Shops";
 
 /// Returns a row that shows a value.
 fn value_row(label: &str, value: String) -> OptionListRow {
-    OptionListRow {
-        key: String::new(),
-        label: label.to_string(),
-        help: String::new(),
-        hidden: false,
-        indent: 0,
-        value: OptionListValue::Choice {
+    OptionListRow::new(
+        "",
+        label,
+        "",
+        OptionListValue::Choice {
             values: vec![value],
             selected: 0,
         },
-    }
+    )
 }
 
 /// Returns the name of a shop: the name of its check locations without the
@@ -139,6 +190,19 @@ fn shop_name(definition: &Definition, shop: u8) -> String {
             _ => None,
         })
         .unwrap_or_else(|| format!("Shop {shop}"))
+}
+
+/// Returns the position of the area of a shop in the lists of the tracker.
+fn shop_rank(definition: &Definition, shop: u8) -> usize {
+    definition
+        .locations
+        .iter()
+        .find(|location| {
+            matches!(&location.binding, Binding::Shop(slot) if slot.shop == u16::from(shop))
+        })
+        .map_or(usize::MAX, |location| {
+            area_rank(&area_name(definition, location))
+        })
 }
 
 /// Returns the offer list of a shop: the regular offers that the shop sells
@@ -180,14 +244,7 @@ fn shop_list(
 
 /// Returns a row that shows a label only.
 fn label_row(label: &str, help: &str) -> OptionListRow {
-    OptionListRow {
-        key: String::new(),
-        label: label.to_string(),
-        help: help.to_string(),
-        hidden: false,
-        indent: 0,
-        value: OptionListValue::Action,
-    }
+    OptionListRow::new("", label, help, OptionListValue::Action)
 }
 
 /// Returns the goal page from the goal query answers, the checked locations,
@@ -257,7 +314,7 @@ fn tracker_list(
     let state = &session.state;
     // Checked and total randomized locations per tracker group, in definition order.
     let areas = area_counts(definition, session, &location_areas(&logic));
-    let mut reachable = Vec::new();
+    let mut reachable: Vec<(usize, bool, OptionListRow)> = Vec::new();
     let mut enemy_checks = false;
     let mut enemies = Vec::new();
     let mut enemy_areas = BTreeMap::new();
@@ -277,12 +334,16 @@ fn tracker_list(
         if !reach.locations.contains(location.key.as_str()) {
             continue;
         }
-        reachable.push(label_row(&name, &group));
+        let key = format!("{CHECK_ROW}{}", location.id);
+        reachable.push((
+            area_rank(&group),
+            location.kind == LocationKind::Boss,
+            OptionListRow {
+                key: key.clone(),
+                ..label_row(&name, &group)
+            },
+        ));
         let Binding::Enemy(check) = &location.binding else {
-            continue;
-        };
-        // The lowest enemy id names the row of the check.
-        let Some(&row) = check.enemies.first() else {
             continue;
         };
         let mut areas: Vec<OptionListRow> = Vec::new();
@@ -309,11 +370,11 @@ fn tracker_list(
         }
         let enemy = name.strip_prefix("Enemy: ").unwrap_or(&name);
         enemies.push(OptionListRow {
-            key: format!("{ENEMY_ROW}{row}"),
+            key,
             ..label_row(enemy, "Shows the regions of the enemy.")
         });
         enemy_areas.insert(
-            row,
+            location.id,
             single_page_list(
                 ENEMY_AREAS_OWNER,
                 "Enemy",
@@ -323,42 +384,44 @@ fn tracker_list(
             ),
         );
     }
+    reachable.sort_by_key(|(area, boss, _)| (*area, *boss));
+    let mut reachable: Vec<OptionListRow> = reachable.into_iter().map(|(.., row)| row).collect();
+    reachable.push(label_row("No reachable checks", ""));
+    enemies.push(label_row("No reachable enemies", ""));
     let (all_done, all_total) = areas.iter().fold((0, 0), |(done, total), area| {
         (done + area.current, total + area.needed)
     });
-    let mut pages =
-        vec![
-            goal_page(definition, answers, session, &memory.memory, enemy_level),
-            OptionListPage {
-                name: "Areas".to_string(),
-                rows: iter::once(value_row("Total", format!("{all_done}/{all_total}")))
-                    .chain(areas.iter().map(|area| {
-                        value_row(&area.name, format!("{}/{}", area.current, area.needed))
-                    }))
-                    .collect(),
-            },
-            OptionListPage {
-                name: "Reachable".to_string(),
-                rows: vec![OptionListRow {
-                    key: CHECKS_ROW.to_string(),
-                    ..label_row("Show available checks.", "Lists the reachable checks.")
-                }],
-            },
-        ];
+    let mut pages = vec![
+        goal_page(definition, answers, session, &memory.memory, enemy_level),
+        OptionListPage {
+            name: "Areas".to_string(),
+            rows: iter::once(value_row("Total", format!("{all_done}/{all_total}")))
+                .chain(areas.iter().map(|area| OptionListRow {
+                    color: (area.current == area.needed).then_some(FontColor::Green),
+                    ..value_row(&area.name, format!("{}/{}", area.current, area.needed))
+                }))
+                .collect(),
+        },
+        OptionListPage {
+            name: "Reachable".to_string(),
+            rows: vec![OptionListRow {
+                key: CHECKS_ROW.to_string(),
+                ..label_row("Show available checks.", HIDE_HELP)
+            }],
+        },
+    ];
     if enemy_checks {
         pages.push(OptionListPage {
             name: "Enemies".to_string(),
             rows: vec![OptionListRow {
                 key: ENEMIES_ROW.to_string(),
-                ..label_row(
-                    "Show available enemies.",
-                    "Lists the reachable enemy checks.",
-                )
+                ..label_row("Show available enemies.", HIDE_HELP)
             }],
         });
     }
-    let shops: Vec<OptionListRow> = state
-        .visited_shops
+    let mut shops: Vec<u8> = state.visited_shops.iter().copied().collect();
+    shops.sort_by_key(|shop| shop_rank(definition, *shop));
+    let shops: Vec<OptionListRow> = shops
         .iter()
         .map(|shop| OptionListRow {
             key: format!("{SHOP_ROW}{shop}"),
@@ -407,16 +470,11 @@ fn tracker_list(
             "Tracker",
             "Reachable".to_string(),
             reachable,
-            "No reachable checks",
+            "",
         ),
-        enemies: single_page_list(
-            ENEMIES_OWNER,
-            "Tracker",
-            "Enemies".to_string(),
-            enemies,
-            "No reachable enemies",
-        ),
+        enemies: single_page_list(ENEMIES_OWNER, "Tracker", "Enemies".to_string(), enemies, ""),
         enemy_areas,
+        show_hidden: false,
     };
     let tracker = OptionList {
         owner: TRACKER_OWNER,
@@ -459,9 +517,9 @@ pub(crate) fn sync_tracker_action(
 pub(crate) fn open_tracker(
     mut actions: MessageReader<PartyMenuAction>,
     mut events: MessageReader<OptionListEvent>,
-    session: Option<Res<RandomizerSession>>,
+    session: Option<ResMut<RandomizerSession>>,
     definition: Res<RandomizerDefinition>,
-    memory: Res<GameMemory>,
+    mut memory: ResMut<GameMemory>,
     answers: Res<FieldScriptAnswers>,
     shop_data: Option<Res<ShopData>>,
     shop_extensions: Res<ShopExtensions>,
@@ -469,22 +527,51 @@ pub(crate) fn open_tracker(
     enemy_stats: Res<EnemyStatParameters>,
     mut lists: MessageWriter<OpenOptionList>,
     mut pushes: MessageWriter<PushOptionList>,
+    mut sounds: MessageWriter<PlaySound>,
+    mut shown: Option<ResMut<OptionList>>,
     mut open: Local<Option<TrackerLists>>,
 ) {
     let opened = actions
         .read()
         .any(|PartyMenuAction(id)| *id == TRACKER_ACTION);
-    let activated: Vec<String> = events
-        .read()
-        .filter(|event| {
-            matches!(event.owner, TRACKER_OWNER | ENEMIES_OWNER)
-                && event.kind == OptionListEventKind::Activated
-        })
-        .map(|event| event.key.clone())
-        .collect();
-    let Some(session) = session else {
+    let mut activated = Vec::new();
+    let mut hiding = Vec::new();
+    for event in events.read() {
+        match (event.owner, &event.kind) {
+            (TRACKER_OWNER | ENEMIES_OWNER, OptionListEventKind::Activated) => {
+                activated.push(event.key.clone());
+            }
+            (
+                CHECKS_OWNER | ENEMIES_OWNER,
+                kind @ (OptionListEventKind::Switched | OptionListEventKind::Menu),
+            ) => hiding.push((kind.clone(), event.key.clone())),
+            _ => {}
+        }
+    }
+    let Some(mut session) = session else {
         return;
     };
+    for (kind, key) in hiding {
+        let (Some(open), Some(list)) = (open.as_mut(), shown.as_mut()) else {
+            continue;
+        };
+        if kind == OptionListEventKind::Menu {
+            open.show_hidden = !open.show_hidden;
+        } else {
+            let Some(location) = check_row_location(&key) else {
+                continue;
+            };
+            let hidden = &mut session.state.hidden_checks;
+            if !hidden.remove(&location) {
+                hidden.insert(location);
+            }
+            if let Err(failure) = memory.memory.set_save_section(SAVE_SECTION, &session.state) {
+                error!("Randomizer save section: {failure:#}");
+            }
+        }
+        refresh_hidden_rows(list, &session.state.hidden_checks, open.show_hidden);
+        sounds.write(PlaySound::menu(SoundEffect::Cursor));
+    }
     for key in activated {
         let pushed = if let Some(shop) = key
             .strip_prefix(SHOP_ROW)
@@ -500,19 +587,20 @@ pub(crate) fn open_tracker(
                 )),
                 _ => None,
             }
-        } else if let Some(enemy) = key
-            .strip_prefix(ENEMY_ROW)
-            .and_then(|id| id.parse::<u16>().ok())
-        {
+        } else if let Some(enemy) = check_row_location(&key) {
             open.as_ref()
                 .and_then(|open| open.enemy_areas.get(&enemy))
                 .cloned()
-        } else if key == CHECKS_ROW {
-            open.as_ref().map(|open| open.checks.clone())
-        } else if key == ENEMIES_ROW {
-            open.as_ref().map(|open| open.enemies.clone())
         } else {
-            None
+            open.as_ref().and_then(|open| {
+                let mut list = match key.as_str() {
+                    CHECKS_ROW => open.checks.clone(),
+                    ENEMIES_ROW => open.enemies.clone(),
+                    _ => return None,
+                };
+                refresh_hidden_rows(&mut list, &session.state.hidden_checks, open.show_hidden);
+                Some(list)
+            })
         };
         if let Some(list) = pushed {
             pushes.write(PushOptionList(list));

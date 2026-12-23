@@ -137,6 +137,20 @@ pub(super) fn input(
         return;
     }
 
+    for (button, kind) in [
+        (InputButton::Switch, OptionListEventKind::Switched),
+        (InputButton::Menu, OptionListEventKind::Menu),
+    ] {
+        if input.was_pressed(button) {
+            events.write(OptionListEvent {
+                owner,
+                key: selected.key,
+                kind,
+            });
+            return;
+        }
+    }
+
     let page_count = list.pages.len().max(1);
     let page_step = if input.was_pressed(InputButton::PagePrevious) {
         page_count - 1

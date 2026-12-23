@@ -151,14 +151,7 @@ fn option_row(
         // Validation rejects a default of another kind; the row shows no value.
         _ => OptionListValue::Action,
     };
-    OptionListRow {
-        key: key.to_string(),
-        label: name.to_string(),
-        help: help.to_string(),
-        hidden: false,
-        indent: 0,
-        value,
-    }
+    OptionListRow::new(key, name, help, value)
 }
 
 /// Sets the visibility, indent and help of the option rows from the current values.
@@ -243,14 +236,7 @@ fn options_list(definition: &Definition, seed: &str) -> Result<OptionList> {
             .collect(),
     })
     .collect();
-    let row = |key: &str, label: &str, help: &str, value: OptionListValue| OptionListRow {
-        key: key.to_string(),
-        label: label.to_string(),
-        help: help.to_string(),
-        hidden: false,
-        indent: 0,
-        value,
-    };
+    let row = OptionListRow::new;
     pages.push(OptionListPage {
         name: "Seed".to_string(),
         rows: vec![
