@@ -1041,6 +1041,8 @@ vanilla = "elixir"
 binding = { battle = { formation = 807, context = "qb" } }
 
 # The WEAPON checks are off with the Weapon Hunt goal, whose aim they are.
+# A WEAPON that takes part in the boss shuffle is always a check, as every
+# boss of the shuffle.
 #
 # Emerald WEAPON swims underwater while a submarine is owned and touches the
 # submarine; the fight is formation 984 with a 20 minute countdown (986
@@ -1053,11 +1055,11 @@ id = 2222
 name = "Boss: Emerald WEAPON"
 region = "world_submarine"
 kind = "boss"
-pool = 'option.weapon_checks & option.goal != "weapon_hunt"'
+pool = '''(option.weapon_checks | (option.boss_shuffle & option.boss_shuffle_emerald))
+    & option.goal != "weapon_hunt"'''
 requires = "underwater"
 vanilla = "earth_harp"
-# The boss shuffle keeps the WEAPON fights at their sites.
-binding = { battle = { formation = 984, alternates = [986], context = "world", fixed = true } }
+binding = { battle = { formation = 984, alternates = [986], context = "world", shuffle_option = "boss_shuffle_emerald" } }
 
 # Diamond WEAPON stands in front of Midgar once the player owns every
 # placed Huge Materia (lifestream-randomizer diamond.rs); the rise and the
@@ -1090,10 +1092,10 @@ name = "Boss: Ruby WEAPON"
 region = "world_highwind"
 kind = "boss"
 requires = "highwind & event.ultimate_weapon"
-pool = 'option.weapon_checks & option.goal != "weapon_hunt"'
+pool = '''(option.weapon_checks | (option.boss_shuffle & option.boss_shuffle_ruby))
+    & option.goal != "weapon_hunt"'''
 vanilla = "desert_rose"
-# The boss shuffle keeps the WEAPON fights at their sites.
-binding = { battle = { formation = 982, context = "world", fixed = true } }
+binding = { battle = { formation = 982, context = "world", shuffle_option = "boss_shuffle_ruby" } }
 
 # The Yuffie fight: a random encounter on forest and jungle terrain of the
 # world map (the regions of event.yuffie_fight in enemies.generated.toml).

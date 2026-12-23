@@ -73,6 +73,18 @@ pub(super) fn prepare(
             motion: 0,
             seed: random.rng.random(),
         };
+        let requested = battle
+            .scene
+            .battle_collections
+            .get(usize::from(encounter.formation / 4))
+            .and_then(|collection| {
+                collection
+                    .battle_configs
+                    .get(usize::from(encounter.formation % 4))
+            });
+        // The scene of the source counts on a win where its own battle has no escape.
+        let inescapable = swaps.formations.contains_key(&encounter.formation)
+            && requested.is_some_and(|config| !config.escapable);
         // Battle Square starts from initial camera 0x60 + random(4).
         let mode = if matches!(encounter.rules.mode, EncounterMode::BattleSquare) {
             Ok(FormationMode::BattleSquare {
@@ -82,15 +94,7 @@ pub(super) fn prepare(
             Ok(FormationMode::Stage { stage })
         } else if swap.is_some() {
             // A swap fights on the stage of the requested formation.
-            battle
-                .scene
-                .battle_collections
-                .get(usize::from(encounter.formation / 4))
-                .and_then(|collection| {
-                    collection
-                        .battle_configs
-                        .get(usize::from(encounter.formation % 4))
-                })
+            requested
                 .and_then(|config| config.location_id)
                 .map(|stage| FormationMode::Stage { stage })
                 .ok_or_else(|| anyhow!("requested formation {} has no stage", encounter.formation))
@@ -120,7 +124,7 @@ pub(super) fn prepare(
                         );
                     }
                 }
-                view.escapable &= !encounter.rules.disable_escape;
+                view.escapable &= !encounter.rules.disable_escape && !inescapable;
                 entry::prepare(
                     &vfs,
                     &battle,

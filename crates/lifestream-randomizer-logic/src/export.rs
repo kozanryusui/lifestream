@@ -196,6 +196,7 @@ pub fn to_json(logic: &Logic) -> Value {
                 "pool": names.rule(pool),
                 "group": location.group,
                 "shuffled": location.shuffled(),
+                "shuffle_option": location.shuffle_option(),
                 "binding": match &location.binding {
                     Binding::Site(_) => "site",
                     Binding::Battle(_) => "battle",

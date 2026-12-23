@@ -10,7 +10,9 @@
 //! boss and group goals, also when boss locations are off.
 //!
 //! The boss shuffle starts the boss of a site through the [`FormationSwaps`]
-//! of the battle while the field of the site is loaded.
+//! of the battle while the field of the site is loaded; the sites on the
+//! world map always apply. [`sync_weapon_flags`] keeps the spawns of Emerald
+//! and Ruby WEAPON with their sites.
 //!
 //! The Yuffie world fight rolls in a randomizer game without the Yuffie bit
 //! and returns to the world map; Yuffie joins through her character item.
@@ -20,6 +22,7 @@
 //! original items of the boss locations leave the enemy drops, steals and
 //! Morph too, because the boss check gives the placed item instead.
 
+use crate::ending::{EMERALD_DEFEATED, RUBY_DEFEATED, WEAPON_FLAGS};
 use crate::session::{PendingItem, RandomizerSession};
 use crate::shops;
 use crate::{RandomizerDefinition, SAVE_SECTION};
@@ -41,6 +44,7 @@ use lifestream_randomizer_logic::rule::OptionValue;
 use lifestream_randomizer_logic::save::StockOffer;
 use lifestream_state::catalog::{ExtItemDefinition, ExtItemId, ExtItemKind};
 use lifestream_state::rules::reward::RewardItem;
+use lifestream_state::BankId;
 use lifestream_worldmap::WorldYuffieEncounters;
 use log::{error, info};
 use std::collections::{BTreeSet, HashMap};
@@ -48,6 +52,9 @@ use std::ops::RangeInclusive;
 
 /// First extension item id of the check items; the location id is added.
 pub(crate) const CHECK_ITEM_BASE: u32 = 0x0100_0000;
+
+/// Battle context of the boss locations on the world map.
+const WORLD_CONTEXT: &str = "world";
 
 /// Key of the boss location of the Yuffie fight (Mystery Ninja).
 const YUFFIE_FIGHT: &str = "boss_yuffie";
@@ -423,10 +430,12 @@ pub(crate) fn handle_credited_checks(
 /// Keeps the [`FormationSwaps`] of the boss and enemy shuffles current for
 /// the loaded field.
 ///
-/// Runs every frame. While a session and a field exist, the swaps start the
-/// boss of each site whose battle context is the `maplist` name of the field;
-/// otherwise they are empty. Encounter preparation reads them when the field
-/// requests a battle, so the swap applies only in the field of its site.
+/// Runs every frame. While a session exists, the swaps start the boss of each
+/// site whose battle context is the `maplist` name of the loaded field, and of
+/// the sites on the world map, whose formations no field requests. A site
+/// swaps its alternate formations too, such as the Emerald WEAPON fight
+/// without the countdown. Encounter preparation reads the swaps when a scene
+/// requests a battle, so a field swap applies only in the field of its site.
 /// While a session exists, the random encounter swaps hold the formation map
 /// of the enemy shuffle in every field and on the world map.
 pub(crate) fn sync_formation_swaps(
@@ -438,12 +447,13 @@ pub(crate) fn sync_formation_swaps(
 ) {
     let mut formations = HashMap::new();
     // A loaded field is in the maplist, so a missing name only occurs
-    // without a field; the swaps then stay empty.
+    // without a field; the swaps then hold the world map sites only.
     let field = vm
         .as_ref()
         .zip(maps.as_ref())
         .and_then(|(vm, maps)| maps.field_name_for_map_id(vm.field_id()).ok());
-    if let (Some(session), Some(field)) = (&session, &field) {
+    if let Some(session) = &session {
+        let field = field.as_deref();
         let battle_of = |id: &u32| {
             definition
                 .0
@@ -456,11 +466,13 @@ pub(crate) fn sync_formation_swaps(
                 })
         };
         for (site, boss) in &session.state.boss_map {
+            if site == boss {
+                continue;
+            }
             if let (Some(site), Some(boss)) = (battle_of(site), battle_of(boss)) {
-                if site.context.as_deref() == Some(field.as_str())
-                    && site.formation != boss.formation
-                {
-                    formations.insert(site.formation, boss.formation);
+                let context = site.context.as_deref();
+                if context == Some(WORLD_CONTEXT) || (context.is_some() && context == field) {
+                    formations.extend(site.formations().map(|id| (id, boss.formation)));
                 }
             }
         }
@@ -508,6 +520,49 @@ pub(crate) fn record_boss_wins(
         if let Err(failure) = memory.memory.set_save_section(SAVE_SECTION, &session.state) {
             error!("Randomizer save section: {failure:#}");
         }
+    }
+}
+
+/// Keeps the defeat flags of Emerald and Ruby WEAPON with their sites while the
+/// boss shuffle moves them.
+///
+/// The battle script of a WEAPON sets its flag wherever it is fought, and the
+/// world map spawns the WEAPON only while the flag is clear. For a site of the
+/// boss map, the flag follows the win of the boss that fights there, so the
+/// site stays open until then and closes after it. Runs every frame in `Last`,
+/// before the world map accepts an arrival.
+pub(crate) fn sync_weapon_flags(
+    session: Option<Res<RandomizerSession>>,
+    definition: Res<RandomizerDefinition>,
+    mut memory: ResMut<GameMemory>,
+) {
+    let Some(session) = session else {
+        return;
+    };
+    let state = &session.state;
+    let current = memory.memory.read_u8(&BankId::Bank1U8, WEAPON_FLAGS);
+    let mut flags = current;
+    for (key, flag) in [
+        ("boss_emerald_weapon", EMERALD_DEFEATED),
+        ("boss_ruby_weapon", RUBY_DEFEATED),
+    ] {
+        let boss = definition
+            .0
+            .locations
+            .iter()
+            .find(|location| location.key == key)
+            .and_then(|location| state.boss_map.get(&location.id));
+        match boss {
+            Some(boss) if state.defeated.contains(boss) => flags |= flag,
+            Some(_) => flags &= !flag,
+            None => {}
+        }
+    }
+    if flags != current {
+        info!("Randomizer sets the WEAPON defeat flags to {flags:#04x}");
+        memory
+            .memory
+            .write_u8(&BankId::Bank1U8, WEAPON_FLAGS, flags);
     }
 }
 

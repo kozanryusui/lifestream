@@ -375,6 +375,26 @@ kind = "toggle"
 default = false
 
 [[option]]
+key = "boss_shuffle_emerald"
+name = "Emerald WEAPON"
+page = "locations"
+help = "Emerald WEAPON takes part in the boss shuffle."
+visible = 'option.boss_shuffle & option.goal != "weapon_hunt"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
+key = "boss_shuffle_ruby"
+name = "Ruby WEAPON"
+page = "locations"
+help = "Ruby WEAPON takes part in the boss shuffle."
+visible = 'option.boss_shuffle & option.goal != "weapon_hunt"'
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
 key = "locations_enemy"
 name = "Enemy drops"
 page = "locations"

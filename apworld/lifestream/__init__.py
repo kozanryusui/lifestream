@@ -151,7 +151,9 @@ class LifestreamWorld(World):
         if not self.option_value("boss_shuffle"):
             return {}
         sites = [location["id"] for location in DEFINITION["locations"]
-                 if location["shuffled"] and self.rule_holds_options(location["pool"])]
+                 if location["shuffled"]
+                 and (location["shuffle_option"] is None or self.option_value(location["shuffle_option"]))
+                 and self.rule_holds_options(location["pool"])]
         bosses = list(sites)
         self.random.shuffle(bosses)
         return dict(zip(sites, bosses))

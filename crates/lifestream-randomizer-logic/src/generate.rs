@@ -250,7 +250,7 @@ pub fn draw_formation_map(
 /// site location id.
 ///
 /// The shuffle holds the [`Location::shuffled`] boss locations that are in
-/// the game, so every boss of the shuffle fights exactly once. Returns an
+/// the game and whose [`Location::shuffle_option`] is on, so every boss of the shuffle fights exactly once. Returns an
 /// empty map while the `boss_shuffle` option is off; it then draws no random
 /// numbers.
 pub fn draw_boss_map(
@@ -265,7 +265,13 @@ pub fn draw_boss_map(
         .definition
         .locations
         .iter()
-        .filter(|location| location.shuffled() && location_in_game(logic, options, location))
+        .filter(|location| {
+            location.shuffled()
+                && location
+                    .shuffle_option()
+                    .is_none_or(|key| toggle(options, key))
+                && location_in_game(logic, options, location)
+        })
         .map(|location| location.id)
         .collect();
     let mut bosses = sites.clone();

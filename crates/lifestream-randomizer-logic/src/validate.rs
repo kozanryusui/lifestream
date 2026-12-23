@@ -427,6 +427,17 @@ pub fn validate(definition: &Definition) -> Result<()> {
                     location.key
                 ));
             }
+            if let Some(key) = &battle.shuffle_option {
+                let toggle = definition.options.iter().any(|option| {
+                    option.key == *key && matches!(option.kind, OptionKind::Toggle { .. })
+                });
+                if !toggle {
+                    problems.push(format!(
+                        "location {} names {key}, which is no toggle option",
+                        location.key
+                    ));
+                }
+            }
         }
     }
 

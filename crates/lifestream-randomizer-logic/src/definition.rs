@@ -570,6 +570,10 @@ pub struct Battle {
     /// site, such as Hundred Gunner, which interacts with its stage.
     #[serde(default)]
     pub fixed: bool,
+    /// Toggle option that lets the boss shuffle move the fight, such as
+    /// `boss_shuffle_ruby`; empty for a fight that needs no option of its own.
+    #[serde(default)]
+    pub shuffle_option: Option<String>,
 }
 
 impl Battle {
@@ -648,10 +652,20 @@ pub struct Location {
 
 impl Location {
     /// Returns whether the boss shuffle moves the fight of the location: a
-    /// boss location whose battle is not [`Battle::fixed`].
+    /// boss location whose battle is not [`Battle::fixed`]. The fight also
+    /// needs its [`Self::shuffle_option`].
     pub fn shuffled(&self) -> bool {
         self.kind == LocationKind::Boss
             && matches!(&self.binding, Binding::Battle(battle) if !battle.fixed)
+    }
+
+    /// Returns the option that must be on for the boss shuffle to move the
+    /// fight ([`Battle::shuffle_option`]), if it has one.
+    pub fn shuffle_option(&self) -> Option<&str> {
+        match &self.binding {
+            Binding::Battle(battle) => battle.shuffle_option.as_deref(),
+            _ => None,
+        }
     }
 
     /// Returns the display name without the `Boss: ` prefix of boss

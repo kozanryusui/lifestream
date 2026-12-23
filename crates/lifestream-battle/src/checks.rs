@@ -164,7 +164,8 @@ pub struct ScalingExemption {
 /// Rocket Launcher and Blugu, within the range of the enemies of the target
 /// level. A stat of 0 stays 0, except Magic. Luck and Evade keep their values.
 /// The caps are those of [`EnemyStatParameters::percent`]. Enemies of level 0
-/// do not change.
+/// do not change. Ruby Weapon and its tentacles count as level 99, because
+/// their own levels are far below their strength.
 ///
 /// With [`Self::rewards`], EXP, AP and gil follow the typical rewards of the
 /// two levels in the same way: EXP by `c(T) / c(L)` with
@@ -195,7 +196,8 @@ pub struct LevelScaling {
 /// [`FormationSwaps::random`] applies only to random encounters. The swap
 /// keeps its enemies, cameras, layout, flags and chained formations, and
 /// [`BattleWon`] reports it. The rules of the source, such as the escape
-/// rule, still apply. Empty in vanilla.
+/// rule, still apply, and a swap of [`FormationSwaps::formations`] can only be
+/// escaped when the requested formation can. Empty in vanilla.
 #[derive(Resource, Debug, Clone, Default, PartialEq, Eq)]
 pub struct FormationSwaps {
     /// Started formation by requested formation for every request; ids from
