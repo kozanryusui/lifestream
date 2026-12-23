@@ -18,16 +18,24 @@
 # the bed). After the sale he jumps off the bed to the floor, where the
 # original's first talk puts him (walkmesh triangle 77), because the run
 # starts on the floor; then he runs out of the villa as in the original, and
-# the field start hides him.
+# the field start hides him. When the sale is no check (query 56), the field
+# start marks it as done, so the realtor never shows.
 
 .flag villa_sold at bank5[180] bit 3
 .var choice: u8 at temp[14]
+.var sale_open: u8 at temp[14]
 .var gil: u32 at (temp[21], temp[23])
 .var gil_low: u16 at temp[21]
 .var gil_high: u16 at temp[23]
 
 entity man1 {
     entry init {
+        start {
+            host.query(query=56, into=sale_open)
+            if sale_open == 0 {
+                set villa_sold
+            }
+        }
         after place(x=242, y=329) {
             if villa_sold {
                 interaction.enabled(value=false)

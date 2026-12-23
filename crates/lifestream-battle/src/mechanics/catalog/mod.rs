@@ -158,6 +158,16 @@ const MAGIC_PER_LEVEL: f32 = 1.79;
 /// Strength growth per level when strengthening, as [`DEFENSE_PER_LEVEL`].
 const STRENGTH_PER_LEVEL: f32 = 2.13;
 
+/// Returns the typical magic attack power of an enemy of `level` as a factor.
+///
+/// Magic damage grows with level plus Magic only, and the enemies of the scene
+/// data make up for it with stronger spells at higher levels. The slope makes
+/// the magic damage of scaled enemies match that of the enemies of their target
+/// level.
+fn typical_magic_power(level: f32) -> f32 {
+    1.0 + 0.05 * level
+}
+
 /// Returns the typical HP of an enemy of `level`: `35 + 0.1 * level^2.85`,
 /// fitted to the enemies of the scene data with levels 1 to 70. The offset 35
 /// is the HP of the enemies of levels 1 to 4, so their scaling factors stay
@@ -185,8 +195,14 @@ fn typical_ap(level: f32) -> f32 {
     1.5 + 0.009 * level.powf(2.48)
 }
 
+/// Returns the typical gil of an enemy of `level`: `9 + 0.49 * level^2.06`,
+/// fitted as [`typical_exp`].
+fn typical_gil(level: f32) -> f32 {
+    9.0 + 0.49 * level.powf(2.06)
+}
+
 /// Moves an enemy toward the anchor level of [`LevelScaling`] and scales its
-/// stats, and with [`LevelScaling::rewards`] its EXP and AP.
+/// stats, and with [`LevelScaling::rewards`] its EXP, AP and gil.
 ///
 /// `exemption` keeps the enemy out of the directions it names.
 fn scale_to_level(
@@ -253,13 +269,19 @@ fn scale_to_level(
     vitals.mp = vitals.mp_max;
     let stats = &mut combat.stats;
     stats.attack = grown(stats.attack, 1.0, STRENGTH_PER_LEVEL);
-    stats.magic = grown(stats.magic, 1.3, MAGIC_PER_LEVEL);
+    // An enemy keeps its spells, so level plus Magic also takes over the
+    // growth of the attack power. Magic can leave its byte range.
+    let magic = f32::from(grown(stats.magic, 1.3, MAGIC_PER_LEVEL));
+    stats.magic = ((magic + target) * typical(typical_magic_power) - target)
+        .round()
+        .clamp(1.0, f32::from(u16::MAX)) as u16;
     stats.dexterity = byte(stats.dexterity, 0.25);
     // Construction doubles the Defense bytes; the byte scales first.
     stats.defense = grown(stats.defense / 2, 1.0, DEFENSE_PER_LEVEL) * 2;
     stats.magic_defense = grown(stats.magic_defense / 2, 0.9, MAGIC_DEFENSE_PER_LEVEL) * 2;
     if scaling.rewards {
         rewards.experience = multiply(rewards.experience, typical(typical_exp), u32::MAX);
+        rewards.gil = multiply(rewards.gil, typical(typical_gil), u32::MAX);
         rewards.ap = u16::try_from(multiply(
             u32::from(rewards.ap),
             typical(typical_ap),
@@ -363,7 +385,11 @@ pub(crate) fn formation_view(
                 .find(|exemption| exemption.formation == id.value);
             scale_to_level(&mut member.combat, &mut member.rewards, scaling, exemption);
         }
-        let stat_percent = enemy_stats.percent;
+        let stat_percent = if enemy_stats.bosses.contains(&id.value) {
+            enemy_stats.boss_percent
+        } else {
+            enemy_stats.percent
+        };
         if stat_percent != 100 {
             // A value above 0 stays at least 1, so no enemy starts dead or
             // without the stat; the cap keeps each value in its type.
@@ -374,7 +400,8 @@ pub(crate) fn formation_view(
                 let scaled = u64::from(value) * u64::from(stat_percent) / 100;
                 u32::try_from(scaled.clamp(1, u64::from(cap))).unwrap_or(cap)
             };
-            // Strength, Magic, Dexterity and Luck are scene bytes.
+            // Strength, Dexterity and Luck are scene bytes; the level scaling
+            // can raise Magic above the byte range.
             let byte = |value: u16| u16::try_from(scale(u32::from(value), 255)).unwrap_or(255);
             let combat = &mut member.combat;
             let vitals = &mut combat.vitals.0;
@@ -385,7 +412,8 @@ pub(crate) fn formation_view(
             vitals.mp = vitals.mp_max;
             let stats = &mut combat.stats;
             stats.attack = byte(stats.attack);
-            stats.magic = byte(stats.magic);
+            stats.magic = u16::try_from(scale(u32::from(stats.magic), u32::from(u16::MAX)))
+                .unwrap_or(u16::MAX);
             stats.dexterity = byte(stats.dexterity);
             stats.luck = byte(stats.luck);
             // Construction doubles the Defense bytes; the byte scales first.

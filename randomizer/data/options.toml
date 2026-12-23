@@ -479,6 +479,14 @@ kind = "toggle"
 default = true
 
 [[option]]
+key = "villa_check"
+name = "Costa del Sol villa"
+page = "locations"
+help = "Buying the villa for 300,000 gil is a check."
+kind = "toggle"
+default = true
+
+[[option]]
 key = "huge_materia_merges"
 name = "Huge Materia merges"
 page = "locations"
@@ -596,7 +604,18 @@ default = 100
 key = "enemy_stats_percent"
 name = "Enemy stats (%)"
 page = "balance"
-help = "HP, MP and stats of the enemies, in percent."
+help = "HP, MP and stats of all enemies except bosses, in percent."
+kind = "range"
+step = 10
+min = 10
+max = 500
+default = 100
+
+[[option]]
+key = "boss_stats_percent"
+name = "Boss stats (%)"
+page = "balance"
+help = "HP, MP and stats of the enemies in boss fights, in percent."
 kind = "range"
 step = 10
 min = 10
@@ -715,9 +734,9 @@ default = "scaled"
 
 [[option]]
 key = "level_scaling_rewards"
-name = "Scale EXP and AP"
+name = "Scale rewards"
 page = "balance"
-help = "EXP and AP of battles follow the scaled enemy levels."
+help = "EXP, AP and gil of battles follow the scaled enemy levels."
 visible = 'option.level_scaling != "off"'
 indent = 1
 kind = "toggle"

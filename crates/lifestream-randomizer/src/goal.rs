@@ -30,6 +30,7 @@
 //! | 53 | 1 when Cloud is available and the player ever received his Ultima Weapon ([`ULTIMA_WEAPON_QUERY`]) |
 //! | 54 | 1 when the item condition of the Sephiroth goal holds or is off ([`ITEM_HUNT_QUERY`]) |
 //! | 55 | Party leader as its script number, 0 for Cloud ([`LEADER_QUERY`]) |
+//! | 56 | 1 when the sale of the Costa del Sol villa is a check ([`VILLA_SALE_QUERY`]) |
 //! | 60 to 70 | 1 when the character with the script number 0 to 10 is available ([`FIRST_CHARACTER_QUERY`]) |
 //!
 //! A needed count is 0 when its condition is off; the sub-goals of the
@@ -264,6 +265,11 @@ pub(crate) const ULTIMA_WEAPON_QUERY: u16 = 53;
 /// The final descent names the condition while it fails.
 pub(crate) const ITEM_HUNT_QUERY: u16 = 54;
 
+/// Query whether the sale of the Costa del Sol villa is a check: 1 or 0.
+///
+/// The realtor stays away while it is none.
+const VILLA_SALE_QUERY: u16 = 56;
+
 /// Query of the party leader as its script number: 0 for Cloud to 8 for Cid,
 /// 10 for Sephiroth.
 pub(crate) const LEADER_QUERY: u16 = 55;
@@ -402,6 +408,7 @@ fn answers(logic: &Logic, session: &RandomizerSession, memory: &FF7Memory) -> Ha
         u8::from(count("ultima_weapon") > 0 && count("character_cloud") > 0),
     );
     answers.insert(ITEM_HUNT_QUERY, u8::from(items_met));
+    answers.insert(VILLA_SALE_QUERY, u8::from(toggle("villa_check")));
     for (query, option) in MINIGAME_QUERIES {
         answers.insert(query, u8::from(toggle("minigame_checks") && toggle(option)));
     }

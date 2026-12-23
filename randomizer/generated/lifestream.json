@@ -37193,7 +37193,6 @@
       "enemies": [
         72
       ],
-      "held": false,
       "id": 32,
       "pool": {
         "args": {},
@@ -37234,14 +37233,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         73
       ],
-      "held": false,
       "id": 33,
       "pool": {
         "args": {},
@@ -37282,15 +37279,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         72,
         74
       ],
-      "held": false,
       "id": 34,
       "pool": {
         "args": {},
@@ -37331,14 +37326,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         72
       ],
-      "held": false,
       "id": 35,
       "pool": {
         "args": {},
@@ -37379,15 +37372,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         74,
         75
       ],
-      "held": false,
       "id": 36,
       "pool": {
         "args": {},
@@ -37428,14 +37419,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         73
       ],
-      "held": false,
       "id": 37,
       "pool": {
         "args": {},
@@ -37492,14 +37481,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         74
       ],
-      "held": false,
       "id": 38,
       "pool": {
         "args": {},
@@ -37540,15 +37527,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         74,
         75
       ],
-      "held": false,
       "id": 39,
       "pool": {
         "args": {},
@@ -37589,14 +37574,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         72
       ],
-      "held": false,
       "id": 40,
       "pool": {
         "args": {},
@@ -37637,14 +37620,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         74
       ],
-      "held": false,
       "id": 41,
       "pool": {
         "args": {},
@@ -37685,15 +37666,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         74,
         75
       ],
-      "held": false,
       "id": 42,
       "pool": {
         "args": {},
@@ -37734,15 +37713,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         74,
         75
       ],
-      "held": false,
       "id": 43,
       "pool": {
         "args": {},
@@ -37783,14 +37760,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         74
       ],
-      "held": false,
       "id": 44,
       "pool": {
         "args": {},
@@ -37831,14 +37806,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         74
       ],
-      "held": false,
       "id": 45,
       "pool": {
         "args": {},
@@ -37879,15 +37852,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         74,
         75
       ],
-      "held": false,
       "id": 46,
       "pool": {
         "args": {},
@@ -37928,15 +37899,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         74,
         75
       ],
-      "held": false,
       "id": 47,
       "pool": {
         "args": {},
@@ -37977,15 +37946,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         77,
         80
       ],
-      "held": false,
       "id": 48,
       "pool": {
         "args": {},
@@ -38034,14 +38001,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         80
       ],
-      "held": false,
       "id": 49,
       "pool": {
         "args": {},
@@ -38090,14 +38055,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         80
       ],
-      "held": false,
       "id": 50,
       "pool": {
         "args": {},
@@ -38146,14 +38109,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         80
       ],
-      "held": false,
       "id": 51,
       "pool": {
         "args": {},
@@ -38202,14 +38163,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         79
       ],
-      "held": false,
       "id": 52,
       "pool": {
         "args": {},
@@ -38258,14 +38217,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         76
       ],
-      "held": false,
       "id": 53,
       "pool": {
         "args": {},
@@ -38314,15 +38271,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         76,
         80
       ],
-      "held": false,
       "id": 54,
       "pool": {
         "args": {},
@@ -38371,8 +38326,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
@@ -38380,7 +38334,6 @@
         79,
         80
       ],
-      "held": false,
       "id": 55,
       "pool": {
         "args": {},
@@ -38429,15 +38382,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         79,
         339
       ],
-      "held": false,
       "id": 56,
       "pool": {
         "args": {},
@@ -38512,8 +38463,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
@@ -38521,7 +38471,6 @@
         80,
         339
       ],
-      "held": false,
       "id": 57,
       "pool": {
         "args": {},
@@ -38596,14 +38545,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         80
       ],
-      "held": false,
       "id": 58,
       "pool": {
         "args": {},
@@ -38644,14 +38591,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         80
       ],
-      "held": false,
       "id": 59,
       "pool": {
         "args": {},
@@ -38692,15 +38637,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         80,
         340
       ],
-      "held": false,
       "id": 60,
       "pool": {
         "args": {},
@@ -38775,15 +38718,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         76,
         340
       ],
-      "held": false,
       "id": 61,
       "pool": {
         "args": {},
@@ -38858,14 +38799,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         76
       ],
-      "held": false,
       "id": 62,
       "pool": {
         "args": {},
@@ -38906,14 +38845,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         76
       ],
-      "held": false,
       "id": 63,
       "pool": {
         "args": {},
@@ -38954,14 +38891,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         87
       ],
-      "held": false,
       "id": 64,
       "pool": {
         "args": {},
@@ -39018,15 +38953,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         87,
         89
       ],
-      "held": false,
       "id": 65,
       "pool": {
         "args": {},
@@ -39083,14 +39016,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         86
       ],
-      "held": false,
       "id": 66,
       "pool": {
         "args": {},
@@ -39147,15 +39078,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         86,
         87
       ],
-      "held": false,
       "id": 67,
       "pool": {
         "args": {},
@@ -39212,14 +39141,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         87
       ],
-      "held": false,
       "id": 68,
       "pool": {
         "args": {},
@@ -39276,14 +39203,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         87
       ],
-      "held": false,
       "id": 69,
       "pool": {
         "args": {},
@@ -39340,14 +39265,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         88
       ],
-      "held": false,
       "id": 70,
       "pool": {
         "args": {},
@@ -39404,14 +39327,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         89
       ],
-      "held": false,
       "id": 71,
       "pool": {
         "args": {},
@@ -39468,14 +39389,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         86
       ],
-      "held": false,
       "id": 72,
       "pool": {
         "args": {},
@@ -39532,14 +39451,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         86
       ],
-      "held": false,
       "id": 73,
       "pool": {
         "args": {},
@@ -39596,14 +39513,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         89
       ],
-      "held": false,
       "id": 74,
       "pool": {
         "args": {},
@@ -39644,14 +39559,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         90
       ],
-      "held": false,
       "id": 75,
       "pool": {
         "args": {},
@@ -39692,14 +39605,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         90
       ],
-      "held": false,
       "id": 76,
       "pool": {
         "args": {},
@@ -39740,14 +39651,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         90
       ],
-      "held": false,
       "id": 77,
       "pool": {
         "args": {},
@@ -39796,15 +39705,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         90,
         341
       ],
-      "held": false,
       "id": 78,
       "pool": {
         "args": {},
@@ -39879,15 +39786,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         90,
         341
       ],
-      "held": false,
       "id": 79,
       "pool": {
         "args": {},
@@ -39962,15 +39867,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         87,
         341
       ],
-      "held": false,
       "id": 80,
       "pool": {
         "args": {},
@@ -40045,15 +39948,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         90,
         341
       ],
-      "held": false,
       "id": 81,
       "pool": {
         "args": {},
@@ -40128,14 +40029,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         87
       ],
-      "held": false,
       "id": 82,
       "pool": {
         "args": {},
@@ -40184,15 +40083,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         87,
         90
       ],
-      "held": false,
       "id": 83,
       "pool": {
         "args": {},
@@ -40241,8 +40138,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -40250,7 +40146,6 @@
         97,
         98
       ],
-      "held": false,
       "id": 84,
       "pool": {
         "args": {},
@@ -40299,8 +40194,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -40308,7 +40202,6 @@
         97,
         98
       ],
-      "held": false,
       "id": 85,
       "pool": {
         "args": {},
@@ -40381,8 +40274,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -40390,7 +40282,6 @@
         97,
         98
       ],
-      "held": false,
       "id": 86,
       "pool": {
         "args": {},
@@ -40439,14 +40330,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         101
       ],
-      "held": false,
       "id": 88,
       "pool": {
         "args": {},
@@ -40495,15 +40384,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         101,
         104
       ],
-      "held": false,
       "id": 89,
       "pool": {
         "args": {},
@@ -40552,14 +40439,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         101
       ],
-      "held": false,
       "id": 90,
       "pool": {
         "args": {},
@@ -40608,14 +40493,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         101
       ],
-      "held": false,
       "id": 91,
       "pool": {
         "args": {},
@@ -40696,14 +40579,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         99
       ],
-      "held": false,
       "id": 92,
       "pool": {
         "args": {},
@@ -40776,14 +40657,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         99
       ],
-      "held": false,
       "id": 93,
       "pool": {
         "args": {},
@@ -40856,14 +40735,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         99
       ],
-      "held": false,
       "id": 94,
       "pool": {
         "args": {},
@@ -40936,15 +40813,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         113,
         115
       ],
-      "held": false,
       "id": 96,
       "pool": {
         "args": {},
@@ -40993,14 +40868,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         115
       ],
-      "held": false,
       "id": 97,
       "pool": {
         "args": {},
@@ -41049,15 +40922,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         115,
         344
       ],
-      "held": false,
       "id": 98,
       "pool": {
         "args": {},
@@ -41132,15 +41003,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         113,
         344
       ],
-      "held": false,
       "id": 99,
       "pool": {
         "args": {},
@@ -41215,14 +41084,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         114
       ],
-      "held": false,
       "id": 100,
       "pool": {
         "args": {},
@@ -41271,15 +41138,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         114,
         115
       ],
-      "held": false,
       "id": 101,
       "pool": {
         "args": {},
@@ -41328,15 +41193,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         115,
         343
       ],
-      "held": false,
       "id": 104,
       "pool": {
         "args": {},
@@ -41411,15 +41274,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         116,
         343
       ],
-      "held": false,
       "id": 105,
       "pool": {
         "args": {},
@@ -41494,14 +41355,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         116
       ],
-      "held": false,
       "id": 106,
       "pool": {
         "args": {},
@@ -41550,14 +41409,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         115
       ],
-      "held": false,
       "id": 107,
       "pool": {
         "args": {},
@@ -41606,14 +41463,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         117
       ],
-      "held": false,
       "id": 108,
       "pool": {
         "args": {},
@@ -41670,14 +41525,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         118
       ],
-      "held": false,
       "id": 109,
       "pool": {
         "args": {},
@@ -41734,14 +41587,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         117
       ],
-      "held": false,
       "id": 110,
       "pool": {
         "args": {},
@@ -41798,14 +41649,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         117
       ],
-      "held": false,
       "id": 111,
       "pool": {
         "args": {},
@@ -41862,14 +41711,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         118
       ],
-      "held": false,
       "id": 112,
       "pool": {
         "args": {},
@@ -41926,14 +41773,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         118
       ],
-      "held": false,
       "id": 113,
       "pool": {
         "args": {},
@@ -41990,14 +41835,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         118
       ],
-      "held": false,
       "id": 114,
       "pool": {
         "args": {},
@@ -42054,15 +41897,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         118,
         119
       ],
-      "held": false,
       "id": 115,
       "pool": {
         "args": {},
@@ -42119,14 +41960,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         119
       ],
-      "held": false,
       "id": 116,
       "pool": {
         "args": {},
@@ -42183,14 +42022,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         132
       ],
-      "held": false,
       "id": 120,
       "pool": {
         "args": {},
@@ -42239,14 +42076,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         130
       ],
-      "held": false,
       "id": 121,
       "pool": {
         "args": {},
@@ -42295,14 +42130,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         133
       ],
-      "held": false,
       "id": 122,
       "pool": {
         "args": {},
@@ -42351,14 +42184,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         132
       ],
-      "held": false,
       "id": 123,
       "pool": {
         "args": {},
@@ -42407,14 +42238,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         129
       ],
-      "held": false,
       "id": 124,
       "pool": {
         "args": {},
@@ -42463,14 +42292,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         130
       ],
-      "held": false,
       "id": 125,
       "pool": {
         "args": {},
@@ -42519,14 +42346,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         131
       ],
-      "held": false,
       "id": 126,
       "pool": {
         "args": {},
@@ -42575,15 +42400,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         129,
         130
       ],
-      "held": false,
       "id": 127,
       "pool": {
         "args": {},
@@ -42632,14 +42455,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         133
       ],
-      "held": false,
       "id": 128,
       "pool": {
         "args": {},
@@ -42688,14 +42509,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         133
       ],
-      "held": false,
       "id": 129,
       "pool": {
         "args": {},
@@ -42744,14 +42563,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         133
       ],
-      "held": false,
       "id": 130,
       "pool": {
         "args": {},
@@ -42800,14 +42617,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         129
       ],
-      "held": false,
       "id": 131,
       "pool": {
         "args": {},
@@ -42856,14 +42671,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         129
       ],
-      "held": false,
       "id": 132,
       "pool": {
         "args": {},
@@ -42944,14 +42757,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         133
       ],
-      "held": false,
       "id": 133,
       "pool": {
         "args": {},
@@ -43000,14 +42811,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         120
       ],
-      "held": false,
       "id": 134,
       "pool": {
         "args": {},
@@ -43072,14 +42881,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         120
       ],
-      "held": false,
       "id": 135,
       "pool": {
         "args": {},
@@ -43144,14 +42951,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         120
       ],
-      "held": false,
       "id": 136,
       "pool": {
         "args": {},
@@ -43216,14 +43021,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         120
       ],
-      "held": false,
       "id": 137,
       "pool": {
         "args": {},
@@ -43288,14 +43091,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         140
       ],
-      "held": false,
       "id": 140,
       "pool": {
         "args": {},
@@ -43360,15 +43161,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         140,
         143
       ],
-      "held": false,
       "id": 141,
       "pool": {
         "args": {},
@@ -43433,14 +43232,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         143
       ],
-      "held": false,
       "id": 142,
       "pool": {
         "args": {},
@@ -43505,14 +43302,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         140
       ],
-      "held": false,
       "id": 143,
       "pool": {
         "args": {},
@@ -43577,14 +43372,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         142
       ],
-      "held": false,
       "id": 144,
       "pool": {
         "args": {},
@@ -43625,15 +43418,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         143,
         144
       ],
-      "held": false,
       "id": 145,
       "pool": {
         "args": {},
@@ -43674,14 +43465,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         144
       ],
-      "held": false,
       "id": 146,
       "pool": {
         "args": {},
@@ -43722,14 +43511,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         142
       ],
-      "held": false,
       "id": 147,
       "pool": {
         "args": {},
@@ -43770,14 +43557,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         140
       ],
-      "held": false,
       "id": 148,
       "pool": {
         "args": {},
@@ -43818,14 +43603,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         141
       ],
-      "held": false,
       "id": 149,
       "pool": {
         "args": {},
@@ -43866,15 +43649,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         140,
         141
       ],
-      "held": false,
       "id": 150,
       "pool": {
         "args": {},
@@ -43915,15 +43696,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         140,
         141
       ],
-      "held": false,
       "id": 151,
       "pool": {
         "args": {},
@@ -43964,15 +43743,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         143,
         342
       ],
-      "held": false,
       "id": 152,
       "pool": {
         "args": {},
@@ -44047,15 +43824,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         161,
         342
       ],
-      "held": false,
       "id": 153,
       "pool": {
         "args": {},
@@ -44130,14 +43905,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         161
       ],
-      "held": false,
       "id": 154,
       "pool": {
         "args": {},
@@ -44178,14 +43951,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         143
       ],
-      "held": false,
       "id": 155,
       "pool": {
         "args": {},
@@ -44226,8 +43997,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -44235,7 +44005,6 @@
         161,
         342
       ],
-      "held": false,
       "id": 156,
       "pool": {
         "args": {},
@@ -44310,15 +44079,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         141,
         342
       ],
-      "held": false,
       "id": 157,
       "pool": {
         "args": {},
@@ -44393,14 +44160,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         141
       ],
-      "held": false,
       "id": 158,
       "pool": {
         "args": {},
@@ -44441,14 +44206,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         141
       ],
-      "held": false,
       "id": 159,
       "pool": {
         "args": {},
@@ -44489,15 +44252,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         168,
         171
       ],
-      "held": false,
       "id": 160,
       "pool": {
         "args": {},
@@ -44538,14 +44299,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         168
       ],
-      "held": false,
       "id": 161,
       "pool": {
         "args": {},
@@ -44586,15 +44345,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         171,
         347
       ],
-      "held": false,
       "id": 162,
       "pool": {
         "args": {},
@@ -44669,15 +44426,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         168,
         347
       ],
-      "held": false,
       "id": 163,
       "pool": {
         "args": {},
@@ -44752,15 +44507,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         169,
         171
       ],
-      "held": false,
       "id": 164,
       "pool": {
         "args": {},
@@ -44801,14 +44554,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         171
       ],
-      "held": false,
       "id": 165,
       "pool": {
         "args": {},
@@ -44849,15 +44600,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         171,
         347
       ],
-      "held": false,
       "id": 166,
       "pool": {
         "args": {},
@@ -44932,15 +44681,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         171,
         347
       ],
-      "held": false,
       "id": 167,
       "pool": {
         "args": {},
@@ -45015,14 +44762,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         167
       ],
-      "held": false,
       "id": 168,
       "pool": {
         "args": {},
@@ -45071,15 +44816,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         167,
         170
       ],
-      "held": false,
       "id": 169,
       "pool": {
         "args": {},
@@ -45128,14 +44871,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         171
       ],
-      "held": false,
       "id": 170,
       "pool": {
         "args": {},
@@ -45184,15 +44925,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         170,
         171
       ],
-      "held": false,
       "id": 171,
       "pool": {
         "args": {},
@@ -45241,14 +44980,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         167
       ],
-      "held": false,
       "id": 172,
       "pool": {
         "args": {},
@@ -45297,14 +45034,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         171
       ],
-      "held": false,
       "id": 173,
       "pool": {
         "args": {},
@@ -45353,14 +45088,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         170
       ],
-      "held": false,
       "id": 174,
       "pool": {
         "args": {},
@@ -45441,8 +45174,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
@@ -45450,7 +45182,6 @@
         170,
         171
       ],
-      "held": false,
       "id": 175,
       "pool": {
         "args": {},
@@ -45499,14 +45230,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         172
       ],
-      "held": false,
       "id": 179,
       "pool": {
         "args": {},
@@ -45547,14 +45276,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         185
       ],
-      "held": false,
       "id": 180,
       "pool": {
         "args": {},
@@ -45595,14 +45322,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         187
       ],
-      "held": false,
       "id": 181,
       "pool": {
         "args": {},
@@ -45643,14 +45368,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         187
       ],
-      "held": false,
       "id": 182,
       "pool": {
         "args": {},
@@ -45691,14 +45414,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         187
       ],
-      "held": false,
       "id": 183,
       "pool": {
         "args": {},
@@ -45739,14 +45460,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         185
       ],
-      "held": false,
       "id": 184,
       "pool": {
         "args": {},
@@ -45787,14 +45506,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         185
       ],
-      "held": false,
       "id": 185,
       "pool": {
         "args": {},
@@ -45835,14 +45552,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         188
       ],
-      "held": false,
       "id": 186,
       "pool": {
         "args": {},
@@ -45883,14 +45598,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         188
       ],
-      "held": false,
       "id": 187,
       "pool": {
         "args": {},
@@ -45939,14 +45652,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         124
       ],
-      "held": false,
       "id": 188,
       "pool": {
         "args": {},
@@ -45987,14 +45698,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         124
       ],
-      "held": false,
       "id": 189,
       "pool": {
         "args": {},
@@ -46035,14 +45744,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         186
       ],
-      "held": false,
       "id": 190,
       "pool": {
         "args": {},
@@ -46083,14 +45790,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         124
       ],
-      "held": false,
       "id": 191,
       "pool": {
         "args": {},
@@ -46131,14 +45836,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         197
       ],
-      "held": false,
       "id": 192,
       "pool": {
         "args": {},
@@ -46195,14 +45898,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         198
       ],
-      "held": false,
       "id": 193,
       "pool": {
         "args": {},
@@ -46259,14 +45960,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         198
       ],
-      "held": false,
       "id": 194,
       "pool": {
         "args": {},
@@ -46323,14 +46022,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         198
       ],
-      "held": false,
       "id": 195,
       "pool": {
         "args": {},
@@ -46387,14 +46084,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         197
       ],
-      "held": false,
       "id": 196,
       "pool": {
         "args": {},
@@ -46451,14 +46146,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 197,
       "pool": {
         "args": {},
@@ -46515,14 +46208,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 198,
       "pool": {
         "args": {},
@@ -46579,14 +46270,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 199,
       "pool": {
         "args": {},
@@ -46643,14 +46332,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         209
       ],
-      "held": false,
       "id": 200,
       "pool": {
         "args": {},
@@ -46707,14 +46394,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         209
       ],
-      "held": false,
       "id": 201,
       "pool": {
         "args": {},
@@ -46771,15 +46456,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         209,
         349
       ],
-      "held": false,
       "id": 202,
       "pool": {
         "args": {},
@@ -46854,15 +46537,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         209,
         349
       ],
-      "held": false,
       "id": 203,
       "pool": {
         "args": {},
@@ -46937,14 +46618,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 204,
       "pool": {
         "args": {},
@@ -47001,14 +46680,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 205,
       "pool": {
         "args": {},
@@ -47065,8 +46742,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
@@ -47074,7 +46750,6 @@
         211,
         349
       ],
-      "held": false,
       "id": 206,
       "pool": {
         "args": {},
@@ -47149,15 +46824,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         211,
         349
       ],
-      "held": false,
       "id": 207,
       "pool": {
         "args": {},
@@ -47232,14 +46905,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         276
       ],
-      "held": false,
       "id": 212,
       "pool": {
         "args": {},
@@ -47280,14 +46951,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         278
       ],
-      "held": false,
       "id": 213,
       "pool": {
         "args": {},
@@ -47328,15 +46997,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         278,
         350
       ],
-      "held": false,
       "id": 214,
       "pool": {
         "args": {},
@@ -47411,15 +47078,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         278,
         350
       ],
-      "held": false,
       "id": 215,
       "pool": {
         "args": {},
@@ -47494,14 +47159,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         277
       ],
-      "held": false,
       "id": 216,
       "pool": {
         "args": {},
@@ -47542,14 +47205,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         277
       ],
-      "held": false,
       "id": 217,
       "pool": {
         "args": {},
@@ -47590,15 +47251,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         277,
         350
       ],
-      "held": false,
       "id": 218,
       "pool": {
         "args": {},
@@ -47673,15 +47332,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         277,
         350
       ],
-      "held": false,
       "id": 219,
       "pool": {
         "args": {},
@@ -47756,14 +47413,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": false,
-      "special": true
+      "shuffled": false
     },
     {
       "enemies": [
         278
       ],
-      "held": false,
       "id": 220,
       "pool": {
         "args": {},
@@ -47804,14 +47459,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         278
       ],
-      "held": false,
       "id": 221,
       "pool": {
         "args": {},
@@ -47852,14 +47505,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         276
       ],
-      "held": false,
       "id": 222,
       "pool": {
         "args": {},
@@ -47900,14 +47551,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         278
       ],
-      "held": false,
       "id": 223,
       "pool": {
         "args": {},
@@ -47948,14 +47597,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         279
       ],
-      "held": false,
       "id": 224,
       "pool": {
         "args": {},
@@ -47996,14 +47643,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         277
       ],
-      "held": false,
       "id": 225,
       "pool": {
         "args": {},
@@ -48044,14 +47689,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         277
       ],
-      "held": false,
       "id": 226,
       "pool": {
         "args": {},
@@ -48092,14 +47735,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         280
       ],
-      "held": false,
       "id": 227,
       "pool": {
         "args": {},
@@ -48148,14 +47789,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         337
       ],
-      "held": false,
       "id": 228,
       "pool": {
         "args": {},
@@ -48196,14 +47835,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         280
       ],
-      "held": false,
       "id": 232,
       "pool": {
         "args": {},
@@ -48244,14 +47881,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         188
       ],
-      "held": false,
       "id": 233,
       "pool": {
         "args": {},
@@ -48292,14 +47927,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         338
       ],
-      "held": false,
       "id": 234,
       "pool": {
         "args": {},
@@ -48340,14 +47973,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         338
       ],
-      "held": false,
       "id": 235,
       "pool": {
         "args": {},
@@ -48388,14 +48019,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         338
       ],
-      "held": false,
       "id": 236,
       "pool": {
         "args": {},
@@ -48436,14 +48065,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         338
       ],
-      "held": false,
       "id": 237,
       "pool": {
         "args": {},
@@ -48484,14 +48111,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         338
       ],
-      "held": false,
       "id": 238,
       "pool": {
         "args": {},
@@ -48548,14 +48173,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         338
       ],
-      "held": false,
       "id": 239,
       "pool": {
         "args": {},
@@ -48596,14 +48219,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         364
       ],
-      "held": false,
       "id": 256,
       "pool": {
         "args": {},
@@ -48644,14 +48265,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         16
       ],
-      "held": false,
       "id": 301,
       "pool": {
         "children": [
@@ -48726,14 +48345,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         17
       ],
-      "held": false,
       "id": 302,
       "pool": {
         "children": [
@@ -48808,15 +48425,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         16,
         17
       ],
-      "held": false,
       "id": 303,
       "pool": {
         "children": [
@@ -48891,14 +48506,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         17
       ],
-      "held": false,
       "id": 304,
       "pool": {
         "children": [
@@ -48973,14 +48586,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         18
       ],
-      "held": false,
       "id": 305,
       "pool": {
         "children": [
@@ -49055,15 +48666,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         16,
         18
       ],
-      "held": false,
       "id": 306,
       "pool": {
         "children": [
@@ -49138,14 +48747,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         16
       ],
-      "held": false,
       "id": 307,
       "pool": {
         "children": [
@@ -49220,15 +48827,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         18,
         20
       ],
-      "held": false,
       "id": 308,
       "pool": {
         "children": [
@@ -49303,14 +48908,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         20
       ],
-      "held": false,
       "id": 309,
       "pool": {
         "children": [
@@ -49385,14 +48988,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         19
       ],
-      "held": false,
       "id": 310,
       "pool": {
         "children": [
@@ -49467,15 +49068,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         19,
         20
       ],
-      "held": false,
       "id": 311,
       "pool": {
         "children": [
@@ -49550,14 +49149,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         20
       ],
-      "held": false,
       "id": 312,
       "pool": {
         "children": [
@@ -49632,14 +49229,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         19
       ],
-      "held": false,
       "id": 313,
       "pool": {
         "children": [
@@ -49714,14 +49309,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         18
       ],
-      "held": false,
       "id": 314,
       "pool": {
         "children": [
@@ -49796,14 +49389,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         19
       ],
-      "held": false,
       "id": 315,
       "pool": {
         "children": [
@@ -49878,15 +49469,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         18,
         19
       ],
-      "held": false,
       "id": 316,
       "pool": {
         "children": [
@@ -49961,15 +49550,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         18,
         19
       ],
-      "held": false,
       "id": 317,
       "pool": {
         "children": [
@@ -50044,14 +49631,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         19
       ],
-      "held": false,
       "id": 318,
       "pool": {
         "children": [
@@ -50126,15 +49711,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         18,
         19
       ],
-      "held": false,
       "id": 319,
       "pool": {
         "children": [
@@ -50209,14 +49792,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         21
       ],
-      "held": false,
       "id": 320,
       "pool": {
         "children": [
@@ -50291,15 +49872,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         19,
         21
       ],
-      "held": false,
       "id": 321,
       "pool": {
         "children": [
@@ -50374,15 +49953,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         19,
         21
       ],
-      "held": false,
       "id": 322,
       "pool": {
         "children": [
@@ -50457,14 +50034,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         19
       ],
-      "held": false,
       "id": 323,
       "pool": {
         "children": [
@@ -50539,14 +50114,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         24
       ],
-      "held": false,
       "id": 332,
       "pool": {
         "args": {
@@ -50592,14 +50165,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         23
       ],
-      "held": false,
       "id": 333,
       "pool": {
         "args": {
@@ -50645,14 +50216,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         23
       ],
-      "held": false,
       "id": 334,
       "pool": {
         "args": {
@@ -50698,14 +50267,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         23
       ],
-      "held": false,
       "id": 335,
       "pool": {
         "args": {
@@ -50751,15 +50318,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         23,
         26
       ],
-      "held": false,
       "id": 336,
       "pool": {
         "args": {
@@ -50805,14 +50370,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         26
       ],
-      "held": false,
       "id": 337,
       "pool": {
         "args": {
@@ -50858,15 +50421,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         23,
         26
       ],
-      "held": false,
       "id": 338,
       "pool": {
         "args": {
@@ -50912,14 +50473,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         23
       ],
-      "held": false,
       "id": 339,
       "pool": {
         "args": {
@@ -50965,14 +50524,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         24
       ],
-      "held": false,
       "id": 340,
       "pool": {
         "args": {
@@ -51018,15 +50575,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         24,
         27
       ],
-      "held": false,
       "id": 341,
       "pool": {
         "args": {
@@ -51072,15 +50627,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         24,
         27
       ],
-      "held": false,
       "id": 342,
       "pool": {
         "args": {
@@ -51126,15 +50679,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         26,
         27
       ],
-      "held": false,
       "id": 343,
       "pool": {
         "args": {
@@ -51180,14 +50731,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         30
       ],
-      "held": false,
       "id": 344,
       "pool": {
         "args": {
@@ -51233,14 +50782,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         32
       ],
-      "held": false,
       "id": 345,
       "pool": {
         "args": {
@@ -51286,15 +50833,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         30,
         32
       ],
-      "held": false,
       "id": 346,
       "pool": {
         "args": {
@@ -51340,15 +50885,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         30,
         31
       ],
-      "held": false,
       "id": 347,
       "pool": {
         "args": {
@@ -51394,14 +50937,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         31
       ],
-      "held": false,
       "id": 348,
       "pool": {
         "args": {
@@ -51447,15 +50988,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         30,
         32
       ],
-      "held": false,
       "id": 349,
       "pool": {
         "args": {
@@ -51501,14 +51040,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         31
       ],
-      "held": false,
       "id": 350,
       "pool": {
         "args": {
@@ -51554,14 +51091,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         31
       ],
-      "held": false,
       "id": 351,
       "pool": {
         "args": {
@@ -51607,15 +51142,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         29,
         30
       ],
-      "held": false,
       "id": 352,
       "pool": {
         "args": {
@@ -51661,15 +51194,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         29,
         32
       ],
-      "held": false,
       "id": 353,
       "pool": {
         "args": {
@@ -51715,14 +51246,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         30
       ],
-      "held": false,
       "id": 354,
       "pool": {
         "args": {
@@ -51768,14 +51297,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         29
       ],
-      "held": false,
       "id": 355,
       "pool": {
         "args": {
@@ -51821,14 +51348,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         32
       ],
-      "held": false,
       "id": 356,
       "pool": {
         "args": {
@@ -51874,15 +51399,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         29,
         31
       ],
-      "held": false,
       "id": 357,
       "pool": {
         "args": {
@@ -51928,15 +51451,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         29,
         31
       ],
-      "held": false,
       "id": 358,
       "pool": {
         "args": {
@@ -51982,14 +51503,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         31
       ],
-      "held": false,
       "id": 359,
       "pool": {
         "args": {
@@ -52035,14 +51554,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         25
       ],
-      "held": false,
       "id": 376,
       "pool": {
         "args": {},
@@ -52083,15 +51600,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         25,
         28
       ],
-      "held": false,
       "id": 377,
       "pool": {
         "args": {},
@@ -52132,14 +51647,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         34
       ],
-      "held": false,
       "id": 378,
       "pool": {
         "args": {},
@@ -52180,14 +51693,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         34
       ],
-      "held": false,
       "id": 379,
       "pool": {
         "args": {},
@@ -52228,15 +51739,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         44,
         45
       ],
-      "held": false,
       "id": 380,
       "pool": {
         "args": {},
@@ -52277,14 +51786,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         25
       ],
-      "held": false,
       "id": 381,
       "pool": {
         "args": {},
@@ -52325,15 +51832,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         44,
         45
       ],
-      "held": false,
       "id": 382,
       "pool": {
         "args": {},
@@ -52374,14 +51879,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         25
       ],
-      "held": false,
       "id": 383,
       "pool": {
         "args": {},
@@ -52422,14 +51925,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         39
       ],
-      "held": false,
       "id": 388,
       "pool": {
         "children": [
@@ -52504,15 +52005,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         38,
         39
       ],
-      "held": false,
       "id": 389,
       "pool": {
         "children": [
@@ -52587,14 +52086,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         38
       ],
-      "held": false,
       "id": 390,
       "pool": {
         "children": [
@@ -52669,14 +52166,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         38
       ],
-      "held": false,
       "id": 391,
       "pool": {
         "children": [
@@ -52751,15 +52246,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         42,
         43
       ],
-      "held": false,
       "id": 396,
       "pool": {
         "children": [
@@ -52834,14 +52327,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         43
       ],
-      "held": false,
       "id": 397,
       "pool": {
         "children": [
@@ -52916,14 +52407,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         41
       ],
-      "held": false,
       "id": 398,
       "pool": {
         "children": [
@@ -52998,15 +52487,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         41,
         43
       ],
-      "held": false,
       "id": 399,
       "pool": {
         "children": [
@@ -53081,14 +52568,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         40
       ],
-      "held": false,
       "id": 400,
       "pool": {
         "children": [
@@ -53163,14 +52648,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         43
       ],
-      "held": false,
       "id": 401,
       "pool": {
         "children": [
@@ -53245,15 +52728,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         46,
         47
       ],
-      "held": false,
       "id": 404,
       "pool": {
         "children": [
@@ -53328,15 +52809,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         46,
         47
       ],
-      "held": false,
       "id": 405,
       "pool": {
         "children": [
@@ -53411,15 +52890,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         46,
         47
       ],
-      "held": false,
       "id": 406,
       "pool": {
         "children": [
@@ -53494,15 +52971,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         46,
         47
       ],
-      "held": false,
       "id": 407,
       "pool": {
         "children": [
@@ -53577,15 +53052,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         46,
         47
       ],
-      "held": false,
       "id": 408,
       "pool": {
         "children": [
@@ -53660,14 +53133,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         60
       ],
-      "held": false,
       "id": 416,
       "pool": {
         "args": {},
@@ -53716,14 +53187,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         60
       ],
-      "held": false,
       "id": 417,
       "pool": {
         "args": {},
@@ -53772,14 +53241,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         60
       ],
-      "held": false,
       "id": 418,
       "pool": {
         "args": {},
@@ -53820,15 +53287,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         57,
         58
       ],
-      "held": false,
       "id": 419,
       "pool": {
         "args": {},
@@ -53869,15 +53334,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         57,
         58
       ],
-      "held": false,
       "id": 420,
       "pool": {
         "args": {},
@@ -53918,15 +53381,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         57,
         58
       ],
-      "held": false,
       "id": 421,
       "pool": {
         "args": {},
@@ -53967,14 +53428,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         53
       ],
-      "held": false,
       "id": 424,
       "pool": {
         "args": {},
@@ -54015,14 +53474,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         55
       ],
-      "held": false,
       "id": 425,
       "pool": {
         "args": {},
@@ -54063,14 +53520,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         53
       ],
-      "held": false,
       "id": 426,
       "pool": {
         "args": {},
@@ -54111,14 +53566,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         55
       ],
-      "held": false,
       "id": 427,
       "pool": {
         "args": {},
@@ -54159,14 +53612,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         55
       ],
-      "held": false,
       "id": 428,
       "pool": {
         "args": {},
@@ -54207,14 +53658,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         53
       ],
-      "held": false,
       "id": 429,
       "pool": {
         "args": {},
@@ -54255,8 +53704,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
@@ -54264,7 +53712,6 @@
         51,
         52
       ],
-      "held": false,
       "id": 433,
       "pool": {
         "args": {},
@@ -54305,14 +53752,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         56
       ],
-      "held": false,
       "id": 440,
       "pool": {
         "args": {},
@@ -54353,14 +53798,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         59
       ],
-      "held": false,
       "id": 441,
       "pool": {
         "args": {},
@@ -54401,15 +53844,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         56,
         59
       ],
-      "held": false,
       "id": 442,
       "pool": {
         "args": {},
@@ -54450,14 +53891,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         56
       ],
-      "held": false,
       "id": 443,
       "pool": {
         "args": {},
@@ -54498,14 +53937,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         61
       ],
-      "held": false,
       "id": 444,
       "pool": {
         "args": {},
@@ -54546,14 +53983,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         61
       ],
-      "held": false,
       "id": 445,
       "pool": {
         "args": {},
@@ -54594,14 +54029,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         62
       ],
-      "held": false,
       "id": 446,
       "pool": {
         "args": {},
@@ -54642,15 +54075,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         61,
         62
       ],
-      "held": false,
       "id": 447,
       "pool": {
         "args": {},
@@ -54691,14 +54122,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         63
       ],
-      "held": false,
       "id": 448,
       "pool": {
         "args": {},
@@ -54739,15 +54168,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         62,
         63
       ],
-      "held": false,
       "id": 449,
       "pool": {
         "args": {},
@@ -54788,15 +54215,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         61,
         63
       ],
-      "held": false,
       "id": 450,
       "pool": {
         "args": {},
@@ -54837,14 +54262,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         63
       ],
-      "held": false,
       "id": 452,
       "pool": {
         "args": {},
@@ -54885,14 +54308,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         62
       ],
-      "held": false,
       "id": 453,
       "pool": {
         "args": {},
@@ -54933,14 +54354,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         63
       ],
-      "held": false,
       "id": 454,
       "pool": {
         "args": {},
@@ -54981,14 +54400,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         62
       ],
-      "held": false,
       "id": 455,
       "pool": {
         "args": {},
@@ -55029,14 +54446,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         84
       ],
-      "held": false,
       "id": 471,
       "pool": {
         "args": {},
@@ -55077,14 +54492,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         82
       ],
-      "held": false,
       "id": 472,
       "pool": {
         "args": {},
@@ -55125,15 +54538,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         82,
         83
       ],
-      "held": false,
       "id": 473,
       "pool": {
         "args": {},
@@ -55174,14 +54585,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         85
       ],
-      "held": false,
       "id": 474,
       "pool": {
         "args": {},
@@ -55222,14 +54631,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         83
       ],
-      "held": false,
       "id": 475,
       "pool": {
         "args": {},
@@ -55270,15 +54677,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         83,
         84
       ],
-      "held": false,
       "id": 476,
       "pool": {
         "args": {},
@@ -55319,14 +54724,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         85
       ],
-      "held": false,
       "id": 477,
       "pool": {
         "args": {},
@@ -55367,8 +54770,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -55376,7 +54778,6 @@
         84,
         85
       ],
-      "held": false,
       "id": 478,
       "pool": {
         "args": {},
@@ -55417,14 +54818,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         83
       ],
-      "held": false,
       "id": 479,
       "pool": {
         "args": {},
@@ -55465,14 +54864,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         93
       ],
-      "held": false,
       "id": 484,
       "pool": {
         "args": {},
@@ -55513,14 +54910,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         94
       ],
-      "held": false,
       "id": 485,
       "pool": {
         "args": {},
@@ -55561,14 +54956,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         94
       ],
-      "held": false,
       "id": 486,
       "pool": {
         "args": {},
@@ -55609,14 +55002,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         93
       ],
-      "held": false,
       "id": 487,
       "pool": {
         "args": {},
@@ -55657,14 +55048,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         101
       ],
-      "held": false,
       "id": 492,
       "pool": {
         "args": {},
@@ -55705,15 +55094,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         100,
         101
       ],
-      "held": false,
       "id": 493,
       "pool": {
         "args": {},
@@ -55754,8 +55141,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -55763,7 +55149,6 @@
         101,
         103
       ],
-      "held": false,
       "id": 494,
       "pool": {
         "args": {},
@@ -55804,14 +55189,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         101
       ],
-      "held": false,
       "id": 495,
       "pool": {
         "args": {},
@@ -55852,14 +55235,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         102
       ],
-      "held": false,
       "id": 496,
       "pool": {
         "args": {},
@@ -55900,14 +55281,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         103
       ],
-      "held": false,
       "id": 497,
       "pool": {
         "args": {},
@@ -55948,14 +55327,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         102
       ],
-      "held": false,
       "id": 498,
       "pool": {
         "args": {},
@@ -55996,15 +55373,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         102,
         103
       ],
-      "held": false,
       "id": 499,
       "pool": {
         "args": {},
@@ -56045,14 +55420,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         105
       ],
-      "held": false,
       "id": 500,
       "pool": {
         "args": {},
@@ -56093,14 +55466,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         105
       ],
-      "held": false,
       "id": 501,
       "pool": {
         "args": {},
@@ -56141,15 +55512,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         102,
         104
       ],
-      "held": false,
       "id": 502,
       "pool": {
         "args": {},
@@ -56190,14 +55559,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         104
       ],
-      "held": false,
       "id": 503,
       "pool": {
         "args": {},
@@ -56238,15 +55605,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         101,
         104
       ],
-      "held": false,
       "id": 504,
       "pool": {
         "args": {},
@@ -56287,14 +55652,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         104
       ],
-      "held": false,
       "id": 505,
       "pool": {
         "args": {},
@@ -56335,14 +55698,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         104
       ],
-      "held": false,
       "id": 506,
       "pool": {
         "args": {},
@@ -56383,14 +55744,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         101
       ],
-      "held": false,
       "id": 507,
       "pool": {
         "args": {},
@@ -56431,14 +55790,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         100
       ],
-      "held": false,
       "id": 508,
       "pool": {
         "args": {},
@@ -56487,15 +55844,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         101,
         103
       ],
-      "held": false,
       "id": 509,
       "pool": {
         "args": {},
@@ -56544,15 +55899,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         100,
         101
       ],
-      "held": false,
       "id": 510,
       "pool": {
         "args": {},
@@ -56601,14 +55954,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         100
       ],
-      "held": false,
       "id": 511,
       "pool": {
         "args": {},
@@ -56657,14 +56008,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         105
       ],
-      "held": false,
       "id": 513,
       "pool": {
         "args": {},
@@ -56705,14 +56054,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         103
       ],
-      "held": false,
       "id": 514,
       "pool": {
         "args": {},
@@ -56753,14 +56100,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         104
       ],
-      "held": false,
       "id": 515,
       "pool": {
         "args": {},
@@ -56801,15 +56146,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         107,
         108
       ],
-      "held": false,
       "id": 516,
       "pool": {
         "args": {},
@@ -56850,15 +56193,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         107,
         108
       ],
-      "held": false,
       "id": 517,
       "pool": {
         "args": {},
@@ -56899,14 +56240,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         107
       ],
-      "held": false,
       "id": 518,
       "pool": {
         "args": {},
@@ -56947,14 +56286,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         108
       ],
-      "held": false,
       "id": 519,
       "pool": {
         "args": {},
@@ -56995,14 +56332,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         107
       ],
-      "held": false,
       "id": 520,
       "pool": {
         "args": {},
@@ -57043,14 +56378,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         106
       ],
-      "held": false,
       "id": 521,
       "pool": {
         "args": {},
@@ -57091,14 +56424,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         109
       ],
-      "held": false,
       "id": 522,
       "pool": {
         "args": {},
@@ -57139,15 +56470,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         106,
         109
       ],
-      "held": false,
       "id": 523,
       "pool": {
         "args": {},
@@ -57188,14 +56517,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         110
       ],
-      "held": false,
       "id": 524,
       "pool": {
         "args": {},
@@ -57236,14 +56563,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         125
       ],
-      "held": false,
       "id": 528,
       "pool": {
         "args": {},
@@ -57284,14 +56609,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         119
       ],
-      "held": false,
       "id": 529,
       "pool": {
         "args": {},
@@ -57332,14 +56655,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         125
       ],
-      "held": false,
       "id": 530,
       "pool": {
         "args": {},
@@ -57380,14 +56701,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         119
       ],
-      "held": false,
       "id": 531,
       "pool": {
         "args": {},
@@ -57428,8 +56747,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
@@ -57437,7 +56755,6 @@
         122,
         123
       ],
-      "held": false,
       "id": 532,
       "pool": {
         "args": {},
@@ -57478,8 +56795,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -57487,7 +56803,6 @@
         122,
         123
       ],
-      "held": false,
       "id": 533,
       "pool": {
         "args": {},
@@ -57528,14 +56843,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         126
       ],
-      "held": false,
       "id": 536,
       "pool": {
         "args": {},
@@ -57576,14 +56889,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         126
       ],
-      "held": false,
       "id": 537,
       "pool": {
         "args": {},
@@ -57624,14 +56935,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         136
       ],
-      "held": false,
       "id": 540,
       "pool": {
         "args": {
@@ -57677,14 +56986,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         135
       ],
-      "held": false,
       "id": 541,
       "pool": {
         "args": {
@@ -57730,15 +57037,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         135,
         136
       ],
-      "held": false,
       "id": 542,
       "pool": {
         "args": {
@@ -57784,14 +57089,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         135
       ],
-      "held": false,
       "id": 543,
       "pool": {
         "args": {
@@ -57837,14 +57140,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         135
       ],
-      "held": false,
       "id": 544,
       "pool": {
         "args": {
@@ -57890,14 +57191,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         136
       ],
-      "held": false,
       "id": 545,
       "pool": {
         "args": {
@@ -57943,14 +57242,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         135
       ],
-      "held": false,
       "id": 546,
       "pool": {
         "args": {
@@ -57996,14 +57293,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         134
       ],
-      "held": false,
       "id": 547,
       "pool": {
         "args": {
@@ -58049,15 +57344,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         135,
         136
       ],
-      "held": false,
       "id": 548,
       "pool": {
         "args": {
@@ -58103,14 +57396,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         135
       ],
-      "held": false,
       "id": 549,
       "pool": {
         "args": {
@@ -58156,14 +57447,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         134
       ],
-      "held": false,
       "id": 552,
       "pool": {
         "args": {
@@ -58209,14 +57498,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         146
       ],
-      "held": false,
       "id": 556,
       "pool": {
         "args": {},
@@ -58257,14 +57544,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         146
       ],
-      "held": false,
       "id": 557,
       "pool": {
         "args": {},
@@ -58305,14 +57590,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         149
       ],
-      "held": false,
       "id": 558,
       "pool": {
         "args": {},
@@ -58353,14 +57636,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         149
       ],
-      "held": false,
       "id": 559,
       "pool": {
         "args": {},
@@ -58401,14 +57682,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         146
       ],
-      "held": false,
       "id": 560,
       "pool": {
         "args": {},
@@ -58449,15 +57728,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         145,
         146
       ],
-      "held": false,
       "id": 561,
       "pool": {
         "args": {},
@@ -58498,14 +57775,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         147
       ],
-      "held": false,
       "id": 562,
       "pool": {
         "args": {},
@@ -58546,15 +57821,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         145,
         147
       ],
-      "held": false,
       "id": 563,
       "pool": {
         "args": {},
@@ -58595,15 +57868,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         146,
         148
       ],
-      "held": false,
       "id": 564,
       "pool": {
         "args": {},
@@ -58644,15 +57915,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         145,
         146
       ],
-      "held": false,
       "id": 565,
       "pool": {
         "args": {},
@@ -58693,14 +57962,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         148
       ],
-      "held": false,
       "id": 566,
       "pool": {
         "args": {},
@@ -58741,14 +58008,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         148
       ],
-      "held": false,
       "id": 567,
       "pool": {
         "args": {},
@@ -58789,14 +58054,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         148
       ],
-      "held": false,
       "id": 568,
       "pool": {
         "args": {},
@@ -58837,14 +58100,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         148
       ],
-      "held": false,
       "id": 569,
       "pool": {
         "args": {},
@@ -58885,14 +58146,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         148
       ],
-      "held": false,
       "id": 570,
       "pool": {
         "args": {},
@@ -58933,14 +58192,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         148
       ],
-      "held": false,
       "id": 571,
       "pool": {
         "args": {},
@@ -58981,15 +58238,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         151,
         152
       ],
-      "held": false,
       "id": 572,
       "pool": {
         "args": {},
@@ -59030,15 +58285,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         151,
         152
       ],
-      "held": false,
       "id": 573,
       "pool": {
         "args": {},
@@ -59079,15 +58332,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         151,
         152
       ],
-      "held": false,
       "id": 574,
       "pool": {
         "args": {},
@@ -59128,14 +58379,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         161
       ],
-      "held": false,
       "id": 580,
       "pool": {
         "args": {},
@@ -59176,14 +58425,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         161
       ],
-      "held": false,
       "id": 581,
       "pool": {
         "args": {},
@@ -59224,15 +58471,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         158,
         161
       ],
-      "held": false,
       "id": 582,
       "pool": {
         "args": {},
@@ -59273,14 +58518,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         158
       ],
-      "held": false,
       "id": 583,
       "pool": {
         "args": {},
@@ -59321,14 +58564,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         158
       ],
-      "held": false,
       "id": 584,
       "pool": {
         "args": {},
@@ -59369,14 +58610,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         158
       ],
-      "held": false,
       "id": 585,
       "pool": {
         "args": {},
@@ -59417,14 +58656,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         160
       ],
-      "held": false,
       "id": 586,
       "pool": {
         "args": {},
@@ -59465,14 +58702,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         158
       ],
-      "held": false,
       "id": 587,
       "pool": {
         "args": {},
@@ -59513,15 +58748,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         158,
         159
       ],
-      "held": false,
       "id": 588,
       "pool": {
         "args": {},
@@ -59562,14 +58795,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         159
       ],
-      "held": false,
       "id": 589,
       "pool": {
         "args": {},
@@ -59610,14 +58841,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         158
       ],
-      "held": false,
       "id": 590,
       "pool": {
         "args": {},
@@ -59658,14 +58887,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         160
       ],
-      "held": false,
       "id": 591,
       "pool": {
         "args": {},
@@ -59706,15 +58933,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         159,
         162
       ],
-      "held": false,
       "id": 592,
       "pool": {
         "args": {},
@@ -59755,14 +58980,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         162
       ],
-      "held": false,
       "id": 593,
       "pool": {
         "args": {},
@@ -59803,14 +59026,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         162
       ],
-      "held": false,
       "id": 594,
       "pool": {
         "args": {},
@@ -59851,14 +59072,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         161
       ],
-      "held": false,
       "id": 596,
       "pool": {
         "args": {},
@@ -59899,14 +59118,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         159
       ],
-      "held": false,
       "id": 597,
       "pool": {
         "args": {},
@@ -59947,15 +59164,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         159,
         161
       ],
-      "held": false,
       "id": 598,
       "pool": {
         "args": {},
@@ -59996,14 +59211,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         157
       ],
-      "held": false,
       "id": 599,
       "pool": {
         "args": {},
@@ -60044,14 +59257,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         168
       ],
-      "held": false,
       "id": 604,
       "pool": {
         "args": {},
@@ -60092,14 +59303,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         170
       ],
-      "held": false,
       "id": 605,
       "pool": {
         "args": {},
@@ -60140,15 +59349,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         170,
         176
       ],
-      "held": false,
       "id": 606,
       "pool": {
         "args": {},
@@ -60189,14 +59396,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         168
       ],
-      "held": false,
       "id": 607,
       "pool": {
         "args": {},
@@ -60237,15 +59442,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         170,
         174
       ],
-      "held": false,
       "id": 608,
       "pool": {
         "args": {},
@@ -60286,14 +59489,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         174
       ],
-      "held": false,
       "id": 609,
       "pool": {
         "args": {},
@@ -60334,14 +59535,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         174
       ],
-      "held": false,
       "id": 610,
       "pool": {
         "args": {},
@@ -60382,14 +59581,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         174
       ],
-      "held": false,
       "id": 611,
       "pool": {
         "args": {},
@@ -60430,15 +59627,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         175,
         176
       ],
-      "held": false,
       "id": 612,
       "pool": {
         "args": {},
@@ -60479,14 +59674,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         175
       ],
-      "held": false,
       "id": 613,
       "pool": {
         "args": {},
@@ -60527,15 +59720,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         175,
         176
       ],
-      "held": false,
       "id": 614,
       "pool": {
         "args": {},
@@ -60576,14 +59767,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         175
       ],
-      "held": false,
       "id": 615,
       "pool": {
         "args": {},
@@ -60624,15 +59813,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         174,
         175
       ],
-      "held": false,
       "id": 616,
       "pool": {
         "args": {},
@@ -60673,14 +59860,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         175
       ],
-      "held": false,
       "id": 617,
       "pool": {
         "args": {},
@@ -60721,15 +59906,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         174,
         175
       ],
-      "held": false,
       "id": 618,
       "pool": {
         "args": {},
@@ -60770,14 +59953,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         186
       ],
-      "held": false,
       "id": 632,
       "pool": {
         "args": {},
@@ -60818,14 +59999,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         185
       ],
-      "held": false,
       "id": 633,
       "pool": {
         "args": {},
@@ -60866,15 +60045,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         186,
         189
       ],
-      "held": false,
       "id": 634,
       "pool": {
         "args": {},
@@ -60915,15 +60092,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         185,
         189
       ],
-      "held": false,
       "id": 635,
       "pool": {
         "args": {},
@@ -60964,14 +60139,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         191
       ],
-      "held": false,
       "id": 636,
       "pool": {
         "args": {},
@@ -61012,14 +60185,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         186
       ],
-      "held": false,
       "id": 637,
       "pool": {
         "args": {},
@@ -61060,15 +60231,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         186,
         189
       ],
-      "held": false,
       "id": 638,
       "pool": {
         "args": {},
@@ -61109,14 +60278,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         186
       ],
-      "held": false,
       "id": 639,
       "pool": {
         "args": {},
@@ -61157,14 +60324,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         192
       ],
-      "held": false,
       "id": 640,
       "pool": {
         "args": {},
@@ -61205,14 +60370,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         191
       ],
-      "held": false,
       "id": 641,
       "pool": {
         "args": {},
@@ -61253,14 +60416,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         192
       ],
-      "held": false,
       "id": 642,
       "pool": {
         "args": {},
@@ -61301,14 +60462,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         191
       ],
-      "held": false,
       "id": 643,
       "pool": {
         "args": {},
@@ -61349,15 +60508,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         200,
         201
       ],
-      "held": false,
       "id": 656,
       "pool": {
         "args": {},
@@ -61398,14 +60555,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         201
       ],
-      "held": false,
       "id": 657,
       "pool": {
         "args": {},
@@ -61446,15 +60601,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         200,
         201
       ],
-      "held": false,
       "id": 658,
       "pool": {
         "args": {},
@@ -61495,14 +60648,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         203
       ],
-      "held": false,
       "id": 659,
       "pool": {
         "args": {},
@@ -61543,14 +60694,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         200
       ],
-      "held": false,
       "id": 660,
       "pool": {
         "args": {},
@@ -61591,15 +60740,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         198,
         200
       ],
-      "held": false,
       "id": 661,
       "pool": {
         "args": {},
@@ -61640,14 +60787,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         198
       ],
-      "held": false,
       "id": 662,
       "pool": {
         "args": {},
@@ -61688,14 +60833,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         200
       ],
-      "held": false,
       "id": 663,
       "pool": {
         "args": {},
@@ -61736,14 +60879,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         202
       ],
-      "held": false,
       "id": 664,
       "pool": {
         "args": {},
@@ -61784,15 +60925,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         200,
         203
       ],
-      "held": false,
       "id": 665,
       "pool": {
         "args": {},
@@ -61833,14 +60972,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         200
       ],
-      "held": false,
       "id": 666,
       "pool": {
         "args": {},
@@ -61881,15 +61018,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         200,
         203
       ],
-      "held": false,
       "id": 667,
       "pool": {
         "args": {},
@@ -61930,14 +61065,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         204
       ],
-      "held": false,
       "id": 668,
       "pool": {
         "args": {},
@@ -61978,14 +61111,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         203
       ],
-      "held": false,
       "id": 669,
       "pool": {
         "args": {},
@@ -62026,14 +61157,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         203
       ],
-      "held": false,
       "id": 670,
       "pool": {
         "args": {},
@@ -62074,14 +61203,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         206
       ],
-      "held": false,
       "id": 672,
       "pool": {
         "args": {},
@@ -62122,14 +61249,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         208
       ],
-      "held": false,
       "id": 673,
       "pool": {
         "args": {},
@@ -62170,15 +61295,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         206,
         208
       ],
-      "held": false,
       "id": 674,
       "pool": {
         "args": {},
@@ -62219,14 +61342,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 675,
       "pool": {
         "args": {},
@@ -62267,14 +61388,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         208
       ],
-      "held": false,
       "id": 676,
       "pool": {
         "args": {},
@@ -62315,14 +61434,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 677,
       "pool": {
         "args": {},
@@ -62363,14 +61480,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 678,
       "pool": {
         "args": {},
@@ -62411,14 +61526,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         207
       ],
-      "held": false,
       "id": 680,
       "pool": {
         "args": {},
@@ -62459,14 +61572,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         203
       ],
-      "held": false,
       "id": 681,
       "pool": {
         "args": {},
@@ -62507,14 +61618,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 682,
       "pool": {
         "args": {},
@@ -62555,14 +61664,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         203
       ],
-      "held": false,
       "id": 683,
       "pool": {
         "args": {},
@@ -62603,14 +61710,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 684,
       "pool": {
         "args": {},
@@ -62651,14 +61756,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         205
       ],
-      "held": false,
       "id": 685,
       "pool": {
         "args": {},
@@ -62699,14 +61802,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 686,
       "pool": {
         "args": {},
@@ -62747,14 +61848,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         210
       ],
-      "held": false,
       "id": 687,
       "pool": {
         "args": {},
@@ -62795,14 +61894,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         205
       ],
-      "held": false,
       "id": 688,
       "pool": {
         "args": {},
@@ -62843,14 +61940,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 689,
       "pool": {
         "args": {},
@@ -62891,15 +61986,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         210,
         211
       ],
-      "held": false,
       "id": 690,
       "pool": {
         "args": {},
@@ -62940,14 +62033,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 691,
       "pool": {
         "args": {},
@@ -62988,14 +62079,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         207
       ],
-      "held": false,
       "id": 692,
       "pool": {
         "args": {},
@@ -63036,14 +62125,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         211
       ],
-      "held": false,
       "id": 693,
       "pool": {
         "args": {},
@@ -63084,15 +62171,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         207,
         210
       ],
-      "held": false,
       "id": 694,
       "pool": {
         "args": {},
@@ -63133,14 +62218,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         210
       ],
-      "held": false,
       "id": 695,
       "pool": {
         "args": {},
@@ -63181,14 +62264,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         212
       ],
-      "held": false,
       "id": 696,
       "pool": {
         "args": {},
@@ -63229,14 +62310,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         212
       ],
-      "held": false,
       "id": 697,
       "pool": {
         "args": {},
@@ -63277,14 +62356,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         212
       ],
-      "held": false,
       "id": 698,
       "pool": {
         "args": {},
@@ -63325,14 +62402,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         218
       ],
-      "held": false,
       "id": 700,
       "pool": {
         "args": {},
@@ -63373,14 +62448,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         215
       ],
-      "held": false,
       "id": 701,
       "pool": {
         "args": {},
@@ -63421,14 +62494,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         220
       ],
-      "held": false,
       "id": 702,
       "pool": {
         "args": {},
@@ -63469,15 +62540,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         218,
         220
       ],
-      "held": false,
       "id": 703,
       "pool": {
         "args": {},
@@ -63518,14 +62587,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         218
       ],
-      "held": false,
       "id": 704,
       "pool": {
         "args": {},
@@ -63566,14 +62633,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         219
       ],
-      "held": false,
       "id": 705,
       "pool": {
         "args": {},
@@ -63614,15 +62679,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         218,
         220
       ],
-      "held": false,
       "id": 706,
       "pool": {
         "args": {},
@@ -63663,14 +62726,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         220
       ],
-      "held": false,
       "id": 707,
       "pool": {
         "args": {},
@@ -63711,14 +62772,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         221
       ],
-      "held": false,
       "id": 708,
       "pool": {
         "args": {},
@@ -63759,14 +62818,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         219
       ],
-      "held": false,
       "id": 709,
       "pool": {
         "args": {},
@@ -63807,14 +62864,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         221
       ],
-      "held": false,
       "id": 710,
       "pool": {
         "args": {},
@@ -63855,14 +62910,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         221
       ],
-      "held": false,
       "id": 711,
       "pool": {
         "args": {},
@@ -63903,14 +62956,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         222
       ],
-      "held": false,
       "id": 712,
       "pool": {
         "args": {},
@@ -63951,15 +63002,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         218,
         222
       ],
-      "held": false,
       "id": 713,
       "pool": {
         "args": {},
@@ -64000,14 +63049,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         216
       ],
-      "held": false,
       "id": 714,
       "pool": {
         "args": {},
@@ -64048,14 +63095,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         222
       ],
-      "held": false,
       "id": 715,
       "pool": {
         "args": {},
@@ -64096,14 +63141,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         224
       ],
-      "held": false,
       "id": 720,
       "pool": {
         "args": {},
@@ -64144,14 +63187,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         223
       ],
-      "held": false,
       "id": 721,
       "pool": {
         "args": {},
@@ -64192,14 +63233,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         224
       ],
-      "held": false,
       "id": 722,
       "pool": {
         "args": {},
@@ -64240,14 +63279,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         224
       ],
-      "held": false,
       "id": 723,
       "pool": {
         "args": {},
@@ -64288,14 +63325,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         225
       ],
-      "held": false,
       "id": 724,
       "pool": {
         "args": {},
@@ -64336,14 +63371,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         227
       ],
-      "held": false,
       "id": 725,
       "pool": {
         "args": {},
@@ -64384,14 +63417,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         226
       ],
-      "held": false,
       "id": 726,
       "pool": {
         "args": {},
@@ -64432,15 +63463,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         225,
         227
       ],
-      "held": false,
       "id": 727,
       "pool": {
         "args": {},
@@ -64481,14 +63510,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         225
       ],
-      "held": false,
       "id": 728,
       "pool": {
         "args": {},
@@ -64529,14 +63556,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         230
       ],
-      "held": false,
       "id": 730,
       "pool": {
         "args": {},
@@ -64577,14 +63602,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         231
       ],
-      "held": false,
       "id": 731,
       "pool": {
         "args": {},
@@ -64625,15 +63648,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         226,
         230
       ],
-      "held": false,
       "id": 732,
       "pool": {
         "args": {},
@@ -64674,14 +63695,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         226
       ],
-      "held": false,
       "id": 733,
       "pool": {
         "args": {},
@@ -64722,14 +63741,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         230
       ],
-      "held": false,
       "id": 734,
       "pool": {
         "args": {},
@@ -64770,14 +63787,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         230
       ],
-      "held": false,
       "id": 735,
       "pool": {
         "args": {},
@@ -64818,14 +63833,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         232
       ],
-      "held": false,
       "id": 736,
       "pool": {
         "args": {},
@@ -64866,14 +63879,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         235
       ],
-      "held": false,
       "id": 744,
       "pool": {
         "args": {},
@@ -64914,14 +63925,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         237
       ],
-      "held": false,
       "id": 745,
       "pool": {
         "args": {},
@@ -64962,15 +63971,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         235,
         237
       ],
-      "held": false,
       "id": 746,
       "pool": {
         "args": {},
@@ -65011,14 +64018,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         237
       ],
-      "held": false,
       "id": 747,
       "pool": {
         "args": {},
@@ -65059,14 +64064,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         239
       ],
-      "held": false,
       "id": 748,
       "pool": {
         "args": {},
@@ -65107,14 +64110,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         239
       ],
-      "held": false,
       "id": 749,
       "pool": {
         "args": {},
@@ -65155,14 +64156,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         238
       ],
-      "held": false,
       "id": 750,
       "pool": {
         "args": {},
@@ -65203,14 +64202,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         239
       ],
-      "held": false,
       "id": 751,
       "pool": {
         "args": {},
@@ -65251,14 +64248,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         238
       ],
-      "held": false,
       "id": 752,
       "pool": {
         "args": {},
@@ -65299,14 +64294,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         238
       ],
-      "held": false,
       "id": 753,
       "pool": {
         "args": {},
@@ -65347,15 +64340,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         237,
         239
       ],
-      "held": false,
       "id": 754,
       "pool": {
         "args": {},
@@ -65396,14 +64387,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         237
       ],
-      "held": false,
       "id": 755,
       "pool": {
         "args": {},
@@ -65444,8 +64433,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
@@ -65453,7 +64441,6 @@
         244,
         245
       ],
-      "held": false,
       "id": 756,
       "pool": {
         "args": {},
@@ -65494,8 +64481,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -65503,7 +64489,6 @@
         244,
         245
       ],
-      "held": false,
       "id": 757,
       "pool": {
         "args": {},
@@ -65544,14 +64529,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         237
       ],
-      "held": false,
       "id": 760,
       "pool": {
         "args": {},
@@ -65592,14 +64575,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         248
       ],
-      "held": false,
       "id": 764,
       "pool": {
         "args": {},
@@ -65640,14 +64621,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         246
       ],
-      "held": true,
       "id": 765,
       "pool": {
         "args": {},
@@ -65688,14 +64667,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": false
     },
     {
       "enemies": [
         247
       ],
-      "held": false,
       "id": 766,
       "pool": {
         "args": {},
@@ -65736,14 +64713,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         247
       ],
-      "held": false,
       "id": 767,
       "pool": {
         "args": {},
@@ -65784,15 +64759,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         252,
         257
       ],
-      "held": false,
       "id": 772,
       "pool": {
         "args": {},
@@ -65833,14 +64806,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         253
       ],
-      "held": false,
       "id": 773,
       "pool": {
         "args": {},
@@ -65881,15 +64852,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         252,
         253
       ],
-      "held": false,
       "id": 774,
       "pool": {
         "args": {},
@@ -65930,15 +64899,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         252,
         257
       ],
-      "held": false,
       "id": 775,
       "pool": {
         "args": {},
@@ -65979,14 +64946,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         254
       ],
-      "held": false,
       "id": 776,
       "pool": {
         "args": {},
@@ -66027,14 +64992,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         254
       ],
-      "held": false,
       "id": 777,
       "pool": {
         "args": {},
@@ -66075,14 +65038,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         254
       ],
-      "held": false,
       "id": 778,
       "pool": {
         "args": {},
@@ -66123,14 +65084,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         261
       ],
-      "held": false,
       "id": 788,
       "pool": {
         "args": {},
@@ -66171,14 +65130,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         263
       ],
-      "held": false,
       "id": 789,
       "pool": {
         "args": {},
@@ -66219,14 +65176,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         262
       ],
-      "held": false,
       "id": 790,
       "pool": {
         "args": {},
@@ -66267,15 +65222,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         261,
         262
       ],
-      "held": false,
       "id": 791,
       "pool": {
         "args": {},
@@ -66316,14 +65269,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         261
       ],
-      "held": false,
       "id": 792,
       "pool": {
         "args": {},
@@ -66364,14 +65315,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         261
       ],
-      "held": false,
       "id": 793,
       "pool": {
         "args": {},
@@ -66412,14 +65361,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         261
       ],
-      "held": false,
       "id": 794,
       "pool": {
         "args": {},
@@ -66460,14 +65407,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         269
       ],
-      "held": false,
       "id": 796,
       "pool": {
         "args": {},
@@ -66508,15 +65453,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         269,
         270
       ],
-      "held": false,
       "id": 797,
       "pool": {
         "args": {},
@@ -66557,14 +65500,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         270
       ],
-      "held": false,
       "id": 798,
       "pool": {
         "args": {},
@@ -66605,15 +65546,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         269,
         270
       ],
-      "held": false,
       "id": 799,
       "pool": {
         "args": {},
@@ -66654,14 +65593,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         271
       ],
-      "held": false,
       "id": 800,
       "pool": {
         "args": {},
@@ -66702,14 +65639,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         272
       ],
-      "held": false,
       "id": 801,
       "pool": {
         "args": {},
@@ -66750,14 +65685,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         273
       ],
-      "held": false,
       "id": 802,
       "pool": {
         "args": {},
@@ -66798,14 +65731,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         271
       ],
-      "held": false,
       "id": 803,
       "pool": {
         "args": {},
@@ -66846,14 +65777,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         268
       ],
-      "held": false,
       "id": 804,
       "pool": {
         "args": {},
@@ -66894,14 +65823,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         286
       ],
-      "held": false,
       "id": 820,
       "pool": {
         "args": {},
@@ -66942,14 +65869,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         286
       ],
-      "held": false,
       "id": 821,
       "pool": {
         "args": {},
@@ -66990,14 +65915,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         287
       ],
-      "held": false,
       "id": 822,
       "pool": {
         "args": {},
@@ -67038,14 +65961,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         287
       ],
-      "held": false,
       "id": 823,
       "pool": {
         "args": {},
@@ -67086,14 +66007,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         285
       ],
-      "held": false,
       "id": 824,
       "pool": {
         "args": {},
@@ -67134,14 +66053,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         289
       ],
-      "held": false,
       "id": 825,
       "pool": {
         "args": {},
@@ -67182,15 +66099,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         286,
         289
       ],
-      "held": false,
       "id": 826,
       "pool": {
         "args": {},
@@ -67231,14 +66146,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         286
       ],
-      "held": false,
       "id": 827,
       "pool": {
         "args": {},
@@ -67279,14 +66192,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         286
       ],
-      "held": false,
       "id": 828,
       "pool": {
         "args": {},
@@ -67327,14 +66238,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         286
       ],
-      "held": false,
       "id": 829,
       "pool": {
         "args": {},
@@ -67375,14 +66284,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         289
       ],
-      "held": false,
       "id": 830,
       "pool": {
         "args": {},
@@ -67423,14 +66330,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         290
       ],
-      "held": false,
       "id": 831,
       "pool": {
         "args": {},
@@ -67471,14 +66376,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         290
       ],
-      "held": false,
       "id": 832,
       "pool": {
         "args": {},
@@ -67519,15 +66422,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         289,
         290
       ],
-      "held": false,
       "id": 833,
       "pool": {
         "args": {},
@@ -67568,14 +66469,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         290
       ],
-      "held": false,
       "id": 834,
       "pool": {
         "args": {},
@@ -67616,14 +66515,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         289
       ],
-      "held": false,
       "id": 835,
       "pool": {
         "args": {},
@@ -67664,8 +66561,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
@@ -67673,7 +66569,6 @@
         292,
         293
       ],
-      "held": false,
       "id": 836,
       "pool": {
         "args": {},
@@ -67714,8 +66609,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -67723,7 +66617,6 @@
         292,
         293
       ],
-      "held": false,
       "id": 837,
       "pool": {
         "args": {},
@@ -67764,8 +66657,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -67773,7 +66665,6 @@
         292,
         293
       ],
-      "held": false,
       "id": 838,
       "pool": {
         "args": {},
@@ -67814,8 +66705,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -67823,7 +66713,6 @@
         292,
         293
       ],
-      "held": false,
       "id": 839,
       "pool": {
         "args": {},
@@ -67864,14 +66753,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         301
       ],
-      "held": false,
       "id": 848,
       "pool": {
         "args": {},
@@ -67912,14 +66799,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         302
       ],
-      "held": false,
       "id": 849,
       "pool": {
         "args": {},
@@ -67960,14 +66845,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         301
       ],
-      "held": false,
       "id": 850,
       "pool": {
         "args": {},
@@ -68008,14 +66891,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         301
       ],
-      "held": false,
       "id": 851,
       "pool": {
         "args": {},
@@ -68056,14 +66937,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         304
       ],
-      "held": false,
       "id": 852,
       "pool": {
         "args": {},
@@ -68104,14 +66983,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         301
       ],
-      "held": false,
       "id": 853,
       "pool": {
         "args": {},
@@ -68152,14 +67029,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         301
       ],
-      "held": false,
       "id": 854,
       "pool": {
         "args": {},
@@ -68200,15 +67075,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         294,
         295
       ],
-      "held": false,
       "id": 868,
       "pool": {
         "args": {},
@@ -68249,15 +67122,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         294,
         295
       ],
-      "held": false,
       "id": 869,
       "pool": {
         "args": {},
@@ -68298,14 +67169,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         322
       ],
-      "held": false,
       "id": 870,
       "pool": {
         "args": {},
@@ -68346,14 +67215,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         317
       ],
-      "held": false,
       "id": 872,
       "pool": {
         "args": {},
@@ -68394,14 +67261,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         321
       ],
-      "held": false,
       "id": 873,
       "pool": {
         "args": {},
@@ -68442,14 +67307,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         321
       ],
-      "held": false,
       "id": 874,
       "pool": {
         "args": {},
@@ -68490,14 +67353,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         321
       ],
-      "held": false,
       "id": 875,
       "pool": {
         "args": {},
@@ -68538,14 +67399,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         318
       ],
-      "held": false,
       "id": 876,
       "pool": {
         "args": {},
@@ -68586,14 +67445,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         323
       ],
-      "held": false,
       "id": 877,
       "pool": {
         "args": {},
@@ -68634,15 +67491,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         318,
         321
       ],
-      "held": false,
       "id": 878,
       "pool": {
         "args": {},
@@ -68683,14 +67538,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         321
       ],
-      "held": false,
       "id": 879,
       "pool": {
         "args": {},
@@ -68731,14 +67584,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         215
       ],
-      "held": false,
       "id": 880,
       "pool": {
         "args": {},
@@ -68779,14 +67630,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         315
       ],
-      "held": false,
       "id": 881,
       "pool": {
         "args": {},
@@ -68827,14 +67676,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         323
       ],
-      "held": false,
       "id": 882,
       "pool": {
         "args": {},
@@ -68875,14 +67722,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         323
       ],
-      "held": false,
       "id": 883,
       "pool": {
         "args": {},
@@ -68923,15 +67768,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         311,
         312
       ],
-      "held": false,
       "id": 884,
       "pool": {
         "args": {},
@@ -68972,14 +67815,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         310
       ],
-      "held": false,
       "id": 885,
       "pool": {
         "args": {},
@@ -69020,14 +67861,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         310
       ],
-      "held": false,
       "id": 886,
       "pool": {
         "args": {},
@@ -69068,14 +67907,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         310
       ],
-      "held": false,
       "id": 887,
       "pool": {
         "args": {},
@@ -69116,14 +67953,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         314
       ],
-      "held": false,
       "id": 888,
       "pool": {
         "args": {},
@@ -69164,14 +67999,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         314
       ],
-      "held": false,
       "id": 889,
       "pool": {
         "args": {},
@@ -69212,14 +68045,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         319
       ],
-      "held": false,
       "id": 890,
       "pool": {
         "args": {},
@@ -69260,14 +68091,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         317
       ],
-      "held": false,
       "id": 891,
       "pool": {
         "args": {},
@@ -69308,14 +68137,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         313
       ],
-      "held": false,
       "id": 892,
       "pool": {
         "args": {},
@@ -69356,14 +68183,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         314
       ],
-      "held": false,
       "id": 893,
       "pool": {
         "args": {},
@@ -69404,14 +68229,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         316
       ],
-      "held": false,
       "id": 894,
       "pool": {
         "args": {},
@@ -69452,14 +68275,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         314
       ],
-      "held": false,
       "id": 895,
       "pool": {
         "args": {},
@@ -69500,14 +68321,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         317
       ],
-      "held": false,
       "id": 896,
       "pool": {
         "args": {},
@@ -69548,8 +68367,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -69557,7 +68375,6 @@
         241,
         242
       ],
-      "held": false,
       "id": 948,
       "pool": {
         "args": {},
@@ -69598,8 +68415,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -69607,7 +68423,6 @@
         241,
         242
       ],
-      "held": false,
       "id": 949,
       "pool": {
         "args": {},
@@ -69648,8 +68463,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
@@ -69657,7 +68471,6 @@
         241,
         242
       ],
-      "held": false,
       "id": 950,
       "pool": {
         "args": {},
@@ -69698,14 +68511,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     },
     {
       "enemies": [
         262
       ],
-      "held": false,
       "id": 976,
       "pool": {
         "args": {},
@@ -69746,15 +68557,13 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         261,
         263
       ],
-      "held": false,
       "id": 977,
       "pool": {
         "args": {},
@@ -69795,14 +68604,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         262
       ],
-      "held": false,
       "id": 978,
       "pool": {
         "args": {},
@@ -69843,14 +68650,12 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": false
+      "shuffled": true
     },
     {
       "enemies": [
         262
       ],
-      "held": false,
       "id": 979,
       "pool": {
         "args": {},
@@ -69891,8 +68696,7 @@
         "options": [],
         "rule": "And"
       },
-      "shuffled": true,
-      "special": true
+      "shuffled": true
     }
   ],
   "game": "Lifestream",
@@ -83372,10 +82176,15 @@
       "kind": "original",
       "name": "Costa del Sol Villa: Sale",
       "pool": {
-        "args": {},
+        "args": {
+          "at_least": false,
+          "negated": false,
+          "option": "villa_check",
+          "value": null
+        },
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "Option"
       },
       "region": "Costa del Sol",
       "rule": {
@@ -107391,6 +106200,13 @@
       "name": "Mog House"
     },
     {
+      "default": true,
+      "help": "Buying the villa for 300,000 gil is a check.",
+      "key": "villa_check",
+      "kind": "toggle",
+      "name": "Costa del Sol villa"
+    },
+    {
       "default": false,
       "help": "Huge Materia merges are checks; the materia only needs to be owned.",
       "key": "huge_materia_merges",
@@ -107487,13 +106303,23 @@
     },
     {
       "default": 100,
-      "help": "HP, MP and stats of the enemies, in percent.",
+      "help": "HP, MP and stats of all enemies except bosses, in percent.",
       "key": "enemy_stats_percent",
       "kind": "range",
       "max": 500,
       "min": 10,
       "min_label": null,
       "name": "Enemy stats (%)"
+    },
+    {
+      "default": 100,
+      "help": "HP, MP and stats of the enemies in boss fights, in percent.",
+      "key": "boss_stats_percent",
+      "kind": "range",
+      "max": 500,
+      "min": 10,
+      "min_label": null,
+      "name": "Boss stats (%)"
     },
     {
       "default": "checks",
@@ -107597,10 +106423,10 @@
     },
     {
       "default": false,
-      "help": "EXP and AP of battles follow the scaled enemy levels.",
+      "help": "EXP, AP and gil of battles follow the scaled enemy levels.",
       "key": "level_scaling_rewards",
       "kind": "toggle",
-      "name": "Scale EXP and AP"
+      "name": "Scale rewards"
     },
     {
       "default": 0,
@@ -113078,7 +111904,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "af192957cdd458f7",
+  "version": "db17592212230c05",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

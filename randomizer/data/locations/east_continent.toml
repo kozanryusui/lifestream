@@ -283,6 +283,7 @@ name = "Costa del Sol Villa: Sale"
 region = "costa_del_sol"
 kind = "original"
 vanilla = "villa"
+pool = "option.villa_check"
 binding = { site = { field = "delmin1", entity = "man1", patch = "delmin1" } }
 
 # Mt. Corel. The rail checks of mtcrl_5 come from the fall through the
@@ -500,9 +501,9 @@ vanilla = "master_summon"
 requires = "earth_harp"
 binding = { site = { field = "elmin4_2", entity = "sumon", patch = "elmin4_2" } }
 
-# The Guide Book is the Morph result of the Ghost Ship (enemy 246). Without
-# the enemy shuffle only the Underwater Reactor tunnel encounters (spipe_1,
-# spipe_2) contain it; the event follows its formation. Master Command also
+# The Guide Book is the Morph result of the Ghost Ship (enemy 246). Only the
+# Underwater Reactor tunnel encounters (spipe_1, spipe_2) contain it, and the
+# enemy shuffle leaves its formation there. Master Command also
 # has the Morph command.
 [[location]]
 key = "elmin4_2_underwater"

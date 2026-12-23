@@ -24,7 +24,7 @@ use lifestream_state::rules::reward::RewardItem;
 
 use bevy::prelude::*;
 use lifestream_formats::StatusEffect;
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::num::NonZeroU16;
 
 /// Lists guaranteed drops that won battles add to their spoils.
@@ -90,12 +90,20 @@ impl Default for GrowthParameters {
 /// then the percentage. The percentage scales HP, MP, Strength, Magic,
 /// Defense, Magic Defense, Dexterity and Luck, rounding down. A value above
 /// 0 stays at least 1; HP and MP stop at the largest value of their type, the
-/// other stats at 255, their byte range in the scene data. Evade and gil keep
-/// their values; EXP and AP change only with [`LevelScaling::rewards`].
+/// other stats at 255, their byte range in the scene data. Magic stops at the
+/// largest value of its type too, because the level scaling can exceed a byte.
+/// Evade keeps its value; EXP, AP and gil change only with
+/// [`LevelScaling::rewards`].
 #[derive(Resource, Debug, Clone, PartialEq, Eq)]
 pub struct EnemyStatParameters {
-    /// Stat percentage; 100 keeps the original values.
+    /// Stat percentage of the enemies outside [`Self::bosses`]; 100 keeps the
+    /// original values.
     pub percent: u32,
+    /// Stat percentage of the enemies in [`Self::bosses`]; 100 keeps the
+    /// original values.
+    pub boss_percent: u32,
+    /// Formations of the boss fights; ids from 0 through 1023.
+    pub bosses: BTreeSet<u16>,
     /// Moves enemies toward a level; `None` keeps their levels.
     pub level: Option<LevelScaling>,
     /// Formations whose enemies keep their level in some directions of the
@@ -107,6 +115,8 @@ impl Default for EnemyStatParameters {
     fn default() -> Self {
         Self {
             percent: 100,
+            boss_percent: 100,
+            bosses: BTreeSet::new(),
             level: None,
             exemptions: Vec::new(),
         }
@@ -140,20 +150,27 @@ pub struct ScalingExemption {
 /// | Dexterity | `(T / L)^0.25` | the same |
 /// | Strength, Magic, Defense, Magic Defense | `(T / L)^b` with `b` 1.0, 1.3, 1.0, 0.9 | plus `(T - L)` times 2.13, 1.79, 1.07, 1.49 |
 ///
+/// Magic then becomes `(Magic + T) * p(T) / p(L) - T` with
+/// `p(x) = 1 + 0.05 * x`. Magic damage grows with the sum of level and Magic,
+/// slower than physical damage; the later enemies of the scene data have
+/// stronger spells instead, for which `p` stands. Bosses have the Strength and
+/// Magic of the other enemies of their level but stronger attacks and more HP,
+/// so they keep that distance.
+///
 /// The curves `c` give the typical HP and MP of the enemies of a level. Their
 /// offsets keep the factors of levels 1 to 4 small, so early enemies get the
 /// HP and MP of the enemies of the target level. The growth per level when
 /// strengthening keeps early enemies with high Strength or Defense, such as
 /// Rocket Launcher and Blugu, within the range of the enemies of the target
-/// level. A stat of 0 stays 0. Luck and Evade keep their values. The caps
-/// are those of [`EnemyStatParameters::percent`]. Enemies of level 0 do not
-/// change.
+/// level. A stat of 0 stays 0, except Magic. Luck and Evade keep their values.
+/// The caps are those of [`EnemyStatParameters::percent`]. Enemies of level 0
+/// do not change.
 ///
-/// With [`Self::rewards`], EXP and AP follow the typical rewards of the two
-/// levels in the same way: EXP by `c(T) / c(L)` with
-/// `c(x) = 12 + 0.048 * x^2.72`, AP with `c(x) = 1.5 + 0.009 * x^2.48`. A
-/// reward of 0 stays 0, a reward above 0 stays at least 1, and AP stops at
-/// 65535.
+/// With [`Self::rewards`], EXP, AP and gil follow the typical rewards of the
+/// two levels in the same way: EXP by `c(T) / c(L)` with
+/// `c(x) = 12 + 0.048 * x^2.72`, AP with `c(x) = 1.5 + 0.009 * x^2.48`, gil
+/// with `c(x) = 9 + 0.49 * x^2.06`. A reward of 0 stays 0, a reward above 0
+/// stays at least 1, and AP stops at 65535.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LevelScaling {
     /// Anchor level, from 1 through 99.

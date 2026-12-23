@@ -73,7 +73,10 @@ party members.
   Emerald and Ruby WEAPON, enemy drops (once per enemy), shop checks, Gold
   Saucer minigame prizes and Huge Materia merges.
 - Boss shuffle starts another boss in each boss fight. Enemy shuffle swaps the
-  random encounters with each other.
+  random encounters with each other. The Ghost Ship below Junon stays in
+  place, because it holds the Guide Book.
+- The sale of the villa in Costa del Sol is a location, unless you turn it
+  off. The villa is then sold from the start.
 - Shop stock keeps the goods of the shops, changes them within their kind or
   lets any shop sell anything.
 - Town keys, dungeon keys and the Midgar key lock areas until their key
@@ -91,7 +94,7 @@ party members.
 ### Balance
 
 - Experience, gil and AP gains in percent.
-- Enemy stats in percent.
+- Enemy stats and boss stats in percent, each for its own fights.
 - Encounter rate: how often random battles start, from 0 to 500 percent in
   steps of 10. At 0 percent no random battles start, so the enemy checks,
   the battle count checks of the old man's house and the wild chocobos leave
@@ -102,7 +105,7 @@ party members.
   move toward the scaling level, from Off to 100 percent in steps of 5
   (default 100). Further options limit the scaling for strong enemies, for the last
   bosses and for Emerald and Ruby WEAPON. An option, off by default, lets the
-  EXP and AP of battles follow the scaled enemy levels.
+  EXP, AP and gil of battles follow the scaled enemy levels.
 
 ### Party
 
@@ -158,7 +161,10 @@ party members.
   checks that you can reach, the enemies with drops and the stock of visited
   shops. The lists of reachable checks and enemies
   stay hidden until you open them. The reachable checks show where you can go
-  with the items that you have.
+  with the items that you have. All lists follow the order of the story, with
+  the world map first. An area without open checks is green.
+- In the lists of reachable checks and enemies, Switch hides an entry or
+  shows it again. Menu shows the hidden entries in grey, or omits them.
 - Cancel can skip the ending credits. After the credits, a statistics window
   shows the checks, the play time, the battles and the levels. Its
   "Not found" list shows the locations that you did not check, with their

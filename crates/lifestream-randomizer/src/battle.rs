@@ -36,14 +36,14 @@ use lifestream_field::map::FieldMapList;
 use lifestream_field::vm::FieldVmResource;
 use lifestream_formats::common::text::{Field as FieldText, Text};
 use lifestream_formats::{ItemId, MateriaId};
-use lifestream_randomizer_logic::definition::{Binding, Effect, LocationKind};
+use lifestream_randomizer_logic::definition::{Binding, Definition, Effect, LocationKind};
 use lifestream_randomizer_logic::rule::OptionValue;
 use lifestream_randomizer_logic::save::StockOffer;
 use lifestream_state::catalog::{ExtItemDefinition, ExtItemId, ExtItemKind};
 use lifestream_state::rules::reward::RewardItem;
 use lifestream_worldmap::WorldYuffieEncounters;
 use log::{error, info};
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::ops::RangeInclusive;
 
 /// First extension item id of the check items; the location id is added.
@@ -237,6 +237,14 @@ pub(crate) fn sync_growth(
     // The level scaling has its own system, because the roster levels change
     // without the session.
     let stat_percent = percent("enemy_stats_percent");
+    let boss_percent = percent("boss_stats_percent");
+    if enemy_stats.boss_percent != boss_percent {
+        enemy_stats.boss_percent = boss_percent;
+    }
+    let bosses = boss_formations(&definition.0);
+    if enemy_stats.bosses != bosses {
+        enemy_stats.bosses = bosses;
+    }
     if enemy_stats.percent != stat_percent {
         enemy_stats.percent = stat_percent;
     }
@@ -252,6 +260,23 @@ const LAST_BOSS_FORMATIONS: [RangeInclusive<u16>; 2] = [908..=908, 912..=939];
 
 /// Formations of Ruby WEAPON (982, 983) and Emerald WEAPON (984 to 987).
 const WEAPON_FORMATIONS: [RangeInclusive<u16>; 1] = [982..=987];
+
+/// Returns the formations of the boss locations, the last bosses and the
+/// optional WEAPONs, which take the boss stat percentage.
+fn boss_formations(definition: &Definition) -> BTreeSet<u16> {
+    definition
+        .locations
+        .iter()
+        .filter(|location| location.kind == LocationKind::Boss)
+        .filter_map(|location| match &location.binding {
+            Binding::Battle(battle) => Some(battle),
+            _ => None,
+        })
+        .flat_map(|battle| battle.formations())
+        .chain(LAST_BOSS_FORMATIONS.iter().cloned().flatten())
+        .chain(WEAPON_FORMATIONS.iter().cloned().flatten())
+        .collect()
+}
 
 /// Sets the enemy level scaling from the level scaling options.
 ///
