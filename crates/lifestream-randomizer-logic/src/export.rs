@@ -269,7 +269,7 @@ pub fn to_json(logic: &Logic) -> Value {
         .collect();
     // Formations of the enemy shuffle with the source rules of every formation,
     // so the APWorld can draw the shuffle and rebuild the enemy events.
-    let pool: Vec<u16> = formation_pool(&logic)
+    let pool: Vec<u16> = formation_pool(logic)
         .iter()
         .map(|formation| formation.id)
         .collect();
