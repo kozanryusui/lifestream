@@ -30,7 +30,7 @@ name = "Black Materia"
 description = "Raises all stats; blocks lethal statuses and 3 elements"
 equip = ["sephiroth"]
 stats = { strength = 25, vitality = 25, magic = 25, spirit = 25, dexterity = 25, luck = 25 }
-status_immunities = ["poison", "slow", "confusion", "death", "petrify", "slow_numb"]
+status_immunities = ["poison", "confusion", "death", "petrify", "slow_numb"]
 nullify = ["Fire", "Ice", "Lightning"]
 
 [[equipment]]
