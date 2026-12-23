@@ -71,7 +71,8 @@ impl SfxClip {
     ///
     /// `loop_start_frame` and `loop_end_frame` are in sample frames (not
     /// interleaved sample indices). They are converted to buffer indices
-    /// internally by multiplying by the channel count.
+    /// internally by multiplying by the channel count. The clip is mono;
+    /// several channels mix to their mean.
     pub fn from_wav_bytes(
         wav_bytes: Arc<[u8]>,
         loop_start_frame: Option<u64>,
@@ -86,7 +87,15 @@ impl SfxClip {
         // Decode the entire WAV to interleaved f32 samples.
         let samples = decode_all_samples(opened.format, opened.decoder, opened.track_id)?;
 
-        let channels = usize::from(channel_count).max(1);
+        // Panned playback adds the channels of a source without dividing by
+        // their count, so a stereo sound plays too loud and can clip. The mean
+        // of the channels keeps its volume.
+        let samples: Vec<f32> = samples
+            .chunks(usize::from(channel_count.max(1)))
+            .map(|frame| frame.iter().sum::<f32>() / frame.len() as f32)
+            .collect();
+        let channel_count = 1;
+        let channels = usize::from(channel_count);
         let loop_start_sample = loop_start_frame.map(|f| {
             usize::try_from(f)
                 .unwrap_or(usize::MAX)
