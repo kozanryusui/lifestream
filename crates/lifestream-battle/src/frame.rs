@@ -237,7 +237,11 @@ pub(crate) fn configure(app: &mut App) {
                 presentation::flash::advance_ground,
                 presentation::flash::advance_gunfire,
             ),
-            presentation::sound::delayed::advance,
+            (
+                presentation::sound::delayed::advance,
+                presentation::sound::result::spawn,
+            )
+                .chain(),
             effect::control::delayed::advance,
             presentation::numbers::spawn,
             presentation::impact::spawn,

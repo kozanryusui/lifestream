@@ -12,7 +12,6 @@ use super::{
     cue::{PendingReveal, ResultDelivery, RevealMode},
     resources::{DisplayedActor, ResourceCommit},
     selection::EffectFamily,
-    sound::{SoundAnchor, SoundRequest, VoiceMode, VoiceSlot},
     TransformSamples,
 };
 use crate::mechanics::settle;
@@ -44,6 +43,15 @@ pub(crate) struct NumberRequest {
     pub target: Entity,
     /// Resolution-owned numeric outcome, including miss and suppressed-number variants.
     pub outcome: HitOutcome,
+}
+
+/// Requests a hit sound until the sound adapter consumes it on the same battle frame.
+#[derive(Component)]
+pub(crate) struct ResultSound {
+    /// Scene-owned recipient supplying the stereo placement.
+    pub target: Entity,
+    /// Resolution-selected sound identifier in the sound atlas.
+    pub sound: u16,
 }
 
 /// Requests a common recipient impact until the effect adapter consumes it.
@@ -326,15 +334,7 @@ fn deliver(
         }
     }
     if let Some(sound) = hit.presentation.sound.filter(|_| presented) {
-        world.spawn((
-            SoundRequest {
-                anchor: SoundAnchor::Actor { actor: target },
-                sound,
-                mode: VoiceMode::Once,
-                slot: VoiceSlot::Effect,
-            },
-            ChildOf(scope),
-        ));
+        world.spawn((ResultSound { target, sound }, ChildOf(scope)));
     }
     // A critical hit flashes the screen with gray 0xfa for a battle frame, also when its
     // number is suppressed. The flash follows the previous frame's flash removal.

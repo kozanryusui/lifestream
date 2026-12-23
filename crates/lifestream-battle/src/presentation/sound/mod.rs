@@ -49,6 +49,7 @@ pub(crate) use lifestream_media::audio::VoiceSlot;
 const MAX_OWNER_DEPTH: usize = 64;
 
 pub(crate) mod delayed;
+pub(crate) mod result;
 
 /// Selects captured or render-time stereo placement for a scoped sound request.
 #[derive(Debug)]
