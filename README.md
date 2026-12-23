@@ -27,9 +27,9 @@ Lifestream has a built-in open world randomizer that covers the whole game:
 - Every boss of the original game can be fought, up to Emerald, Ruby and
   Ultimate WEAPON.
 
-A randomizer game starts in Kalm with the world open. Keys, vehicles and
-party members decide which areas open, so each seed takes another route
-through the world.
+A randomizer game starts in Kalm, or in another town if you like, with the
+world open. Keys, vehicles and party members decide which areas open, so
+each seed takes another route through the world.
 
 You can play it in two modes:
 
