@@ -3,13 +3,15 @@
 //! The game data has no wind magic for the party. Lifestream gives the unused
 //! materia slot [`WIND_MATERIA`] the Wind materia, which teaches the spells
 //! of [`WIND_SPELLS`]: Aero, Aero2 and Aero3. Each spell is a copy of a Wind
-//! enemy attack of the scene data:
+//! enemy attack of the scene data with its own power and MP cost. They stay
+//! above those of Fire, Ice and Lightning (power 8, 20 and 64 for 4, 22 and
+//! 52 MP), because few enemies are weak against Wind:
 //!
 //! | Spell | Enemy attack | Power | MP | Enemy effect |
 //! | --- | --- | --- | --- | --- |
-//! | Aero | Flying Sickle (`0x1FC`) | 12 | 8 | `0x22` |
-//! | Aero2 | Tornade Wave (`0x2FA`) | 20 | 20 | `0x67` |
-//! | Aero3 | Aero3 (`0x2D0`) | 50 | 50 | `0x5C` |
+//! | Aero | Flying Sickle (`0x1FC`) | 14 | 10 | `0x22` |
+//! | Aero2 | Tornade Wave (`0x2FA`) | 28 | 38 | `0x67` |
+//! | Aero3 | Aero3 (`0x2D0`) | 80 | 88 | `0x5C` |
 //!
 //! The materia keeps the native materia id range, so saves hold it in the
 //! native materia slots. The spells take ids past the kernel attack table,
@@ -43,12 +45,43 @@ pub fn is_magic_spell(id: &MagicId) -> bool {
     id.raw() < 0x38 || WIND_SPELLS.contains(&id.raw())
 }
 
-/// Copies of the Wind spells, in [`WIND_SPELLS`] order: scene attack id, name
-/// and cell in the Attack group of the Magic menu, after Demi3 (cell 17).
-const SPELLS: [(u16, &str, u8); 3] = [
-    (0x1fc, "Aero", 18),
-    (0x2fa, "Aero2", 19),
-    (0x2d0, "Aero3", 20),
+/// Describes a spell of the Wind materia.
+struct WindSpell {
+    /// Scene attack that the spell copies.
+    attack: u16,
+    /// Spell name.
+    name: &'static str,
+    /// Attack power.
+    power: u8,
+    /// MP cost.
+    mp_cost: u16,
+    /// Cell in the Attack group of the Magic menu; Demi3 has cell 17.
+    cell: u8,
+}
+
+/// Wind spells in [`WIND_SPELLS`] order.
+const SPELLS: [WindSpell; 3] = [
+    WindSpell {
+        attack: 0x1fc,
+        name: "Aero",
+        power: 14,
+        mp_cost: 10,
+        cell: 18,
+    },
+    WindSpell {
+        attack: 0x2fa,
+        name: "Aero2",
+        power: 28,
+        mp_cost: 38,
+        cell: 19,
+    },
+    WindSpell {
+        attack: 0x2d0,
+        name: "Aero3",
+        power: 80,
+        mp_cost: 88,
+        cell: 20,
+    },
 ];
 
 /// Materia that Wind takes its price, category, AP and equip effects from: Fire.
@@ -60,11 +93,18 @@ const ATTACK_GROUP: u8 = 1;
 /// Adds Wind and its spells to `catalog`.
 ///
 /// Each spell takes the attack record of its enemy attack from `scene`:
-/// power, MP cost, element, targeting and effect. Fails when the scene data
+/// element, targeting and effect. Fails when the scene data
 /// lacks an attack or the catalog lacks the slots.
 pub(super) fn add(catalog: &mut ItemCatalog, scene: &Scene) -> Result<()> {
     let mut spells = Vec::new();
-    for (raw, (attack_id, name, cell)) in WIND_SPELLS.into_iter().zip(SPELLS) {
+    for (raw, spell) in WIND_SPELLS.into_iter().zip(SPELLS) {
+        let WindSpell {
+            attack: attack_id,
+            name,
+            power,
+            mp_cost,
+            cell,
+        } = spell;
         let record = scene
             .battle_collections
             .iter()
@@ -82,7 +122,9 @@ pub(super) fn add(catalog: &mut ItemCatalog, scene: &Scene) -> Result<()> {
             catalog.abilities.attacks.len() == index,
             "attack table does not end before {name}"
         );
-        catalog.abilities.attacks.push(record.action_definition());
+        let mut action = record.action_definition();
+        action.damage.power = power;
+        catalog.abilities.attacks.push(action);
         let magic = catalog
             .abilities
             .magic
@@ -91,7 +133,7 @@ pub(super) fn add(catalog: &mut ItemCatalog, scene: &Scene) -> Result<()> {
         *magic = ability::AbilityDefinition {
             name: Text::<Battle>::from_str_lossy(name).text,
             description: Text::<Battle>::from_str_lossy("Wind element attack").text,
-            mp_cost: record.mp_cost(),
+            mp_cost,
             menu_effect: None,
             target: ability::AbilityTarget::from(record.target_flags()),
         };
