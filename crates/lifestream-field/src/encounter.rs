@@ -33,6 +33,7 @@ use lifestream_app::game::encounter::{
 use lifestream_app::scene::Scene;
 use lifestream_formats::fld::EncounterTable;
 use lifestream_state::character_state::EncounterModifiers;
+use lifestream_state::rules::recovery;
 use lifestream_vm_field::{BattleModeFlags, BattleTable, VmSignal};
 use log::{info, warn};
 use rand::{rngs::SmallRng, RngExt};
@@ -186,7 +187,7 @@ fn reset(mut settings: ResMut<FieldEncounterSettings>, mut state: ResMut<FieldEn
 /// Accumulates danger from player steps and requests a random battle in [`FixedUpdate`].
 ///
 /// Every eighth moving frame also advances the field step counter in the
-/// game memory. [`EncounterRate`] scales the battle threshold. While a map jump is pending, steps count for nothing, as in
+/// game memory and heals the wearers of the Cat's Bell. [`EncounterRate`] scales the battle threshold. While a map jump is pending, steps count for nothing, as in
 /// the original, where the exit line suppresses the encounter check.
 ///
 /// A [`ForcedEncounter`] starts at the first check with random battles on:
@@ -224,6 +225,7 @@ fn roll(
         // The step counter advances before the encounter checks, so fields
         // without encounters still count steps.
         memory.memory.advance_field_step_counter();
+        recovery::walk_step(&mut memory.memory, &catalog);
         if settings.random_disabled || !table.enabled || table.rate == 0 {
             continue;
         }

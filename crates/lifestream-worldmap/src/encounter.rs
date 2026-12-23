@@ -69,6 +69,7 @@ use lifestream_formats::{
     WorldEncounters,
 };
 use lifestream_state::character_state::{party_has_underwater, EncounterModifiers};
+use lifestream_state::rules::recovery;
 use lifestream_vm_world::host::presentation::MusicSelection;
 use log::{error, info, warn};
 use rand::{rngs::SmallRng, RngExt};
@@ -282,9 +283,13 @@ fn open_scripted(
     );
 }
 
+/// Step counter values at which the Cat's Bell heals.
+const WALK_STEPS: [i32; 2] = [8, 16];
+
 /// Advances the step counter and opens a random battle when the meter roll succeeds.
 ///
-/// [`EncounterRate`] scales the meter increment.
+/// [`EncounterRate`] scales the meter increment. The counter also heals the
+/// wearers of the Cat's Bell at [`WALK_STEPS`].
 ///
 /// A [`ForcedEncounter`] starts at the first moving frame on encounter
 /// terrain whose area table is enabled: a table battle skips the step
@@ -295,7 +300,7 @@ fn roll(
     mut state: ResMut<WorldEncounterState>,
     mut audio: ResMut<WorldAudio>,
     simulation: Res<WorldSimulation>,
-    memory: Res<GameMemory>,
+    mut memory: ResMut<GameMemory>,
     catalog: Res<ItemCatalog>,
     mut random: ResMut<GameRandom>,
     mut requests: MessageWriter<StartEncounter>,
@@ -373,6 +378,9 @@ fn roll(
     }
     let forced_table = forced_battle == Some(ForcedBattle::Table);
     let attempt = state.counter > 15 || forced_table;
+    if WALK_STEPS.contains(&state.counter) {
+        recovery::walk_step(&mut memory.memory, &catalog);
+    }
     state.counter += 1;
     if !attempt {
         return;
