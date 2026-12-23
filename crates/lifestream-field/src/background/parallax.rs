@@ -273,10 +273,10 @@ pub(crate) fn parallax_init(
     let layers = array::from_fn(|index| {
         let config = field.fld.parallax.get(index)?.as_ref()?;
         // Layer copies widen the wrap area; the scroll wrap keeps the area
-        // width of a single copy because the pattern repeats there.
+        // of a single copy because the pattern repeats there.
         let copies = quirks::background::parallax_layer_copies(&field.fld.name, index + 2);
         let area_width = f32::from(config.width) * f32::from(copies);
-        let area_height = f32::from(config.height);
+        let area_height = f32::from(config.height) * f32::from(copies);
         // The original 320 px view, centered between the camera range edges,
         // shows layer X from `multiplier * center + scroll - 160` to
         // `multiplier * center + scroll + 160`; the scroll counts 16 units
@@ -323,7 +323,7 @@ pub(crate) fn parallax_init(
             interpolate: false,
             velocity_changed: false,
             wrap_x: f32::from(config.width) * 16.0,
-            wrap_y: area_height * 16.0,
+            wrap_y: f32::from(config.height) * 16.0,
             multiplier_x,
             multiplier_y: f32::from(config.parallax_multiplier_y) / 256.0,
             velocity_x: 0.0,

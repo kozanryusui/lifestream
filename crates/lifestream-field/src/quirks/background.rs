@@ -6,16 +6,18 @@
 //! camera-depth conversion to [`crate::camera::FieldCamera`].
 //!
 //! The snow fields of the Great Glacier and the wind fields of the Whirlwind
-//! Maze draw their scrolling layer more than once side by side, so it fills
-//! a rendered view wider than the original `320x224` view. Gaea's Cliff draws its screen-fixed snow
-//! overlay three times side by side for the same reason.
+//! Maze draw copies of their scrolling layer in both directions, so it fills
+//! a rendered view larger than the original `320x224` view. Gaea's Cliff
+//! draws copies of its screen-fixed snow overlay for the same reason.
+
+use bevy::math::Vec2;
 
 /// Fields whose layer 3 is the falling snow of the Great Glacier.
 ///
 /// Each layer has 88 tiles of 32x32 from `(-176, -128)` that cover the
 /// `352x256` parallax area exactly, and the field scripts scroll it with
 /// `BGSCR` layer 3 at `x = -320`. The pattern repeats at the area width, so
-/// copies placed side by side join without a seam.
+/// copies placed next to each other join without a seam.
 const SNOW_PARALLAX_FIELDS: [&str; 20] = [
     "hyou1", "hyou2", "hyou3", "hyou4", "hyou5_1", "hyou5_2", "hyou5_4", "hyou6", "hyou7",
     "hyou8_1", "hyou9", "hyou10", "hyou11", "hyou13_1", "move_d", "move_f", "move_i", "move_r",
@@ -27,7 +29,7 @@ const SNOW_PARALLAX_FIELDS: [&str; 20] = [
 /// Each layer has 32x32 tiles that cover its parallax area exactly: `352x256`
 /// for layer 2 of `trnad_1`, `trnad_2` and `trnad_4`, `384x256` for layer 3 of
 /// `trnad_3`. The field scripts scroll it continuously with `BGSCR`, so the
-/// pattern repeats at the area width.
+/// pattern repeats at the area size.
 const WIND_PARALLAX_LAYERS: [(&str, usize); 4] = [
     ("trnad_1", 2),
     ("trnad_2", 2),
@@ -43,8 +45,15 @@ const WIND_PARALLAX_LAYERS: [(&str, usize); 4] = [
 /// `"briz"` cycles background state 1 through the four states.
 const SNOW_OVERLAY_FIELDS: [&str; 4] = ["gaia_1", "gaia_2", "gaia_31", "gaiin_4"];
 
-/// Width of the Gaea's Cliff snow overlay in field pixels: 10 tiles of 32.
-const SNOW_OVERLAY_WIDTH: f32 = 320.0;
+/// Offsets of the extra copies of the Gaea's Cliff snow overlay in field pixels.
+///
+/// The overlay is 320 pixels wide and 224 pixels high.
+const SNOW_OVERLAY_COPIES: [Vec2; 4] = [
+    Vec2::new(-320.0, 0.0),
+    Vec2::new(320.0, 0.0),
+    Vec2::new(0.0, -224.0),
+    Vec2::new(0.0, 224.0),
+];
 
 /// Divisor applied to raw layer 1 renderer-depth values.
 const LAYER1_RAW_Z_DEPTH_DIVISOR: f32 = 10000000.0;
@@ -174,14 +183,14 @@ pub(crate) fn vertical_presentation_adjustment(
     0.0
 }
 
-/// Returns how many copies of a parallax layer the field draws side by side.
+/// Returns how many copies of a parallax layer the field draws along each axis.
 ///
 /// `layer_index` is the background layer, 2 or 3. The snow layer 3 of the
 /// [`SNOW_PARALLAX_FIELDS`] and the wind layers of the
-/// [`WIND_PARALLAX_LAYERS`] get two copies, which cover views up to the doubled
-/// area width minus one tile column (`672` pixels for a `352` area); every
-/// other layer gets one. The copies are a Lifestream extension for views wider
-/// than the original.
+/// [`WIND_PARALLAX_LAYERS`] get two copies per axis, which cover views up to the
+/// doubled area minus one tile (`672x480` pixels for a `352x256` area); every
+/// other layer gets one. The copies are a Lifestream extension for views larger
+/// than the original, which shows 320 by 224 pixels.
 pub(crate) fn parallax_layer_copies(field_name: &str, layer_index: usize) -> u16 {
     if (layer_index == 3 && SNOW_PARALLAX_FIELDS.contains(&field_name))
         || WIND_PARALLAX_LAYERS.contains(&(field_name, layer_index))
@@ -192,15 +201,15 @@ pub(crate) fn parallax_layer_copies(field_name: &str, layer_index: usize) -> u16
     }
 }
 
-/// Returns the horizontal offsets in field pixels of the extra copies of a screen-fixed layer.
+/// Returns the offsets in field pixels, Y down, of the extra copies of a screen-fixed layer.
 ///
 /// `layer_index` is the background layer. The snow overlay layer 3 of the
-/// [`SNOW_OVERLAY_FIELDS`] gets a copy at each side, which give `960` pixels
-/// of snow for views up to `960` pixels wide; every other layer gets none.
-/// The copies are a Lifestream extension for views wider than the original.
-pub(crate) fn screen_layer_copy_offsets(field_name: &str, layer_index: usize) -> &'static [f32] {
+/// [`SNOW_OVERLAY_FIELDS`] gets copies at the sides for views up to `960`
+/// pixels wide, and above and below for the views of up to 320 pixels width
+/// that show more rows than the original. Every other layer gets none.
+pub(crate) fn screen_layer_copy_offsets(field_name: &str, layer_index: usize) -> &'static [Vec2] {
     if layer_index == 3 && SNOW_OVERLAY_FIELDS.contains(&field_name) {
-        &[-SNOW_OVERLAY_WIDTH, SNOW_OVERLAY_WIDTH]
+        &SNOW_OVERLAY_COPIES
     } else {
         &[]
     }

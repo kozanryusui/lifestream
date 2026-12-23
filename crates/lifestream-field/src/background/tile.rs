@@ -411,20 +411,26 @@ pub(super) fn background_create_tiles(
             Vec::new()
         };
 
-        // Copies of a parallax layer repeat its tiles one area width apart.
+        // Copies of a parallax layer repeat its tiles one area apart.
         let copies =
             quirks::background::parallax_layer_copies(field.fld.name.as_str(), layer_index);
-        let area_width = layer_index
+        let area = layer_index
             .checked_sub(2)
             .and_then(|index| field.fld.parallax.get(index))
             .and_then(|config| config.as_ref())
-            .map_or(0.0, |config| f32::from(config.width));
+            .map_or(Vec2::ZERO, |config| {
+                Vec2::new(f32::from(config.width), f32::from(config.height))
+            });
         // Screen-fixed layers add copies at fixed offsets instead.
-        let copy_shifts = (0..copies).map(|copy| f32::from(copy) * area_width).chain(
-            quirks::background::screen_layer_copy_offsets(field.fld.name.as_str(), layer_index)
-                .iter()
-                .copied(),
-        );
+        let copy_shifts = (0..copies)
+            .flat_map(|row| {
+                (0..copies).map(move |column| area * Vec2::new(f32::from(column), f32::from(row)))
+            })
+            .chain(
+                quirks::background::screen_layer_copy_offsets(field.fld.name.as_str(), layer_index)
+                    .iter()
+                    .copied(),
+            );
         let tiles = copy_shifts.flat_map(|copy_shift| {
             layer
                 .tiles
@@ -518,8 +524,9 @@ pub(super) fn background_create_tiles(
             };
             let true_visibility = visibility;
 
-            let field_center_x = tile.position_x as f32 + copy_shift + tile_width as f32 / 2.0;
-            let field_center_y = -(tile.position_y as f32 + tile_height as f32 / 2.0);
+            let field_center_x = tile.position_x as f32 + copy_shift.x + tile_width as f32 / 2.0;
+            let field_center_y =
+                -(tile.position_y as f32 + copy_shift.y + tile_height as f32 / 2.0);
 
             // Layer 1 stores a transformed renderer-depth slot. The background
             // quirks operate in that space, and the submitted tile vertex
@@ -637,8 +644,8 @@ pub(super) fn background_create_tiles(
                 draw_order: k,
                 z_order: tile.z_order,
                 raw_z_depth: tile.runtime_z_depth_1,
-                x: tile.position_x as f32 + copy_shift,
-                y: tile.position_y as f32,
+                x: tile.position_x as f32 + copy_shift.x,
+                y: tile.position_y as f32 + copy_shift.y,
                 width: tile_width as f32,
                 height: tile_height as f32,
                 layer: layer_type,
