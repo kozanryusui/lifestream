@@ -15,6 +15,7 @@
 //! | [`share`] | Share codes of seeds and options |
 //! | [`rng`] | Reproducible random numbers of a seed |
 //! | [`roster`] | Start roster from the party options |
+//! | [`start_location`] | Start location from the start options |
 //! | [`generate`] | Item placement of a seed |
 //! | [`chain`] | Checks that lead to a location |
 //! | [`preset`] | Option presets |
@@ -32,4 +33,5 @@ pub mod roster;
 pub mod rule;
 pub mod save;
 pub mod share;
+pub mod start_location;
 pub mod validate;

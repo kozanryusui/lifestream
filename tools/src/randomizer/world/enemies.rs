@@ -109,8 +109,8 @@ enum Slot {
 /// location, which must be below 1000 to stay in the 7000 block.
 const ENEMY_LOCATION_BASE: u32 = 7000;
 
-/// Region of the enemy locations. Kalm has an exit without a rule to it; the
-/// rule of each location decides the access.
+/// Region of the enemy locations. The start region has an exit without a
+/// rule to it; the rule of each location decides the access.
 const ENEMY_REGION: &str = "random_encounters";
 
 /// Key of the generated Yuffie fight, which the definition turns into an

@@ -21,11 +21,12 @@
 use super::encounters::{self, Coverage, Travel};
 use super::grid::{Grid, STEP};
 use super::input::{position_node, Rider, WorldInput};
-use super::network::{self, nearest, Floods, Underwater};
+use super::network::{self, nearest, Floods, Ready, Underwater};
 use super::surface::{Surface, MESH};
 
 use anyhow::{bail, Context, Result};
 use lifestream_randomizer_logic::definition::{Event, Exit as LogicExit, Region, RegionEncounters};
+use lifestream_randomizer_logic::start_location::START_OPTION;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// Group of the generated regions.
@@ -162,7 +163,12 @@ pub fn build(
     let networks = &found.list;
     notes.extend(found.notes.iter().cloned());
     let mut kept: BTreeSet<u32> = land_entrances.keys().copied().collect();
-    kept.extend(found.ready.iter().map(|ready| ready.land));
+    kept.extend(
+        found
+            .ready
+            .iter()
+            .flat_map(|ready| ready.lands.iter().map(|(_, land)| *land)),
+    );
     kept.extend(floods.nearest_land(farm));
 
     let mut builder = Builder {
@@ -360,7 +366,8 @@ pub fn build(
         found
             .ready
             .iter()
-            .filter_map(|ready| builder.land_keys.get(&ready.land).cloned()),
+            .flat_map(|ready| &ready.lands)
+            .filter_map(|(_, land)| builder.land_keys.get(land).cloned()),
     );
     let unreached: BTreeSet<String> = builder
         .land_keys
@@ -422,14 +429,13 @@ pub fn build(
     let events = found
         .ready
         .iter()
-        .filter_map(|ready| {
-            Some(Event {
-                key: ready.key.clone(),
-                name: ready.name.clone(),
-                region: builder.land_keys.get(&ready.land)?.clone(),
-                requires: Some(ready.requires.clone()),
-                pool: None,
-            })
+        .map(|ready| Event {
+            key: ready.key.clone(),
+            name: ready.name.clone(),
+            // The rule names the land region, which depends on the start.
+            region: input.start.region.clone(),
+            requires: Some(ready_rule(ready, &builder.land_keys)),
+            pool: None,
         })
         .collect();
     let land_coverage = encounters::by_component(grid, surface, foot);
@@ -463,7 +469,6 @@ pub fn build(
             name: name.clone(),
             group: GROUP.to_string(),
             start: false,
-            start_key: None,
             exits: builder.exits.get(key).cloned().unwrap_or_default(),
             fields: Vec::new(),
         })
@@ -479,6 +484,40 @@ pub fn build(
         notes,
         examples,
     })
+}
+
+/// Returns the rule of a vehicle event: the vehicle and the land region of
+/// its placement for the start location.
+fn ready_rule(ready: &Ready, land_keys: &HashMap<u32, String>) -> String {
+    let test =
+        |start: &String, operator: &str| format!("option.{START_OPTION} {operator} \"{start}\"");
+    let mut starts_of: BTreeMap<&str, Vec<&String>> = BTreeMap::new();
+    let mut others = Vec::new();
+    let mut parts = Vec::new();
+    for (starts, land) in &ready.lands {
+        let Some(key) = land_keys.get(land) else {
+            continue;
+        };
+        if starts.is_empty() {
+            others.push(key);
+        } else {
+            starts_of.entry(key).or_default().extend(starts);
+        }
+    }
+    for key in others {
+        let rest: Vec<String> = starts_of
+            .values()
+            .flatten()
+            .map(|start| test(start, "!="))
+            .chain([format!("region.{key}")])
+            .collect();
+        parts.push(rest.join(" & "));
+    }
+    for (key, starts) in &starts_of {
+        let any: Vec<String> = starts.iter().map(|start| test(start, "==")).collect();
+        parts.push(format!("({}) & region.{key}", any.join(" | ")));
+    }
+    format!("{} & ({})", ready.requires, parts.join(" | "))
 }
 
 /// Returns the encounter table of a region.

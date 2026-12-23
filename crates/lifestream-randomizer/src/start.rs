@@ -16,8 +16,8 @@
 //! - the randomizer save section with the seed, the options and the placement
 //! - the start flags of the definition (`randomizer/data/start.toml`)
 //! - all six chocobo stables rented
-//! - the area key of the start region while area keys are on
-//! - the Kalm town square as start position
+//! - the area key of the start location, also while its keys are off
+//! - the start location that the generation drew
 //!
 //! The options window ([`crate::options`]) generates the state and starts
 //! the game.
@@ -38,6 +38,7 @@ use lifestream_randomizer_logic::save::SaveState;
 use lifestream_state::{
     BankId, FF7Memory, MateriaStockIndex, PartyMenuCommand, PartyMenuStatus, ScriptWriteGuard,
 };
+use log::error;
 use std::sync::Arc;
 
 /// Id of the randomizer variant of the `NEW GAME` row.
@@ -151,17 +152,6 @@ fn field_disc(field: &str) -> u8 {
     }
 }
 
-/// Start field: Kalm.
-const START_FIELD: &str = "elm";
-
-/// Kalm town square, between the inn and the boiler, in field units.
-const START_SPAWN: FieldSpawn = FieldSpawn {
-    x: -380,
-    y: -330,
-    walkmesh: 112,
-    direction: 116,
-};
-
 /// Number of party materia stock positions.
 const MATERIA_STOCK_SIZE: usize = 200;
 
@@ -249,7 +239,26 @@ pub(crate) fn start_game(
 ) {
     let (field, spawn) = match start_override {
         Some(start) => (start.field.clone(), start.spawn),
-        None => (START_FIELD.to_string(), START_SPAWN),
+        None => {
+            let Some(start) = definition
+                .0
+                .start_locations
+                .iter()
+                .find(|start| start.key == state.start)
+            else {
+                error!("Randomizer start location {:?} does not exist", state.start);
+                return;
+            };
+            (
+                start.field.clone(),
+                FieldSpawn {
+                    x: start.x,
+                    y: start.y,
+                    walkmesh: start.triangle,
+                    direction: start.facing,
+                },
+            )
+        }
     };
     let definition = definition.0.clone();
     let mut state = state;

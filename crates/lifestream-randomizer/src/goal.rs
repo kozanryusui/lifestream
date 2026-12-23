@@ -54,6 +54,7 @@ use lifestream_randomizer_logic::generate::item_count;
 use lifestream_randomizer_logic::logic::Logic;
 use lifestream_randomizer_logic::rule::{OptionValue, State};
 use lifestream_randomizer_logic::save::checks_needed;
+use lifestream_randomizer_logic::start_location::with_start;
 use lifestream_state::FF7Memory;
 use lifestream_vm_field::ScriptAnswers;
 use log::error;
@@ -86,7 +87,8 @@ fn characters(definition: &Definition, memory: &FF7Memory) -> u32 {
     u32::try_from(count).unwrap_or(u32::MAX)
 }
 
-/// Returns the option values of the session: the saved values over the defaults.
+/// Returns the option values of the session: the saved values over the
+/// defaults, with the drawn start location.
 pub(crate) fn session_options<'d>(
     logic: &Logic<'d>,
     session: &RandomizerSession,
@@ -98,6 +100,10 @@ pub(crate) fn session_options<'d>(
         if let Some(option) = definition.options.iter().find(|option| option.key == *key) {
             options.insert(option.key.as_str(), value.clone());
         }
+    }
+    // The rules test the drawn start location.
+    if !session.state.start.is_empty() {
+        options = with_start(&options, &session.state.start);
     }
     options
 }

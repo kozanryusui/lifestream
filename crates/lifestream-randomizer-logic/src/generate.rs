@@ -1,6 +1,7 @@
 //! Places the items of a seed with assumed fill.
 //!
-//! 1. The start roster is drawn ([`draw_roster`]), then the locked areas
+//! 1. The start location is drawn ([`draw_start`]), then the start roster
+//!    ([`draw_roster`]), the locked areas
 //!    ([`draw_open_keys`]), the boss fights of the boss shuffle
 //!    ([`draw_boss_map`]) and the formations of the enemy shuffle
 //!    ([`draw_formation_map`]). Each placement attempt draws the areas of
@@ -40,6 +41,7 @@ use crate::rng::SeedRng;
 use crate::roster::{character_enabled, draw_roster};
 use crate::rule::{OptionValue, Rule, State};
 use crate::share::encode_share;
+use crate::start_location::{draw_start, start_location, with_start};
 
 use anyhow::{bail, ensure, Context, Result};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -164,6 +166,8 @@ pub fn location_filled(
 pub struct Generated {
     /// Item id by location id.
     pub placement: BTreeMap<u32, u32>,
+    /// Key of the start location.
+    pub start: String,
     /// Characters of the start roster in slot order; the first one leads.
     pub roster: Vec<Character>,
     /// Keys of the area key items owned from the start, in definition order.
@@ -312,16 +316,11 @@ pub fn draw_entrance_map(
     if !toggle(options, "entrance_shuffle") {
         return BTreeMap::new();
     }
-    let start: Vec<&str> = definition
-        .regions
-        .iter()
-        .filter(|region| region.start)
-        .map(|region| region.key.as_str())
-        .collect();
+    let start = start_location(definition, options).map(|start| start.region.as_str());
     let pool: Vec<&WorldEntrance> = definition
         .world_entrances
         .iter()
-        .filter(|entrance| !start.contains(&entrance.region.as_str()))
+        .filter(|entrance| start != Some(entrance.region.as_str()))
         .collect();
     let closed = closed_entrances(definition);
     let mut map = BTreeMap::new();
@@ -362,7 +361,8 @@ pub fn closed_entrances<'d>(definition: &'d Definition) -> BTreeSet<u8> {
     // Exits outside the world map join regions both ways into groups.
     let mut links: HashMap<&str, Vec<&str>> = HashMap::new();
     let mut entered = HashSet::new();
-    for region in &definition.regions {
+    // The start region leads to every start location, but only once.
+    for region in definition.regions.iter().filter(|region| !region.start) {
         let from = region.key.as_str();
         for exit in &region.exits {
             let to = exit.to.as_str();
@@ -409,7 +409,8 @@ pub fn closed_entrances<'d>(definition: &'d Definition) -> BTreeSet<u8> {
 /// Draws the locked areas and returns the keys of the area key items that
 /// the player owns from the start, in definition order.
 ///
-/// The area of the start region is open. A group whose toggle option is off
+/// The area of the start location is open, so `options` name the drawn
+/// location. A group whose toggle option is off
 /// is open; otherwise the range option of the group (all areas without one)
 /// gives the number of locked areas, drawn from the areas other than the
 /// start area. Fails when an option of a group is missing.
@@ -418,11 +419,7 @@ pub fn draw_open_keys(
     options: &HashMap<&str, OptionValue>,
     rng: &mut SeedRng,
 ) -> Result<Vec<String>> {
-    let start_key = definition
-        .regions
-        .iter()
-        .filter(|region| region.start)
-        .find_map(|region| region.start_key.as_deref());
+    let start_key = start_location(definition, options).map(|start| start.area_key.as_str());
     let mut locked = BTreeSet::new();
     for group in [KeyGroup::Town, KeyGroup::Dungeon, KeyGroup::Midgar] {
         if !toggle(options, group.toggle()) {
@@ -565,6 +562,9 @@ pub fn generate<'d>(
             (hash ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3)
         });
     let mut rng = SeedRng::new(mixed);
+    // The rules test the drawn location from here on.
+    let location = draw_start(definition, options, &mut rng)?;
+    let options = &with_start(options, &location);
     let roster = draw_roster(options, &mut rng)?;
     let open_keys = draw_open_keys(definition, options, &mut rng)?;
     let boss_map = draw_boss_map(logic, options, &mut rng);
@@ -679,6 +679,7 @@ pub fn generate<'d>(
         ) {
             return Ok(Generated {
                 placement,
+                start: location,
                 roster,
                 open_keys,
                 boss_map,

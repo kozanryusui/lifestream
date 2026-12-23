@@ -68,13 +68,6 @@ pub(crate) fn sync_key_items(
     });
     if let Some(session) = &session {
         let open_keys = &session.state.open_keys;
-        // The start area is never locked, so its key tells nothing.
-        let start_key = definition
-            .0
-            .regions
-            .iter()
-            .filter(|region| region.start)
-            .find_map(|region| region.start_key.as_deref());
         let locked_groups: Vec<KeyGroup> = definition
             .0
             .items
@@ -103,7 +96,7 @@ pub(crate) fn sync_key_items(
             });
             let shown = match &item.effect {
                 Effect::Key(key) if open_keys.contains(&item.key) => {
-                    locked_groups.contains(&key.group) && Some(item.key.as_str()) != start_key
+                    locked_groups.contains(&key.group)
                 }
                 _ => true,
             };

@@ -120,9 +120,6 @@ pub struct ExcludedFields {
 pub struct StartInput {
     /// Logic or generated region key.
     pub region: String,
-    /// Area key item that the player owns from the start while area keys
-    /// are on.
-    pub key: Option<String>,
 }
 
 /// Names a land region after an entrance whose trigger lies in it.
@@ -226,6 +223,34 @@ pub struct VehicleInput {
     pub requires: String,
     /// World position where the vehicle stands.
     pub position: Position,
+    /// Heading in native units, `0x1000` per turn.
+    #[serde(default)]
+    pub heading: u16,
+    /// Positions for some start locations.
+    #[serde(default, rename = "place")]
+    pub places: Vec<PlaceInput>,
+}
+
+/// Places a vehicle elsewhere for some start locations.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PlaceInput {
+    /// Keys of the start locations.
+    pub starts: Vec<String>,
+    /// World position where the vehicle stands.
+    pub position: Position,
+}
+
+impl VehicleInput {
+    /// Returns every place with its start locations; the first one has none
+    /// and holds for the other start locations.
+    pub fn all_places(&self) -> impl Iterator<Item = (&[String], &Position)> {
+        [(&[][..], &self.position)].into_iter().chain(
+            self.places
+                .iter()
+                .map(|place| (place.starts.as_slice(), &place.position)),
+        )
+    }
 }
 
 /// Names the riders that an entrance script accepts.
@@ -346,7 +371,9 @@ impl WorldInput {
         }
         input.farm_exit.check()?;
         for vehicle in &input.vehicles {
-            vehicle.position.check()?;
+            for (_, position) in vehicle.all_places() {
+                position.check()?;
+            }
         }
         for entrance in &input.entrances {
             if let Some(arrival) = &entrance.arrival {

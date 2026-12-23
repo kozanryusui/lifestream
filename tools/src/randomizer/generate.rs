@@ -18,6 +18,7 @@ use lifestream_randomizer_logic::logic::Logic;
 use lifestream_randomizer_logic::rng::SeedRng;
 use lifestream_randomizer_logic::roster::RANDOM_SLOT;
 use lifestream_randomizer_logic::rule::OptionValue;
+use lifestream_randomizer_logic::start_location::{random_option, with_start};
 use lifestream_randomizer_logic::validate::validate;
 
 use anyhow::{bail, Result};
@@ -71,6 +72,18 @@ fn option_set<'d>(logic: &Logic<'d>, set: u64) -> HashMap<&'d str, OptionValue> 
             }
         };
         options.insert(option.key.as_str(), value);
+    }
+    // The random choice needs a start location.
+    let start = rng.below(logic.definition.start_locations.len());
+    for option in &logic.definition.options {
+        let drawn = logic
+            .definition
+            .start_locations
+            .get(start)
+            .is_some_and(|location| option.key == random_option(&location.key));
+        if drawn {
+            options.insert(option.key.as_str(), OptionValue::Integer(1));
+        }
     }
     // The party options must agree with each other: the roster fits the
     // enabled characters, and fixed slots name enabled characters once.
@@ -191,6 +204,7 @@ pub fn run(args: Options) -> Result<()> {
             match generate(&logic, &options, seed) {
                 Ok(generated_seed) => {
                     let placement = &generated_seed.placement;
+                    let options = with_start(&options, &generated_seed.start);
                     let start = start_items(
                         &logic,
                         &options,

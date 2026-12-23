@@ -129,6 +129,9 @@ struct SlotData {
     version: String,
     /// Option values of the slot.
     options: BTreeMap<String, OptionValue>,
+    /// Key of the start location.
+    #[serde(default)]
+    start: String,
     /// Characters of the start roster; the first one leads.
     #[serde(default)]
     roster: Vec<Character>,
@@ -294,6 +297,7 @@ fn new_game_state(
     }
     SaveState {
         options: slot_data.options.clone(),
+        start: slot_data.start.clone(),
         roster: slot_data.roster.clone(),
         open_keys: slot_data.open_keys.clone(),
         boss_map: slot_data.boss_map.clone(),

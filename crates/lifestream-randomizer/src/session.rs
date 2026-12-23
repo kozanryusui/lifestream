@@ -31,6 +31,7 @@ use lifestream_randomizer_logic::definition::{
 };
 use lifestream_randomizer_logic::rule::OptionValue;
 use lifestream_randomizer_logic::save::SaveState;
+use lifestream_randomizer_logic::start_location::vehicle_place;
 use lifestream_state::{BankId, FF7Memory, VehiclePlacement, WorldVehicle};
 use log::{error, info};
 use std::collections::VecDeque;
@@ -494,37 +495,25 @@ pub(crate) fn character_id(character: &Character) -> CharacterId {
 /// Mesh edge length in world units.
 const MESH: i32 = 0x2000;
 
-/// Returns the world map start position of a vehicle item.
+/// Returns the world map position of a vehicle item in the game of `state`.
 ///
-/// Positions are mesh index times [`MESH`] plus the position inside the mesh;
-/// `tools randomizer terrain` lists the triangle centers of a mesh. The height
-/// is 0; the world map places the vehicle on the terrain. Headings are in
-/// native units, `0x1000` per turn.
-fn vehicle_placement(vehicle: &Vehicle) -> VehiclePlacement {
-    let (mesh_x, local_x, mesh_z, local_z, heading) = match vehicle {
-        // 800 units south of the Kalm exit at mesh (24, 13), local (5078, 6432).
-        Vehicle::Highwind => (24, 5078, 13, 7232, 0),
-        // River crossing triangle 90 behind Kalm, mesh (24, 13); the Tiny
-        // Bronco stands on river, river crossing and water terrain.
-        Vehicle::TinyBronco => (24, 5902, 13, 3328, 0),
-        // Grass triangle 39 next to the North Corel arrival at mesh (13, 15),
-        // local (2712, 3219).
-        Vehicle::Buggy => (13, 2797, 15, 3735, 0),
-        // The spot in the Junon sub pen where the first surfacing of the
-        // submarine of this flag ends, facing east. The `wm2` script places
-        // it at mesh (20, 18), local (0x0BF3, 0x08D0), and the `wm0` start
-        // event drives it east (+X) for 75 steps at 40 units per step, so
-        // x = 0x0BF3 + 75 * 40 = 6059 and z = 0x08D0 = 2256. Facing 0x40 of
-        // 0x100 per turn is 0x400. All movement test points 200 units
-        // around it lie on sub pen terrain.
-        Vehicle::Submarine => (20, 6059, 18, 2256, 0x400),
-    };
-    VehiclePlacement {
+/// The definition holds the positions per start location. The height is 0;
+/// the world map places the vehicle on the terrain.
+fn vehicle_placement(
+    definition: &Definition,
+    state: &SaveState,
+    vehicle: &Vehicle,
+) -> Result<VehiclePlacement> {
+    let place = vehicle_place(definition, vehicle, &state.start)
+        .with_context(|| format!("the {vehicle:?} has no world map position"))?;
+    let [mesh_x, mesh_z] = place.mesh;
+    let [local_x, local_z] = place.local;
+    Ok(VehiclePlacement {
         x: mesh_x * MESH + local_x,
         y: 0,
         z: mesh_z * MESH + local_z,
-        heading,
-    }
+        heading: place.heading,
+    })
 }
 
 /// Places the owned vehicles that have no world map position at their start
@@ -549,10 +538,9 @@ pub(crate) fn repair_vehicles(
         match memory.memory.has_world_position(world.model()) {
             Ok(true) => {}
             Ok(false) => {
-                match memory
-                    .memory
-                    .place_vehicle(&world, &vehicle_placement(vehicle))
-                {
+                let placed = vehicle_placement(&definition.0, &session.state, vehicle)
+                    .and_then(|placement| memory.memory.place_vehicle(&world, &placement));
+                match placed {
                     Ok(()) => info!("{} had no world position; placed at its start", item.name),
                     Err(failure) => error!("{} placement: {failure:#}", item.name),
                 }
@@ -688,7 +676,7 @@ fn grant(
         Effect::Vehicle(vehicle) => {
             let world = world_vehicle(vehicle);
             memory.give_vehicle(&world);
-            memory.place_vehicle(&world, &vehicle_placement(vehicle))?;
+            memory.place_vehicle(&world, &vehicle_placement(definition, state, vehicle)?)?;
             // The key item menu and the rules count owned vehicles.
             *state.owned.entry(item.id).or_insert(0) += 1;
         }

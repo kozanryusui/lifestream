@@ -33,8 +33,180 @@
 # - exit northern_cave -> world_chocobo_gold: Northern Cave return on the gold chocobo
 
 [start]
-region = "kalm"
-key = "key_kalm"
+region = "start"
+
+# World map positions of the vehicle items per start location.
+
+[[vehicle_place]]
+vehicle = "highwind"
+mesh = [24, 13]
+local = [5078, 7232]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["sector5"]
+mesh = [22, 15]
+local = [6212, 445]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["junon"]
+mesh = [20, 18]
+local = [6208, 384]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["fort_condor"]
+mesh = [25, 20]
+local = [1152, 5312]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["costa_del_sol"]
+mesh = [17, 15]
+local = [768, 3008]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["north_corel"]
+mesh = [13, 15]
+local = [1920, 3392]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["gongaga"]
+mesh = [13, 22]
+local = [5760, 5568]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["cosmo_canyon"]
+mesh = [10, 19]
+local = [2048, 7936]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["nibelheim"]
+mesh = [11, 16]
+local = [2752, 6912]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["rocket_town"]
+mesh = [10, 14]
+local = [2112, 7552]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["wutai"]
+mesh = [4, 10]
+local = [5376, 8000]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["bone_village"]
+mesh = [19, 11]
+local = [960, 1088]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["icicle_inn"]
+mesh = [14, 10]
+local = [5888, 3328]
+
+[[vehicle_place]]
+vehicle = "highwind"
+starts = ["mideel"]
+mesh = [27, 24]
+local = [1472, 5696]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+mesh = [24, 13]
+local = [5902, 3328]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+starts = ["fort_condor"]
+mesh = [24, 21]
+local = [4992, 4672]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+starts = ["junon", "costa_del_sol", "north_corel"]
+mesh = [13, 20]
+local = [3136, 1920]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+starts = ["gongaga"]
+mesh = [14, 22]
+local = [2496, 7296]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+starts = ["cosmo_canyon"]
+mesh = [9, 21]
+local = [4224, 448]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+starts = ["nibelheim"]
+mesh = [10, 17]
+local = [3712, 5184]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+starts = ["rocket_town"]
+mesh = [9, 14]
+local = [3968, 832]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+starts = ["wutai"]
+mesh = [6, 19]
+local = [4672, 4736]
+
+[[vehicle_place]]
+vehicle = "tiny_bronco"
+starts = ["bone_village", "icicle_inn"]
+mesh = [18, 11]
+local = [8128, 3712]
+
+[[vehicle_place]]
+vehicle = "buggy"
+mesh = [13, 15]
+local = [2797, 3735]
+
+[[vehicle_place]]
+vehicle = "buggy"
+starts = ["costa_del_sol"]
+mesh = [17, 15]
+local = [1344, 4032]
+
+[[vehicle_place]]
+vehicle = "buggy"
+starts = ["gongaga"]
+mesh = [13, 22]
+local = [7168, 4480]
+
+[[vehicle_place]]
+vehicle = "buggy"
+starts = ["cosmo_canyon"]
+mesh = [10, 20]
+local = [5312, 8000]
+
+[[vehicle_place]]
+vehicle = "buggy"
+starts = ["nibelheim", "rocket_town"]
+mesh = [11, 16]
+local = [1792, 6400]
+
+[[vehicle_place]]
+vehicle = "submarine"
+mesh = [20, 18]
+local = [6059, 2256]
+heading = 1024
 
 [[region]]
 key = "world_ancient_forest"
@@ -1174,26 +1346,26 @@ to = "world_mythril_mine_condor_side"
 [[event]]
 key = "buggy_ready"
 name = "Buggy Ready"
-region = "world_north_corel"
-requires = "buggy"
+region = "start"
+requires = "buggy & (option.start_location != \"cosmo_canyon\" & option.start_location != \"costa_del_sol\" & option.start_location != \"nibelheim\" & option.start_location != \"rocket_town\" & option.start_location != \"gongaga\" & region.world_north_corel | (option.start_location == \"cosmo_canyon\") & region.world_cosmo_canyon | (option.start_location == \"costa_del_sol\") & region.world_costa_del_sol | (option.start_location == \"nibelheim\" | option.start_location == \"rocket_town\") & region.world_nibelheim | (option.start_location == \"gongaga\") & region.world_weapon_seller)"
 
 [[event]]
 key = "highwind_ready"
 name = "Highwind Ready"
-region = "world_kalm"
-requires = "highwind"
+region = "start"
+requires = "highwind & (option.start_location != \"bone_village\" & option.start_location != \"icicle_inn\" & option.start_location != \"cosmo_canyon\" & option.start_location != \"costa_del_sol\" & option.start_location != \"junon\" & option.start_location != \"sector5\" & option.start_location != \"mideel\" & option.start_location != \"fort_condor\" & option.start_location != \"nibelheim\" & option.start_location != \"north_corel\" & option.start_location != \"rocket_town\" & option.start_location != \"gongaga\" & option.start_location != \"wutai\" & region.world_kalm | (option.start_location == \"bone_village\") & region.world_bone_village | (option.start_location == \"icicle_inn\") & region.world_corel_valley_cave | (option.start_location == \"cosmo_canyon\") & region.world_cosmo_canyon | (option.start_location == \"costa_del_sol\") & region.world_costa_del_sol | (option.start_location == \"junon\") & region.world_junon | (option.start_location == \"sector5\") & region.world_kalm | (option.start_location == \"mideel\") & region.world_mideel | (option.start_location == \"fort_condor\") & region.world_mythril_mine_condor_side | (option.start_location == \"nibelheim\") & region.world_nibelheim | (option.start_location == \"north_corel\") & region.world_north_corel | (option.start_location == \"rocket_town\") & region.world_rocket_town | (option.start_location == \"gongaga\") & region.world_weapon_seller | (option.start_location == \"wutai\") & region.world_wutai)"
 
 [[event]]
 key = "submarine_ready"
 name = "Submarine Ready"
-region = "world_junon"
-requires = "submarine"
+region = "start"
+requires = "submarine & (region.world_junon)"
 
 [[event]]
 key = "tiny_bronco_ready"
 name = "Tiny Bronco Ready"
-region = "world_kalm"
-requires = "tiny_bronco"
+region = "start"
+requires = "tiny_bronco & (option.start_location != \"bone_village\" & option.start_location != \"icicle_inn\" & option.start_location != \"cosmo_canyon\" & option.start_location != \"fort_condor\" & option.start_location != \"nibelheim\" & option.start_location != \"junon\" & option.start_location != \"costa_del_sol\" & option.start_location != \"north_corel\" & option.start_location != \"rocket_town\" & option.start_location != \"gongaga\" & option.start_location != \"wutai\" & region.world_kalm | (option.start_location == \"bone_village\" | option.start_location == \"icicle_inn\") & region.world_bone_village | (option.start_location == \"cosmo_canyon\") & region.world_cosmo_canyon | (option.start_location == \"fort_condor\") & region.world_mythril_mine_condor_side | (option.start_location == \"nibelheim\") & region.world_nibelheim | (option.start_location == \"junon\" | option.start_location == \"costa_del_sol\" | option.start_location == \"north_corel\") & region.world_north_corel | (option.start_location == \"rocket_town\") & region.world_rocket_town | (option.start_location == \"gongaga\") & region.world_weapon_seller | (option.start_location == \"wutai\") & region.world_wutai)"
 
 # Entrances: logic region and the generated regions that reach them.
 # - 1 Midgar (sector5_outskirts): world_kalm

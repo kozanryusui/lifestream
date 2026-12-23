@@ -5,6 +5,158 @@
 # logic; the seed generation leaves them out, so they keep the placement of a
 # seed.
 
+# Start
+
+[[option]]
+key = "start_location"
+name = "Start location"
+page = "start"
+value_help = ["Begins at a random location.", "Begins in Kalm.", "Begins in Sector 5.", "Begins in Junon.", "Begins in Fort Condor.", "Begins in Costa del Sol.", "Begins in North Corel.", "Begins in Gongaga.", "Begins in Cosmo Canyon.", "Begins in Nibelheim.", "Begins in Rocket Town.", "Begins in Wutai.", "Begins in Bone Village.", "Begins in Icicle Inn.", "Begins in Mideel."]
+kind = "choice"
+values = ["draw", "kalm", "sector5", "junon", "fort_condor", "costa_del_sol", "north_corel", "gongaga", "cosmo_canyon", "nibelheim", "rocket_town", "wutai", "bone_village", "icicle_inn", "mideel"]
+labels = ["Random", "Kalm", "Sector 5", "Junon", "Fort Condor", "Costa del Sol", "North Corel", "Gongaga", "Cosmo Canyon", "Nibelheim", "Rocket Town", "Wutai", "Bone Village", "Icicle Inn", "Mideel"]
+default = "kalm"
+
+[[option]]
+key = "start_random_kalm"
+name = "Kalm"
+page = "start"
+help = "Kalm can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_sector5"
+name = "Sector 5"
+page = "start"
+help = "Sector 5 can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_junon"
+name = "Junon"
+page = "start"
+help = "Junon can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_fort_condor"
+name = "Fort Condor"
+page = "start"
+help = "Fort Condor can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_costa_del_sol"
+name = "Costa del Sol"
+page = "start"
+help = "Costa del Sol can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_north_corel"
+name = "North Corel"
+page = "start"
+help = "North Corel can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_gongaga"
+name = "Gongaga"
+page = "start"
+help = "Gongaga can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_cosmo_canyon"
+name = "Cosmo Canyon"
+page = "start"
+help = "Cosmo Canyon can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_nibelheim"
+name = "Nibelheim"
+page = "start"
+help = "Nibelheim can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_rocket_town"
+name = "Rocket Town"
+page = "start"
+help = "Rocket Town can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_wutai"
+name = "Wutai"
+page = "start"
+help = "Wutai can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_bone_village"
+name = "Bone Village"
+page = "start"
+help = "Bone Village can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_icicle_inn"
+name = "Icicle Inn"
+page = "start"
+help = "Icicle Inn can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
+[[option]]
+key = "start_random_mideel"
+name = "Mideel"
+page = "start"
+help = "Mideel can be drawn."
+visible = 'option.start_location == "draw"'
+indent = 1
+kind = "toggle"
+default = true
+
 # Goals
 
 [[option]]
@@ -335,8 +487,8 @@ kind = "toggle"
 default = false
 
 # Area keys. A locked area needs its key item; the other areas are open,
-# and their keys are owned from the start. The start region (Kalm) is never
-# locked, so 13 towns can be locked.
+# and their keys are owned from the start. The start location is never
+# locked, so at most 13 towns are locked, or 14 with a start in Sector 5.
 
 [[option]]
 key = "town_keys"
@@ -355,8 +507,8 @@ visible = "option.town_keys"
 indent = 1
 kind = "range"
 min = 1
-max = 13
-default = 13
+max = 14
+default = 14
 
 [[option]]
 key = "dungeon_keys"

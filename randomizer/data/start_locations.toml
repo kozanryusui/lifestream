@@ -1,0 +1,158 @@
+# Towns where a game can begin. `key` is a value of the `start_location`
+# option, and `start_random_<key>` lets the town take part in the random
+# choice. The player owns `area_key` from the start, so the party can come
+# back. The positions are the arrivals from the world map, except in Kalm
+# (the town square) and Sector 5 (the arrival in mds5_1 from mds5_3).
+# `facing` counts 256 steps per turn.
+#
+# `early` lists the items that lead out of a town with few locations; an
+# Archipelago game places one of them early in its own world. The vehicle
+# positions per town are in world.toml.
+
+[[start_location]]
+key = "kalm"
+region = "kalm"
+area_key = "key_kalm"
+field = "elm"
+x = -380
+y = -330
+triangle = 112
+facing = 116
+
+[[start_location]]
+key = "sector5"
+region = "sector5"
+area_key = "key_midgar"
+field = "mds5_1"
+x = -841
+y = 72
+triangle = 114
+facing = 96
+
+[[start_location]]
+key = "junon"
+region = "junon"
+area_key = "key_junon"
+field = "ujunon1"
+x = 681
+y = 666
+triangle = 29
+facing = 204
+
+[[start_location]]
+key = "fort_condor"
+region = "fort_condor"
+area_key = "key_fort_condor"
+field = "condor1"
+x = 11
+y = -545
+triangle = 9
+facing = 128
+early = ["highwind", "tiny_bronco"]
+
+[[start_location]]
+key = "costa_del_sol"
+region = "costa_del_sol"
+area_key = "key_costa_del_sol"
+field = "del2"
+x = -1125
+y = -223
+triangle = 43
+facing = 88
+
+[[start_location]]
+key = "north_corel"
+region = "north_corel"
+area_key = "key_north_corel"
+field = "ncorel"
+x = 685
+y = -532
+triangle = 46
+facing = 172
+early = ["highwind", "tiny_bronco", "buggy"]
+
+[[start_location]]
+key = "gongaga"
+region = "gongaga"
+area_key = "key_gongaga"
+field = "gonjun2"
+x = 342
+y = -544
+triangle = 5
+facing = 156
+early = ["highwind", "tiny_bronco", "buggy"]
+
+[[start_location]]
+key = "cosmo_canyon"
+region = "cosmo_canyon"
+area_key = "key_cosmo_canyon"
+field = "cos_btm"
+x = -1228
+y = -2412
+triangle = 56
+facing = 152
+early = ["highwind", "tiny_bronco", "buggy"]
+
+[[start_location]]
+key = "nibelheim"
+region = "nibelheim"
+area_key = "key_nibelheim"
+field = "nivl_3"
+x = 5
+y = -773
+triangle = 3
+facing = 120
+
+[[start_location]]
+key = "rocket_town"
+region = "rocket_town"
+area_key = "key_rocket_town"
+field = "rckt"
+x = 24
+y = -794
+triangle = 2
+facing = 140
+
+[[start_location]]
+key = "wutai"
+region = "wutai"
+area_key = "key_wutai"
+field = "uutai1"
+x = 1248
+y = 389
+triangle = 122
+facing = 160
+early = ["highwind", "tiny_bronco"]
+
+[[start_location]]
+key = "bone_village"
+region = "bone_village"
+area_key = "key_bone_village"
+field = "bonevil"
+x = -213
+y = -346
+triangle = 84
+facing = 100
+early = ["highwind", "tiny_bronco"]
+
+[[start_location]]
+key = "icicle_inn"
+region = "icicle_inn"
+area_key = "key_icicle_inn"
+field = "snow"
+x = -146
+y = -935
+triangle = 31
+facing = 128
+early = ["highwind"]
+
+[[start_location]]
+key = "mideel"
+region = "mideel"
+area_key = "key_mideel"
+field = "itown1a"
+x = -64
+y = -2420
+triangle = 67
+facing = 128
+early = ["highwind"]

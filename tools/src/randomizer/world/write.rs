@@ -1,6 +1,6 @@
 //! Writes the generated world graph as TOML.
 //!
-//! The file holds the start region, the regions with their exits, the
+//! The file holds the start region, the vehicle places, the regions with their exits, the
 //! vehicle events, the exits from the field side of the entrances and the
 //! manual exits as `[[exit]]` tables of their source region, the shuffled
 //! entrances as `[[world_entrance]]` tables, and the encounter areas per
@@ -39,8 +39,25 @@ pub fn to_toml(graph: &WorldGraph, input: &WorldInput) -> String {
         "\n[start]\nregion = {}\n",
         quote(&input.start.region)
     ));
-    if let Some(key) = &input.start.key {
-        text.push_str(&format!("key = {}\n", quote(key)));
+    text.push_str("\n# World map positions of the vehicle items per start location.\n");
+    for vehicle in &input.vehicles {
+        for (starts, position) in vehicle.all_places() {
+            text.push_str(&format!(
+                "\n[[vehicle_place]]\nvehicle = {}\n",
+                quote(vehicle.vehicle.key())
+            ));
+            if !starts.is_empty() {
+                let starts: Vec<String> = starts.iter().map(|start| quote(start)).collect();
+                text.push_str(&format!("starts = [{}]\n", starts.join(", ")));
+            }
+            text.push_str(&format!(
+                "mesh = {:?}\nlocal = {:?}\n",
+                position.mesh, position.local
+            ));
+            if vehicle.heading != 0 {
+                text.push_str(&format!("heading = {}\n", vehicle.heading));
+            }
+        }
     }
     let mut regions: Vec<_> = graph.regions.iter().collect();
     regions.sort_by(|a, b| {

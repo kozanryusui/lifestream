@@ -5,7 +5,8 @@
 //! every rule and binding, valid raw ids of
 //! the effects, area key entrances in 1 to 64 that no other key lists, world
 //! entrances in 1 to 64 with known regions, one
-//! start region whose key is an area key item, location ids below the stable and hint signals of `SIGNAL`
+//! start region, start locations with an area key item, their options and a
+//! place for every vehicle, location ids below the stable and hint signals of `SIGNAL`
 //! and unique hint ids. The checks against the game data and the patches run
 //! in `tools randomizer build`.
 
@@ -15,9 +16,10 @@ use crate::definition::{
 use crate::generate::closed_entrances;
 use crate::logic::Logic;
 use crate::rule::{OptionValue, Rule};
+use crate::start_location::{random_option, vehicle_place, RANDOM_START, START_OPTION};
 
 use anyhow::{bail, Result};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// Highest vanilla item id: the last accessory.
 const MAX_ITEM_ID: u16 = 0x13F;
@@ -194,18 +196,6 @@ pub fn validate(definition: &Definition) -> Result<()> {
         count => problems.push(format!("{count} start regions; exactly one region starts")),
     }
     for region in &definition.regions {
-        if let Some(key) = &region.start_key {
-            let is_key = definition
-                .items
-                .iter()
-                .any(|item| item.key == *key && matches!(item.effect, Effect::Key(_)));
-            if !region.start || !is_key {
-                problems.push(format!(
-                    "region {} names {key}, but only the start region names an area key item",
-                    region.key
-                ));
-            }
-        }
         // Archipelago names an exit after its source and destination.
         unique(
             &mut problems,
@@ -218,6 +208,80 @@ pub fn validate(definition: &Definition) -> Result<()> {
                     "region {} exits to unknown region {}",
                     region.key, exit.to
                 ));
+            }
+        }
+    }
+    for start in &definition.start_locations {
+        if !regions.contains(start.region.as_str()) {
+            problems.push(format!(
+                "start location {} is in unknown region {}",
+                start.key, start.region
+            ));
+        }
+        let is_key = |key: &str| {
+            definition
+                .items
+                .iter()
+                .any(|item| item.key == key && matches!(item.effect, Effect::Key(_)))
+        };
+        if !is_key(&start.area_key) {
+            problems.push(format!(
+                "start location {} names {}, which is no area key item",
+                start.key, start.area_key
+            ));
+        }
+        for key in start
+            .early
+            .iter()
+            .filter(|key| !items.contains(key.as_str()))
+        {
+            problems.push(format!(
+                "start location {} names unknown item {key}",
+                start.key
+            ));
+        }
+        if !options.contains_key(random_option(&start.key).as_str()) {
+            problems.push(format!(
+                "start location {} has no option {}",
+                start.key,
+                random_option(&start.key)
+            ));
+        }
+    }
+    let starts: BTreeSet<&str> = definition
+        .start_locations
+        .iter()
+        .map(|start| start.key.as_str())
+        .collect();
+    match options.get(START_OPTION) {
+        Some(OptionKind::Choice { values, .. })
+            if values.iter().map(String::as_str).collect::<BTreeSet<_>>()
+                == starts.iter().copied().chain([RANDOM_START]).collect() => {}
+        _ => problems.push(format!(
+            "option {START_OPTION} needs the values {RANDOM_START} and every start location"
+        )),
+    }
+    for place in &definition.vehicle_places {
+        for start in place
+            .starts
+            .iter()
+            .filter(|start| !starts.contains(start.as_str()))
+        {
+            problems.push(format!(
+                "a place of the {:?} names unknown start location {start}",
+                place.vehicle
+            ));
+        }
+    }
+    for start in &starts {
+        for item in &definition.items {
+            if let Effect::Vehicle(vehicle) = &item.effect {
+                if vehicle_place(definition, vehicle, start).is_none() {
+                    problems.push(format!(
+                        "{} has no place for start location {start}",
+                        item.name
+                    ));
+                }
             }
         }
     }

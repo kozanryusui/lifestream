@@ -9,8 +9,12 @@
 //! world map regions and events to the same lists as the other files, the
 //! exits from the field side of the world map entrances as [`RegionExit`]
 //! tables, the entrances of the entrance shuffle as [`WorldEntrance`]
-//! tables, the [`Start`] of the game and the [`RegionEncounters`] of the
-//! world map regions.
+//! tables, the [`Start`] of the game, the [`RegionEncounters`] of the
+//! world map regions and the [`VehiclePlace`] tables of the vehicles.
+//!
+//! `start_locations.toml` lists the [`StartLocation`] towns where a game can
+//! begin. The start region is no town: it leads to the town that the
+//! `start_location` option names.
 //!
 //! `enemies.generated.toml` comes from the same command. It lists every
 //! [`Formation`] that random encounters of the logic regions contain, with
@@ -55,6 +59,10 @@ pub const MAX_GP: u16 = 10000;
 
 /// Lists the embedded definition files as path below `randomizer/data` and text.
 pub const FILES: &[(&str, &str)] = &[
+    (
+        "start_locations.toml",
+        include_str!("../../../randomizer/data/start_locations.toml"),
+    ),
     (
         "items.toml",
         include_str!("../../../randomizer/data/items.toml"),
@@ -285,11 +293,12 @@ pub struct LimitRef {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Vehicle {
-    /// Highwind; appears next to the start.
+    /// Highwind; appears next to the start location.
     Highwind,
-    /// Buggy; appears next to Corel.
+    /// Buggy; appears next to the start location or to North Corel.
     Buggy,
-    /// Tiny Bronco; appears in the shallow water next to the start.
+    /// Tiny Bronco; appears in shallow water, next to the start location
+    /// where such water exists.
     TinyBronco,
     /// Submarine; appears in the Junon port.
     Submarine,
@@ -677,11 +686,6 @@ pub struct Region {
     /// The [`Start`] table of the definition sets it.
     #[serde(skip)]
     pub start: bool,
-    /// Area key item that the player owns when the game starts in this
-    /// region while area keys are on; it leaves the item pool. Only the
-    /// start region names one. The [`Start`] table of the definition sets it.
-    #[serde(skip)]
-    pub start_key: Option<String>,
     /// Connections to other regions.
     #[serde(default, rename = "exit")]
     pub exits: Vec<Exit>,
@@ -745,16 +749,59 @@ pub struct WorldEntrance {
 /// Names the region where the game starts.
 ///
 /// Exactly one definition file holds the table. The parser sets
-/// [`Region::start`] and [`Region::start_key`] of the region from it.
+/// [`Region::start`] of the region from it.
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Start {
     /// Start region key.
     pub region: String,
-    /// Area key item that the player owns from the start while area keys
-    /// are on.
+}
+
+/// Describes a town where a game can begin.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StartLocation {
+    /// Identifier, a value of the `start_location` option.
+    pub key: String,
+    /// Logic region of the town.
+    pub region: String,
+    /// Area key item of the town. The player owns it from the start, so the
+    /// party can come back after it leaves.
+    pub area_key: String,
+    /// Field name from `maplist` where the game begins.
+    pub field: String,
+    /// Start X position in field units.
+    pub x: i16,
+    /// Start Y position in field units.
+    pub y: i16,
+    /// Walkmesh triangle of the start position.
+    pub triangle: u16,
+    /// Facing in 256 steps per turn.
+    pub facing: u8,
+    /// Items that lead out of a town with few locations. An Archipelago game
+    /// places one of them early in its own world; empty for a town that
+    /// needs none.
     #[serde(default)]
-    pub key: Option<String>,
+    pub early: Vec<String>,
+}
+
+/// Holds the world map position where a vehicle item appears.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VehiclePlace {
+    /// Vehicle at the position.
+    pub vehicle: Vehicle,
+    /// Start locations with this position; empty for every start location
+    /// that no other place of the vehicle lists.
+    #[serde(default)]
+    pub starts: Vec<String>,
+    /// Mesh column and row on the world map.
+    pub mesh: [i32; 2],
+    /// Position inside the mesh in world units, X and Z.
+    pub local: [i32; 2],
+    /// Heading in native units, `0x1000` per turn.
+    #[serde(default)]
+    pub heading: u16,
 }
 
 /// Describes the world encounter areas that a world map region covers.
@@ -919,6 +966,8 @@ fn one_step() -> i64 {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OptionPage {
+    /// Start location and its random choice.
+    Start,
     /// Goals and their sub-conditions.
     Goals,
     /// Location kinds and keys.
@@ -1027,6 +1076,10 @@ struct File {
     exit: Vec<RegionExit>,
     start: Option<Start>,
     #[serde(default)]
+    start_location: Vec<StartLocation>,
+    #[serde(default)]
+    vehicle_place: Vec<VehiclePlace>,
+    #[serde(default)]
     encounter: Vec<RegionEncounters>,
     #[serde(default)]
     world_entrance: Vec<WorldEntrance>,
@@ -1092,6 +1145,10 @@ pub struct Definition {
     pub regions: Vec<Region>,
     /// Events in file order.
     pub events: Vec<Event>,
+    /// Towns where a game can begin, in file order.
+    pub start_locations: Vec<StartLocation>,
+    /// World map positions of the vehicle items, in file order.
+    pub vehicle_places: Vec<VehiclePlace>,
     /// Encounter areas of the world map regions, in file order.
     pub encounters: Vec<RegionEncounters>,
     /// World map entrances of the entrance shuffle, in file order.
@@ -1155,6 +1212,8 @@ impl Definition {
             definition.events.extend(file.event);
             exits.extend(file.exit);
             starts.extend(file.start);
+            definition.start_locations.extend(file.start_location);
+            definition.vehicle_places.extend(file.vehicle_place);
             definition.encounters.extend(file.encounter);
             definition.world_entrances.extend(file.world_entrance);
             definition.formations.extend(file.formation);
@@ -1190,7 +1249,6 @@ impl Definition {
             .find(|region| region.key == start.region)
             .with_context(|| format!("unknown start region {}", start.region))?;
         region.start = true;
-        region.start_key = start.key.clone();
         // The start region is always reachable, so the rule alone decides
         // the enemy and fight events.
         let rule = |sources: &[EncounterSource], owner: &str| {

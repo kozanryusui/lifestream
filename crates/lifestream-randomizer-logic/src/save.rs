@@ -63,6 +63,10 @@ pub struct SaveState {
     /// location kind off. Boss and group goals count them.
     #[serde(default)]
     pub defeated: BTreeSet<u32>,
+    /// Key of the start location; empty in saves from before the option,
+    /// which start in the default location.
+    #[serde(default)]
+    pub start: String,
     /// Characters of the start roster in slot order; the first one leads. They
     /// join at the start and are no items.
     #[serde(default)]

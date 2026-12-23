@@ -18,15 +18,79 @@
 # - Mt. Corel: mtcrl_2 switches battles off while bank5[130] is 1, which no
 #   field script sets. mtcrl_6 is in both Mt. Corel regions.
 
+# The start of the game, which leads to the drawn start location. It also
+# holds what a game reaches from the start: the victory event, the enemy
+# events and the vehicle events, whose rules name their own regions.
 [[region]]
-key = "kalm"
-name = "Kalm"
-group = "Kalm"
+key = "start"
+name = "Start"
+group = "Start"
+
+[[region.exit]]
+to = "kalm"
+requires = 'option.start_location == "kalm"'
+
+[[region.exit]]
+to = "sector5"
+requires = 'option.start_location == "sector5"'
+
+[[region.exit]]
+to = "junon"
+requires = 'option.start_location == "junon"'
+
+[[region.exit]]
+to = "fort_condor"
+requires = 'option.start_location == "fort_condor"'
+
+[[region.exit]]
+to = "costa_del_sol"
+requires = 'option.start_location == "costa_del_sol"'
+
+[[region.exit]]
+to = "north_corel"
+requires = 'option.start_location == "north_corel"'
+
+[[region.exit]]
+to = "gongaga"
+requires = 'option.start_location == "gongaga"'
+
+[[region.exit]]
+to = "cosmo_canyon"
+requires = 'option.start_location == "cosmo_canyon"'
+
+[[region.exit]]
+to = "nibelheim"
+requires = 'option.start_location == "nibelheim"'
+
+[[region.exit]]
+to = "rocket_town"
+requires = 'option.start_location == "rocket_town"'
+
+[[region.exit]]
+to = "wutai"
+requires = 'option.start_location == "wutai"'
+
+[[region.exit]]
+to = "bone_village"
+requires = 'option.start_location == "bone_village"'
+
+[[region.exit]]
+to = "icicle_inn"
+requires = 'option.start_location == "icicle_inn"'
+
+[[region.exit]]
+to = "mideel"
+requires = 'option.start_location == "mideel"'
 
 # The enemy checks: each check rule tests the event of its enemy, which
 # follows the formations of the enemy shuffle.
 [[region.exit]]
 to = "random_encounters"
+
+[[region]]
+key = "kalm"
+name = "Kalm"
+group = "Kalm"
 
 [[region]]
 key = "random_encounters"

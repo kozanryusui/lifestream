@@ -216,6 +216,7 @@ fn options_list(definition: &Definition, seed: &str) -> Result<OptionList> {
     let logic = Logic::new(definition)?;
     let defaults = logic.default_options();
     let mut pages: Vec<OptionListPage> = [
+        (OptionPage::Start, "Start"),
         (OptionPage::Goals, "Goals"),
         (OptionPage::Locations, "Locations"),
         (OptionPage::Balance, "Balance"),
@@ -455,6 +456,19 @@ fn spoiler(definition: &Definition, state: &SaveState) -> String {
         };
         text.push_str(&format!("  {}: {value}\n", option.name));
     }
+    if let Some(region) = definition
+        .start_locations
+        .iter()
+        .find(|start| start.key == state.start)
+        .and_then(|start| {
+            definition
+                .regions
+                .iter()
+                .find(|region| region.key == start.region)
+        })
+    {
+        text.push_str(&format!("\nStart: {}\n", region.name));
+    }
     text.push_str("\nLocked areas:\n");
     for item in &definition.items {
         if let Effect::Key(key) = &item.effect {
@@ -538,6 +552,7 @@ fn generate_state(definition: &Definition, list: &OptionList) -> Result<SaveStat
         seed,
         options,
         placement: generated.placement,
+        start: generated.start,
         roster: generated.roster,
         open_keys: generated.open_keys,
         boss_map: generated.boss_map,

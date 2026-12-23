@@ -17,6 +17,7 @@ use lifestream_randomizer_logic::logic::Logic;
 use lifestream_randomizer_logic::rng::SeedRng;
 use lifestream_randomizer_logic::roster::draw_roster;
 use lifestream_randomizer_logic::rule::OptionValue;
+use lifestream_randomizer_logic::start_location::{draw_start, with_start};
 use lifestream_randomizer_logic::validate::validate;
 
 use anyhow::{bail, Context, Result};
@@ -75,6 +76,8 @@ pub fn run(args: Options) -> Result<()> {
     // the boss, enemy and entrance shuffles move the bosses, formations and areas; random
     // draws use seed 0.
     let mut rng = SeedRng::new(0);
+    let start = draw_start(&definition, &options, &mut rng)?;
+    let options = with_start(&options, &start);
     let roster = draw_roster(&options, &mut rng)?;
     let open_keys = draw_open_keys(&definition, &options, &mut rng)?;
     let boss_map = draw_boss_map(&logic, &options, &mut rng);

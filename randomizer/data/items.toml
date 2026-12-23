@@ -502,7 +502,7 @@ key = "key_kalm"
 id = 6003
 name = "Kalm Key"
 categories = ["progression"]
-# Destination 2. The start region owns it from the start.
+# Destination 2.
 effect = { key = { area = "Kalm", group = "town", entrances = [2] } }
 
 [[item]]

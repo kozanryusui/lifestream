@@ -215,7 +215,6 @@ pub fn to_json(logic: &Logic) -> Value {
                 "name": region.name,
                 "group": region.group,
                 "start": region.start,
-                "start_key": region.start_key.as_deref().and_then(|key| names.items.get(key)),
                 "exits": region.exits.iter().zip(rules).map(|(exit, rule)| json!({
                     "to": names.regions.get(exit.to.as_str()),
                     "rule": names.rule(rule),
@@ -239,6 +238,18 @@ pub fn to_json(logic: &Logic) -> Value {
                 "arrival": entrance.arrival.as_deref().and_then(|key| names.regions.get(key)),
                 "closed": closed.contains(&entrance.destination),
                 "rule": names.rule(rule),
+            })
+        })
+        .collect();
+    let start_locations: Vec<Value> = definition
+        .start_locations
+        .iter()
+        .map(|start| {
+            json!({
+                "key": start.key,
+                "region": names.regions.get(start.region.as_str()),
+                "area_key": names.items.get(start.area_key.as_str()),
+                "early": start.early.iter().map(|key| names.items.get(key.as_str())).collect::<Vec<_>>(),
             })
         })
         .collect();
@@ -333,6 +344,7 @@ pub fn to_json(logic: &Logic) -> Value {
         "locations": locations,
         "regions": regions,
         "world_entrances": world_entrances,
+        "start_locations": start_locations,
         "events": events,
         "formations": formations,
         "enemy_events": enemy_events,

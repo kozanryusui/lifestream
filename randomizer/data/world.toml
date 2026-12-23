@@ -20,7 +20,8 @@
 # entrance accepts riders on foot only and arrives back in the land region
 # of its trigger; the generator fails otherwise. An entrance without riders
 # on foot, the Corel Prison (Buggy and gold chocobo), returns the party on its
-# vehicle and has no return. Left out: Kalm (the start), Midgar (the raid and
+# vehicle and has no return. The entrances of the start location stay out of
+# the draw. Left out: Midgar (the raid and
 # the Highwind returns), the Chocobo Farm (rider arrival and chocobo
 # networks), and the vehicle and zone entrances. Junon and Costa del Sol
 # take the party on foot only; their scripts also accept the Buggy, which
@@ -48,11 +49,10 @@ wild_chocobo = "chocobo_lure & option.encounter_rate >= 1"
 # party members.
 multiple_party = "characters >= 2"
 
-# The game starts in Kalm. Its area is never locked: the start key is owned
-# from the start.
+# The start region is no town: its exits lead to the start location of the
+# game (regions.toml, start_locations.toml).
 [start]
-region = "kalm"
-key = "key_kalm"
+region = "start"
 
 # Each Progressive Chocobo puts the next colour into a stable, which frcyo
 # "Riding Chocobos" rides out (bank1[126] bit 2): green, blue, black, gold.
@@ -219,7 +219,9 @@ key = "world_wutai"
 name = "Wutai Area"
 entrance = 23
 
-# Vehicle placements of crates/lifestream-randomizer/src/session.rs.
+# Vehicle placements. `position` holds for every start location that no
+# `[[vehicle.place]]` of the vehicle lists. The game reads them from the
+# generated file. `tools randomizer terrain` lists the triangles of a mesh.
 
 # 800 units south of the Kalm exit.
 [[vehicle]]
@@ -228,12 +230,120 @@ name = "Highwind"
 requires = "highwind"
 position = { mesh = [24, 13], local = [5078, 7232] }
 
-# River crossing triangle 90 behind Kalm.
+# The parking position outside the Midgar exit (session.rs).
+[[vehicle.place]]
+starts = ["sector5"]
+position = { mesh = [22, 15], local = [6212, 445] }
+
+# South of the town, above the sub pen.
+[[vehicle.place]]
+starts = ["junon"]
+position = { mesh = [20, 18], local = [6208, 384] }
+
+# Grass east of the wasteland around the fort.
+[[vehicle.place]]
+starts = ["fort_condor"]
+position = { mesh = [25, 20], local = [1152, 5312] }
+
+# Beside the town.
+[[vehicle.place]]
+starts = ["costa_del_sol"]
+position = { mesh = [17, 15], local = [768, 3008] }
+
+# Beside the town, west of the Buggy.
+[[vehicle.place]]
+starts = ["north_corel"]
+position = { mesh = [13, 15], local = [1920, 3392] }
+
+# Grass at the edge of the jungle.
+[[vehicle.place]]
+starts = ["gongaga"]
+position = { mesh = [13, 22], local = [5760, 5568] }
+
+# The nearest grass, north of the canyon.
+[[vehicle.place]]
+starts = ["cosmo_canyon"]
+position = { mesh = [10, 19], local = [2048, 7936] }
+
+# South of the town.
+[[vehicle.place]]
+starts = ["nibelheim"]
+position = { mesh = [11, 16], local = [2752, 6912] }
+
+# South of the town.
+[[vehicle.place]]
+starts = ["rocket_town"]
+position = { mesh = [10, 14], local = [2112, 7552] }
+
+# South of the town.
+[[vehicle.place]]
+starts = ["wutai"]
+position = { mesh = [4, 10], local = [5376, 8000] }
+
+# South of the village.
+[[vehicle.place]]
+starts = ["bone_village"]
+position = { mesh = [19, 11], local = [960, 1088] }
+
+# The nearest grass, south of the snow.
+[[vehicle.place]]
+starts = ["icicle_inn"]
+position = { mesh = [14, 10], local = [5888, 3328] }
+
+# Grass east of the forest around the town.
+[[vehicle.place]]
+starts = ["mideel"]
+position = { mesh = [27, 24], local = [1472, 5696] }
+
+# River crossing triangle 90 behind Kalm. A start in Mideel keeps it, because
+# no shallow water lies near Mideel.
 [[vehicle]]
 vehicle = "tiny_bronco"
 name = "Tiny Bronco"
 requires = "tiny_bronco"
 position = { mesh = [24, 13], local = [5902, 3328] }
+
+# The river mouth south of the fort.
+[[vehicle.place]]
+starts = ["fort_condor"]
+position = { mesh = [24, 21], local = [4992, 4672] }
+
+# The nearest shallow water that the party reaches on foot from North Corel.
+# Junon and Costa del Sol have none of their own and reach North Corel.
+[[vehicle.place]]
+starts = ["junon", "costa_del_sol", "north_corel"]
+position = { mesh = [13, 20], local = [3136, 1920] }
+
+# The coast south-east of the jungle.
+[[vehicle.place]]
+starts = ["gongaga"]
+position = { mesh = [14, 22], local = [2496, 7296] }
+
+# The coast west of the canyon.
+[[vehicle.place]]
+starts = ["cosmo_canyon"]
+position = { mesh = [9, 21], local = [4224, 448] }
+
+# The coast south-west of the town.
+[[vehicle.place]]
+starts = ["nibelheim"]
+position = { mesh = [10, 17], local = [3712, 5184] }
+
+# The coast north-west of the town.
+[[vehicle.place]]
+starts = ["rocket_town"]
+position = { mesh = [9, 14], local = [3968, 832] }
+
+# The southern beach, the only shallow water of the Wutai area.
+[[vehicle.place]]
+starts = ["wutai"]
+position = { mesh = [6, 19], local = [4672, 4736] }
+
+# The coast south-west of Bone Village. The Icicle Inn area has no shallow
+# water; its party reaches Bone Village with the Lunar Harp.
+[[vehicle.place]]
+starts = ["bone_village", "icicle_inn"]
+position = { mesh = [18, 11], local = [8128, 3712] }
 
 # Grass triangle 39 next to the North Corel arrival.
 [[vehicle]]
@@ -241,6 +351,26 @@ vehicle = "buggy"
 name = "Buggy"
 requires = "buggy"
 position = { mesh = [13, 15], local = [2797, 3735] }
+
+# South of the town.
+[[vehicle.place]]
+starts = ["costa_del_sol"]
+position = { mesh = [17, 15], local = [1344, 4032] }
+
+# East of the jungle.
+[[vehicle.place]]
+starts = ["gongaga"]
+position = { mesh = [13, 22], local = [7168, 4480] }
+
+# South of the canyon.
+[[vehicle.place]]
+starts = ["cosmo_canyon"]
+position = { mesh = [10, 20], local = [5312, 8000] }
+
+# Beside Nibelheim. Rocket Town reaches it through Mt. Nibel.
+[[vehicle.place]]
+starts = ["nibelheim", "rocket_town"]
+position = { mesh = [11, 16], local = [1792, 6400] }
 
 # The spot in the Junon sub pen where the first surfacing of the original
 # submarine ends, about 400 units from the foot terrain to the north, so the
@@ -253,6 +383,8 @@ vehicle = "submarine"
 name = "Submarine"
 requires = "submarine"
 position = { mesh = [20, 18], local = [6059, 2256] }
+# Facing east: 0x40 of 0x100 per turn.
+heading = 1024
 
 # Entrances. Destinations 32 (sichi) and 34 (yougan) are left out: a start
 # flag closes sichi, and yougan needs a moment below 1602.

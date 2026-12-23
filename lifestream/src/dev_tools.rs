@@ -87,7 +87,7 @@ pub struct DevArgs {
     /// Applies a field patch file whenever its field loads; repeatable.
     #[arg(long, value_name = "FILE")]
     field_patch: Vec<PathBuf>,
-    /// Starts randomizer games at `<field>:<x>:<y>:<triangle>` instead of Kalm.
+    /// Starts randomizer games at `<field>:<x>:<y>:<triangle>` instead of the start location.
     #[arg(long, value_name = "FIELD:X:Y:TRIANGLE", value_parser = parse_randomizer_start)]
     randomizer_start: Option<RandomizerStartOverride>,
     /// Fills the seed row of the randomizer options window, so that scene

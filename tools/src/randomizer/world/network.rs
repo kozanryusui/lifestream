@@ -14,17 +14,19 @@
 //!
 //! The vehicles stay where the player leaves them, so a vehicle network runs
 //! both ways. A chocobo runs off after the dismount, so a chocobo network
-//! runs one way. The `<vehicle>_ready` event happens in the land region of
-//! the placement and needs the vehicle.
+//! runs one way. The `<vehicle>_ready` event needs the vehicle and the land
+//! region of its placement, which depends on the start location.
 
 use super::encounters::{self, Coverage};
 use super::flood::{self, landings, touches, Exit, Labels, Mode, Touches};
 use super::grid::{Grid, GRID_X, GRID_Z, STEP};
-use super::input::{position_node, Rider, Trigger, VehicleKind, WorldInput};
+use super::input::{
+    position_node, Position, Rider, Trigger, VehicleInput, VehicleKind, WorldInput,
+};
 use super::surface::{FaceRef, Surface, MESH_COLUMNS};
 use super::trigger::{self, TriggerPoint};
 
-use anyhow::{anyhow, Context as _, Result};
+use anyhow::{anyhow, ensure, Context as _, Result};
 use lifestream_formats::world::terrain::attributes::{TerrainType, TriangleSpecial};
 use lifestream_formats::world::terrain::permission::CHOCOBO;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -223,8 +225,9 @@ pub struct Ready {
     pub name: String,
     /// Rule that gives the vehicle.
     pub requires: String,
-    /// Land region of the placement.
-    pub land: u32,
+    /// Start locations and land region of each placement; the first
+    /// placement has no start locations and holds for the others.
+    pub lands: Vec<(Vec<String>, u32)>,
 }
 
 /// Holds the networks of the world graph.
@@ -237,6 +240,49 @@ pub struct Networks {
     pub ready: Vec<Ready>,
     /// Findings for the console report.
     pub notes: Vec<String>,
+}
+
+/// Returns the land region where the party boards a vehicle at a further place.
+///
+/// Fails when the vehicle cannot stand there, when no land region lies
+/// beside it, or when the place lies in another travel component than the
+/// first position of the vehicle, because the network then reaches other
+/// land regions.
+fn boarding_land(
+    vehicle: &VehicleInput,
+    position: &Position,
+    floods: &Floods,
+    modes: &HashMap<Mode, ModeFlood>,
+) -> Result<u32> {
+    let grid = floods.grid;
+    let node_of = |position: &Position| {
+        position_node(grid, position).with_context(|| format!("{} has no floor", vehicle.name))
+    };
+    let node = node_of(position)?;
+    let (exit, mode) = match vehicle.vehicle {
+        VehicleKind::Highwind => (Exit::Highwind, None),
+        VehicleKind::Buggy => (Exit::Buggy, Some(Mode::Buggy)),
+        VehicleKind::TinyBronco => (Exit::TinyBronco, Some(Mode::TinyBronco)),
+        VehicleKind::Submarine => (Exit::Submarine, Some(Mode::Submarine)),
+    };
+    if let Some(mode) = mode {
+        let labels = &modes.get(&mode).context("no flood")?.labels;
+        let component = labels.of(node);
+        ensure!(
+            component.is_some()
+                && component == nearest(grid, labels, node_of(&vehicle.position)?, 256),
+            "{} stands outside the component of its first position",
+            vehicle.name
+        );
+    }
+    let (gx, gz) = Grid::coordinate(grid.point_of(node));
+    landings(grid, floods.surface, exit, (node, gx, gz), |node| {
+        floods.foot.of(node).is_some()
+    })
+    .into_iter()
+    .find_map(|landing| floods.foot.of(landing))
+    .or_else(|| floods.nearest_land(node))
+    .with_context(|| format!("{} has no land region beside it", vehicle.name))
 }
 
 /// Finds the networks of the inputs.
@@ -375,6 +421,12 @@ pub fn build(
             vehicle.name,
             reaches.len()
         ));
+        let mut ready_lands = vec![(Vec::new(), ready)];
+        for place in &vehicle.places {
+            let land = boarding_land(vehicle, &place.position, floods, &modes)
+                .with_context(|| format!("place for {}", place.starts.join(", ")))?;
+            ready_lands.push((place.starts.clone(), land));
+        }
         let key = format!("{}_ready", vehicle.vehicle.key());
         found.list.push(Network {
             key: format!("world_{}", vehicle.vehicle.key()),
@@ -391,7 +443,7 @@ pub fn build(
             key,
             name: format!("{} Ready", vehicle.name),
             requires: vehicle.requires.clone(),
-            land: ready,
+            lands: ready_lands,
         });
     }
 
