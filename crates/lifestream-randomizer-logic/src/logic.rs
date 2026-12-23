@@ -283,8 +283,8 @@ impl<'d> Logic<'d> {
 
     /// Returns the enemies whose events a rule of an exit, an event or a
     /// location other than an enemy location tests, such as the Ghost Ship
-    /// for the Morph of the Guide Book. The enemy shuffle keeps these enemies
-    /// in normal encounter slots.
+    /// for the Morph of the Guide Book. The enemy shuffle leaves their
+    /// formations at their own sites.
     pub fn held_enemies(&self) -> BTreeSet<u16> {
         let keys: HashMap<String, u16> = self
             .definition

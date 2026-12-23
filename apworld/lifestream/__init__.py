@@ -160,24 +160,14 @@ class LifestreamWorld(World):
         """Draws the formations of the enemy shuffle, as the game's
         `draw_formation_map`, and returns the placed formation id by site
         formation id: a permutation of the shuffled formations whose pool rule
-        holds, empty while the option is off. Formations with held enemies take sites of regular
-        formations."""
+        holds, empty while the option is off."""
         if not self.option_value("enemy_shuffle"):
             return {}
-        pool = [formation for formation in DEFINITION["formations"]
-                if formation["shuffled"] and self.rule_holds_options(formation["pool"])]
-        held = [formation["id"] for formation in pool if formation["held"]]
-        free = [formation["id"] for formation in pool if not formation["held"]]
-        regular = [formation["id"] for formation in pool if not formation["special"]]
-        if len(regular) < len(held):
-            raise OptionError(f"Lifestream: {len(regular)} regular formations for {len(held)} formations "
-                              "with held enemies")
-        self.random.shuffle(regular)
-        placed = dict(zip(regular, held))
-        sites = [formation["id"] for formation in pool if formation["id"] not in placed]
-        self.random.shuffle(free)
-        placed.update(zip(sites, free))
-        return placed
+        sites = [formation["id"] for formation in DEFINITION["formations"]
+                 if formation["shuffled"] and self.rule_holds_options(formation["pool"])]
+        placed = list(sites)
+        self.random.shuffle(placed)
+        return dict(zip(sites, placed))
 
     def draw_entrance_map(self) -> dict[int, int]:
         """Draws the areas of the entrance shuffle, as the game's

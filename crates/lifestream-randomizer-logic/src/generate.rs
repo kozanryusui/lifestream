@@ -43,7 +43,7 @@ use crate::rule::{OptionValue, Rule, State};
 use crate::share::encode_share;
 use crate::start_location::{draw_start, start_location, with_start};
 
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{bail, Context, Result};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// Number of attempts before a generation fails.
@@ -184,9 +184,12 @@ pub struct Generated {
 }
 
 /// Returns the formations that the enemy shuffle can move: the formations of
-/// the random encounters without the chocobo and boss formations. The
+/// the random encounters without the chocobo and boss formations and without
+/// the formations of [`Logic::held_enemies`], which stay at their sites. The
 /// [`Formation::pool`] rule decides per game which of them take part.
-pub fn formation_pool(definition: &Definition) -> Vec<&Formation> {
+pub fn formation_pool<'a>(logic: &Logic<'a>) -> Vec<&'a Formation> {
+    let definition = logic.definition;
+    let held = logic.held_enemies();
     let bosses: BTreeSet<u16> = definition
         .locations
         .iter()
@@ -199,7 +202,11 @@ pub fn formation_pool(definition: &Definition) -> Vec<&Formation> {
     definition
         .formations
         .iter()
-        .filter(|formation| !formation.chocobo && !bosses.contains(&formation.id))
+        .filter(|formation| {
+            !formation.chocobo
+                && !bosses.contains(&formation.id)
+                && !formation.enemies.iter().any(|enemy| held.contains(enemy))
+        })
         .collect()
 }
 
@@ -207,12 +214,8 @@ pub fn formation_pool(definition: &Definition) -> Vec<&Formation> {
 /// formation id by site formation id.
 ///
 /// The map is a permutation of the formations of the [`formation_pool`]
-/// whose [`Formation::pool`] rule holds. A formation with an
-/// enemy of [`Logic::held_enemies`] takes the site of a formation that a
-/// normal slot holds, so these enemies stay easy to find. Returns an empty
-/// map while the `enemy_shuffle` option is off; it then draws no random
-/// numbers. Fails when the pool has fewer regular formations than formations
-/// with held enemies.
+/// whose [`Formation::pool`] rule holds. Returns an empty map while the
+/// `enemy_shuffle` option is off; it then draws no random numbers.
 pub fn draw_formation_map(
     logic: &Logic,
     options: &HashMap<&str, OptionValue>,
@@ -229,7 +232,7 @@ pub fn draw_formation_map(
         .zip(&logic.formation_pools)
         .collect();
     let state = option_state(options);
-    let pool: Vec<&Formation> = formation_pool(logic.definition)
+    let pool: Vec<&Formation> = formation_pool(logic)
         .into_iter()
         .filter(|formation| {
             pools
@@ -237,36 +240,10 @@ pub fn draw_formation_map(
                 .is_none_or(|rule| rule.holds(&state))
         })
         .collect();
-    let held_enemies = logic.held_enemies();
-    let (held, free): (Vec<&Formation>, Vec<&Formation>) = pool.iter().partition(|formation| {
-        formation
-            .enemies
-            .iter()
-            .any(|enemy| held_enemies.contains(enemy))
-    });
-    let held: Vec<u16> = held.into_iter().map(|formation| formation.id).collect();
-    let mut free: Vec<u16> = free.into_iter().map(|formation| formation.id).collect();
-    let mut regular: Vec<u16> = pool
-        .iter()
-        .filter(|formation| !formation.special)
-        .map(|formation| formation.id)
-        .collect();
-    ensure!(
-        regular.len() >= held.len(),
-        "{} regular formations for {} formations with held enemies",
-        regular.len(),
-        held.len()
-    );
-    rng.shuffle(&mut regular);
-    let mut map: BTreeMap<u16, u16> = regular.into_iter().zip(held).collect();
-    let sites: Vec<u16> = pool
-        .iter()
-        .map(|formation| formation.id)
-        .filter(|id| !map.contains_key(id))
-        .collect();
-    rng.shuffle(&mut free);
-    map.extend(sites.into_iter().zip(free));
-    Ok(map)
+    let sites: Vec<u16> = pool.iter().map(|formation| formation.id).collect();
+    let mut placed = sites.clone();
+    rng.shuffle(&mut placed);
+    Ok(sites.into_iter().zip(placed).collect())
 }
 
 /// Draws the bosses of the boss shuffle and returns the boss location id by
