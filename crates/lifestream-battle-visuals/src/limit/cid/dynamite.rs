@@ -6,11 +6,10 @@
 //! throw motion.
 //!
 //! The held stick tilts by the hand joint's Euler angles in the published
-//! motion frame. Each angle converts to truncated degrees, and the degree value
-//! counts as a `0x1000`-per-turn word, so the tilt is at most about 32 degrees. The fuse sparks offset from the fuse in world axes. The thrown
-//! stick moves by a truncated twentieth of the horizontal distance per frame
-//! and by a vertical speed of `-200` that gains `20` per frame, so it ends 200
-//! native units above its throw height.
+//! motion frame, so it follows the hand. The fuse sparks offset from the fuse
+//! in world axes. The thrown stick moves by a truncated twentieth of the
+//! horizontal distance per frame and by a vertical speed of `-200` that gains
+//! `20` per frame, so it ends 200 native units above its throw height.
 //!
 //! # Timeline
 //!
@@ -158,15 +157,10 @@ const PIECE_GROUPS: [usize; 3] = [0, 1, 2];
 
 /// Returns the hand tilt words from the acting actor's hand joint.
 ///
-/// Each joint angle converts to truncated degrees, `angle * 360 / 0x1000`, and
-/// the result counts as a native angle word. A missing source, joint or motion
-/// frame gives no tilt.
+/// The words are the joint angles in `0x1000` units per turn. A missing source,
+/// joint or motion frame gives no tilt.
 fn hand_tilt(context: &EffectContext) -> IVec3 {
-    context
-        .source_angles(HAND_POINT)
-        .map_or(IVec3::ZERO, |angles| {
-            (angles.as_vec3() * 360.0 / 4096.0).as_ivec3()
-        })
+    context.source_angles(HAND_POINT).unwrap_or(IVec3::ZERO)
 }
 
 /// Returns the held stick's rotation in the hand frame for the hand `tilt` words.
