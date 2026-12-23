@@ -943,15 +943,221 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "North Corel Area",
+      "region": "Start",
       "rule": {
-        "args": {
-          "count": 1,
-          "item_name": "Buggy"
-        },
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Buggy"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "cosmo_canyon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "costa_del_sol"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "nibelheim"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "rocket_town"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "gongaga"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "North Corel Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "cosmo_canyon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Cosmo Canyon Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "costa_del_sol"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Costa del Sol Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "args": {
+                          "at_least": false,
+                          "negated": false,
+                          "option": "start_location",
+                          "value": "nibelheim"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Option"
+                      },
+                      {
+                        "args": {
+                          "at_least": false,
+                          "negated": false,
+                          "option": "start_location",
+                          "value": "rocket_town"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Option"
+                      }
+                    ],
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Or"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Nibelheim Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "gongaga"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Weapon Seller Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "And"
       }
     },
     {
@@ -963,15 +1169,525 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm Area",
+      "region": "Start",
       "rule": {
-        "args": {
-          "count": 1,
-          "item_name": "Highwind"
-        },
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Highwind"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "bone_village"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "icicle_inn"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "cosmo_canyon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "costa_del_sol"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "junon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "sector5"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "mideel"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "fort_condor"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "nibelheim"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "north_corel"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "rocket_town"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "gongaga"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "wutai"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Kalm Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "bone_village"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Bone Village Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "icicle_inn"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Corel Valley Cave Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "cosmo_canyon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Cosmo Canyon Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "costa_del_sol"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Costa del Sol Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "junon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Junon Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "sector5"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Kalm Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "mideel"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Mideel Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "fort_condor"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Mythril Mine Condor Side Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "nibelheim"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Nibelheim Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "north_corel"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "North Corel Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "rocket_town"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Rocket Town Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "gongaga"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Weapon Seller Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "wutai"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Wutai Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "And"
       }
     },
     {
@@ -983,15 +1699,30 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Junon Area",
+      "region": "Start",
       "rule": {
-        "args": {
-          "count": 1,
-          "item_name": "Submarine"
-        },
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Submarine"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "region_name": "Junon Area"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "CanReachRegion"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "And"
       }
     },
     {
@@ -1003,15 +1734,420 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm Area",
+      "region": "Start",
       "rule": {
-        "args": {
-          "count": 1,
-          "item_name": "Tiny Bronco"
-        },
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Tiny Bronco"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "bone_village"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "icicle_inn"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "cosmo_canyon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "fort_condor"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "nibelheim"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "junon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "costa_del_sol"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "north_corel"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "rocket_town"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "gongaga"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "start_location",
+                      "value": "wutai"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Kalm Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "args": {
+                          "at_least": false,
+                          "negated": false,
+                          "option": "start_location",
+                          "value": "bone_village"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Option"
+                      },
+                      {
+                        "args": {
+                          "at_least": false,
+                          "negated": false,
+                          "option": "start_location",
+                          "value": "icicle_inn"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Option"
+                      }
+                    ],
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Or"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Bone Village Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "cosmo_canyon"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Cosmo Canyon Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "fort_condor"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Mythril Mine Condor Side Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "nibelheim"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Nibelheim Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "args": {
+                          "at_least": false,
+                          "negated": false,
+                          "option": "start_location",
+                          "value": "junon"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Option"
+                      },
+                      {
+                        "args": {
+                          "at_least": false,
+                          "negated": false,
+                          "option": "start_location",
+                          "value": "costa_del_sol"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Option"
+                      },
+                      {
+                        "args": {
+                          "at_least": false,
+                          "negated": false,
+                          "option": "start_location",
+                          "value": "north_corel"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Option"
+                      }
+                    ],
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Or"
+                  },
+                  {
+                    "args": {
+                      "region_name": "North Corel Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "rocket_town"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Rocket Town Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "gongaga"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Weapon Seller Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "start_location",
+                      "value": "wutai"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "region_name": "Wutai Area"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "CanReachRegion"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Has"
+        "rule": "And"
       }
     },
     {
@@ -1023,7 +2159,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -1560,7 +2696,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -1744,7 +2880,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -1895,7 +3031,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -2178,7 +3314,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -2593,7 +3729,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -2777,7 +3913,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -2899,7 +4035,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -3120,7 +4256,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -3270,7 +4406,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -3425,7 +4561,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -3580,7 +4716,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -3697,7 +4833,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -3753,7 +4889,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -3941,7 +5077,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -4162,7 +5298,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -4416,7 +5552,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -4599,7 +5735,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -4717,7 +5853,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -4868,7 +6004,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -4986,7 +6122,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -5071,7 +6207,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -5189,7 +6325,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -5274,7 +6410,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -5424,7 +6560,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -5508,7 +6644,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -5626,7 +6762,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -5843,7 +6979,7 @@
         "options": [],
         "rule": "Or"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6026,7 +7162,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6077,7 +7213,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6128,7 +7264,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6179,7 +7315,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6296,7 +7432,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6413,7 +7549,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6530,7 +7666,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6647,7 +7783,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6764,7 +7900,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6848,7 +7984,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -6981,7 +8117,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -7131,7 +8267,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -7314,7 +8450,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -7497,7 +8633,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -7647,7 +8783,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -7747,7 +8883,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -8128,7 +9264,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -8344,7 +9480,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -8618,7 +9754,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -8677,7 +9813,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -8911,7 +10047,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -9375,7 +10511,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -9459,7 +10595,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -9642,7 +10778,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -9759,7 +10895,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -9876,7 +11012,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -10090,7 +11226,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -10502,7 +11638,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -10569,7 +11705,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -10718,7 +11854,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -11085,7 +12221,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -11169,7 +12305,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -11253,7 +12389,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -11418,7 +12554,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -11583,7 +12719,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -11748,7 +12884,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -11961,7 +13097,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -12168,7 +13304,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -12662,7 +13798,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -12812,7 +13948,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13003,7 +14139,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13260,7 +14396,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13377,7 +14513,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13461,7 +14597,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13611,7 +14747,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13728,7 +14864,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13812,7 +14948,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13863,7 +14999,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -13989,7 +15125,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -14089,7 +15225,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -14405,7 +15541,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -14531,7 +15667,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -14696,7 +15832,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -14959,7 +16095,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -15141,7 +16277,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -15387,7 +16523,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -15471,7 +16607,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -15555,7 +16691,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -15639,7 +16775,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -15756,7 +16892,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -15840,7 +16976,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -15924,7 +17060,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -16138,7 +17274,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -16279,7 +17415,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -16338,7 +17474,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -16438,7 +17574,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -16666,7 +17802,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -16755,7 +17891,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -17009,7 +18145,7 @@
         "options": [],
         "rule": "Option"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -17159,7 +18295,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -17447,7 +18583,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -17764,7 +18900,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -17848,7 +18984,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -18113,7 +19249,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -18197,7 +19333,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -18314,7 +19450,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -18530,7 +19666,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -18614,7 +19750,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -18863,7 +19999,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -18947,7 +20083,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -19064,7 +20200,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -19181,7 +20317,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -19232,7 +20368,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -19481,7 +20617,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -19664,7 +20800,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -19748,7 +20884,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -20098,7 +21234,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -20215,7 +21351,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -20397,7 +21533,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -20614,7 +21750,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -20665,7 +21801,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -20978,7 +22114,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -21460,7 +22596,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -21511,7 +22647,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -21727,7 +22863,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -21976,7 +23112,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -22093,7 +23229,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -22276,7 +23412,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -22492,7 +23628,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -22609,7 +23745,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -22734,7 +23870,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -22851,7 +23987,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -22968,7 +24104,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -23052,7 +24188,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -23168,7 +24304,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -23399,7 +24535,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -23681,7 +24817,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -23798,7 +24934,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -23849,7 +24985,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -24098,7 +25234,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -24149,7 +25285,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -24233,7 +25369,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -24317,7 +25453,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -24434,7 +25570,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -24551,7 +25687,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -24868,7 +26004,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -25018,7 +26154,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -25745,7 +26881,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -25862,7 +26998,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -25946,7 +27082,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -25997,7 +27133,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -26180,7 +27316,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -26264,7 +27400,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -26414,7 +27550,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -26531,7 +27667,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -26648,7 +27784,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -26699,7 +27835,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -26816,7 +27952,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -26933,7 +28069,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27050,7 +28186,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27134,7 +28270,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27284,7 +28420,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27335,7 +28471,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27386,7 +28522,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27470,7 +28606,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27686,7 +28822,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27803,7 +28939,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -27953,7 +29089,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28070,7 +29206,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28187,7 +29323,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28304,7 +29440,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28388,7 +29524,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28472,7 +29608,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28556,7 +29692,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28607,7 +29743,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28691,7 +29827,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28742,7 +29878,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28859,7 +29995,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -28943,7 +30079,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29060,7 +30196,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29144,7 +30280,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29360,7 +30496,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29543,7 +30679,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29627,7 +30763,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29678,7 +30814,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29795,7 +30931,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29912,7 +31048,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -29996,7 +31132,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -30047,7 +31183,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -30098,7 +31234,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -30182,7 +31318,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -30466,7 +31602,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -30750,7 +31886,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -30801,7 +31937,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -30893,7 +32029,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -30944,7 +32080,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -31160,7 +32296,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -31244,7 +32380,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -31427,7 +32563,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -31577,7 +32713,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -31727,7 +32863,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -31877,7 +33013,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32027,7 +33163,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32111,7 +33247,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32195,7 +33331,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32378,7 +33514,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32429,7 +33565,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32480,7 +33616,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32597,7 +33733,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32648,7 +33784,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32699,7 +33835,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32750,7 +33886,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32900,7 +34036,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -32951,7 +34087,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33002,7 +34138,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33119,7 +34255,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33203,7 +34339,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33254,7 +34390,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33437,7 +34573,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33488,7 +34624,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33605,7 +34741,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33656,7 +34792,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -33888,7 +35024,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -34040,7 +35176,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -34192,7 +35328,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -34478,7 +35614,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -34764,7 +35900,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -34916,7 +36052,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -35068,7 +36204,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -35354,7 +36490,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -35640,7 +36776,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -35926,7 +37062,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -35977,7 +37113,7 @@
         "options": [],
         "rule": "True_"
       },
-      "region": "Kalm",
+      "region": "Start",
       "rule": {
         "children": [
           {
@@ -105873,6 +107009,128 @@
   ],
   "options": [
     {
+      "default": "kalm",
+      "help": "",
+      "key": "start_location",
+      "kind": "choice",
+      "name": "Start location",
+      "values": [
+        "draw",
+        "kalm",
+        "sector5",
+        "junon",
+        "fort_condor",
+        "costa_del_sol",
+        "north_corel",
+        "gongaga",
+        "cosmo_canyon",
+        "nibelheim",
+        "rocket_town",
+        "wutai",
+        "bone_village",
+        "icicle_inn",
+        "mideel"
+      ]
+    },
+    {
+      "default": true,
+      "help": "Kalm can be drawn.",
+      "key": "start_random_kalm",
+      "kind": "toggle",
+      "name": "Kalm"
+    },
+    {
+      "default": true,
+      "help": "Sector 5 can be drawn.",
+      "key": "start_random_sector5",
+      "kind": "toggle",
+      "name": "Sector 5"
+    },
+    {
+      "default": true,
+      "help": "Junon can be drawn.",
+      "key": "start_random_junon",
+      "kind": "toggle",
+      "name": "Junon"
+    },
+    {
+      "default": true,
+      "help": "Fort Condor can be drawn.",
+      "key": "start_random_fort_condor",
+      "kind": "toggle",
+      "name": "Fort Condor"
+    },
+    {
+      "default": true,
+      "help": "Costa del Sol can be drawn.",
+      "key": "start_random_costa_del_sol",
+      "kind": "toggle",
+      "name": "Costa del Sol"
+    },
+    {
+      "default": true,
+      "help": "North Corel can be drawn.",
+      "key": "start_random_north_corel",
+      "kind": "toggle",
+      "name": "North Corel"
+    },
+    {
+      "default": true,
+      "help": "Gongaga can be drawn.",
+      "key": "start_random_gongaga",
+      "kind": "toggle",
+      "name": "Gongaga"
+    },
+    {
+      "default": true,
+      "help": "Cosmo Canyon can be drawn.",
+      "key": "start_random_cosmo_canyon",
+      "kind": "toggle",
+      "name": "Cosmo Canyon"
+    },
+    {
+      "default": true,
+      "help": "Nibelheim can be drawn.",
+      "key": "start_random_nibelheim",
+      "kind": "toggle",
+      "name": "Nibelheim"
+    },
+    {
+      "default": true,
+      "help": "Rocket Town can be drawn.",
+      "key": "start_random_rocket_town",
+      "kind": "toggle",
+      "name": "Rocket Town"
+    },
+    {
+      "default": true,
+      "help": "Wutai can be drawn.",
+      "key": "start_random_wutai",
+      "kind": "toggle",
+      "name": "Wutai"
+    },
+    {
+      "default": true,
+      "help": "Bone Village can be drawn.",
+      "key": "start_random_bone_village",
+      "kind": "toggle",
+      "name": "Bone Village"
+    },
+    {
+      "default": true,
+      "help": "Icicle Inn can be drawn.",
+      "key": "start_random_icicle_inn",
+      "kind": "toggle",
+      "name": "Icicle Inn"
+    },
+    {
+      "default": true,
+      "help": "Mideel can be drawn.",
+      "key": "start_random_mideel",
+      "kind": "toggle",
+      "name": "Mideel"
+    },
+    {
       "default": "sephiroth",
       "help": "",
       "key": "goal",
@@ -106147,11 +107405,11 @@
       "name": "Town keys"
     },
     {
-      "default": 13,
+      "default": 14,
       "help": "Towns that need their key.",
       "key": "locked_towns",
       "kind": "range",
-      "max": 13,
+      "max": 14,
       "min": 1,
       "min_label": null,
       "name": "Locked towns"
@@ -106951,6 +108209,202 @@
       "exits": [
         {
           "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "kalm"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Kalm"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "sector5"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Sector 5"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "junon"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Junon"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "fort_condor"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Fort Condor"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "costa_del_sol"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Costa del Sol"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "north_corel"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "North Corel"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "gongaga"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Gongaga"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "cosmo_canyon"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Cosmo Canyon"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "nibelheim"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Nibelheim"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "rocket_town"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Rocket Town"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "wutai"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Wutai"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "bone_village"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Bone Village"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "icicle_inn"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Icicle Inn"
+        },
+        {
+          "rule": {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "start_location",
+              "value": "mideel"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          "to": "Mideel"
+        },
+        {
+          "rule": {
             "args": {},
             "filtered_resolution": false,
             "options": [],
@@ -106959,19 +108413,24 @@
           "to": "Random Encounters"
         }
       ],
+      "group": "Start",
+      "key": "start",
+      "name": "Start",
+      "start": true
+    },
+    {
+      "exits": [],
       "group": "Kalm",
       "key": "kalm",
       "name": "Kalm",
-      "start": true,
-      "start_key": "Kalm Key"
+      "start": false
     },
     {
       "exits": [],
       "group": "Random Encounters",
       "key": "random_encounters",
       "name": "Random Encounters",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107036,24 +108495,21 @@
       "group": "Chocobo Farm",
       "key": "chocobo_farm",
       "name": "Chocobo Farm",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Mythril Mine",
       "key": "mythril_mine",
       "name": "Mythril Mine",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Fort Condor",
       "key": "fort_condor",
       "name": "Fort Condor",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107079,8 +108535,7 @@
       "group": "Junon",
       "key": "junon",
       "name": "Junon",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107112,8 +108567,7 @@
       "group": "Cargo Ship",
       "key": "cargo_ship",
       "name": "Cargo Ship",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107130,8 +108584,7 @@
       "group": "Costa del Sol",
       "key": "costa_del_sol",
       "name": "Costa del Sol",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107148,8 +108601,7 @@
       "group": "Junon",
       "key": "underwater_reactor",
       "name": "Underwater Reactor",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107223,24 +108675,21 @@
       "group": "Northern Cave",
       "key": "northern_cave",
       "name": "Northern Cave",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Old Man's House",
       "key": "old_mans_house",
       "name": "Old Man's House",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Weapon Seller",
       "key": "weapon_seller",
       "name": "Weapon Seller",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107257,8 +108706,7 @@
       "group": "Mt. Corel",
       "key": "mt_corel_front",
       "name": "Mt. Corel",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107278,8 +108726,7 @@
       "group": "Mt. Corel",
       "key": "mt_corel_back",
       "name": "Mt. Corel Back",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107311,8 +108758,7 @@
       "group": "North Corel",
       "key": "north_corel",
       "name": "North Corel",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107329,24 +108775,21 @@
       "group": "Gold Saucer",
       "key": "gold_saucer",
       "name": "Gold Saucer",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Corel Prison",
       "key": "corel_prison",
       "name": "Corel Prison",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Gongaga",
       "key": "gongaga",
       "name": "Gongaga",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107407,40 +108850,35 @@
       "group": "Cosmo Canyon",
       "key": "cosmo_canyon",
       "name": "Cosmo Canyon",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Cosmo Canyon",
       "key": "huge_materia_room",
       "name": "Huge Materia Room",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Cosmo Canyon",
       "key": "cave_of_the_gi",
       "name": "Cave of the Gi",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Nibelheim",
       "key": "nibelheim",
       "name": "Nibelheim",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Mt. Nibel",
       "key": "mt_nibel",
       "name": "Mt. Nibel",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107460,72 +108898,63 @@
       "group": "Rocket Town",
       "key": "rocket_town",
       "name": "Rocket Town",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Rocket Town",
       "key": "rocket",
       "name": "Rocket",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Ancient Forest",
       "key": "ancient_forest",
       "name": "Ancient Forest",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Lucrecia's Cave",
       "key": "lucrecias_cave",
       "name": "Lucrecia's Cave",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Materia Caves",
       "key": "materia_cave_wutai",
       "name": "Materia Cave (Wutai)",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Materia Caves",
       "key": "materia_cave_corel",
       "name": "Materia Cave (Corel)",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Materia Caves",
       "key": "materia_cave_east",
       "name": "Materia Cave (East)",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Materia Caves",
       "key": "materia_cave_north",
       "name": "Materia Cave (North)",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Wutai",
       "key": "wutai",
       "name": "Wutai",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107545,8 +108974,7 @@
       "group": "Temple of the Ancients",
       "key": "temple_of_the_ancients",
       "name": "Temple of the Ancients",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107563,8 +108991,7 @@
       "group": "Temple of the Ancients",
       "key": "temple_of_the_ancients_inside",
       "name": "Temple of the Ancients Inside",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107581,8 +109008,7 @@
       "group": "Bone Village",
       "key": "bone_village",
       "name": "Bone Village",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107630,8 +109056,7 @@
       "group": "Bone Village",
       "key": "sleeping_forest",
       "name": "Sleeping Forest",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107651,8 +109076,7 @@
       "group": "Forgotten Capital",
       "key": "corel_valley",
       "name": "Corel Valley",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107672,8 +109096,7 @@
       "group": "Forgotten Capital",
       "key": "forgotten_capital",
       "name": "Forgotten Capital",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107690,16 +109113,14 @@
       "group": "Forgotten Capital",
       "key": "forgotten_capital_altar",
       "name": "Forgotten Capital Altar",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Icicle Inn",
       "key": "icicle_inn",
       "name": "Icicle Inn",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107719,8 +109140,7 @@
       "group": "Great Glacier",
       "key": "great_glacier",
       "name": "Great Glacier",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107749,8 +109169,7 @@
       "group": "Gaea's Cliff",
       "key": "gaeas_cliff",
       "name": "Gaea's Cliff",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107776,8 +109195,7 @@
       "group": "Whirlwind Maze",
       "key": "whirlwind_maze",
       "name": "Whirlwind Maze",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107794,24 +109212,21 @@
       "group": "Gelnika",
       "key": "gelnika",
       "name": "Gelnika",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Chocobo Sage",
       "key": "chocobo_sage",
       "name": "Chocobo Sage",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Mideel",
       "key": "mideel",
       "name": "Mideel",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107837,8 +109252,7 @@
       "group": "Midgar",
       "key": "midgar_raid",
       "name": "Midgar Raid",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107867,8 +109281,7 @@
       "group": "Midgar",
       "key": "sector0",
       "name": "Sector 0",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107885,8 +109298,7 @@
       "group": "Midgar",
       "key": "shinra_building",
       "name": "Shinra Building",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -107927,8 +109339,7 @@
       "group": "Midgar",
       "key": "sector5_outskirts",
       "name": "Sector 5 Outskirts",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108118,16 +109529,14 @@
       "group": "Midgar",
       "key": "sector5",
       "name": "Sector 5",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "Midgar",
       "key": "honey_bee_inn",
       "name": "Honey Bee Inn",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108153,8 +109562,7 @@
       "group": "Midgar",
       "key": "corneo_mansion",
       "name": "Corneo Mansion",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108180,8 +109588,7 @@
       "group": "Midgar",
       "key": "sector7",
       "name": "Sector 7",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108198,8 +109605,7 @@
       "group": "Midgar",
       "key": "reactor1",
       "name": "Mako Reactor 1",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108216,8 +109622,7 @@
       "group": "Midgar",
       "key": "reactor5",
       "name": "Mako Reactor 5",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108237,8 +109642,7 @@
       "group": "World Map",
       "key": "world_ancient_forest",
       "name": "Ancient Forest Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108270,8 +109674,7 @@
       "group": "World Map",
       "key": "world_bone_village",
       "name": "Bone Village Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108291,8 +109694,7 @@
       "group": "World Map",
       "key": "world_chocobo_sage",
       "name": "Chocobo Sage Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108312,8 +109714,7 @@
       "group": "World Map",
       "key": "world_corel_valley_cave",
       "name": "Corel Valley Cave Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108369,8 +109770,7 @@
       "group": "World Map",
       "key": "world_cosmo_canyon",
       "name": "Cosmo Canyon Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108402,8 +109802,7 @@
       "group": "World Map",
       "key": "world_costa_del_sol",
       "name": "Costa del Sol Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108423,16 +109822,14 @@
       "group": "World Map",
       "key": "world_forgotten_capital",
       "name": "Forgotten Capital Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "World Map",
       "key": "world_icicle_inn_back",
       "name": "Icicle Inn Back Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108464,8 +109861,7 @@
       "group": "World Map",
       "key": "world_junon",
       "name": "Junon Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108548,8 +109944,7 @@
       "group": "World Map",
       "key": "world_kalm",
       "name": "Kalm Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108569,40 +109964,35 @@
       "group": "World Map",
       "key": "world_lucrecias_cave",
       "name": "Lucrecia's Cave Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "World Map",
       "key": "world_materia_cave_corel",
       "name": "Materia Cave Corel Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "World Map",
       "key": "world_materia_cave_east",
       "name": "Materia Cave East Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "World Map",
       "key": "world_materia_cave_north",
       "name": "Materia Cave North Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "World Map",
       "key": "world_materia_cave_wutai",
       "name": "Materia Cave Wutai Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108622,8 +110012,7 @@
       "group": "World Map",
       "key": "world_mideel",
       "name": "Mideel Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108643,8 +110032,7 @@
       "group": "World Map",
       "key": "world_mythril_mine",
       "name": "Mythril Mine Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108706,8 +110094,7 @@
       "group": "World Map",
       "key": "world_mythril_mine_condor_side",
       "name": "Mythril Mine Condor Side Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108751,16 +110138,14 @@
       "group": "World Map",
       "key": "world_nibelheim",
       "name": "Nibelheim Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [],
       "group": "World Map",
       "key": "world_nibelheim_back",
       "name": "Nibelheim Back Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108816,8 +110201,7 @@
       "group": "World Map",
       "key": "world_north_corel",
       "name": "North Corel Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108837,8 +110221,7 @@
       "group": "World Map",
       "key": "world_old_mans_house",
       "name": "Old Man's House Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108870,8 +110253,7 @@
       "group": "World Map",
       "key": "world_rocket_town",
       "name": "Rocket Town Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108903,8 +110285,7 @@
       "group": "World Map",
       "key": "world_temple_of_the_ancients",
       "name": "Temple of the Ancients Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108948,8 +110329,7 @@
       "group": "World Map",
       "key": "world_weapon_seller",
       "name": "Weapon Seller Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -108981,8 +110361,7 @@
       "group": "World Map",
       "key": "world_wutai",
       "name": "Wutai Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -109035,8 +110414,7 @@
       "group": "World Map",
       "key": "world_buggy",
       "name": "Buggy",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -109357,8 +110735,7 @@
       "group": "World Map",
       "key": "world_chocobo_black",
       "name": "Black Chocobo Ride",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -109546,8 +110923,7 @@
       "group": "World Map",
       "key": "world_chocobo_blue",
       "name": "Blue Chocobo Ride",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -109877,8 +111253,7 @@
       "group": "World Map",
       "key": "world_chocobo_gold",
       "name": "Gold Chocobo Ride",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -109940,8 +111315,7 @@
       "group": "World Map",
       "key": "world_chocobo_green",
       "name": "Green Chocobo Ride",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -110258,8 +111632,7 @@
       "group": "World Map",
       "key": "world_highwind",
       "name": "Highwind",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -110580,8 +111953,7 @@
       "group": "World Map",
       "key": "world_highwind_chocobo_black",
       "name": "Highwind with Black Chocobo",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -110805,8 +112177,7 @@
       "group": "World Map",
       "key": "world_highwind_chocobo_blue",
       "name": "Highwind with Blue Chocobo",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -111136,8 +112507,7 @@
       "group": "World Map",
       "key": "world_highwind_chocobo_gold",
       "name": "Highwind with Gold Chocobo",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -111397,8 +112767,7 @@
       "group": "World Map",
       "key": "world_highwind_chocobo_green",
       "name": "Highwind with Green Chocobo",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -111442,8 +112811,7 @@
       "group": "World Map",
       "key": "world_submarine",
       "name": "Submarine",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -111553,8 +112921,7 @@
       "group": "World Map",
       "key": "world_tiny_bronco",
       "name": "Tiny Bronco",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -111580,8 +112947,7 @@
       "group": "World Map",
       "key": "world_wild_chocobo_kalm",
       "name": "Wild Chocobo in Kalm Area",
-      "start": false,
-      "start_key": null
+      "start": false
     },
     {
       "exits": [
@@ -111598,11 +112964,121 @@
       "group": "World Map",
       "key": "world_wild_chocobo_mythril_mine_condor_side",
       "name": "Wild Chocobo in Mythril Mine Condor Side Area",
-      "start": false,
-      "start_key": null
+      "start": false
     }
   ],
-  "version": "186770467ee52dbe",
+  "start_locations": [
+    {
+      "area_key": "Kalm Key",
+      "early": [],
+      "key": "kalm",
+      "region": "Kalm"
+    },
+    {
+      "area_key": "Midgar Key",
+      "early": [],
+      "key": "sector5",
+      "region": "Sector 5"
+    },
+    {
+      "area_key": "Junon Key",
+      "early": [],
+      "key": "junon",
+      "region": "Junon"
+    },
+    {
+      "area_key": "Fort Condor Key",
+      "early": [
+        "Highwind",
+        "Tiny Bronco"
+      ],
+      "key": "fort_condor",
+      "region": "Fort Condor"
+    },
+    {
+      "area_key": "Costa del Sol Key",
+      "early": [],
+      "key": "costa_del_sol",
+      "region": "Costa del Sol"
+    },
+    {
+      "area_key": "North Corel Key",
+      "early": [
+        "Highwind",
+        "Tiny Bronco",
+        "Buggy"
+      ],
+      "key": "north_corel",
+      "region": "North Corel"
+    },
+    {
+      "area_key": "Gongaga Key",
+      "early": [
+        "Highwind",
+        "Tiny Bronco",
+        "Buggy"
+      ],
+      "key": "gongaga",
+      "region": "Gongaga"
+    },
+    {
+      "area_key": "Cosmo Canyon Key",
+      "early": [
+        "Highwind",
+        "Tiny Bronco",
+        "Buggy"
+      ],
+      "key": "cosmo_canyon",
+      "region": "Cosmo Canyon"
+    },
+    {
+      "area_key": "Nibelheim Key",
+      "early": [],
+      "key": "nibelheim",
+      "region": "Nibelheim"
+    },
+    {
+      "area_key": "Rocket Town Key",
+      "early": [],
+      "key": "rocket_town",
+      "region": "Rocket Town"
+    },
+    {
+      "area_key": "Wutai Key",
+      "early": [
+        "Highwind",
+        "Tiny Bronco"
+      ],
+      "key": "wutai",
+      "region": "Wutai"
+    },
+    {
+      "area_key": "Bone Village Key",
+      "early": [
+        "Highwind",
+        "Tiny Bronco"
+      ],
+      "key": "bone_village",
+      "region": "Bone Village"
+    },
+    {
+      "area_key": "Icicle Inn Key",
+      "early": [
+        "Highwind"
+      ],
+      "key": "icicle_inn",
+      "region": "Icicle Inn"
+    },
+    {
+      "area_key": "Mideel Key",
+      "early": [
+        "Highwind"
+      ],
+      "key": "mideel",
+      "region": "Mideel"
+    }
+  ],
+  "version": "af192957cdd458f7",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

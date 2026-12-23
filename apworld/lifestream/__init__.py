@@ -33,8 +33,9 @@ KIND_OPTIONS = {"original": "locations_original", "boss": "locations_boss", "ene
 
 # Pairs of range options where the first must not exceed the second.
 LIMITS = [("huge_materia_needed", "huge_materia_total"), ("holy_needed", "holy_total")]
-# Item name of the start region's area key, which is never locked, or None.
-START_KEY: str | None = next((region["start_key"] for region in DEFINITION.get("regions", []) if region["start"]), None)
+# Start locations by key, and the option value that draws one.
+START_LOCATIONS: dict[str, dict[str, Any]] = {start["key"]: start for start in DEFINITION["start_locations"]}
+RANDOM_START = "draw"
 
 CHARACTER_GROUP = "Characters"
 VICTORY = "victory"
@@ -83,7 +84,7 @@ class LifestreamLocation(Location):
 
 class LifestreamWorld(World):
     """Final Fantasy VII in Lifestream, as an open world: the game starts in
-    Kalm at the end of the story, and items, characters and vehicles open the
+    a town at the end of the story, and items, characters and vehicles open the
     world."""
 
     game = "Lifestream"
@@ -109,20 +110,31 @@ class LifestreamWorld(World):
             return option.current_key
         return int(option.value)
 
+    start: str
     roster: list[str]
     open_keys: list[str]
     boss_map: dict[int, int]
     formation_map: dict[int, int]
     entrance_map: dict[int, int]
 
+    def draw_start(self) -> str:
+        """Draws the start location, as the game's `draw_start`, and returns its key."""
+        value = self.option_value("start_location")
+        if value != RANDOM_START:
+            return str(value)
+        enabled = [key for key in START_LOCATIONS if self.option_value(f"start_random_{key}")]
+        if not enabled:
+            raise OptionError("Lifestream: turn on a random start location")
+        return self.random.choice(enabled)
+
     def draw_open_keys(self) -> list[str]:
         """Draws the locked areas, as the game's `draw_open_keys`, and returns
-        the item keys of the area keys owned from the start: the start key,
+        the item keys of the area keys owned from the start: the key of the start location,
         every key of a group whose toggle is off and the keys that the draw
         leaves open."""
         groups: dict[tuple[str, str | None], list[str]] = {}
         for item in DEFINITION["items"]:
-            if item["key_toggle"] and item["name"] != START_KEY:
+            if item["key_toggle"] and item["name"] != START_LOCATIONS[self.start]["area_key"]:
                 groups.setdefault((item["key_toggle"], item["key_locked_count"]), []).append(item["key"])
         locked: set[str] = set()
         for (toggle, count_option), keys in groups.items():
@@ -171,14 +183,14 @@ class LifestreamWorld(World):
         """Draws the areas of the entrance shuffle, as the game's
         `draw_entrance_map`, and returns the area destination by trigger
         destination: a permutation of the world entrances other than the
-        entrance of the start region, empty while the option is off. A
+        entrances of the start location, empty while the option is off. A
         trigger without an arrival, where the party returns on its vehicle,
         takes a closed area first, so that no other way leads the party out
         at that arrival."""
         if not self.option_value("entrance_shuffle"):
             return {}
-        start = {region["name"] for region in DEFINITION["regions"] if region["start"]}
-        pool = [entrance for entrance in DEFINITION["world_entrances"] if entrance["region"] not in start]
+        start = START_LOCATIONS[self.start]["region"]
+        pool = [entrance for entrance in DEFINITION["world_entrances"] if entrance["region"] != start]
         areas = [entrance["destination"] for entrance in pool]
         closed = {entrance["destination"] for entrance in pool if entrance["closed"]}
         drawn: dict[int, int] = {}
@@ -238,6 +250,10 @@ class LifestreamWorld(World):
         for needed, total in LIMITS:
             if self.option_value(needed) > self.option_value(total):
                 raise OptionError(f"Lifestream: option {needed} is above {total}")
+        # The rules test the option for the drawn location, so the draw
+        # replaces its value. The slot data then holds the drawn location.
+        self.start = self.draw_start()
+        self.options.start_location.value = self.options.start_location.options[self.start]
         if passthrough:
             self.roster = list(passthrough.get("roster", []))
             self.open_keys = list(passthrough.get("open_keys", []))
@@ -260,6 +276,10 @@ class LifestreamWorld(World):
         # The keys of the open areas are owned from the start too.
         for name in self.open_key_names():
             self.multiworld.push_precollected(self.create_item(name))
+        # A town with few locations gets one of its ways out early in this world.
+        early = START_LOCATIONS[self.start]["early"]
+        if early and not passthrough:
+            self.multiworld.local_early_items[self.player][self.random.choice(early)] = 1
         # Items whose start rule holds, as the game's `start_items`.
         for name in self.start_item_names():
             self.multiworld.push_precollected(self.create_item(name))
@@ -477,6 +497,7 @@ class LifestreamWorld(World):
             "format": DEFINITION["format"],
             "version": DEFINITION["version"],
             "options": {option["key"]: self.option_value(option["key"]) for option in DEFINITION["options"]},
+            "start": self.start,
             "roster": self.roster,
             "open_keys": self.open_keys,
             "boss_map": self.boss_map,
