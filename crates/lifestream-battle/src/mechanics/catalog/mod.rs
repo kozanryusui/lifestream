@@ -9,7 +9,11 @@ pub(crate) mod assets;
 mod enemy;
 pub(crate) mod party;
 
-use super::combatant::{enemy::PreparedEnemies, state::CombatBundle, ActorSource};
+use super::combatant::{
+    enemy::{PreparedEnemies, ScriptHp},
+    state::CombatBundle,
+    ActorSource,
+};
 use crate::camera::scene::{self, CameraSetup};
 use crate::checks::{EnemyStatParameters, LevelScaling, ScalingExemption};
 use crate::outcome::reward::EnemyRewards;
@@ -21,7 +25,7 @@ use bevy::prelude::*;
 use lifestream_formats::battle::{AiArenaLayout, AiScriptArena};
 use lifestream_formats::{BattleLayout, Scene};
 use lifestream_vm_battle::BattleProgram;
-use std::{f32::consts::PI, sync::Arc};
+use std::{f32::consts::PI, ops::RangeInclusive, sync::Arc};
 
 /// Holds the battle data that every encounter reads.
 ///
@@ -165,6 +169,11 @@ const STRENGTH_PER_LEVEL: f32 = 2.13;
 /// From their scene levels, a scaling toward level 99 would give Ruby Weapon
 /// about 3.5 million HP. At level 99 they keep the stats of the scene data.
 const RATED_LEVELS: [(u16, u8); 2] = [(11, 99), (12, 99)];
+
+/// Enemies whose scripts see their HP in the range of the scene data at every
+/// level scaling and stat percentage: Ultimate Weapon. Its scripts carry the HP
+/// from fight to fight in the save and flee at fixed HP amounts.
+const CARRIED_HP: RangeInclusive<u16> = 333..=336;
 
 /// Returns the typical magic attack power of an enemy of `level` as a factor.
 ///
@@ -388,6 +397,7 @@ pub(crate) fn formation_view(
             combat.stats.attack = (combat.stats.attack * 125 / 100).min(255);
             combat.stats.magic = (combat.stats.magic * 125 / 100).min(255);
         }
+        let scene_hp = member.combat.vitals.0.hp_max;
         if let Some(scaling) = &enemy_stats.level {
             let exemption = enemy_stats
                 .exemptions
@@ -439,6 +449,12 @@ pub(crate) fn formation_view(
             // Construction doubles the Defense bytes; the byte scales first.
             stats.defense = byte(stats.defense / 2) * 2;
             stats.magic_defense = byte(stats.magic_defense / 2) * 2;
+        }
+        if CARRIED_HP.contains(&enemy_id) {
+            member.script_hp = Some(ScriptHp {
+                scene: scene_hp,
+                scaled: member.combat.vitals.0.hp_max,
+            });
         }
         combat.members.push(member);
         let reversed = match layout {

@@ -42,6 +42,8 @@ pub(crate) struct EnemySetup {
     pub group: u8,
     /// Scene-defined encoded name transferred to the actor at construction.
     pub name: Vec<Character>,
+    /// HP range of the enemy scripts; absent when they see the live HP.
+    pub script_hp: Option<ScriptHp>,
     /// Starting live combat values owned by the eventual actor.
     pub combat: CombatBundle,
     /// Live reward values and definition-owned drops transferred to the enemy actor.
@@ -59,6 +61,38 @@ pub(crate) struct EnemyMember {
     pub ordinal: u8,
     /// Scene-defined encoded name retained through actor presentation changes.
     pub name: Vec<Character>,
+}
+
+/// Converts between the live HP of a scaled enemy and the HP its scripts see.
+///
+/// The scripts keep the HP range of the scene data, so their fixed HP amounts
+/// mean the same share of the HP at every scaling.
+#[derive(Component, Debug, Clone, Copy)]
+pub(crate) struct ScriptHp {
+    /// Maximum HP of the scene data.
+    pub scene: u32,
+    /// Maximum HP after scaling.
+    pub scaled: u32,
+}
+
+impl ScriptHp {
+    /// Returns the HP that scripts see for the live amount `hp`.
+    ///
+    /// This is the least amount that [`ScriptHp::live_hp`] converts to `hp` or
+    /// more, so an amount at a script limit stays within the limit after the save.
+    pub(crate) fn script_hp(&self, hp: u32) -> u32 {
+        let Some(below) = hp.checked_sub(1) else {
+            return 0;
+        };
+        let script = u64::from(below) * u64::from(self.scene) / u64::from(self.scaled.max(1)) + 1;
+        u32::try_from(script).unwrap_or(u32::MAX)
+    }
+
+    /// Returns the live amount for the HP `hp` that a script wrote, rounded up.
+    pub(crate) fn live_hp(&self, hp: u32) -> u32 {
+        let live = (u64::from(hp) * u64::from(self.scaled)).div_ceil(u64::from(self.scene.max(1)));
+        u32::try_from(live).unwrap_or(u32::MAX)
+    }
 }
 
 /// Installs enemy combat components during scene construction in [`Last`] after actor registration.
@@ -136,6 +170,9 @@ pub(crate) fn install(
             }
             if setup.combat.flags.hosts_child_streams {
                 commands.entity(entity).insert(ChildStreams);
+            }
+            if let Some(script_hp) = setup.script_hp {
+                commands.entity(entity).insert(script_hp);
             }
             commands.entity(entity).insert((
                 setup.combat,

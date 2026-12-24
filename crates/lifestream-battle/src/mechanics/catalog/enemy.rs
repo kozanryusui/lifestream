@@ -87,6 +87,7 @@ pub(super) fn prepare(
         enemy,
         group,
         name: definition.name.text.clone(),
+        script_hp: None,
         rewards: EnemyRewards {
             experience: definition.exp,
             gil: definition.gil,
