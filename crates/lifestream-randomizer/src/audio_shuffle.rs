@@ -7,8 +7,12 @@
 //!
 //! | Audio | Groups |
 //! | --- | --- |
-//! | Music | One-shot tracks ([`ONE_SHOT_TRACKS`]), repeating tracks |
+//! | Music | Short one-shot tracks ([`SHORT_TRACKS`]), long one-shot tracks ([`LONG_TRACKS`]), repeating tracks |
 //! | Sounds | The [`SoundKind`] values: repeating, streamed and short sounds |
+//!
+//! Scenes such as a night at an inn wait for a short song, so long songs never
+//! replace it. The two songs of the ending ([`ENDING_TRACKS`]) keep their place,
+//! as they last about 7 and 8 minutes.
 //!
 //! The draws use the game seed with their own salts and read nothing else of
 //! the game, so the item placement and the logic stay the same. The same
@@ -32,13 +36,18 @@ use log::info;
 /// Highest music ID of `music.idx`; the IDs start at 1.
 const TRACK_COUNT: u16 = 98;
 
-/// Music IDs of the tracks that play once and then end; all other tracks
-/// repeat.
+/// Music IDs of the tracks that play once and last up to 24 seconds.
 ///
-/// The music files of these tracks have no loop start: 5 `fanfare`, 14 `tb`,
-/// 22 `walz`, 48 `cannon`, 57 `yado`, 89 `ro`, 90 `jyro`, 92 `riku`, 93 `si`,
-/// 94 `mogu`, 96 `fin` and 98 `roll`.
-const ONE_SHOT_TRACKS: [u16; 12] = [5, 14, 22, 48, 57, 89, 90, 92, 93, 94, 96, 98];
+/// The music files of all one-shot tracks have no loop start. These are 5
+/// `fanfare`, 22 `walz`, 57 `yado` (the inn), 92 `riku`, 93 `si` and 94 `mogu`.
+const SHORT_TRACKS: [u16; 6] = [5, 22, 57, 92, 93, 94];
+
+/// Music IDs of the tracks that play once and last between 40 seconds and
+/// 2.5 minutes: 14 `tb`, 48 `cannon`, 89 `ro` and 90 `jyro`.
+const LONG_TRACKS: [u16; 4] = [14, 48, 89, 90];
+
+/// Music IDs of the ending, which play once: 96 `fin` and 98 `roll`.
+const ENDING_TRACKS: [u16; 2] = [96, 98];
 
 /// Salt of the music draws.
 const MUSIC_SALT: u64 = 0x4d55_5349_4300_0000;
@@ -79,9 +88,17 @@ pub(crate) fn sync_audio_shuffle(
     *applied = key;
 
     tracks.substitutes = if music {
-        let (one_shot, repeating): (Vec<u16>, Vec<u16>) =
-            (1..=TRACK_COUNT).partition(|track| ONE_SHOT_TRACKS.contains(track));
-        shuffle_groups(&[one_shot, repeating], seed ^ MUSIC_SALT)
+        let repeating = (1..=TRACK_COUNT)
+            .filter(|track| {
+                !SHORT_TRACKS.contains(track)
+                    && !LONG_TRACKS.contains(track)
+                    && !ENDING_TRACKS.contains(track)
+            })
+            .collect();
+        shuffle_groups(
+            &[SHORT_TRACKS.to_vec(), LONG_TRACKS.to_vec(), repeating],
+            seed ^ MUSIC_SALT,
+        )
     } else {
         HashMap::new()
     };
