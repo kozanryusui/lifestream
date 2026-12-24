@@ -257,7 +257,11 @@ impl Plugin for RandomizerPlugin {
                     stables::sync_chocobo_catch,
                     diamond::sync_ultimate_weapon.run_if(resource_exists::<GameMemory>),
                     battle::sync_weapon_flags.run_if(resource_exists::<GameMemory>),
-                    (session::repair_vehicles, diamond::repair_diamond_weapon)
+                    (
+                        session::repair_vehicles,
+                        diamond::repair_diamond_weapon,
+                        diamond::prepare_ultimate_weapon,
+                    )
                         .chain()
                         .run_if(resource_exists::<RandomizerSession>)
                         .run_if(resource_exists::<WorldArrival>),
