@@ -379,7 +379,8 @@ key = "boss_shuffle_emerald"
 name = "Emerald WEAPON"
 page = "locations"
 help = "Emerald WEAPON takes part in the boss shuffle."
-visible = 'option.boss_shuffle & option.goal != "weapon_hunt"'
+visible = '''option.boss_shuffle & option.locations_boss & option.weapon_checks
+    & option.goal != "weapon_hunt"'''
 indent = 1
 kind = "toggle"
 default = false
@@ -389,7 +390,8 @@ key = "boss_shuffle_ruby"
 name = "Ruby WEAPON"
 page = "locations"
 help = "Ruby WEAPON takes part in the boss shuffle."
-visible = 'option.boss_shuffle & option.goal != "weapon_hunt"'
+visible = '''option.boss_shuffle & option.locations_boss & option.weapon_checks
+    & option.goal != "weapon_hunt"'''
 indent = 1
 kind = "toggle"
 default = false

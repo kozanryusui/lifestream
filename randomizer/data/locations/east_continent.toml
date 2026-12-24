@@ -1041,8 +1041,7 @@ vanilla = "elixir"
 binding = { battle = { formation = 807, context = "qb" } }
 
 # The WEAPON checks are off with the Weapon Hunt goal, whose aim they are.
-# A WEAPON that takes part in the boss shuffle is always a check, as every
-# boss of the shuffle.
+# Only a WEAPON that is a check can take part in the boss shuffle.
 #
 # Emerald WEAPON swims underwater while a submarine is owned and touches the
 # submarine; the fight is formation 984 with a 20 minute countdown (986
@@ -1055,8 +1054,7 @@ id = 2222
 name = "Boss: Emerald WEAPON"
 region = "world_submarine"
 kind = "boss"
-pool = '''(option.weapon_checks | (option.boss_shuffle & option.boss_shuffle_emerald))
-    & option.goal != "weapon_hunt"'''
+pool = 'option.locations_boss & option.weapon_checks & option.goal != "weapon_hunt"'
 requires = "underwater"
 vanilla = "earth_harp"
 binding = { battle = { formation = 984, alternates = [986], context = "world", shuffle_option = "boss_shuffle_emerald" } }
@@ -1092,8 +1090,7 @@ name = "Boss: Ruby WEAPON"
 region = "world_highwind"
 kind = "boss"
 requires = "highwind & event.ultimate_weapon"
-pool = '''(option.weapon_checks | (option.boss_shuffle & option.boss_shuffle_ruby))
-    & option.goal != "weapon_hunt"'''
+pool = 'option.locations_boss & option.weapon_checks & option.goal != "weapon_hunt"'
 vanilla = "desert_rose"
 binding = { battle = { formation = 982, context = "world", shuffle_option = "boss_shuffle_ruby" } }
 

@@ -72,11 +72,11 @@ party members.
 - The locations that hold random items: chests and events, boss drops,
   Emerald and Ruby WEAPON, enemy drops (once per enemy), shop checks, Gold
   Saucer minigame prizes and Huge Materia merges.
-- Boss shuffle starts another boss in each boss fight. Two options, off by
-  default, let Emerald WEAPON and Ruby WEAPON take part. They can then stand
-  in an early boss fight, so keep the level scaling on. Enemy shuffle swaps the
-  random encounters with each other. The Ghost Ship below Junon stays in
-  place, because it holds the Guide Book.
+- Boss shuffle starts another boss in each boss fight. If Emerald and Ruby
+  WEAPON hold random items, two options, off by default, let them take part.
+  They can then stand in an early boss fight, so keep the level scaling on.
+  Enemy shuffle swaps the random encounters with each other. The Ghost Ship
+  below Junon stays in place, because it holds the Guide Book.
 - The sale of the villa in Costa del Sol is a location, unless you turn it
   off. The villa is then sold from the start.
 - Shop stock keeps the goods of the shops, changes them within their kind or

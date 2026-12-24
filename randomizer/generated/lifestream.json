@@ -84288,51 +84288,26 @@
       "pool": {
         "children": [
           {
-            "children": [
-              {
-                "args": {
-                  "at_least": false,
-                  "negated": false,
-                  "option": "weapon_checks",
-                  "value": null
-                },
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "Option"
-              },
-              {
-                "children": [
-                  {
-                    "args": {
-                      "at_least": false,
-                      "negated": false,
-                      "option": "boss_shuffle",
-                      "value": null
-                    },
-                    "filtered_resolution": false,
-                    "options": [],
-                    "rule": "Option"
-                  },
-                  {
-                    "args": {
-                      "at_least": false,
-                      "negated": false,
-                      "option": "boss_shuffle_emerald",
-                      "value": null
-                    },
-                    "filtered_resolution": false,
-                    "options": [],
-                    "rule": "Option"
-                  }
-                ],
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "And"
-              }
-            ],
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_boss",
+              "value": null
+            },
             "filtered_resolution": false,
             "options": [],
-            "rule": "Or"
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "weapon_checks",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
           },
           {
             "args": {
@@ -84448,51 +84423,26 @@
       "pool": {
         "children": [
           {
-            "children": [
-              {
-                "args": {
-                  "at_least": false,
-                  "negated": false,
-                  "option": "weapon_checks",
-                  "value": null
-                },
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "Option"
-              },
-              {
-                "children": [
-                  {
-                    "args": {
-                      "at_least": false,
-                      "negated": false,
-                      "option": "boss_shuffle",
-                      "value": null
-                    },
-                    "filtered_resolution": false,
-                    "options": [],
-                    "rule": "Option"
-                  },
-                  {
-                    "args": {
-                      "at_least": false,
-                      "negated": false,
-                      "option": "boss_shuffle_ruby",
-                      "value": null
-                    },
-                    "filtered_resolution": false,
-                    "options": [],
-                    "rule": "Option"
-                  }
-                ],
-                "filtered_resolution": false,
-                "options": [],
-                "rule": "And"
-              }
-            ],
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_boss",
+              "value": null
+            },
             "filtered_resolution": false,
             "options": [],
-            "rule": "Or"
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "weapon_checks",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
           },
           {
             "args": {
@@ -112794,7 +112744,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "9e40a71909399e8d",
+  "version": "431abd934078c4e5",
   "world_entrances": [
     {
       "arrival": "Kalm Area",
