@@ -1,0 +1,36 @@
+.language field_patch 1
+.field junin4
+.accept dog 911c9892d4d75ab0 # ./ff7 en
+.accept mihari3 e5f64a4dc689a9e8 # ./ff7 en
+.accept mihari4 1527eae404ae0f47 # ./ff7 en
+
+# The corridor in front of the submarine dock. The submarine is an item of the
+# randomizer, so the way into the dock stays closed. The two guards, whose
+# fight clears the way while the party has no submarine, do not appear. Their
+# dog, which opens the way when the player talks to it, only barks.
+
+entity dog {
+    entry talk {
+        start {
+            animation.play(clip=3)
+            sound.play(sound=248, channel=1)
+            return
+        }
+    }
+}
+
+entity mihari3 {
+    entry main {
+        start {
+            return
+        }
+    }
+}
+
+entity mihari4 {
+    entry main {
+        start {
+            return
+        }
+    }
+}

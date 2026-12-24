@@ -157,6 +157,10 @@ pub const PATCH_FILES: &[(&str, &str)] = &[
         include_str!("../../../randomizer/patches/subin_1b.fpatch"),
     ),
     (
+        "junin4",
+        include_str!("../../../randomizer/patches/junin4.fpatch"),
+    ),
+    (
         "junsbd1",
         include_str!("../../../randomizer/patches/junsbd1.fpatch"),
     ),
