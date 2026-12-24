@@ -93,8 +93,7 @@ impl Default for GrowthParameters {
 /// other stats at 255, their byte range in the scene data. Magic stops at the
 /// largest value of its type too, because the level scaling can exceed a byte.
 /// The scripts of the enemies still see the HP and stats in the range of the
-/// scene data, except those of Bizarro and Safer Sephiroth, which work out their
-/// own. Evade keeps its value; EXP, AP and gil change only with
+/// scene data. Evade keeps its value; EXP, AP and gil change only with
 /// [`LevelScaling::rewards`].
 #[derive(Resource, Debug, Clone, PartialEq, Eq)]
 pub struct EnemyStatParameters {
@@ -167,7 +166,8 @@ pub struct ScalingExemption {
 /// level. A stat of 0 stays 0, except Magic. Luck and Evade keep their values.
 /// The caps are those of [`EnemyStatParameters::percent`]. Enemies of level 0
 /// do not change. Ruby Weapon and its tentacles count as level 99, because
-/// their own levels are far below their strength.
+/// their own levels are far below their strength. The HP of Safer Sephiroth
+/// count as level 61, the level of Jenova SYNTHESIS and Bizarro Sephiroth.
 ///
 /// With [`Self::rewards`], EXP, AP and gil follow the typical rewards of the
 /// two levels in the same way: EXP by `c(T) / c(L)` with

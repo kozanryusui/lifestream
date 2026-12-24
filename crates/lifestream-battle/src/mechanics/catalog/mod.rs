@@ -23,7 +23,7 @@ use bevy::prelude::*;
 use lifestream_formats::battle::{AiArenaLayout, AiScriptArena};
 use lifestream_formats::{BattleLayout, Scene};
 use lifestream_vm_battle::BattleProgram;
-use std::{f32::consts::PI, ops::RangeInclusive, sync::Arc};
+use std::{f32::consts::PI, sync::Arc};
 
 /// Holds the battle data that every encounter reads.
 ///
@@ -168,10 +168,13 @@ const STRENGTH_PER_LEVEL: f32 = 2.13;
 /// about 3.5 million HP. At level 99 they keep the stats of the scene data.
 const RATED_LEVELS: [(u16, u8); 2] = [(11, 99), (12, 99)];
 
-/// Enemies whose scripts write the live stats at every scaling: Bizarro and
-/// Safer Sephiroth. Their scripts work out their HP and stats from the levels
-/// and the progress of the party.
-const SELF_SCALED: RangeInclusive<u16> = 325..=331;
+/// Enemies whose HP stand for another level than their other stats, with that
+/// level: Safer Sephiroth (level 87) takes the level of Jenova SYNTHESIS and
+/// Bizarro Sephiroth.
+///
+/// From level 87, a scaling would give Safer Sephiroth the least HP of the last
+/// bosses. From level 61, the three keep the ratio of their HP.
+const HP_LEVELS: [(u16, u8); 1] = [(331, 61)];
 
 /// Returns the typical magic attack power of an enemy of `level` as a factor.
 ///
@@ -220,10 +223,12 @@ fn typical_gil(level: f32) -> f32 {
 /// stats, and with [`LevelScaling::rewards`] its EXP, AP and gil.
 ///
 /// `level` is the level that the stats of the enemy stand for: its own level
-/// or that of [`RATED_LEVELS`]. `exemption` keeps the enemy out of the
-/// directions it names.
+/// or that of [`RATED_LEVELS`]. `hp_level` is the same for its HP, which move
+/// toward the anchor on their own; see [`HP_LEVELS`]. `exemption` keeps the
+/// enemy out of the directions it names.
 fn scale_to_level(
     level: u8,
+    hp_level: u8,
     combat: &mut CombatBundle,
     rewards: &mut EnemyRewards,
     scaling: &LevelScaling,
@@ -233,19 +238,20 @@ fn scale_to_level(
         return;
     }
     let anchor = scaling.anchor.clamp(1, 99);
-    let share = if anchor > level && !exemption.is_some_and(|exempt| exempt.strengthen) {
-        scaling.strengthen_percent
-    } else if anchor <= level && !exemption.is_some_and(|exempt| exempt.weaken) {
-        scaling.weaken_percent
-    } else {
-        0
+    // The level itself when the enemy does not move.
+    let toward_anchor = |level: u8| {
+        let share = if anchor > level && !exemption.is_some_and(|exempt| exempt.strengthen) {
+            scaling.strengthen_percent
+        } else if anchor <= level && !exemption.is_some_and(|exempt| exempt.weaken) {
+            scaling.weaken_percent
+        } else {
+            0
+        };
+        let gap = f32::from(anchor) - f32::from(level);
+        let share = f32::from(share.min(100)) / 100.0;
+        (f32::from(level) + gap * share).round().clamp(1.0, 99.0)
     };
-    if share == 0 {
-        return;
-    }
-    let gap = f32::from(anchor) - f32::from(level);
-    let share = f32::from(share.min(100)) / 100.0;
-    let target = (f32::from(level) + gap * share).round().clamp(1.0, 99.0);
+    let target = toward_anchor(level);
     let ratio = target / f32::from(level);
     let strengthens = target > f32::from(level);
     let levels = target - f32::from(level);
@@ -272,11 +278,15 @@ fn scale_to_level(
             .round()
             .clamp(1.0, 255.0) as u16
     };
+    let vitals = &mut combat.vitals.0;
+    let hp_factor = typical_hp(toward_anchor(hp_level)) / typical_hp(f32::from(hp_level));
+    vitals.hp_max = multiply(vitals.hp_max, hp_factor, u32::MAX);
+    vitals.hp = vitals.hp_max;
+    if target == f32::from(level) {
+        return;
+    }
     // The target lies between 1 and 99, so the cast keeps it.
     combat.stats.level = target as u8;
-    let vitals = &mut combat.vitals.0;
-    vitals.hp_max = multiply(vitals.hp_max, typical(typical_hp), u32::MAX);
-    vitals.hp = vitals.hp_max;
     vitals.mp_max = u16::try_from(multiply(
         u32::from(vitals.mp_max),
         typical(typical_mp),
@@ -406,8 +416,13 @@ pub(crate) fn formation_view(
                 .iter()
                 .find(|(enemy, _)| *enemy == enemy_id)
                 .map_or(member.combat.stats.level, |(_, level)| *level);
+            let hp_level = HP_LEVELS
+                .iter()
+                .find(|(enemy, _)| *enemy == enemy_id)
+                .map_or(level, |(_, level)| *level);
             scale_to_level(
                 level,
+                hp_level,
                 &mut member.combat,
                 &mut member.rewards,
                 scaling,
@@ -449,8 +464,7 @@ pub(crate) fn formation_view(
             stats.defense = byte(stats.defense / 2) * 2;
             stats.magic_defense = byte(stats.magic_defense / 2) * 2;
         }
-        if (enemy_stats.level.is_some() || stat_percent != 100) && !SELF_SCALED.contains(&enemy_id)
-        {
+        if enemy_stats.level.is_some() || stat_percent != 100 {
             member.script_stats = Some(ScriptStats::new(
                 (&scene_vitals, &scene_stats),
                 (&member.combat.vitals.0, &member.combat.stats),
