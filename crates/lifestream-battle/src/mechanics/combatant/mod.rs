@@ -11,6 +11,7 @@ pub(crate) mod limit;
 pub(crate) mod modifiers;
 pub(crate) mod party;
 pub(crate) mod reward;
+pub(crate) mod script_stats;
 pub(crate) mod state;
 pub(crate) mod status;
 pub(crate) mod support;

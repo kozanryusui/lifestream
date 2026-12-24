@@ -92,8 +92,9 @@ impl Default for GrowthParameters {
 /// 0 stays at least 1; HP and MP stop at the largest value of their type, the
 /// other stats at 255, their byte range in the scene data. Magic stops at the
 /// largest value of its type too, because the level scaling can exceed a byte.
-/// The scripts of Ultimate Weapon, which carry its HP in the save, still see the
-/// HP range of the scene data. Evade keeps its value; EXP, AP and gil change only with
+/// The scripts of the enemies still see the HP and stats in the range of the
+/// scene data, except those of Bizarro and Safer Sephiroth, which work out their
+/// own. Evade keeps its value; EXP, AP and gil change only with
 /// [`LevelScaling::rewards`].
 #[derive(Resource, Debug, Clone, PartialEq, Eq)]
 pub struct EnemyStatParameters {

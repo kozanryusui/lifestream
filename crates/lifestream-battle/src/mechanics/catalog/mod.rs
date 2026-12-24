@@ -10,9 +10,7 @@ mod enemy;
 pub(crate) mod party;
 
 use super::combatant::{
-    enemy::{PreparedEnemies, ScriptHp},
-    state::CombatBundle,
-    ActorSource,
+    enemy::PreparedEnemies, script_stats::ScriptStats, state::CombatBundle, ActorSource,
 };
 use crate::camera::scene::{self, CameraSetup};
 use crate::checks::{EnemyStatParameters, LevelScaling, ScalingExemption};
@@ -170,10 +168,10 @@ const STRENGTH_PER_LEVEL: f32 = 2.13;
 /// about 3.5 million HP. At level 99 they keep the stats of the scene data.
 const RATED_LEVELS: [(u16, u8); 2] = [(11, 99), (12, 99)];
 
-/// Enemies whose scripts see their HP in the range of the scene data at every
-/// level scaling and stat percentage: Ultimate Weapon. Its scripts carry the HP
-/// from fight to fight in the save and flee at fixed HP amounts.
-const CARRIED_HP: RangeInclusive<u16> = 333..=336;
+/// Enemies whose scripts write the live stats at every scaling: Bizarro and
+/// Safer Sephiroth. Their scripts work out their HP and stats from the levels
+/// and the progress of the party.
+const SELF_SCALED: RangeInclusive<u16> = 325..=331;
 
 /// Returns the typical magic attack power of an enemy of `level` as a factor.
 ///
@@ -397,7 +395,8 @@ pub(crate) fn formation_view(
             combat.stats.attack = (combat.stats.attack * 125 / 100).min(255);
             combat.stats.magic = (combat.stats.magic * 125 / 100).min(255);
         }
-        let scene_hp = member.combat.vitals.0.hp_max;
+        let scene_vitals = member.combat.vitals.0;
+        let scene_stats = member.combat.stats.clone();
         if let Some(scaling) = &enemy_stats.level {
             let exemption = enemy_stats
                 .exemptions
@@ -450,11 +449,12 @@ pub(crate) fn formation_view(
             stats.defense = byte(stats.defense / 2) * 2;
             stats.magic_defense = byte(stats.magic_defense / 2) * 2;
         }
-        if CARRIED_HP.contains(&enemy_id) {
-            member.script_hp = Some(ScriptHp {
-                scene: scene_hp,
-                scaled: member.combat.vitals.0.hp_max,
-            });
+        if (enemy_stats.level.is_some() || stat_percent != 100) && !SELF_SCALED.contains(&enemy_id)
+        {
+            member.script_stats = Some(ScriptStats::new(
+                (&scene_vitals, &scene_stats),
+                (&member.combat.vitals.0, &member.combat.stats),
+            ));
         }
         combat.members.push(member);
         let reversed = match layout {

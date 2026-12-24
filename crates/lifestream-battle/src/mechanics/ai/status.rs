@@ -8,8 +8,9 @@ use super::history::{AiHistory, ElementResponse};
 use crate::actor::pose::{HurtAction, IdlePose, ScriptIdle};
 use crate::combatant::{
     affinities::{Affinities, ElementSet},
-    enemy::{EnemyMember, ScriptHp},
+    enemy::EnemyMember,
     party::PartyMember,
+    script_stats::{ScriptStats, StatRange},
     state::{ActorFlags, CombatStats, LiveVitals, TargetProperties},
     status::{StatusSet, StatusState},
 };
@@ -135,10 +136,9 @@ fn project(world: &World, entity: Entity) -> Result<StatusImage> {
     let vitals = world
         .get::<LiveVitals>(entity)
         .context("AI actor has no vitals")?;
-    let script_hp = |hp| {
-        world
-            .get::<ScriptHp>(entity)
-            .map_or(hp, |range| range.script_hp(hp))
+    let ranges = world.get::<ScriptStats>(entity);
+    let script = |value: u32, range: fn(&ScriptStats) -> &StatRange| {
+        ranges.map_or(value, |ranges| range(ranges).script(value))
     };
     let properties = world
         .get::<TargetProperties>(entity)
@@ -151,18 +151,40 @@ fn project(world: &World, entity: Entity) -> Result<StatusImage> {
         (0, 4, u32::from(&statuses.current)),
         (4, 4, u32::from(flags)),
         (9, 1, u32::from(stats.level)),
-        (0xd, 1, u32::from(stats.attack)),
-        (0xe, 1, u32::from(stats.magic)),
+        (
+            0xd,
+            1,
+            script(u32::from(stats.attack), |ranges| &ranges.attack),
+        ),
+        (
+            0xe,
+            1,
+            script(u32::from(stats.magic), |ranges| &ranges.magic),
+        ),
         (0xf, 1, u32::from(stats.evasion)),
         (0x12, 1, u32::from(properties.back_multiplier)),
-        (0x14, 1, u32::from(stats.dexterity)),
+        (
+            0x14,
+            1,
+            script(u32::from(stats.dexterity), |ranges| &ranges.dexterity),
+        ),
         (0x15, 1, u32::from(stats.luck)),
-        (0x20, 2, u32::from(stats.defense)),
-        (0x22, 2, u32::from(stats.magic_defense)),
+        (
+            0x20,
+            2,
+            script(u32::from(stats.defense), |ranges| &ranges.defense),
+        ),
+        (
+            0x22,
+            2,
+            script(u32::from(stats.magic_defense), |ranges| {
+                &ranges.magic_defense
+            }),
+        ),
         (0x28, 2, u32::from(vitals.0.mp)),
         (0x2a, 2, u32::from(vitals.0.mp_max)),
-        (0x2c, 4, script_hp(vitals.0.hp)),
-        (0x30, 4, script_hp(vitals.0.hp_max)),
+        (0x2c, 4, script(vitals.0.hp, |ranges| &ranges.hp)),
+        (0x30, 4, script(vitals.0.hp_max, |ranges| &ranges.hp)),
         (0x44, 4, u32::from(&statuses.previous)),
         (0x4e, 1, u32::from(properties.row)),
     ] {
@@ -315,6 +337,18 @@ pub(crate) fn write(
             _ => MemoryAccess::Dword { byte: offset },
         };
         let value = field.read(&image.bytes)?;
+        let value = world
+            .get::<ScriptStats>(entity)
+            .and_then(|ranges| match offset {
+                0xd => Some(&ranges.attack),
+                0xe => Some(&ranges.magic),
+                0x14 => Some(&ranges.dexterity),
+                0x20 => Some(&ranges.defense),
+                0x22 => Some(&ranges.magic_defense),
+                0x2c | 0x30 => Some(&ranges.hp),
+                _ => None,
+            })
+            .map_or(value, |range| range.live(value));
         match offset {
             0x26 => {
                 world
@@ -443,17 +477,14 @@ pub(crate) fn write(
                 }
             }
             0x28 | 0x2a | 0x2c | 0x30 => {
-                let live_hp = world
-                    .get::<ScriptHp>(entity)
-                    .map_or(value, |range| range.live_hp(value));
                 let mut vitals = world
                     .get_mut::<LiveVitals>(entity)
                     .context("AI vitals disappeared")?;
                 match offset {
                     0x28 => vitals.0.mp = value as u16,
                     0x2a => vitals.0.mp_max = value as u16,
-                    0x2c => vitals.0.hp = live_hp,
-                    _ => vitals.0.hp_max = live_hp,
+                    0x2c => vitals.0.hp = value,
+                    _ => vitals.0.hp_max = value,
                 }
             }
             _ => bail!("AI field has no write owner"),
