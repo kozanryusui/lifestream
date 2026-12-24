@@ -122,6 +122,10 @@ party members.
 - The copies of Master Command, Master Magic and Master Summon in the pool.
 - Extended items: equipment that the original game does not have.
 
+Equipment comes from checks, shops and the start equipment only: enemies never
+drop it, and Steal and Morph do not give it. An enemy that holds only equipment
+shows "Nothing to steal".
+
 ### Extras
 
 - Traps: a share of the items are traps that play sounds, cause Sadness or
@@ -145,7 +149,7 @@ party members.
   title or the game over screen has no effect.
 - Shuffle music: each song plays another song. A song that repeats plays
   another song that repeats, and a song that plays once plays another song
-  that plays once.
+  that plays once and has a similar length. The songs of the ending stay.
 - Shuffle sounds: each sound plays another sound, also in the menus. Looping
   sounds, long sounds and short sounds each change among themselves.
 - The music and sound shuffles do not change the items or the logic.
