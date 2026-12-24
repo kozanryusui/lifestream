@@ -1,5 +1,7 @@
 //! Spawns Diamond WEAPON once the player owns every placed Huge Materia, and
-//! holds Ultimate WEAPON back until Diamond WEAPON is won.
+//! holds Ultimate WEAPON back until Diamond WEAPON is won. Also gives Ultimate
+//! WEAPON its starting HP and leaves out its flight over the world map
+//! ([`prepare_ultimate_weapon`]).
 //!
 //! Ultimate WEAPON spawns from game moment 1580 in the original, so the
 //! randomizer moment would show it from the start, and an early Highwind
@@ -22,9 +24,11 @@
 //! | `Bank4U8[133]` bit 0 | Arrived; the world script stops his walk |
 //! | `Bank4U8[133]` bit 1 | Touched; keeps the Diamond music state off the world map |
 //! | `Bank4U8[133]` bit 4 | Highwind boarding scene of Diamond WEAPON done |
+//! | `Bank4U8[134]` bit 3 | First fight with Ultimate WEAPON started |
 //! | `Bank4U8[144..146]` | Walk counter, 4037 at the end of the walk |
 //! | `Bank5U8[191]` bit 5 | Randomizer: spawned once |
 
+use crate::ending::{ULTIMATE_DEFEATED, ULTIMATE_LAST_FIGHT, WEAPON_FLAGS};
 use crate::goal::{huge_materia_placed, owned_items, session_options};
 use crate::session::RandomizerSession;
 use crate::RandomizerDefinition;
@@ -54,6 +58,14 @@ const DIAMOND_WEAPON_END: VehiclePlacement = VehiclePlacement {
     z: 116_011,
     heading: 176,
 };
+
+/// Addresses in bank 1 and starting values of the HP that Ultimate WEAPON
+/// carries from fight to fight: 100000, highest byte first.
+const ULTIMATE_HP_BYTES: [(u8, u8); 3] = [(91, 0x01), (92, 0x86), (93, 0xA0)];
+
+/// Address in bank 4 and bit that the world script sets at the first contact
+/// with Ultimate WEAPON.
+const ULTIMATE_CONTACT: (u8, u8) = (134, 1 << 3);
 
 /// Walk counter at the end of the walk; the world script holds it there.
 const WALK_END: u16 = 4037;
@@ -174,5 +186,46 @@ pub(crate) fn sync_ultimate_weapon(
     if withheld.models != models {
         info!("Randomizer holds back the world models {models:?}");
         withheld.models = models;
+    }
+}
+
+/// Gives Ultimate WEAPON its starting HP while its carried HP is 0, and opens
+/// the last fight once the first one started.
+///
+/// The battle scripts carry the HP in the save. The original sets it in the
+/// fight in Mideel, which a randomizer game does not have. At 0 HP it would
+/// flee from the first hit and never die in the last fight. An undefeated
+/// Ultimate WEAPON has HP above 0 in every other case, so this also repairs
+/// older saves.
+///
+/// The original opens the last fight at 20000 HP or less, after several fights
+/// between flights over the world map. Here it goes to the place of the last
+/// fight right after the first one and keeps its remaining HP. It never flees
+/// from the last fight.
+///
+/// Runs only with an arrival on the world map: the battle scripts of Bizarro
+/// and Safer Sephiroth use the HP bytes during their fights.
+pub(crate) fn prepare_ultimate_weapon(mut memory: ResMut<GameMemory>) {
+    let bank = BankId::Bank1U8;
+    let flags = memory.memory.read_u8(&bank, WEAPON_FLAGS);
+    if flags & ULTIMATE_DEFEATED != 0 {
+        return;
+    }
+    if ULTIMATE_HP_BYTES
+        .iter()
+        .all(|(address, _)| memory.memory.read_u8(&bank, *address) == 0)
+    {
+        info!("Randomizer sets the starting HP of Ultimate WEAPON");
+        for (address, value) in ULTIMATE_HP_BYTES {
+            memory.memory.write_u8(&bank, address, value);
+        }
+    }
+    let (address, contact) = ULTIMATE_CONTACT;
+    let met = memory.memory.read_u8(&BankId::Bank4U8, address) & contact != 0;
+    if met && flags & ULTIMATE_LAST_FIGHT == 0 {
+        info!("Randomizer opens the last fight with Ultimate WEAPON");
+        memory
+            .memory
+            .write_u8(&bank, WEAPON_FLAGS, flags | ULTIMATE_LAST_FIGHT);
     }
 }

@@ -80,6 +80,11 @@ pub(crate) fn sync_credits_skip(
 
 /// Byte of the WEAPON defeat flags in bank 1.
 pub(crate) const WEAPON_FLAGS: u8 = 123;
+/// Bit of [`WEAPON_FLAGS`] that Ultimate WEAPON's defeat sets.
+pub(crate) const ULTIMATE_DEFEATED: u8 = 1 << 0;
+/// Bit of [`WEAPON_FLAGS`] that starts the last fight with Ultimate WEAPON.
+/// Its battle script sets it at 20000 HP or less, the randomizer after the first fight.
+pub(crate) const ULTIMATE_LAST_FIGHT: u8 = 1 << 2;
 /// Bit of [`WEAPON_FLAGS`] that Emerald WEAPON's defeat sets.
 pub(crate) const EMERALD_DEFEATED: u8 = 1 << 4;
 /// Bit of [`WEAPON_FLAGS`] that Ruby WEAPON's defeat sets.
