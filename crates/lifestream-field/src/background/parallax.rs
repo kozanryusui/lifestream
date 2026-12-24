@@ -73,7 +73,8 @@ struct ParallaxLayerState {
     /// Left and right edges of the layer's tiles in field pixels before the
     /// parallax offset, including quirk copies; [`None`] for a layer without
     /// tiles, and for a layer whose tiles do not cover every position the
-    /// original 320 px view reaches, whose edge the original shows.
+    /// original 320 px view reaches, whose edge the original shows. A script
+    /// that scrolls the layer in X also sets it to [`None`].
     content_x: Option<(f32, f32)>,
     /// Last effective tile-data offset and original view top-left corner in field pixels.
     ///
@@ -94,6 +95,10 @@ pub struct FieldParallaxState {
 
 impl FieldParallaxState {
     /// Sets the scroll velocity for a layer. No-op for layers without parallax.
+    ///
+    /// A layer that a script scrolls in X no longer stops at the edges of its
+    /// tiles: the script moves it across the view and past the edges, as the
+    /// wind of field `woa_2` (352 px of tiles in a 640 px area).
     pub fn set_velocity(&mut self, layer: FieldLayerType, velocity_x: f32, velocity_y: f32) {
         let array_index = match layer {
             FieldLayerType::Layer(2) => 0,
@@ -105,6 +110,9 @@ impl FieldParallaxState {
                 state.velocity_x != velocity_x || state.velocity_y != velocity_y;
             state.velocity_x = velocity_x;
             state.velocity_y = velocity_y;
+            if velocity_x != 0.0 {
+                state.content_x = None;
+            }
         }
     }
 
