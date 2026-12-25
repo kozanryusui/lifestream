@@ -13,6 +13,7 @@
 //! | Anti-aliasing | Levels in [`SupportedAntiAliasing`] | Step the value |
 //! | Frame rate | [`FrameRate`](lifestream_app::preferences::FrameRate) values Unlimited and Original | Select the value |
 //! | Stream API | [`StreamApiAccess::ALL`](lifestream_app::preferences::StreamApiAccess::ALL) | Step the value; OK copies the access token to the clipboard |
+//! | [`OptionsExtraRow`](crate::actions::OptionsExtraRow) | State text of a plugin | OK reports [`OptionsExtraRowActivated`] |
 //! | Language | [`Language::ALL`] | Move the hand; OK selects, and the next scene change applies it |
 //!
 //! OK on a language that the game data does not hold plays the error sound and
@@ -26,6 +27,8 @@ mod input;
 pub(crate) mod layout;
 mod render;
 
+use crate::actions::OptionsExtraRowActivated;
+use crate::option_list::{OptionList, OptionListSystems};
 use lifestream_app::preferences::{AntiAliasing, AspectRatio, Resolution};
 use lifestream_render::graphics::SupportedAntiAliasing;
 use lifestream_ui::{
@@ -98,62 +101,68 @@ enum OptionsRow {
     FrameRate,
     /// Selects the access of stream tools.
     StreamApi,
+    /// Opens the screen of the plugin that added [`OptionsExtraRow`](crate::actions::OptionsExtraRow).
+    Extra,
     /// Selects the game language.
     Language,
 }
 
 impl OptionsRow {
     /// Rows in display order.
-    const ALL: [Self; 7] = [
+    const ALL: [Self; 8] = [
         Self::Display,
         Self::AspectRatio,
         Self::Resolution,
         Self::AntiAliasing,
         Self::FrameRate,
         Self::StreamApi,
+        Self::Extra,
         Self::Language,
     ];
 
-    /// Returns the display position of the row.
-    fn index(&self) -> usize {
-        match self {
-            Self::Display => 0,
-            Self::AspectRatio => 1,
-            Self::Resolution => 2,
-            Self::AntiAliasing => 3,
-            Self::FrameRate => 4,
-            Self::StreamApi => 5,
-            Self::Language => 6,
-        }
+    /// Returns the shown rows in display order; `extra` tells whether [`OptionsExtraRow`](crate::actions::OptionsExtraRow) exists.
+    fn shown(extra: bool) -> impl Iterator<Item = Self> {
+        Self::ALL
+            .into_iter()
+            .filter(move |row| extra || *row != Self::Extra)
     }
 
-    /// Returns the row `direction` steps away, wrapping at both ends.
-    fn adjacent(&self, direction: i8) -> Self {
-        let count = Self::ALL.len() as isize;
-        let index = (self.index() as isize + isize::from(direction)).rem_euclid(count);
-        Self::ALL
-            .get(index as usize)
-            .cloned()
+    /// Returns the display position of the row among the shown rows.
+    fn index(&self, extra: bool) -> usize {
+        Self::shown(extra).position(|row| row == *self).unwrap_or(0)
+    }
+
+    /// Returns the shown row `direction` steps away, wrapping at both ends.
+    fn adjacent(&self, direction: i8, extra: bool) -> Self {
+        let count = Self::shown(extra).count() as isize;
+        let index = (self.index(extra) as isize + isize::from(direction)).rem_euclid(count);
+        Self::shown(extra)
+            .nth(index as usize)
             .unwrap_or(Self::Display)
     }
 }
 
 /// Registers the Options systems.
 pub(super) fn register(app: &mut App) {
-    app.configure_sets(
-        Update,
-        OptionsSystems
-            .after(crate::input::sample)
-            .after(crate::party::PartyMenuSystems::Update)
-            .before(ui_update_mutable_text),
-    )
-    .add_systems(
-        Update,
-        (input::input, render::render)
-            .chain()
-            .in_set(OptionsSystems)
-            .run_if(resource_exists::<OptionsMenu>),
-    );
+    app.add_message::<OptionsExtraRowActivated>()
+        .configure_sets(
+            Update,
+            OptionsSystems
+                .after(crate::input::sample)
+                .after(crate::party::PartyMenuSystems::Update)
+                .before(OptionListSystems)
+                .before(ui_update_mutable_text),
+        )
+        .add_systems(
+            Update,
+            (
+                input::input.run_if(not(resource_exists::<OptionList>)),
+                render::render,
+            )
+                .chain()
+                .in_set(OptionsSystems)
+                .run_if(resource_exists::<OptionsMenu>),
+        );
 }
 
 /// Opens Options above every party-menu window with the given window colors.

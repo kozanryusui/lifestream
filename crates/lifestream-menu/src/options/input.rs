@@ -4,6 +4,7 @@ use super::{
     anti_aliasing_levels, closest_resolution, resolutions, shown_anti_aliasing, OptionsMenu,
     OptionsRow,
 };
+use crate::actions::{OptionsExtraRow, OptionsExtraRowActivated};
 use crate::input::MenuInput;
 use lifestream_app::player_input::InputButton;
 use lifestream_app::preferences::{
@@ -33,6 +34,8 @@ pub(super) fn input(
     monitors: Query<&Monitor, With<PrimaryMonitor>>,
     mut sounds: MessageWriter<PlaySound>,
     mut tokens: MessageWriter<CopyStreamApiToken>,
+    extra: Option<Res<OptionsExtraRow>>,
+    mut activations: MessageWriter<OptionsExtraRowActivated>,
     vfs: Res<VFS>,
 ) {
     if menu.notice {
@@ -72,6 +75,11 @@ pub(super) fn input(
         sounds.write(PlaySound::menu(SoundEffect::Confirm));
         return;
     }
+    if menu.row == OptionsRow::Extra && input.was_pressed(InputButton::Ok) {
+        activations.write(OptionsExtraRowActivated);
+        sounds.write(PlaySound::menu(SoundEffect::Cursor));
+        return;
+    }
     let vertical = if input.was_pressed_or_repeated(InputButton::Up) {
         -1
     } else if input.was_pressed_or_repeated(InputButton::Down) {
@@ -80,7 +88,7 @@ pub(super) fn input(
         0
     };
     if vertical != 0 {
-        menu.row = menu.row.adjacent(vertical);
+        menu.row = menu.row.adjacent(vertical, extra.is_some());
         menu.dirty = true;
         sounds.write(PlaySound::menu(SoundEffect::Cursor));
         return;
@@ -193,6 +201,7 @@ pub(super) fn input(
                     preferences.stream_api.access = *value;
                 })
         }
+        OptionsRow::Extra => None,
         OptionsRow::Language => {
             let column = menu.language_column(&preferences.language);
             let moved = column

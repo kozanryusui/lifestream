@@ -18,6 +18,7 @@
 //! | `MovementReversal` | Reverse Controls trap |
 //! | `CreditsSkip`, `CreditsFinished` | Credits skip and statistics |
 //! | `PartyMenuActions` | Assist opens the tracker |
+//! | `OptionsExtraRow` | Options opens the connection window during an Archipelago game |
 //! | `ShopExtensions`, `ShopOfferBought` | Shuffled stock and shop checks |
 //! | Listed key items | Keys, goal items and vehicles in the key item menu |
 //! | `WorldEntranceLocks` | World map entrances locked until their area key arrives |
@@ -83,6 +84,7 @@ mod status;
 mod tracker;
 mod traps;
 
+use archipelago::ChangeArchipelagoLogin;
 pub use archipelago::{
     ArchipelagoGoalTest, ArchipelagoLogin, ArchipelagoStatus, ConnectArchipelago, GoalReached,
     LinkState,
@@ -192,6 +194,7 @@ impl Plugin for RandomizerPlugin {
             .add_message::<LocationChecked>()
             .add_message::<BossDefeated>()
             .add_message::<ConnectArchipelago>()
+            .add_message::<ChangeArchipelagoLogin>()
             .add_message::<GoalReached>()
             .add_message::<hints::HintShown>()
             .add_message::<death_link::DeathLinkReceived>()
@@ -289,7 +292,11 @@ impl Plugin for RandomizerPlugin {
                 Update,
                 (
                     options::open_options,
-                    connection::open_connection_window,
+                    (
+                        connection::sync_options_row,
+                        connection::open_connection_window,
+                    )
+                        .chain(),
                     session::sync_session,
                     battle::sync_battle_checks,
                     battle::sync_withheld_items,
@@ -304,7 +311,7 @@ impl Plugin for RandomizerPlugin {
                     ending::show_statistics,
                     shops::sync_shops,
                     tracker::open_tracker,
-                    archipelago::poll_archipelago,
+                    (archipelago::change_login, archipelago::poll_archipelago).chain(),
                     (
                         join::join_start_roster,
                         shops::draw_shop_stock,

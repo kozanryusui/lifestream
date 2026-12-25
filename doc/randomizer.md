@@ -236,3 +236,9 @@ A materia in the bottom right corner shows the connection: green when
 connected, yellow while connecting, red when disconnected. The game stays
 playable without a connection. Checks made offline go to the server after the
 next connection, and loading a save connects with its login again.
+
+A room can get a new port, for example when archipelago.gg starts it again.
+Open Config, press Assist for Options, and select `Archipelago` there. Change
+the server, the port or the password, then Connect. The slot name cannot
+change, and the room must have the seed of your game. The next save keeps the
+new values.

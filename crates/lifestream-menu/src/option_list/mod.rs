@@ -30,6 +30,7 @@
 mod input;
 mod render;
 
+use crate::options::OptionsMenu;
 use crate::text_entry::TextEntrySystems;
 
 use bevy::{camera::visibility::RenderLayers, prelude::*};
@@ -399,7 +400,10 @@ fn open(
     open_list: Option<Res<OptionList>>,
     screen: Option<Res<OptionListScreen>>,
     mut stack: ResMut<OptionListStack>,
+    options: Option<Res<OptionsMenu>>,
 ) {
+    // The windows of an open Options screen take the lowest two bands.
+    let base = if options.is_some() { 2 } else { 0 };
     let pushed = pushes.read().last().map(|PushOptionList(list)| list);
     let depth = match replacements.read().last() {
         Some(OpenOptionList(list)) => {
@@ -409,7 +413,7 @@ fn open(
             for (_, below) in stack.0.drain(..) {
                 commands.entity(below.screen.root).despawn();
             }
-            Some((list, 0))
+            Some((list, base))
         }
         None => pushed.map(|list| match (open_list, screen) {
             (Some(open_list), Some(screen)) => {
@@ -417,7 +421,7 @@ fn open(
                 stack.0.push((open_list.clone(), screen.clone()));
                 (list, depth)
             }
-            _ => (list, 0),
+            _ => (list, base),
         }),
     };
     let Some((list, depth)) = depth else {

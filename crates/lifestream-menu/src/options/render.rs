@@ -12,6 +12,7 @@
 //! [`FontColor::Normal`].
 
 use super::{anti_aliasing_levels, shown_anti_aliasing, OptionsMenu, OptionsRow};
+use crate::actions::OptionsExtraRow;
 use lifestream_app::preferences::{
     AntiAliasing, AspectRatio, DisplayMode, FrameRate, Preferences, StreamApiAccess,
 };
@@ -56,12 +57,13 @@ pub(super) fn render(
     preferences: Res<Preferences>,
     supported: Option<Res<SupportedAntiAliasing>>,
     vfs: Res<VFS>,
+    extra: Option<Res<OptionsExtraRow>>,
 ) {
     // Cancel in the same update removes the menu before this system runs.
     let Some(mut menu) = menu else {
         return;
     };
-    if !menu.dirty {
+    if !menu.dirty && !extra.as_ref().is_some_and(|extra| extra.is_changed()) {
         return;
     }
     menu.dirty = false;
@@ -76,9 +78,15 @@ pub(super) fn render(
     let canvas = UiCanvas::new_child(menu.layers.clone(), 240.0, root);
     // Content draws inside the band of the help and body windows, above their chrome.
     let z = UiWindowId::Options { depth: 0 }.z_position() + 4.0;
-    let row = menu.row.index();
+    let row = menu.row.index(extra.is_some());
     let text = &ui.text.lifestream.options;
-    if let Some(help) = text.help.get(row) {
+    // The texts of the extra row come from its plugin, not from the UI texts.
+    let text_index = |row: &OptionsRow| row.index(false);
+    let help = match (&menu.row, &extra) {
+        (OptionsRow::Extra, Some(extra)) => Some(extra.help.as_str()),
+        (row, _) => text.help.get(text_index(row)).copied(),
+    };
+    if let Some(help) = help {
         ui.label(
             &mut commands,
             &canvas,
@@ -105,10 +113,13 @@ pub(super) fn render(
     );
 
     let graphics = &preferences.graphics;
-    for option in OptionsRow::ALL {
-        let index = option.index();
+    for (index, option) in OptionsRow::shown(extra.is_some()).enumerate() {
         let y = 79 + ROW_STEP * index as i16;
-        if let Some(label) = text.rows.get(index) {
+        let label = match (&option, &extra) {
+            (OptionsRow::Extra, Some(extra)) => Some(extra.label.as_str()),
+            (row, _) => text.rows.get(text_index(row)).copied(),
+        };
+        if let Some(label) = label {
             ui.label(
                 &mut commands,
                 &canvas,
@@ -185,6 +196,11 @@ pub(super) fn render(
                 };
                 (vec![label.to_string()], Some(0), 0)
             }
+            OptionsRow::Extra => (
+                extra.iter().map(|extra| extra.value.clone()).collect(),
+                Some(0),
+                0,
+            ),
             OptionsRow::Language => (
                 ui.text
                     .lifestream

@@ -41,6 +41,8 @@ use bevy::{
 };
 use lifestream_formats::WindowCornerColors;
 
+/// Window depth band of the text entry, above an option list that opened over Options.
+const ENTRY_DEPTH: u8 = 4;
 /// Rows of the Text grid; a space cell adds a space.
 ///
 /// The Latin and the Japanese font sheets draw every character of the grids;
@@ -212,7 +214,7 @@ pub(crate) fn open(
         let window = ui.spawn_screen_window_with_colors(
             commands,
             &screen,
-            UiWindowId::Options { depth: 2 },
+            UiWindowId::Options { depth: ENTRY_DEPTH },
             rect,
             WindowMode::Normal,
             colors,
@@ -416,7 +418,7 @@ fn render(mut commands: Commands, mut ui: LifestreamUi, entry: Option<ResMut<Tex
     commands.entity(entry.screen.root).add_child(root);
     entry.content = Some(root);
     let canvas = UiCanvas::new_child(entry.layers.clone(), 240.0, root);
-    let z = UiWindowId::Options { depth: 2 }.z_position() + 4.0;
+    let z = UiWindowId::Options { depth: ENTRY_DEPTH }.z_position() + 4.0;
     let mut label = |text: &str, color: FontColor, x: i16, y: i16| {
         ui.label(
             &mut commands,

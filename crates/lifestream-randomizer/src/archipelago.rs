@@ -9,7 +9,7 @@
 //! - **Session:** a randomizer session whose save holds a [`RemoteGame`]. The
 //!   client connects with the saved login, refuses another seed, and retries
 //!   with a growing pause after a lost connection. The game stays playable
-//!   offline.
+//!   offline. [`ChangeArchipelagoLogin`] replaces the saved server and password.
 //!
 //! While connected with a session, the client:
 //!
@@ -18,7 +18,8 @@
 //! - writes [`ExternalItem`] for every received item from the save's
 //!   received index on; delivery advances the index, so a reloaded older save
 //!   receives the newer items again;
-//! - sends the goal status after [`GoalReached`];
+//! - sends the goal status after [`GoalReached`], and on every connection of a
+//!   game that reached its goal;
 //! - records the hints that townspeople show ([`HintShown`]);
 //! - with the `death_link` option on, takes part in the Death Link: it sends
 //!   [`PartyDied`] and writes [`DeathLinkReceived`] for the deaths of the
@@ -41,11 +42,12 @@ use archipelago_rs::{
 use bevy::prelude::{
     Commands, Message, MessageReader, MessageWriter, NonSendMut, Res, ResMut, Resource,
 };
+use lifestream_app::game::GameMemory;
 use lifestream_menu::option_list::OptionList;
 use lifestream_menu::title::StartNewGame;
 use lifestream_randomizer_logic::definition::{Character, Definition};
 use lifestream_randomizer_logic::rule::OptionValue;
-use lifestream_randomizer_logic::save::{RemoteGame, RemoteItem, SaveState};
+use lifestream_randomizer_logic::save::{RemoteGame, RemoteItem, SaveState, SAVE_SECTION};
 use log::{error, info, warn};
 use serde::de::Error as _;
 use serde::{Deserialize, Deserializer};
@@ -80,6 +82,18 @@ pub struct ArchipelagoLogin {
 /// The connection window writes it; the client replaces any connection.
 #[derive(Message, Debug, Clone)]
 pub struct ConnectArchipelago(pub ArchipelagoLogin);
+
+/// Changes the login of the running Archipelago game and connects again.
+///
+/// The connection window writes it during a game. The slot stays, because the
+/// checks of the game belong to it.
+#[derive(Message, Debug, Clone)]
+pub(crate) struct ChangeArchipelagoLogin {
+    /// Server address with the port.
+    pub server: String,
+    /// Room password; empty for none.
+    pub password: String,
+}
 
 /// Reports that the player reached the goal of the game.
 ///
@@ -315,6 +329,35 @@ fn new_game_state(
     }
 }
 
+/// Stores a changed login in the running game and drops the connection.
+///
+/// [`poll_archipelago`] runs after it and connects with the stored login. The
+/// next save of the game keeps the login.
+pub(crate) fn change_login(
+    mut client: NonSendMut<ArchipelagoClient>,
+    mut changes: MessageReader<ChangeArchipelagoLogin>,
+    session: Option<ResMut<RandomizerSession>>,
+    mut memory: ResMut<GameMemory>,
+    mut status: ResMut<ArchipelagoStatus>,
+) {
+    let Some(change) = changes.read().last() else {
+        return;
+    };
+    let Some(mut session) = session else {
+        return;
+    };
+    let Some(remote) = session.state.remote.as_mut() else {
+        return;
+    };
+    remote.server = change.server.clone();
+    remote.password = change.password.clone();
+    if let Err(failure) = memory.memory.set_save_section(SAVE_SECTION, &session.state) {
+        error!("Randomizer save section: {failure:#}");
+    }
+    client.link = None;
+    status.message = "Connecting...".to_string();
+}
+
 /// Polls the connection, starts new games and serves the session.
 ///
 /// Runs every update before the session systems queue the external items.
@@ -436,6 +479,11 @@ pub(crate) fn poll_archipelago(
             Event::Connected => {
                 link.retry = None;
                 status.message.clear();
+                // The goal can be reached offline, also before the game was saved and loaded.
+                link.goal_pending |= matches!(link.purpose, Purpose::Session { .. })
+                    && session
+                        .as_ref()
+                        .is_some_and(|session| session.state.goal_reached);
                 on_connected(link, &definition.0, &mut status);
             }
             Event::Error(_) => {
@@ -592,10 +640,9 @@ fn on_connected(link: &mut Link, definition: &Definition, status: &mut Archipela
         ))
     } else {
         match &link.purpose {
-            Purpose::Session { seed_name } if seed_name != ap.seed_name() => Some(format!(
-                "The server has seed {}, the save {seed_name}.",
-                ap.seed_name()
-            )),
+            Purpose::Session { seed_name } if seed_name != ap.seed_name() => {
+                Some("This room has another seed.".to_string())
+            }
             _ => None,
         }
     };

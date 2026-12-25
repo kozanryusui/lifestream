@@ -8,6 +8,7 @@
 - Own the Options windows, row selection, and input while `OptionsMenu` exists.
 - Write display mode, aspect ratio, resolution, anti-aliasing and language changes to `Preferences` immediately. The next scene change applies a language; selecting one without installed files opens a message box.
 - Offer only resolutions of the aspect ratio that fit the primary monitor and anti-aliasing levels that the GPU supports.
+- Show the row of `OptionsExtraRow` above Language and report OK on it with `OptionsExtraRowActivated`.
 - Close on Cancel; the hosts skip their input while the screen is open.
 
 # Key Files
