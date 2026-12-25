@@ -106644,11 +106644,47 @@
   ],
   "options": [
     {
+      "condition": null,
       "default": "kalm",
       "help": "",
       "key": "start_location",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Kalm",
+        "Sector 5",
+        "Junon",
+        "Fort Condor",
+        "Costa del Sol",
+        "North Corel",
+        "Gongaga",
+        "Cosmo Canyon",
+        "Nibelheim",
+        "Rocket Town",
+        "Wutai",
+        "Bone Village",
+        "Icicle Inn",
+        "Mideel"
+      ],
       "name": "Start location",
+      "page": "Start",
+      "value_help": [
+        "Begins at a random location.",
+        "Begins in Kalm.",
+        "Begins in Sector 5.",
+        "Begins in Junon.",
+        "Begins in Fort Condor.",
+        "Begins in Costa del Sol.",
+        "Begins in North Corel.",
+        "Begins in Gongaga.",
+        "Begins in Cosmo Canyon.",
+        "Begins in Nibelheim.",
+        "Begins in Rocket Town.",
+        "Begins in Wutai.",
+        "Begins in Bone Village.",
+        "Begins in Icicle Inn.",
+        "Begins in Mideel."
+      ],
       "values": [
         "draw",
         "kalm",
@@ -106668,109 +106704,151 @@
       ]
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Kalm can be drawn.",
       "key": "start_random_kalm",
       "kind": "toggle",
-      "name": "Kalm"
+      "name": "Kalm",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Sector 5 can be drawn.",
       "key": "start_random_sector5",
       "kind": "toggle",
-      "name": "Sector 5"
+      "name": "Sector 5",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Junon can be drawn.",
       "key": "start_random_junon",
       "kind": "toggle",
-      "name": "Junon"
+      "name": "Junon",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Fort Condor can be drawn.",
       "key": "start_random_fort_condor",
       "kind": "toggle",
-      "name": "Fort Condor"
+      "name": "Fort Condor",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Costa del Sol can be drawn.",
       "key": "start_random_costa_del_sol",
       "kind": "toggle",
-      "name": "Costa del Sol"
+      "name": "Costa del Sol",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "North Corel can be drawn.",
       "key": "start_random_north_corel",
       "kind": "toggle",
-      "name": "North Corel"
+      "name": "North Corel",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Gongaga can be drawn.",
       "key": "start_random_gongaga",
       "kind": "toggle",
-      "name": "Gongaga"
+      "name": "Gongaga",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Cosmo Canyon can be drawn.",
       "key": "start_random_cosmo_canyon",
       "kind": "toggle",
-      "name": "Cosmo Canyon"
+      "name": "Cosmo Canyon",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Nibelheim can be drawn.",
       "key": "start_random_nibelheim",
       "kind": "toggle",
-      "name": "Nibelheim"
+      "name": "Nibelheim",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Rocket Town can be drawn.",
       "key": "start_random_rocket_town",
       "kind": "toggle",
-      "name": "Rocket Town"
+      "name": "Rocket Town",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Wutai can be drawn.",
       "key": "start_random_wutai",
       "kind": "toggle",
-      "name": "Wutai"
+      "name": "Wutai",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Bone Village can be drawn.",
       "key": "start_random_bone_village",
       "kind": "toggle",
-      "name": "Bone Village"
+      "name": "Bone Village",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Icicle Inn can be drawn.",
       "key": "start_random_icicle_inn",
       "kind": "toggle",
-      "name": "Icicle Inn"
+      "name": "Icicle Inn",
+      "page": "Start"
     },
     {
+      "condition": "\"Start location\" is Random",
       "default": true,
       "help": "Mideel can be drawn.",
       "key": "start_random_mideel",
       "kind": "toggle",
-      "name": "Mideel"
+      "name": "Mideel",
+      "page": "Start"
     },
     {
+      "condition": null,
       "default": "sephiroth",
       "help": "",
       "key": "goal",
       "kind": "choice",
+      "labels": [
+        "Sephiroth",
+        "Holy",
+        "Weapon Hunt",
+        "Item Collection"
+      ],
       "name": "Goal",
+      "page": "Goals",
+      "value_help": [
+        "Defeat Sephiroth in the Northern Cave.",
+        "Collect enough Holy Materia fragments.",
+        "Defeat Emerald or Ruby WEAPON, or both.",
+        "Check a share of the locations."
+      ],
       "values": [
         "sephiroth",
         "holy",
@@ -106779,11 +106857,23 @@
       ]
     },
     {
+      "condition": "\"Goal\" is Weapon Hunt",
       "default": "both",
       "help": "",
       "key": "weapon_hunt_target",
       "kind": "choice",
+      "labels": [
+        "Emerald",
+        "Ruby",
+        "Both"
+      ],
       "name": "WEAPONs to defeat",
+      "page": "Goals",
+      "value_help": [
+        "Defeat Emerald WEAPON.",
+        "Defeat Ruby WEAPON.",
+        "Defeat Emerald and Ruby WEAPON."
+      ],
       "values": [
         "emerald",
         "ruby",
@@ -106791,13 +106881,16 @@
       ]
     },
     {
+      "condition": "\"Goal\" is Sephiroth",
       "default": true,
       "help": "Huge Materia open the crater barrier.",
       "key": "find_huge_materia",
       "kind": "toggle",
-      "name": "Find Huge Materia"
+      "name": "Find Huge Materia",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth and \"Find Huge Materia\" is on",
       "default": 4,
       "help": "Huge Materia that open the barrier.",
       "key": "huge_materia_needed",
@@ -106805,9 +106898,11 @@
       "max": 4,
       "min": 1,
       "min_label": null,
-      "name": "Huge Materia needed"
+      "name": "Huge Materia needed",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth and \"Find Huge Materia\" is on",
       "default": 4,
       "help": "Huge Materia hidden in the world.",
       "key": "huge_materia_total",
@@ -106815,16 +106910,20 @@
       "max": 4,
       "min": 1,
       "min_label": null,
-      "name": "Huge Materia placed"
+      "name": "Huge Materia placed",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth",
       "default": false,
       "help": "Jenova bosses open the final descent.",
       "key": "jenova_hunt",
       "kind": "toggle",
-      "name": "Jenova Hunt"
+      "name": "Jenova Hunt",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth and \"Jenova Hunt\" is on",
       "default": 3,
       "help": "Jenova bosses to defeat.",
       "key": "jenova_count",
@@ -106832,16 +106931,20 @@
       "max": 3,
       "min": 1,
       "min_label": null,
-      "name": "Jenova bosses needed"
+      "name": "Jenova bosses needed",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth",
       "default": false,
       "help": "Bosses open the final descent.",
       "key": "boss_hunt",
       "kind": "toggle",
-      "name": "Boss Hunt"
+      "name": "Boss Hunt",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth and \"Boss Hunt\" is on",
       "default": 10,
       "help": "Bosses to defeat.",
       "key": "boss_hunt_count",
@@ -106849,16 +106952,20 @@
       "max": 45,
       "min": 1,
       "min_label": null,
-      "name": "Bosses needed"
+      "name": "Bosses needed",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth",
       "default": false,
       "help": "Holy fragments open the final descent.",
       "key": "holy_hunt",
       "kind": "toggle",
-      "name": "Holy Hunt"
+      "name": "Holy Hunt",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Holy, or \"Goal\" is Sephiroth and \"Holy Hunt\" is on",
       "default": 5,
       "help": "Fragments you need to collect.",
       "key": "holy_needed",
@@ -106866,9 +106973,11 @@
       "max": 20,
       "min": 1,
       "min_label": null,
-      "name": "Holy fragments needed"
+      "name": "Holy fragments needed",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Holy, or \"Goal\" is Sephiroth and \"Holy Hunt\" is on",
       "default": 7,
       "help": "Fragments hidden in the world.",
       "key": "holy_total",
@@ -106876,16 +106985,20 @@
       "max": 20,
       "min": 1,
       "min_label": null,
-      "name": "Holy fragments placed"
+      "name": "Holy fragments placed",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth",
       "default": false,
       "help": "Checks open the final descent.",
       "key": "item_hunt",
       "kind": "toggle",
-      "name": "Item Hunt"
+      "name": "Item Hunt",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Item Collection, or \"Goal\" is Sephiroth and \"Item Hunt\" is on",
       "default": 50,
       "help": "Share of the locations to check.",
       "key": "item_collection_percent",
@@ -106893,16 +107006,20 @@
       "max": 100,
       "min": 5,
       "min_label": null,
-      "name": "Checks needed (%)"
+      "name": "Checks needed (%)",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth",
       "default": false,
       "help": "Party members open the final descent.",
       "key": "friends",
       "kind": "toggle",
-      "name": "Looking for Friends"
+      "name": "Looking for Friends",
+      "page": "Goals"
     },
     {
+      "condition": "\"Goal\" is Sephiroth and \"Looking for Friends\" is on",
       "default": 4,
       "help": "Characters that must be in the roster.",
       "key": "friends_count",
@@ -106910,72 +107027,92 @@
       "max": 10,
       "min": 2,
       "min_label": null,
-      "name": "Party members needed"
+      "name": "Party members needed",
+      "page": "Goals"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Chests and gifts hold random items.",
       "key": "locations_original",
       "kind": "toggle",
-      "name": "Chests and events"
+      "name": "Chests and events",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Bosses drop random items.",
       "key": "locations_boss",
       "kind": "toggle",
-      "name": "Boss drops"
+      "name": "Boss drops",
+      "page": "Locations"
     },
     {
+      "condition": "\"Boss drops\" is on and \"Goal\" is not Weapon Hunt",
       "default": false,
       "help": "Emerald WEAPON and Ruby WEAPON are boss checks.",
       "key": "weapon_checks",
       "kind": "toggle",
-      "name": "Emerald and Ruby WEAPON"
+      "name": "Emerald and Ruby WEAPON",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Each boss fight starts another boss.",
       "key": "boss_shuffle",
       "kind": "toggle",
-      "name": "Boss shuffle"
+      "name": "Boss shuffle",
+      "page": "Locations"
     },
     {
+      "condition": "\"Boss shuffle\" is on and \"Boss drops\" is on and \"Emerald and Ruby WEAPON\" is on and \"Goal\" is not Weapon Hunt",
       "default": false,
       "help": "Emerald WEAPON takes part in the boss shuffle.",
       "key": "boss_shuffle_emerald",
       "kind": "toggle",
-      "name": "Emerald WEAPON"
+      "name": "Emerald WEAPON",
+      "page": "Locations"
     },
     {
+      "condition": "\"Boss shuffle\" is on and \"Boss drops\" is on and \"Emerald and Ruby WEAPON\" is on and \"Goal\" is not Weapon Hunt",
       "default": false,
       "help": "Ruby WEAPON takes part in the boss shuffle.",
       "key": "boss_shuffle_ruby",
       "kind": "toggle",
-      "name": "Ruby WEAPON"
+      "name": "Ruby WEAPON",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Each enemy drops a random item once.",
       "key": "locations_enemy",
       "kind": "toggle",
-      "name": "Enemy drops"
+      "name": "Enemy drops",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Random enemy encounters are shuffled with each other.",
       "key": "enemy_shuffle",
       "kind": "toggle",
-      "name": "Enemy shuffle"
+      "name": "Enemy shuffle",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Shops sell random items once each.",
       "key": "locations_shop",
       "kind": "toggle",
-      "name": "Shop checks"
+      "name": "Shop checks",
+      "page": "Locations"
     },
     {
+      "condition": "\"Shop checks\" is on",
       "default": 3,
       "help": "Random items for sale in each shop.",
       "key": "shop_slots",
@@ -106983,14 +107120,27 @@
       "max": 3,
       "min": 1,
       "min_label": null,
-      "name": "Shop checks per shop"
+      "name": "Shop checks per shop",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": "shuffled",
       "help": "",
       "key": "shop_stock",
       "kind": "choice",
+      "labels": [
+        "Vanilla",
+        "Shuffled",
+        "Mixed"
+      ],
       "name": "Shop stock",
+      "page": "Locations",
+      "value_help": [
+        "Shops sell their usual goods.",
+        "Goods change but stay the same kind.",
+        "Any shop can sell anything."
+      ],
       "values": [
         "vanilla",
         "shuffled",
@@ -106998,69 +107148,88 @@
       ]
     },
     {
+      "condition": null,
       "default": true,
       "help": "Gold Saucer minigame prizes are checks; otherwise they give a Potion.",
       "key": "minigame_checks",
       "kind": "toggle",
-      "name": "Minigame checks"
+      "name": "Minigame checks",
+      "page": "Locations"
     },
     {
+      "condition": "\"Minigame checks\" is on",
       "default": true,
       "help": "The G-Bike prize is a check.",
       "key": "minigame_bike",
       "kind": "toggle",
-      "name": "G-Bike"
+      "name": "G-Bike",
+      "page": "Locations"
     },
     {
+      "condition": "\"Minigame checks\" is on",
       "default": true,
       "help": "The three snowboard course prizes are checks.",
       "key": "minigame_snowboard",
       "kind": "toggle",
-      "name": "Snowboard"
+      "name": "Snowboard",
+      "page": "Locations"
     },
     {
+      "condition": "\"Minigame checks\" is on",
       "default": true,
       "help": "The five submarine prizes are checks.",
       "key": "minigame_submarine",
       "kind": "toggle",
-      "name": "Submarine"
+      "name": "Submarine",
+      "page": "Locations"
     },
     {
+      "condition": "\"Minigame checks\" is on",
       "default": true,
       "help": "The Speed Square prizes are checks.",
       "key": "minigame_speed_square",
       "kind": "toggle",
-      "name": "Speed Square"
+      "name": "Speed Square",
+      "page": "Locations"
     },
     {
+      "condition": "\"Minigame checks\" is on",
       "default": true,
       "help": "The Mog House prize is a check.",
       "key": "minigame_mog_house",
       "kind": "toggle",
-      "name": "Mog House"
+      "name": "Mog House",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Buying the villa for 300,000 gil is a check.",
       "key": "villa_check",
       "kind": "toggle",
-      "name": "Costa del Sol villa"
+      "name": "Costa del Sol villa",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Huge Materia merges are checks; the materia only needs to be owned.",
       "key": "huge_materia_merges",
       "kind": "toggle",
-      "name": "Huge Materia merges"
+      "name": "Huge Materia merges",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Towns need their key.",
       "key": "town_keys",
       "kind": "toggle",
-      "name": "Town keys"
+      "name": "Town keys",
+      "page": "Locations"
     },
     {
+      "condition": "\"Town keys\" is on",
       "default": 14,
       "help": "Towns that need their key.",
       "key": "locked_towns",
@@ -107068,16 +107237,20 @@
       "max": 14,
       "min": 1,
       "min_label": null,
-      "name": "Locked towns"
+      "name": "Locked towns",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Dungeons need their key.",
       "key": "dungeon_keys",
       "kind": "toggle",
-      "name": "Dungeon keys"
+      "name": "Dungeon keys",
+      "page": "Locations"
     },
     {
+      "condition": "\"Dungeon keys\" is on",
       "default": 11,
       "help": "Dungeons that need their key.",
       "key": "locked_dungeons",
@@ -107085,23 +107258,29 @@
       "max": 11,
       "min": 1,
       "min_label": null,
-      "name": "Locked dungeons"
+      "name": "Locked dungeons",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Midgar needs its key.",
       "key": "midgar_key",
       "kind": "toggle",
-      "name": "Midgar key"
+      "name": "Midgar key",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": false,
       "help": "World map entrances lead into other areas; you leave where you came in.",
       "key": "entrance_shuffle",
       "kind": "toggle",
-      "name": "Entrance shuffle"
+      "name": "Entrance shuffle",
+      "page": "Locations"
     },
     {
+      "condition": null,
       "default": 200,
       "help": "Experience from battles, in percent.",
       "key": "exp_percent",
@@ -107109,9 +107288,11 @@
       "max": 1000,
       "min": 0,
       "min_label": null,
-      "name": "EXP gain (%)"
+      "name": "EXP gain (%)",
+      "page": "Balance"
     },
     {
+      "condition": null,
       "default": 200,
       "help": "Gil from battles, in percent.",
       "key": "gil_percent",
@@ -107119,9 +107300,11 @@
       "max": 1000,
       "min": 0,
       "min_label": null,
-      "name": "Gil gain (%)"
+      "name": "Gil gain (%)",
+      "page": "Balance"
     },
     {
+      "condition": null,
       "default": 200,
       "help": "AP from battles, in percent.",
       "key": "ap_percent",
@@ -107129,9 +107312,11 @@
       "max": 1000,
       "min": 0,
       "min_label": null,
-      "name": "AP gain (%)"
+      "name": "AP gain (%)",
+      "page": "Balance"
     },
     {
+      "condition": null,
       "default": 100,
       "help": "Random battle rate; 0 stops them and removes the checks that need them.",
       "key": "encounter_rate",
@@ -107139,9 +107324,11 @@
       "max": 500,
       "min": 0,
       "min_label": null,
-      "name": "Encounter rate (%)"
+      "name": "Encounter rate (%)",
+      "page": "Balance"
     },
     {
+      "condition": null,
       "default": 100,
       "help": "HP, MP and stats of all enemies except bosses, in percent.",
       "key": "enemy_stats_percent",
@@ -107149,9 +107336,11 @@
       "max": 500,
       "min": 10,
       "min_label": null,
-      "name": "Enemy stats (%)"
+      "name": "Enemy stats (%)",
+      "page": "Balance"
     },
     {
+      "condition": null,
       "default": 100,
       "help": "HP, MP and stats of the enemies in boss fights, in percent.",
       "key": "boss_stats_percent",
@@ -107159,14 +107348,27 @@
       "max": 500,
       "min": 10,
       "min_label": null,
-      "name": "Boss stats (%)"
+      "name": "Boss stats (%)",
+      "page": "Balance"
     },
     {
+      "condition": null,
       "default": "checks",
       "help": "",
       "key": "level_scaling",
       "kind": "choice",
+      "labels": [
+        "Off",
+        "Party level",
+        "Checks"
+      ],
       "name": "Level scaling",
+      "page": "Balance",
+      "value_help": [
+        "Enemies keep their own levels.",
+        "Enemies scale toward the highest level among the recruited characters.",
+        "Enemies scale toward a level that rises with the items received from checks."
+      ],
       "values": [
         "off",
         "party",
@@ -107174,6 +107376,7 @@
       ]
     },
     {
+      "condition": "\"Level scaling\" is not Off",
       "default": 100,
       "help": "Share of the level gap that weaker enemies close; Off keeps their levels.",
       "key": "level_scaling_up",
@@ -107181,9 +107384,11 @@
       "max": 100,
       "min": 0,
       "min_label": "Off",
-      "name": "Weaker enemies (%)"
+      "name": "Weaker enemies (%)",
+      "page": "Balance"
     },
     {
+      "condition": "\"Level scaling\" is not Off",
       "default": 100,
       "help": "Share of the level gap that stronger enemies close; Off keeps their levels.",
       "key": "level_scaling_down",
@@ -107191,14 +107396,27 @@
       "max": 100,
       "min": 0,
       "min_label": "Off",
-      "name": "Stronger enemies (%)"
+      "name": "Stronger enemies (%)",
+      "page": "Balance"
     },
     {
+      "condition": "\"Level scaling\" is Party level",
       "default": "never",
       "help": "",
       "key": "level_scaling_fade",
       "kind": "choice",
+      "labels": [
+        "Never",
+        "Stronger enemies",
+        "All enemies"
+      ],
       "name": "Fade out",
+      "page": "Balance",
+      "value_help": [
+        "The scaling keeps its strength.",
+        "Stronger enemies scale less with party level and stop at the fade-out level.",
+        "All enemies scale less with party level and stop at the fade-out level."
+      ],
       "values": [
         "never",
         "stronger",
@@ -107206,6 +107424,7 @@
       ]
     },
     {
+      "condition": "\"Level scaling\" is Party level and \"Fade out\" is not Never",
       "default": 50,
       "help": "Party level at which the scaling stops.",
       "key": "level_scaling_fade_level",
@@ -107213,9 +107432,11 @@
       "max": 99,
       "min": 2,
       "min_label": null,
-      "name": "Fade-out level"
+      "name": "Fade-out level",
+      "page": "Balance"
     },
     {
+      "condition": "\"Level scaling\" is Checks",
       "default": 5,
       "help": "Scaling level before any item is received.",
       "key": "level_scaling_start_level",
@@ -107223,9 +107444,11 @@
       "max": 99,
       "min": 1,
       "min_label": null,
-      "name": "Start level"
+      "name": "Start level",
+      "page": "Balance"
     },
     {
+      "condition": "\"Level scaling\" is Checks",
       "default": 99,
       "help": "Scaling level when every item is received.",
       "key": "level_scaling_final_level",
@@ -107233,14 +107456,29 @@
       "max": 99,
       "min": 1,
       "min_label": null,
-      "name": "Final level"
+      "name": "Final level",
+      "page": "Balance"
     },
     {
+      "condition": "\"Level scaling\" is not Off",
       "default": "scaled",
       "help": "",
       "key": "level_scaling_last_bosses",
       "kind": "choice",
+      "labels": [
+        "Scaled",
+        "Only up",
+        "Only down",
+        "Unscaled"
+      ],
       "name": "Last bosses",
+      "page": "Balance",
+      "value_help": [
+        "Jenova SYNTHESIS, Bizarro and Safer Sephiroth scale like other enemies.",
+        "They only move up.",
+        "They only move down.",
+        "They keep their own levels."
+      ],
       "values": [
         "scaled",
         "only_up",
@@ -107249,11 +107487,25 @@
       ]
     },
     {
+      "condition": "\"Level scaling\" is not Off",
       "default": "scaled",
       "help": "",
       "key": "level_scaling_weapons",
       "kind": "choice",
+      "labels": [
+        "Scaled",
+        "Only up",
+        "Only down",
+        "Unscaled"
+      ],
       "name": "Emerald and Ruby",
+      "page": "Balance",
+      "value_help": [
+        "Emerald WEAPON and Ruby WEAPON scale like other enemies.",
+        "They only move up.",
+        "They only move down.",
+        "They keep their own levels."
+      ],
       "values": [
         "scaled",
         "only_up",
@@ -107262,13 +107514,16 @@
       ]
     },
     {
+      "condition": "\"Level scaling\" is not Off",
       "default": false,
       "help": "EXP, AP and gil of battles follow the scaled enemy levels.",
       "key": "level_scaling_rewards",
       "kind": "toggle",
-      "name": "Scale rewards"
+      "name": "Scale rewards",
+      "page": "Balance"
     },
     {
+      "condition": null,
       "default": 0,
       "help": "Levels above the start level; the others reach at most Cloud's level.",
       "key": "start_level_bonus",
@@ -107276,79 +107531,101 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Extra start levels"
+      "name": "Extra start levels",
+      "page": "Balance"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Cloud can join your party.",
       "key": "character_cloud",
       "kind": "toggle",
-      "name": "Cloud"
+      "name": "Cloud",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Barret can join your party.",
       "key": "character_barret",
       "kind": "toggle",
-      "name": "Barret"
+      "name": "Barret",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Tifa can join your party.",
       "key": "character_tifa",
       "kind": "toggle",
-      "name": "Tifa"
+      "name": "Tifa",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Aerith can join your party.",
       "key": "character_aerith",
       "kind": "toggle",
-      "name": "Aerith"
+      "name": "Aerith",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Red XIII can join your party.",
       "key": "character_red_xiii",
       "kind": "toggle",
-      "name": "Red XIII"
+      "name": "Red XIII",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Yuffie can join your party.",
       "key": "character_yuffie",
       "kind": "toggle",
-      "name": "Yuffie"
+      "name": "Yuffie",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Cait Sith can join your party.",
       "key": "character_cait_sith",
       "kind": "toggle",
-      "name": "Cait Sith"
+      "name": "Cait Sith",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Vincent can join your party.",
       "key": "character_vincent",
       "kind": "toggle",
-      "name": "Vincent"
+      "name": "Vincent",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Cid can join your party.",
       "key": "character_cid",
       "kind": "toggle",
-      "name": "Cid"
+      "name": "Cid",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Sephiroth can join your party.",
       "key": "character_sephiroth",
       "kind": "toggle",
-      "name": "Sephiroth"
+      "name": "Sephiroth",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": 1,
       "help": "Characters at the start; the fewest if random.",
       "key": "roster_size",
@@ -107356,16 +107633,20 @@
       "max": 10,
       "min": 1,
       "min_label": null,
-      "name": "Start roster"
+      "name": "Start roster",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Draws the size of the start roster.",
       "key": "roster_size_random",
       "kind": "toggle",
-      "name": "Random start roster"
+      "name": "Random start roster",
+      "page": "Party"
     },
     {
+      "condition": "\"Random start roster\" is on",
       "default": 10,
       "help": "The most characters at the start.",
       "key": "roster_size_max",
@@ -107373,14 +107654,43 @@
       "max": 10,
       "min": 1,
       "min_label": null,
-      "name": "Start roster maximum"
+      "name": "Start roster maximum",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": "cloud",
       "help": "",
       "key": "roster_slot_1",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Starting character",
+      "page": "Party",
+      "value_help": [
+        "A random character leads at the start.",
+        "Cloud leads the party at the start.",
+        "Barret leads the party at the start.",
+        "Tifa leads the party at the start.",
+        "Aerith leads the party at the start.",
+        "Red XIII leads the party at the start.",
+        "Yuffie leads the party at the start.",
+        "Cait Sith leads the party at the start.",
+        "Vincent leads the party at the start.",
+        "Cid leads the party at the start.",
+        "Sephiroth leads the party at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107396,11 +107706,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 2 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 2 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_2",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 2",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107416,11 +107754,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 3 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 3 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_3",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 3",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107436,11 +107802,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 4 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 4 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_4",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 4",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107456,11 +107850,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 5 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 5 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_5",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 5",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107476,11 +107898,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 6 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 6 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_6",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 6",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107496,11 +107946,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 7 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 7 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_7",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 7",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107516,11 +107994,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 8 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 8 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_8",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 8",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107536,11 +108042,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 9 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 9 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_9",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 9",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107556,11 +108090,39 @@
       ]
     },
     {
+      "condition": "\"Start roster\" is 10 or more, or \"Random start roster\" is on and \"Start roster maximum\" is 10 or more",
       "default": "draw",
       "help": "",
       "key": "roster_slot_10",
       "kind": "choice",
+      "labels": [
+        "Random",
+        "Cloud",
+        "Barret",
+        "Tifa",
+        "Aerith",
+        "Red XIII",
+        "Yuffie",
+        "Cait Sith",
+        "Vincent",
+        "Cid",
+        "Sephiroth"
+      ],
       "name": "Roster slot 10",
+      "page": "Party",
+      "value_help": [
+        "A random character joins.",
+        "Cloud joins at the start.",
+        "Barret joins at the start.",
+        "Tifa joins at the start.",
+        "Aerith joins at the start.",
+        "Red XIII joins at the start.",
+        "Yuffie joins at the start.",
+        "Cait Sith joins at the start.",
+        "Vincent joins at the start.",
+        "Cid joins at the start.",
+        "Sephiroth joins at the start."
+      ],
       "values": [
         "draw",
         "cloud",
@@ -107576,11 +108138,25 @@
       ]
     },
     {
+      "condition": null,
       "default": "vanilla",
       "help": "",
       "key": "limits",
       "kind": "choice",
+      "labels": [
+        "Vanilla",
+        "Items",
+        "Progressive",
+        "Random start"
+      ],
       "name": "Limits",
+      "page": "Party",
+      "value_help": [
+        "Learn limits as in the original.",
+        "Each limit is an item to find.",
+        "Each find teaches the next limit.",
+        "Characters start with random limits."
+      ],
       "values": [
         "vanilla",
         "items",
@@ -107589,18 +108165,32 @@
       ]
     },
     {
+      "condition": null,
       "default": false,
       "help": "Characters join with random gear.",
       "key": "random_equipment",
       "kind": "toggle",
-      "name": "Random equipment"
+      "name": "Random equipment",
+      "page": "Party"
     },
     {
+      "condition": "\"Random equipment\" is on",
       "default": "medium",
       "help": "",
       "key": "random_equipment_strength",
       "kind": "choice",
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ],
       "name": "Equipment strength",
+      "page": "Party",
+      "value_help": [
+        "The weakest third of the gear.",
+        "The weakest two thirds of the gear.",
+        "Any gear."
+      ],
       "values": [
         "low",
         "medium",
@@ -107608,13 +108198,16 @@
       ]
     },
     {
+      "condition": null,
       "default": true,
       "help": "Adds items that the original game does not have to the item pool.",
       "key": "extended_items",
       "kind": "toggle",
-      "name": "Extended items"
+      "name": "Extended items",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": 0,
       "help": "Most random materia a character brings.",
       "key": "starting_materia",
@@ -107622,9 +108215,11 @@
       "max": 16,
       "min": 0,
       "min_label": null,
-      "name": "Starting materia"
+      "name": "Starting materia",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": 1,
       "help": "Copies of Master Command in the pool; 0 leaves it out.",
       "key": "master_command_count",
@@ -107632,9 +108227,11 @@
       "max": 2,
       "min": 0,
       "min_label": null,
-      "name": "Master Command"
+      "name": "Master Command",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": 1,
       "help": "Copies of Master Magic in the pool; 0 leaves it out.",
       "key": "master_magic_count",
@@ -107642,9 +108239,11 @@
       "max": 2,
       "min": 0,
       "min_label": null,
-      "name": "Master Magic"
+      "name": "Master Magic",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": 1,
       "help": "Copies of Master Summon in the pool; 0 leaves it out.",
       "key": "master_summon_count",
@@ -107652,16 +108251,20 @@
       "max": 2,
       "min": 0,
       "min_label": null,
-      "name": "Master Summon"
+      "name": "Master Summon",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Found materia comes with random AP.",
       "key": "materia_ap",
       "kind": "toggle",
-      "name": "Materia AP"
+      "name": "Materia AP",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": 0,
       "help": "Skills an Enemy Skill materia knows.",
       "key": "enemy_skills",
@@ -107669,9 +108272,11 @@
       "max": 24,
       "min": 0,
       "min_label": null,
-      "name": "Enemy Skills"
+      "name": "Enemy Skills",
+      "page": "Party"
     },
     {
+      "condition": null,
       "default": 0,
       "help": "Share of the items that are traps.",
       "key": "trap_percent",
@@ -107679,9 +108284,11 @@
       "max": 50,
       "min": 0,
       "min_label": null,
-      "name": "Traps (%)"
+      "name": "Traps (%)",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 10,
       "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_sound",
@@ -107689,9 +108296,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Sound Trap weight"
+      "name": "Sound Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 5,
       "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_depression",
@@ -107699,9 +108308,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Depression Trap weight"
+      "name": "Depression Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 5,
       "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_aggression",
@@ -107709,9 +108320,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Aggression Trap weight"
+      "name": "Aggression Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 1,
       "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_damage",
@@ -107719,9 +108332,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Damage Trap weight"
+      "name": "Damage Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 5,
       "help": "How often this trap appears; 0 is never.",
       "key": "trap_weight_limit_reset",
@@ -107729,9 +108344,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Limit Reset Trap weight"
+      "name": "Limit Reset Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "Frog on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_frog",
@@ -107739,9 +108356,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Frog Trap weight"
+      "name": "Frog Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "Mini on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_mini",
@@ -107749,9 +108368,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Mini Trap weight"
+      "name": "Mini Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "Poison on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_poison",
@@ -107759,9 +108380,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Poison Trap weight"
+      "name": "Poison Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "Slow on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_slow",
@@ -107769,9 +108392,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Slow Trap weight"
+      "name": "Slow Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "Confusion on the party in this or the next battle; 0 is never.",
       "key": "trap_weight_confusion",
@@ -107779,9 +108404,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Confusion Trap weight"
+      "name": "Confusion Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "Takes half of the gil; 0 is never.",
       "key": "trap_weight_gil_tax",
@@ -107789,9 +108416,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Gil Tax Trap weight"
+      "name": "Gil Tax Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "Each materia loses a quarter of the AP of its level; 0 is never.",
       "key": "trap_weight_ap_drain",
@@ -107799,9 +108428,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "AP Drain Trap weight"
+      "name": "AP Drain Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "Movement directions swap for 30 seconds; 0 is never.",
       "key": "trap_weight_reverse_controls",
@@ -107809,9 +108440,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Reverse Controls Trap weight"
+      "name": "Reverse Controls Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "A random battle at the next chance; 0 is never.",
       "key": "trap_weight_encounter",
@@ -107819,9 +108452,11 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Encounter Trap weight"
+      "name": "Encounter Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": "\"Traps (%)\" is 1 or more",
       "default": 0,
       "help": "An inescapable Master Tonberry battle; 0 is never.",
       "key": "trap_weight_tonberry",
@@ -107829,37 +108464,47 @@
       "max": 20,
       "min": 0,
       "min_label": null,
-      "name": "Tonberry Trap weight"
+      "name": "Tonberry Trap weight",
+      "page": "Extras"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Archipelago: a game over ends the games of all linked players.",
       "key": "death_link",
       "kind": "toggle",
-      "name": "Death Link"
+      "name": "Death Link",
+      "page": "Extras"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Each song plays another song.",
       "key": "music_shuffle",
       "kind": "toggle",
-      "name": "Shuffle music"
+      "name": "Shuffle music",
+      "page": "Extras"
     },
     {
+      "condition": null,
       "default": false,
       "help": "Each sound plays another sound.",
       "key": "sound_shuffle",
       "kind": "toggle",
-      "name": "Shuffle sounds"
+      "name": "Shuffle sounds",
+      "page": "Extras"
     },
     {
+      "condition": null,
       "default": true,
       "help": "Some townspeople give hints.",
       "key": "hints",
       "kind": "toggle",
-      "name": "Hints"
+      "name": "Hints",
+      "page": "Extras"
     },
     {
+      "condition": "\"Hints\" is on",
       "default": 20,
       "help": "Share of the hints that are jokes.",
       "key": "joke_hints",
@@ -107867,7 +108512,8 @@
       "max": 100,
       "min": 0,
       "min_label": null,
-      "name": "Joke hints (%)"
+      "name": "Joke hints (%)",
+      "page": "Extras"
     }
   ],
   "regions": [

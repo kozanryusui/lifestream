@@ -966,6 +966,35 @@ pub enum OptionKind {
     },
 }
 
+impl OptionKind {
+    /// Returns the display names of the values of a choice, in the order of
+    /// the values: the labels, else the values with a capital first letter.
+    /// Other kinds have none.
+    pub fn value_names(&self) -> Vec<String> {
+        let Self::Choice { values, labels, .. } = self else {
+            return Vec::new();
+        };
+        values
+            .iter()
+            .enumerate()
+            .map(|(index, value)| {
+                labels
+                    .get(index)
+                    .cloned()
+                    .unwrap_or_else(|| capitalized(value))
+            })
+            .collect()
+    }
+}
+
+/// Returns the text with its first letter in upper case.
+fn capitalized(text: &str) -> String {
+    let mut chars = text.chars();
+    chars.next().map_or_else(String::new, |first| {
+        first.to_uppercase().chain(chars).collect()
+    })
+}
+
 /// Returns `true`, the default of [`OptionDef::placement`].
 fn placement_default() -> bool {
     true
@@ -992,6 +1021,30 @@ pub enum OptionPage {
     Party,
     /// Traps and hints.
     Extras,
+}
+
+impl OptionPage {
+    /// Every page in display order.
+    pub const ALL: [Self; 6] = [
+        Self::Start,
+        Self::Goals,
+        Self::Locations,
+        Self::Balance,
+        Self::Party,
+        Self::Extras,
+    ];
+
+    /// Returns the display name.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Start => "Start",
+            Self::Goals => "Goals",
+            Self::Locations => "Locations",
+            Self::Balance => "Balance",
+            Self::Party => "Party",
+            Self::Extras => "Extras",
+        }
+    }
 }
 
 /// Describes an option of a randomizer game.

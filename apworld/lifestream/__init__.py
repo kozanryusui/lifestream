@@ -19,11 +19,13 @@ The item pool follows the local generator of the game
 import dataclasses
 import json
 import pkgutil
+import textwrap
 from typing import Any
 
 from BaseClasses import Item, ItemClassification, Location, Region
-from Options import Choice, DefaultOnToggle, OptionError, PerGameCommonOptions, Range, Toggle
-from worlds.AutoWorld import World
+from Options import (Choice, DefaultOnToggle, NamedRange, OptionError, OptionGroup, PerGameCommonOptions, Range,
+                     Toggle)
+from worlds.AutoWorld import WebWorld, World
 
 DEFINITION: dict[str, Any] = json.loads(pkgutil.get_data(__name__, "data/lifestream.json") or b"{}")
 
@@ -46,9 +48,30 @@ CHARACTERS = ["cloud", "barret", "tifa", "aerith", "red_xiii", "yuffie", "cait_s
 RANDOM_SLOT = "draw"
 
 
+# Characters per help line; the tooltips of the Options Creator do not wrap.
+HELP_WIDTH = 65
+# Help of the choices whose values are plain names; it replaces the help per value.
+NAME_CHOICE_HELP = {
+    "start_location": "The place where the game begins. Random draws one of the enabled places.",
+    "roster_slot_1": "The character who leads the party at the start.",
+    **{f"roster_slot_{slot}": "A character you have at the start." for slot in range(2, len(CHARACTERS) + 1)},
+}
+
+
+def option_help(option: dict[str, Any]) -> str:
+    """Returns the help text of an option: its help or a line per value of a
+    choice, and the condition under which the game shows the option."""
+    lines = [NAME_CHOICE_HELP.get(option["key"]) or option["help"]]
+    if not lines[0]:
+        lines = [f"{label}: {text}" for label, text in zip(option.get("labels", []), option.get("value_help", []))]
+    if option["condition"]:
+        lines += ["", f"Only used when {option['condition']}."]
+    return "\n".join(textwrap.fill(line, HELP_WIDTH, subsequent_indent="  ") for line in lines)
+
+
 def make_option(option: dict[str, Any]) -> type:
     """Returns an option class for an option of the definition."""
-    attributes: dict[str, Any] = {"__doc__": option.get("help") or option["name"], "display_name": option["name"]}
+    attributes: dict[str, Any] = {"__doc__": option_help(option), "display_name": option["name"]}
     kind = option["kind"]
     if kind == "toggle":
         base: type = DefaultOnToggle if option["default"] else Toggle
@@ -56,6 +79,8 @@ def make_option(option: dict[str, Any]) -> type:
         base = Choice
         for index, value in enumerate(option["values"]):
             attributes[f"option_{value}"] = index
+        labels = option["labels"]
+        attributes["get_option_name"] = classmethod(lambda cls, value: labels[value])
         attributes["default"] = option["values"].index(option["default"])
     else:
         base = Range
@@ -63,15 +88,30 @@ def make_option(option: dict[str, Any]) -> type:
         attributes["range_end"] = option["max"]
         attributes["default"] = option["default"]
         if option.get("min_label"):
+            base = NamedRange
             attributes["special_range_names"] = {option["min_label"].lower(): option["min"]}
     return type("".join(part.title() for part in option["key"].split("_")), (base,), attributes)
 
 
+OPTION_CLASSES = {option["key"]: make_option(option) for option in DEFINITION["options"]}
+
 LifestreamOptions = dataclasses.make_dataclass(
     "LifestreamOptions",
-    [(option["key"], make_option(option)) for option in DEFINITION["options"]],
+    list(OPTION_CLASSES.items()),
     bases=(PerGameCommonOptions,),
 )
+
+
+def option_groups() -> list[OptionGroup]:
+    """Returns an option group per page of the options window of the game."""
+    pages: dict[str, list[type]] = {}
+    for option in DEFINITION["options"]:
+        pages.setdefault(option["page"], []).append(OPTION_CLASSES[option["key"]])
+    return [OptionGroup(page, options) for page, options in pages.items()]
+
+
+class LifestreamWeb(WebWorld):
+    option_groups = option_groups()
 
 
 class LifestreamItem(Item):
@@ -88,6 +128,7 @@ class LifestreamWorld(World):
     world."""
 
     game = "Lifestream"
+    web = LifestreamWeb()
     options_dataclass = LifestreamOptions
     topology_present = True
     item_name_to_id = {item["name"]: item["id"] for item in DEFINITION["items"]}

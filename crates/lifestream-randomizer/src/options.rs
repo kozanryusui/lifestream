@@ -116,22 +116,10 @@ fn option_row(
             values: vec!["Off".to_string(), "On".to_string()],
             selected: usize::from(*on == 1),
         },
-        (OptionKind::Choice { values, labels, .. }, OptionValue::Text(text)) => {
-            OptionListValue::Choice {
-                // The window shows the labels, else the values with a capital first letter.
-                values: values
-                    .iter()
-                    .enumerate()
-                    .map(|(index, value)| {
-                        labels
-                            .get(index)
-                            .cloned()
-                            .unwrap_or_else(|| capitalized(value))
-                    })
-                    .collect(),
-                selected: values.iter().position(|value| value == text).unwrap_or(0),
-            }
-        }
+        (OptionKind::Choice { values, .. }, OptionValue::Text(text)) => OptionListValue::Choice {
+            values: kind.value_names(),
+            selected: values.iter().position(|value| value == text).unwrap_or(0),
+        },
         (
             OptionKind::Range {
                 min,
@@ -196,46 +184,31 @@ fn refresh_option_rows(definition: &Definition, list: &mut OptionList) {
     }
 }
 
-/// Returns the text with its first letter in upper case.
-fn capitalized(text: &str) -> String {
-    let mut chars = text.chars();
-    chars.next().map_or_else(String::new, |first| {
-        first.to_uppercase().chain(chars).collect()
-    })
-}
-
 /// Returns the options window with the default option values.
 fn options_list(definition: &Definition, seed: &str) -> Result<OptionList> {
     let logic = Logic::new(definition)?;
     let defaults = logic.default_options();
-    let mut pages: Vec<OptionListPage> = [
-        (OptionPage::Start, "Start"),
-        (OptionPage::Goals, "Goals"),
-        (OptionPage::Locations, "Locations"),
-        (OptionPage::Balance, "Balance"),
-        (OptionPage::Party, "Party"),
-        (OptionPage::Extras, "Extras"),
-    ]
-    .into_iter()
-    .map(|(page, name)| OptionListPage {
-        name: name.to_string(),
-        rows: definition
-            .options
-            .iter()
-            .filter(|option| option.page == page)
-            .filter_map(|option| {
-                let value = defaults.get(option.key.as_str())?;
-                Some(option_row(
-                    &option.key,
-                    &option.name,
-                    &option.help,
-                    &option.kind,
-                    value,
-                ))
-            })
-            .collect(),
-    })
-    .collect();
+    let mut pages: Vec<OptionListPage> = OptionPage::ALL
+        .into_iter()
+        .map(|page| OptionListPage {
+            name: page.name().to_string(),
+            rows: definition
+                .options
+                .iter()
+                .filter(|option| option.page == page)
+                .filter_map(|option| {
+                    let value = defaults.get(option.key.as_str())?;
+                    Some(option_row(
+                        &option.key,
+                        &option.name,
+                        &option.help,
+                        &option.kind,
+                        value,
+                    ))
+                })
+                .collect(),
+        })
+        .collect();
     let row = OptionListRow::new;
     pages.push(OptionListPage {
         name: "Seed".to_string(),

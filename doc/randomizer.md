@@ -225,8 +225,10 @@ Some ways and conditions differ from the original game in a randomizer game:
    from source instead, run
    `cargo run -p tools -- randomizer apworld`; the command writes
    `randomizer/generated/lifestream.apworld`.
-2. Generate the multiworld with Archipelago. The option names of the player
-   YAML file are the keys of
+2. Create a player YAML file. The Options Creator of the Archipelago launcher
+   shows the options with the pages and help texts of the game. Then generate
+   the multiworld with Archipelago. The option names of the YAML file are the
+   keys of
    [randomizer/data/options.toml](../randomizer/data/options.toml).
 3. In Lifestream, select `ARCHIPELAGO` on the `NEW GAME` row of the title
    screen. Enter the server, the port, the slot name and the password, then

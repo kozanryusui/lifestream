@@ -27,6 +27,10 @@
 //! each enemy. With the enemy shuffle, the APWorld gives each enemy event the
 //! sources of the sites of the formations with the enemy.
 //!
+//! `options` carries the texts of the options window: page, help, value names,
+//! help per value and `condition`, the text of the visibility rule (null for
+//! always).
+//!
 //! `world_entrances` lists the entrances of the entrance shuffle with the
 //! region names of their trigger, field side and arrival (null when the
 //! party returns on its vehicle), the rule of their area and whether their
@@ -116,6 +120,65 @@ impl Names<'_> {
                 "children": parts.iter().map(|part| self.rule(part)).collect::<Vec<_>>(),
             }),
         }
+    }
+}
+
+/// Returns the text of a visibility rule with the display names of the options,
+/// such as `"Goal" is Sephiroth and "Jenova Hunt" is on`.
+///
+/// Returns `None` for a rule that always holds and for forms other than option
+/// conditions, which have no text.
+fn condition(definition: &Definition, rule: &Rule) -> Option<String> {
+    match rule {
+        Rule::Option {
+            option,
+            value,
+            at_least,
+            negated,
+        } => {
+            let option = definition.options.iter().find(|def| def.key == *option)?;
+            let test = match (value, at_least, negated) {
+                (None, _, false) => "is on".to_string(),
+                (None, _, true) => "is off".to_string(),
+                (Some(OptionValue::Integer(number)), true, false) => {
+                    format!("is {number} or more")
+                }
+                (Some(OptionValue::Integer(number)), true, true) => format!("is below {number}"),
+                (Some(value), _, negated) => {
+                    let value = match (value, &option.kind) {
+                        (OptionValue::Integer(number), _) => number.to_string(),
+                        (OptionValue::Text(text), OptionKind::Choice { values, .. }) => {
+                            let index = values.iter().position(|value| value == text)?;
+                            option.kind.value_names().get(index)?.clone()
+                        }
+                        (OptionValue::Text(text), _) => text.clone(),
+                    };
+                    format!("is {}{value}", if *negated { "not " } else { "" })
+                }
+            };
+            Some(format!("\"{}\" {test}", option.name))
+        }
+        Rule::And(parts) => {
+            let parts: Option<Vec<String>> = parts
+                .iter()
+                .map(|part| {
+                    let text = condition(definition, part)?;
+                    Some(match part {
+                        Rule::Or(_) => format!("({text})"),
+                        _ => text,
+                    })
+                })
+                .collect();
+            Some(parts?.join(" and "))
+        }
+        Rule::Or(parts) => {
+            let parts: Option<Vec<String>> = parts
+                .iter()
+                .map(|part| condition(definition, part))
+                .collect();
+            Some(parts?.join(", or "))
+        }
+        _ => None,
     }
 }
 
@@ -299,27 +362,35 @@ pub fn to_json(logic: &Logic) -> Value {
     let options: Vec<Value> = definition
         .options
         .iter()
-        .map(|option| match &option.kind {
-            OptionKind::Toggle { default } => json!({
-                "key": option.key, "name": option.name, "help": option.help, "kind": "toggle",
-                "default": default,
-            }),
-            OptionKind::Choice {
-                values, default, ..
-            } => json!({
-                "key": option.key, "name": option.name, "help": option.help, "kind": "choice",
-                "values": values, "default": default,
-            }),
-            OptionKind::Range {
-                min,
-                max,
-                default,
-                min_label,
-                ..
-            } => json!({
-                "key": option.key, "name": option.name, "help": option.help, "kind": "range",
-                "min": min, "max": max, "default": default, "min_label": min_label,
-            }),
+        .zip(&logic.option_visibility)
+        .map(|(option, visible)| {
+            let kind = match &option.kind {
+                OptionKind::Toggle { default } => json!({ "kind": "toggle", "default": default }),
+                OptionKind::Choice {
+                    values, default, ..
+                } => json!({
+                    "kind": "choice", "values": values, "default": default,
+                    "labels": option.kind.value_names(), "value_help": option.value_help,
+                }),
+                OptionKind::Range {
+                    min,
+                    max,
+                    default,
+                    min_label,
+                    ..
+                } => json!({
+                    "kind": "range", "min": min, "max": max, "default": default,
+                    "min_label": min_label,
+                }),
+            };
+            let mut value = json!({
+                "key": option.key, "name": option.name, "page": option.page.name(),
+                "help": option.help, "condition": condition(definition, visible),
+            });
+            if let (Value::Object(value), Value::Object(kind)) = (&mut value, kind) {
+                value.extend(kind);
+            }
+            value
         })
         .collect();
     let derived: Vec<Value> = definition
