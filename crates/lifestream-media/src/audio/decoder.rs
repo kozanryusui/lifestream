@@ -20,6 +20,12 @@ use super::{
     clip::BgmClip,
 };
 
+/// Frames between the position that a seek requests and its target.
+///
+/// A Vorbis packet decodes only together with the packet before it. Two of the
+/// longest packets, of 4096 frames each, give samples up to the target.
+const SEEK_PREROLL_FRAMES: u64 = 8192;
+
 /// Creates a Bevy seek error from a decoder failure message.
 fn seek_error(message: impl Into<String>) -> SeekError {
     SeekError::Other(Arc::new(IoError::other(message.into())))
@@ -50,6 +56,8 @@ struct DecoderStream {
     sample_buffer: Vec<f32>,
     sample_index: usize,
     discard_frames: u64,
+    /// Frame of a seek whose first packet with samples is not decoded yet.
+    seek_target: Option<u64>,
     /// Clip frame after the last frame moved into `sample_buffer`.
     next_frame: u64,
 }
@@ -155,13 +163,15 @@ impl BgmClipDecoder {
     /// Seeks the runtime decoder to an exact sample frame.
     fn seek_to_frame(&mut self, target_frame: u64) -> Result<(), SeekError> {
         let sample_rate = self.clip.sample_rate;
-        let requested_position =
-            Self::position_for_frame_index_with_sample_rate(target_frame, sample_rate);
+        let requested_position = Self::position_for_frame_index_with_sample_rate(
+            target_frame.saturating_sub(SEEK_PREROLL_FRAMES),
+            sample_rate,
+        );
         let Some(stream) = &mut self.stream else {
             return Err(seek_error("BGM decoder is not available"));
         };
 
-        let seek_result = stream
+        stream
             .format
             .seek(
                 SeekMode::Accurate,
@@ -171,19 +181,13 @@ impl BgmClipDecoder {
                 },
             )
             .map_err(|error| seek_error(format!("Failed to seek BGM stream: {}", error)))?;
-        // Seeking lands on packet boundaries, not exact decoded sample frames.
-        // Reset the codec and remember how many frames still need to be
-        // discarded from the next decoded packet to reach the exact target.
+        // Seeking lands on a packet boundary before the target. Reset the codec;
+        // the first packet with samples then gives the frames to discard.
         stream.decoder.reset();
         stream.sample_buffer.clear();
         stream.sample_index = 0;
-
-        let actual_position = Self::position_from_symphonia_time(
-            stream.time_base.calc_time_saturating(seek_result.actual_ts),
-        );
-        let actual_frame =
-            Self::frame_index_for_position_with_sample_rate(actual_position, sample_rate);
-        stream.discard_frames = target_frame.saturating_sub(actual_frame);
+        stream.discard_frames = 0;
+        stream.seek_target = Some(target_frame);
         stream.next_frame = target_frame;
 
         Ok(())
@@ -284,6 +288,19 @@ impl BgmClipDecoder {
                 .resize(decoded_audio.samples_interleaved(), 0.0);
             decoded_audio.copy_to_slice_interleaved::<f32, _>(&mut stream.sample_buffer);
             stream.sample_index = 0;
+            // The first Vorbis packet after a reset has no samples, so the count
+            // starts at the timestamp of the first packet with samples.
+            if !stream.sample_buffer.is_empty() {
+                if let Some(target_frame) = stream.seek_target.take() {
+                    let packet_frame = Self::frame_index_for_position_with_sample_rate(
+                        Self::position_from_symphonia_time(
+                            stream.time_base.calc_time_saturating(packet.pts),
+                        ),
+                        self.clip.sample_rate,
+                    );
+                    stream.discard_frames = target_frame.saturating_sub(packet_frame);
+                }
+            }
             stream.apply_discard(self.clip.channel_count);
             stream.advance_frames(self.clip.channel_count, self.clip.loop_end_frame);
 
@@ -305,6 +322,7 @@ impl DecoderStream {
             sample_buffer: Vec::new(),
             sample_index: 0,
             discard_frames: 0,
+            seek_target: None,
             next_frame: 0,
         }
     }
