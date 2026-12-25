@@ -147,9 +147,8 @@ shows "Nothing to steal".
   the linked players, and their game overs end yours. In a battle the party
   dies; elsewhere the game over screen opens. A death that arrives on the
   title or the game over screen has no effect.
-- Shuffle music: each song plays another song. A song that repeats plays
-  another song that repeats, and a song that plays once plays another song
-  that plays once and has a similar length. The songs of the ending stay.
+- Shuffle music: each song that repeats plays another song that repeats. Songs
+  that play once stay, because scenes take their timing from them.
 - Shuffle sounds: each sound plays another sound, also in the menus. Looping
   sounds, long sounds and short sounds each change among themselves.
 - The music and sound shuffles do not change the items or the logic.

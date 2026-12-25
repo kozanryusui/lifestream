@@ -1,18 +1,12 @@
 //! Shuffles the music and the sounds of a randomizer game.
 //!
-//! With `music_shuffle` on, every music track plays another track; with
-//! `sound_shuffle` on, every sound plays another sound. A track or sound
-//! changes only with one of the same group, so that scripts which wait for
-//! the end of a song or stop a looping sound behave as before:
+//! With `music_shuffle` on, every repeating music track plays another
+//! repeating track. The tracks that play once ([`ONE_SHOT_TRACKS`]) keep their
+//! place, because scenes such as a night at an inn take their timing from them.
 //!
-//! | Audio | Groups |
-//! | --- | --- |
-//! | Music | Short one-shot tracks ([`SHORT_TRACKS`]), long one-shot tracks ([`LONG_TRACKS`]), repeating tracks |
-//! | Sounds | The [`SoundKind`] values: repeating, streamed and short sounds |
-//!
-//! Scenes such as a night at an inn wait for a short song, so long songs never
-//! replace it. The two songs of the ending ([`ENDING_TRACKS`]) keep their place,
-//! as they last about 7 and 8 minutes.
+//! With `sound_shuffle` on, every sound plays another sound of the same
+//! [`SoundKind`]: repeating, streamed or short. Scripts which stop a looping
+//! sound then behave as before.
 //!
 //! The draws use the game seed with their own salts and read nothing else of
 //! the game, so the item placement and the logic stay the same. The same
@@ -36,18 +30,12 @@ use log::info;
 /// Highest music ID of `music.idx`; the IDs start at 1.
 const TRACK_COUNT: u16 = 98;
 
-/// Music IDs of the tracks that play once and last up to 24 seconds.
+/// Music IDs of the tracks that play once; their music files have no loop.
 ///
-/// The music files of all one-shot tracks have no loop start. These are 5
-/// `fanfare`, 22 `walz`, 57 `yado` (the inn), 92 `riku`, 93 `si` and 94 `mogu`.
-const SHORT_TRACKS: [u16; 6] = [5, 22, 57, 92, 93, 94];
-
-/// Music IDs of the tracks that play once and last between 40 seconds and
-/// 2.5 minutes: 14 `tb`, 48 `cannon`, 89 `ro` and 90 `jyro`.
-const LONG_TRACKS: [u16; 4] = [14, 48, 89, 90];
-
-/// Music IDs of the ending, which play once: 96 `fin` and 98 `roll`.
-const ENDING_TRACKS: [u16; 2] = [96, 98];
+/// These are 5 `fanfare`, 14 `tb`, 15 `sato`, 22 `walz`, 48 `cannon`, 57 `yado`
+/// (the inn), 89 `ro`, 90 `jyro`, 92 `riku`, 93 `si`, 94 `mogu`, 96 `fin` and
+/// 98 `roll` (the ending).
+const ONE_SHOT_TRACKS: [u16; 13] = [5, 14, 15, 22, 48, 57, 89, 90, 92, 93, 94, 96, 98];
 
 /// Salt of the music draws.
 const MUSIC_SALT: u64 = 0x4d55_5349_4300_0000;
@@ -89,16 +77,9 @@ pub(crate) fn sync_audio_shuffle(
 
     tracks.substitutes = if music {
         let repeating = (1..=TRACK_COUNT)
-            .filter(|track| {
-                !SHORT_TRACKS.contains(track)
-                    && !LONG_TRACKS.contains(track)
-                    && !ENDING_TRACKS.contains(track)
-            })
+            .filter(|track| !ONE_SHOT_TRACKS.contains(track))
             .collect();
-        shuffle_groups(
-            &[SHORT_TRACKS.to_vec(), LONG_TRACKS.to_vec(), repeating],
-            seed ^ MUSIC_SALT,
-        )
+        shuffle_groups(&[repeating], seed ^ MUSIC_SALT)
     } else {
         HashMap::new()
     };
