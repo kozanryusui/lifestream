@@ -950,7 +950,8 @@ fn failed(
             BattleCommand::Summon { .. } => 0x36,
             BattleCommand::EnemySkill { .. } => 0x37,
             BattleCommand::Limit { .. } | BattleCommand::Slots { .. } => 0x35,
-            // Tifa's reel command closes with stream 0x47.
+            // Tifa's reel command closes with stream 0x47; Frog blocks it as a Limit.
+            BattleCommand::Reels { .. } if matches!(failure, PreparationFailure::Frog) => 0x35,
             BattleCommand::Reels { .. } => 0x47,
             // A transformed member's stream 3 returns it to its own model.
             BattleCommand::RestoreModel => 3,

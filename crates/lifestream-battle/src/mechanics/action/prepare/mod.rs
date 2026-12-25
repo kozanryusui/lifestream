@@ -10,6 +10,7 @@
 //! - The Limit command empties the gauge and counts a use.
 //! - The command loads its definition; `commands` holds the commands with their
 //!   own cost and definition rules.
+//! - Frog blocks every command except Attack, Item and the spell Toad.
 //! - Linked support, Darkness, Frog, party merge checks, Choco/Mog, Toy Box and
 //!   dice adjust the definition and the power.
 //! - Recipient normalization selects the targets.
@@ -478,6 +479,12 @@ fn prepare_command(
         | BattleCommand::AiTurn
         | BattleCommand::ActorScripts { .. } => return Err(PreparationFailure::MissingDefinition),
     };
+    if statuses.current.contains(&StatusEffect::Frog)
+        && !flags.free_actions
+        && command.command.kernel_command().is_some_and(frog_blocks)
+    {
+        return Err(PreparationFailure::Frog);
+    }
     let support = linked_support(&command.command, member);
     if matches!(
         command.command,
@@ -576,6 +583,15 @@ fn prepare_command(
         critical_bonus,
         label,
     })
+}
+
+/// Reports whether Frog blocks a kernel command byte.
+///
+/// A frog can attack and use items. Magic, Summon and Enemy Skill check their
+/// attack in `casting`. A command chosen before the actor became a frog, such as a
+/// Limit, reaches this check.
+fn frog_blocks(command: u8) -> bool {
+    !matches!(command, 0x01..=0x04 | 0x0d)
 }
 
 /// Returns the support that the materia granting the spell, summon or command links.
