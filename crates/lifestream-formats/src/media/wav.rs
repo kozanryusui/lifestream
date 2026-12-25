@@ -4,7 +4,10 @@
 //! and `smpl` values that the music player and the sound effect compiler
 //! use. It does not decode audio.
 //! The player accepts format tags 1 (PCM) and 2 (Microsoft ADPCM) and loops
-//! a track with a `smpl` chunk from its first loop's start to its end.
+//! a track with a `smpl` chunk from its first loop's start to its end. A track
+//! without a loop plays once.
+
+use super::TrackLoop;
 
 use anyhow::{ensure, Context, Result};
 use binrw::BinRead;
@@ -105,6 +108,20 @@ impl WavInfo {
 }
 
 impl WavInfo {
+    /// Returns the loop of the track as the music player reads it, or `None`
+    /// for a track that plays once.
+    ///
+    /// The player goes back to the start at the stored last frame, so this
+    /// frame does not play.
+    pub fn track_loop(&self) -> Option<TrackLoop> {
+        self.sampler_loop
+            .map(|(start, last)| TrackLoop {
+                start: u64::from(start),
+                end: u64::from(last),
+            })
+            .filter(|track_loop| track_loop.start < track_loop.end)
+    }
+
     /// Checks that the music player can play the track: PCM or Microsoft
     /// ADPCM, and a loop inside the track.
     pub fn validate(&self) -> Result<()> {

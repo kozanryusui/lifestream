@@ -168,7 +168,7 @@ impl SfxClip {
 }
 
 /// Decodes every packet from the format reader into a flat f32 sample vector.
-fn decode_all_samples(
+pub(super) fn decode_all_samples(
     mut format: Box<dyn symphonia::core::formats::FormatReader>,
     mut decoder: Box<dyn AudioDecoder>,
     track_id: u32,

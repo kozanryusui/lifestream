@@ -92,7 +92,10 @@ impl BgmClipDecoder {
         Self::frame_index_for_position_with_sample_rate(position, self.clip.sample_rate)
     }
 
-    /// Converts a playback position to a sample frame index for a sample rate.
+    /// Converts a playback position to the nearest sample frame index for a sample rate.
+    ///
+    /// Positions hold whole nanoseconds, so the position of a frame lies up to
+    /// one nanosecond before it; the nearest index gives that frame again.
     fn frame_index_for_position_with_sample_rate(position: Duration, sample_rate: u32) -> u64 {
         let sample_rate = u128::from(sample_rate);
         if sample_rate == 0 {
@@ -102,6 +105,7 @@ impl BgmClipDecoder {
         let frame_index = position
             .as_nanos()
             .saturating_mul(sample_rate)
+            .saturating_add(500_000_000)
             .checked_div(1_000_000_000)
             .unwrap_or(u128::from(u64::MAX));
 
