@@ -106706,7 +106706,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Kalm can be drawn.",
+      "help": "Kalm can be drawn as the random starting location.",
       "key": "start_random_kalm",
       "kind": "toggle",
       "name": "Kalm",
@@ -106715,7 +106715,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Sector 5 can be drawn.",
+      "help": "Sector 5 can be drawn as the random starting location.",
       "key": "start_random_sector5",
       "kind": "toggle",
       "name": "Sector 5",
@@ -106724,7 +106724,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Junon can be drawn.",
+      "help": "Junon can be drawn as the random starting location.",
       "key": "start_random_junon",
       "kind": "toggle",
       "name": "Junon",
@@ -106733,7 +106733,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Fort Condor can be drawn.",
+      "help": "Fort Condor can be drawn as the random starting location.",
       "key": "start_random_fort_condor",
       "kind": "toggle",
       "name": "Fort Condor",
@@ -106742,7 +106742,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Costa del Sol can be drawn.",
+      "help": "Costa del Sol can be drawn as the random starting location.",
       "key": "start_random_costa_del_sol",
       "kind": "toggle",
       "name": "Costa del Sol",
@@ -106751,7 +106751,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "North Corel can be drawn.",
+      "help": "North Corel can be drawn as the random starting location.",
       "key": "start_random_north_corel",
       "kind": "toggle",
       "name": "North Corel",
@@ -106760,7 +106760,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Gongaga can be drawn.",
+      "help": "Gongaga can be drawn as the random starting location.",
       "key": "start_random_gongaga",
       "kind": "toggle",
       "name": "Gongaga",
@@ -106769,7 +106769,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Cosmo Canyon can be drawn.",
+      "help": "Cosmo Canyon can be drawn as the random starting location.",
       "key": "start_random_cosmo_canyon",
       "kind": "toggle",
       "name": "Cosmo Canyon",
@@ -106778,7 +106778,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Nibelheim can be drawn.",
+      "help": "Nibelheim can be drawn as the random starting location.",
       "key": "start_random_nibelheim",
       "kind": "toggle",
       "name": "Nibelheim",
@@ -106787,7 +106787,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Rocket Town can be drawn.",
+      "help": "Rocket Town can be drawn as the random starting location.",
       "key": "start_random_rocket_town",
       "kind": "toggle",
       "name": "Rocket Town",
@@ -106796,7 +106796,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Wutai can be drawn.",
+      "help": "Wutai can be drawn as the random starting location.",
       "key": "start_random_wutai",
       "kind": "toggle",
       "name": "Wutai",
@@ -106805,7 +106805,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Bone Village can be drawn.",
+      "help": "Bone Village can be drawn as the random starting location.",
       "key": "start_random_bone_village",
       "kind": "toggle",
       "name": "Bone Village",
@@ -106814,7 +106814,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Icicle Inn can be drawn.",
+      "help": "Icicle Inn can be drawn as the random starting location.",
       "key": "start_random_icicle_inn",
       "kind": "toggle",
       "name": "Icicle Inn",
@@ -106823,7 +106823,7 @@
     {
       "condition": "\"Start location\" is Random",
       "default": true,
-      "help": "Mideel can be drawn.",
+      "help": "Mideel can be drawn as the random starting location.",
       "key": "start_random_mideel",
       "kind": "toggle",
       "name": "Mideel",
@@ -113390,7 +113390,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "431abd934078c4e5",
+  "version": "ee10c0b54a6dd453",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

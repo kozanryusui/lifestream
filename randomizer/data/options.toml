@@ -21,7 +21,7 @@ default = "kalm"
 key = "start_random_kalm"
 name = "Kalm"
 page = "start"
-help = "Kalm can be drawn."
+help = "Kalm can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -31,7 +31,7 @@ default = true
 key = "start_random_sector5"
 name = "Sector 5"
 page = "start"
-help = "Sector 5 can be drawn."
+help = "Sector 5 can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -41,7 +41,7 @@ default = true
 key = "start_random_junon"
 name = "Junon"
 page = "start"
-help = "Junon can be drawn."
+help = "Junon can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -51,7 +51,7 @@ default = true
 key = "start_random_fort_condor"
 name = "Fort Condor"
 page = "start"
-help = "Fort Condor can be drawn."
+help = "Fort Condor can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -61,7 +61,7 @@ default = true
 key = "start_random_costa_del_sol"
 name = "Costa del Sol"
 page = "start"
-help = "Costa del Sol can be drawn."
+help = "Costa del Sol can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -71,7 +71,7 @@ default = true
 key = "start_random_north_corel"
 name = "North Corel"
 page = "start"
-help = "North Corel can be drawn."
+help = "North Corel can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -81,7 +81,7 @@ default = true
 key = "start_random_gongaga"
 name = "Gongaga"
 page = "start"
-help = "Gongaga can be drawn."
+help = "Gongaga can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -91,7 +91,7 @@ default = true
 key = "start_random_cosmo_canyon"
 name = "Cosmo Canyon"
 page = "start"
-help = "Cosmo Canyon can be drawn."
+help = "Cosmo Canyon can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -101,7 +101,7 @@ default = true
 key = "start_random_nibelheim"
 name = "Nibelheim"
 page = "start"
-help = "Nibelheim can be drawn."
+help = "Nibelheim can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -111,7 +111,7 @@ default = true
 key = "start_random_rocket_town"
 name = "Rocket Town"
 page = "start"
-help = "Rocket Town can be drawn."
+help = "Rocket Town can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -121,7 +121,7 @@ default = true
 key = "start_random_wutai"
 name = "Wutai"
 page = "start"
-help = "Wutai can be drawn."
+help = "Wutai can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -131,7 +131,7 @@ default = true
 key = "start_random_bone_village"
 name = "Bone Village"
 page = "start"
-help = "Bone Village can be drawn."
+help = "Bone Village can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -141,7 +141,7 @@ default = true
 key = "start_random_icicle_inn"
 name = "Icicle Inn"
 page = "start"
-help = "Icicle Inn can be drawn."
+help = "Icicle Inn can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
@@ -151,7 +151,7 @@ default = true
 key = "start_random_mideel"
 name = "Mideel"
 page = "start"
-help = "Mideel can be drawn."
+help = "Mideel can be drawn as the random starting location."
 visible = 'option.start_location == "draw"'
 indent = 1
 kind = "toggle"
