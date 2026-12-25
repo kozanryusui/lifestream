@@ -106645,192 +106645,6 @@
   "options": [
     {
       "condition": null,
-      "default": "kalm",
-      "help": "",
-      "key": "start_location",
-      "kind": "choice",
-      "labels": [
-        "Random",
-        "Kalm",
-        "Sector 5",
-        "Junon",
-        "Fort Condor",
-        "Costa del Sol",
-        "North Corel",
-        "Gongaga",
-        "Cosmo Canyon",
-        "Nibelheim",
-        "Rocket Town",
-        "Wutai",
-        "Bone Village",
-        "Icicle Inn",
-        "Mideel"
-      ],
-      "name": "Start location",
-      "page": "Start",
-      "value_help": [
-        "Begins at a random location.",
-        "Begins in Kalm.",
-        "Begins in Sector 5.",
-        "Begins in Junon.",
-        "Begins in Fort Condor.",
-        "Begins in Costa del Sol.",
-        "Begins in North Corel.",
-        "Begins in Gongaga.",
-        "Begins in Cosmo Canyon.",
-        "Begins in Nibelheim.",
-        "Begins in Rocket Town.",
-        "Begins in Wutai.",
-        "Begins in Bone Village.",
-        "Begins in Icicle Inn.",
-        "Begins in Mideel."
-      ],
-      "values": [
-        "draw",
-        "kalm",
-        "sector5",
-        "junon",
-        "fort_condor",
-        "costa_del_sol",
-        "north_corel",
-        "gongaga",
-        "cosmo_canyon",
-        "nibelheim",
-        "rocket_town",
-        "wutai",
-        "bone_village",
-        "icicle_inn",
-        "mideel"
-      ]
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Kalm can be drawn as the random starting location.",
-      "key": "start_random_kalm",
-      "kind": "toggle",
-      "name": "Kalm",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Sector 5 can be drawn as the random starting location.",
-      "key": "start_random_sector5",
-      "kind": "toggle",
-      "name": "Sector 5",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Junon can be drawn as the random starting location.",
-      "key": "start_random_junon",
-      "kind": "toggle",
-      "name": "Junon",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Fort Condor can be drawn as the random starting location.",
-      "key": "start_random_fort_condor",
-      "kind": "toggle",
-      "name": "Fort Condor",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Costa del Sol can be drawn as the random starting location.",
-      "key": "start_random_costa_del_sol",
-      "kind": "toggle",
-      "name": "Costa del Sol",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "North Corel can be drawn as the random starting location.",
-      "key": "start_random_north_corel",
-      "kind": "toggle",
-      "name": "North Corel",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Gongaga can be drawn as the random starting location.",
-      "key": "start_random_gongaga",
-      "kind": "toggle",
-      "name": "Gongaga",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Cosmo Canyon can be drawn as the random starting location.",
-      "key": "start_random_cosmo_canyon",
-      "kind": "toggle",
-      "name": "Cosmo Canyon",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Nibelheim can be drawn as the random starting location.",
-      "key": "start_random_nibelheim",
-      "kind": "toggle",
-      "name": "Nibelheim",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Rocket Town can be drawn as the random starting location.",
-      "key": "start_random_rocket_town",
-      "kind": "toggle",
-      "name": "Rocket Town",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Wutai can be drawn as the random starting location.",
-      "key": "start_random_wutai",
-      "kind": "toggle",
-      "name": "Wutai",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Bone Village can be drawn as the random starting location.",
-      "key": "start_random_bone_village",
-      "kind": "toggle",
-      "name": "Bone Village",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Icicle Inn can be drawn as the random starting location.",
-      "key": "start_random_icicle_inn",
-      "kind": "toggle",
-      "name": "Icicle Inn",
-      "page": "Start"
-    },
-    {
-      "condition": "\"Start location\" is Random",
-      "default": true,
-      "help": "Mideel can be drawn as the random starting location.",
-      "key": "start_random_mideel",
-      "kind": "toggle",
-      "name": "Mideel",
-      "page": "Start"
-    },
-    {
-      "condition": null,
       "default": "sephiroth",
       "help": "",
       "key": "goal",
@@ -107029,6 +106843,192 @@
       "min_label": null,
       "name": "Party members needed",
       "page": "Goals"
+    },
+    {
+      "condition": null,
+      "default": "kalm",
+      "help": "",
+      "key": "start_location",
+      "kind": "choice",
+      "labels": [
+        "Random",
+        "Kalm",
+        "Sector 5",
+        "Junon",
+        "Fort Condor",
+        "Costa del Sol",
+        "North Corel",
+        "Gongaga",
+        "Cosmo Canyon",
+        "Nibelheim",
+        "Rocket Town",
+        "Wutai",
+        "Bone Village",
+        "Icicle Inn",
+        "Mideel"
+      ],
+      "name": "Start location",
+      "page": "Start",
+      "value_help": [
+        "Begins at a random location.",
+        "Begins in Kalm.",
+        "Begins in Sector 5.",
+        "Begins in Junon.",
+        "Begins in Fort Condor.",
+        "Begins in Costa del Sol.",
+        "Begins in North Corel.",
+        "Begins in Gongaga.",
+        "Begins in Cosmo Canyon.",
+        "Begins in Nibelheim.",
+        "Begins in Rocket Town.",
+        "Begins in Wutai.",
+        "Begins in Bone Village.",
+        "Begins in Icicle Inn.",
+        "Begins in Mideel."
+      ],
+      "values": [
+        "draw",
+        "kalm",
+        "sector5",
+        "junon",
+        "fort_condor",
+        "costa_del_sol",
+        "north_corel",
+        "gongaga",
+        "cosmo_canyon",
+        "nibelheim",
+        "rocket_town",
+        "wutai",
+        "bone_village",
+        "icicle_inn",
+        "mideel"
+      ]
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Kalm can be drawn as the random starting location.",
+      "key": "start_random_kalm",
+      "kind": "toggle",
+      "name": "Kalm",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Sector 5 can be drawn as the random starting location.",
+      "key": "start_random_sector5",
+      "kind": "toggle",
+      "name": "Sector 5",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Junon can be drawn as the random starting location.",
+      "key": "start_random_junon",
+      "kind": "toggle",
+      "name": "Junon",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Fort Condor can be drawn as the random starting location.",
+      "key": "start_random_fort_condor",
+      "kind": "toggle",
+      "name": "Fort Condor",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Costa del Sol can be drawn as the random starting location.",
+      "key": "start_random_costa_del_sol",
+      "kind": "toggle",
+      "name": "Costa del Sol",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "North Corel can be drawn as the random starting location.",
+      "key": "start_random_north_corel",
+      "kind": "toggle",
+      "name": "North Corel",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Gongaga can be drawn as the random starting location.",
+      "key": "start_random_gongaga",
+      "kind": "toggle",
+      "name": "Gongaga",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Cosmo Canyon can be drawn as the random starting location.",
+      "key": "start_random_cosmo_canyon",
+      "kind": "toggle",
+      "name": "Cosmo Canyon",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Nibelheim can be drawn as the random starting location.",
+      "key": "start_random_nibelheim",
+      "kind": "toggle",
+      "name": "Nibelheim",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Rocket Town can be drawn as the random starting location.",
+      "key": "start_random_rocket_town",
+      "kind": "toggle",
+      "name": "Rocket Town",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Wutai can be drawn as the random starting location.",
+      "key": "start_random_wutai",
+      "kind": "toggle",
+      "name": "Wutai",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Bone Village can be drawn as the random starting location.",
+      "key": "start_random_bone_village",
+      "kind": "toggle",
+      "name": "Bone Village",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Icicle Inn can be drawn as the random starting location.",
+      "key": "start_random_icicle_inn",
+      "kind": "toggle",
+      "name": "Icicle Inn",
+      "page": "Start"
+    },
+    {
+      "condition": "\"Start location\" is Random",
+      "default": true,
+      "help": "Mideel can be drawn as the random starting location.",
+      "key": "start_random_mideel",
+      "kind": "toggle",
+      "name": "Mideel",
+      "page": "Start"
     },
     {
       "condition": null,
@@ -107515,7 +107515,7 @@
     },
     {
       "condition": "\"Level scaling\" is not Off",
-      "default": false,
+      "default": true,
       "help": "EXP, AP and gil of battles follow the scaled enemy levels.",
       "key": "level_scaling_rewards",
       "kind": "toggle",
@@ -113390,7 +113390,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "ee10c0b54a6dd453",
+  "version": "66ea597d7eda3f98",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

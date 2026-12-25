@@ -1009,10 +1009,10 @@ fn one_step() -> i64 {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OptionPage {
-    /// Start location and its random choice.
-    Start,
     /// Goals and their sub-conditions.
     Goals,
+    /// Start location and its random choice.
+    Start,
     /// Location kinds and keys.
     Locations,
     /// EXP, gil and AP gains, enemy strength and the start level.
@@ -1026,8 +1026,8 @@ pub enum OptionPage {
 impl OptionPage {
     /// Every page in display order.
     pub const ALL: [Self; 6] = [
-        Self::Start,
         Self::Goals,
+        Self::Start,
         Self::Locations,
         Self::Balance,
         Self::Party,
@@ -1037,8 +1037,8 @@ impl OptionPage {
     /// Returns the display name.
     pub fn name(self) -> &'static str {
         match self {
-            Self::Start => "Start",
             Self::Goals => "Goals",
+            Self::Start => "Start",
             Self::Locations => "Locations",
             Self::Balance => "Balance",
             Self::Party => "Party",
