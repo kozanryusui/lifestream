@@ -1106,7 +1106,7 @@ default = 0
 key = "encounter_toggle"
 name = "Encounter toggle"
 page = "extras"
-help = "F1 or R2 turns random battles off and on."
+help = "A button turns random battles off and on."
 visible = "option.encounter_rate >= 1"
 kind = "toggle"
 default = false

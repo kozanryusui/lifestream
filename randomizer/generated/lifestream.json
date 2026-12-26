@@ -108278,7 +108278,7 @@
     {
       "condition": "\"Encounter rate (%)\" is 1 or more",
       "default": false,
-      "help": "F1 or R2 turns random battles off and on.",
+      "help": "A button turns random battles off and on.",
       "key": "encounter_toggle",
       "kind": "toggle",
       "name": "Encounter toggle",
@@ -113399,7 +113399,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "0acd0bfb591035af",
+  "version": "28f4ca2116ddb99c",
   "world_entrances": [
     {
       "arrival": "Kalm Area",
