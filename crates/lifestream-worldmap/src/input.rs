@@ -4,6 +4,7 @@
 //! button form until the fixed world control phase applies it.
 
 use crate::camera::{WorldCamera, WorldCameraMode};
+use lifestream_app::game::encounter::EncounterToggle;
 use lifestream_app::player_input::{FixedPlayerInput, InputButton};
 
 use bevy::prelude::*;
@@ -37,7 +38,11 @@ pub(crate) struct WorldIntent {
 
 impl WorldIntent {
     /// Reads held directions and latched camera edges from the shared input snapshot.
-    pub fn read(input: &FixedPlayerInput) -> Self {
+    ///
+    /// While the encounter button works, a press that also counts as Target
+    /// does not change the camera.
+    pub fn read(input: &FixedPlayerInput, encounters: &EncounterToggle) -> Self {
+        let toggles_encounters = encounters.available && input.was_pressed(InputButton::Encounters);
         Self {
             direction: IVec2::new(
                 i32::from(input.is_movement_held(InputButton::Right))
@@ -52,7 +57,7 @@ impl WorldIntent {
             orbit: i32::from(input.is_held(InputButton::PageNext))
                 - i32::from(input.is_held(InputButton::PagePrevious)),
             toggle_camera: input.was_pressed(InputButton::Camera)
-                || input.was_pressed(InputButton::Target),
+                || (input.was_pressed(InputButton::Target) && !toggles_encounters),
             thrust: input.is_held(InputButton::Ok),
             lateral: input.is_held(InputButton::Switch),
         }

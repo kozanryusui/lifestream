@@ -17,6 +17,7 @@ use crate::{
     WorldMapKind, WorldPhase,
 };
 use bevy::prelude::*;
+use lifestream_app::game::encounter::EncounterToggle;
 use lifestream_app::game::GameRandom;
 use lifestream_app::player_input::{FixedPlayerInput, InputButton};
 use lifestream_formats::world::terrain::attributes::TerrainType;
@@ -39,6 +40,7 @@ pub(super) fn input(
     mut submarine: ResMut<SubmarineTravel>,
     mut random: ResMut<GameRandom>,
     navigation: Option<ResMut<NavigationMode>>,
+    encounters: Res<EncounterToggle>,
     mut next: ResMut<NextState<WorldPhase>>,
 ) {
     let Some(input) = input else {
@@ -102,7 +104,7 @@ pub(super) fn input(
             }
             scene.request_landing(&terrain, true);
         }
-        let intent = WorldIntent::read(&input);
+        let intent = WorldIntent::read(&input, &encounters);
         scene.apply_input(&intent, false);
         audio.drive(controlled_model.as_ref(), &intent);
         return;
@@ -161,7 +163,7 @@ pub(super) fn input(
     {
         return;
     }
-    let mut intent = WorldIntent::read(&input);
+    let mut intent = WorldIntent::read(&input, &encounters);
     if controlled_model.as_ref() == Some(&WorldModel::Submarine) {
         if terrain.family == WorldMapKind::Underwater {
             scene.apply_submarine_input(&input);

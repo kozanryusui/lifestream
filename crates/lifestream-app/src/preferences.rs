@@ -411,9 +411,15 @@ pub fn register(app: &mut App) {
     let resolution = &mut preferences.graphics.resolution;
     resolution.width = resolution.width.clamp(1, Resolution::MAX);
     resolution.height = resolution.height.clamp(1, Resolution::MAX);
-    if preferences.bindings.is_empty() {
-        preferences.bindings = InputButtonConfig::default().buttons;
-    }
+    // Actions without a binding, such as those newer than the file, get their defaults.
+    let mut missing = InputButtonConfig::default().buttons;
+    missing.retain(|default| {
+        preferences
+            .bindings
+            .iter()
+            .all(|binding| binding.target != default.target)
+    });
+    preferences.bindings.extend(missing);
     let saved = match serde_json::to_vec_pretty(&preferences) {
         Ok(bytes) => bytes,
         Err(error) => {

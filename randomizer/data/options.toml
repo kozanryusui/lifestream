@@ -1103,6 +1103,15 @@ default = 0
 # Extras
 
 [[option]]
+key = "encounter_toggle"
+name = "Encounter toggle"
+page = "extras"
+help = "F1 or R2 turns random battles off and on."
+visible = "option.encounter_rate >= 1"
+kind = "toggle"
+default = false
+
+[[option]]
 key = "trap_percent"
 name = "Traps (%)"
 page = "extras"
@@ -1305,7 +1314,7 @@ default = false
 key = "music_shuffle"
 name = "Shuffle music"
 page = "extras"
-help = "Each song plays another song."
+help = "Songs that repeat play other songs."
 placement = false
 kind = "toggle"
 default = false

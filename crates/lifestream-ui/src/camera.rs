@@ -442,11 +442,10 @@ pub fn fit_frame_cameras(
 /// Keeps the children of an entity at a window edge of the 320 by 240 frame.
 ///
 /// Children use frame coordinates. [`fit_edge_anchors`] sets the anchor's X
-/// translation each frame from the [`GameArea`]: [`UiFrame::left`] for
-/// [`EdgeAnchor::Left`] and its negation for [`EdgeAnchor::Right`] and
-/// [`EdgeAnchor::BottomRight`]. It also sets the Y translation of
-/// [`EdgeAnchor::BottomRight`] to [`UiFrame::bottom_shift`]. Other Y and all
-/// Z translations stay as spawned. Use it only on layers that a
+/// translation each frame from the [`GameArea`]: [`UiFrame::left`] for the
+/// left anchors and its negation for the right anchors. It also sets the Y
+/// translation of the bottom anchors to [`UiFrame::bottom_shift`]. Other Y and
+/// all Z translations stay as spawned. Use it only on layers that a
 /// [`FrameFit::Frame`] camera draws.
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EdgeAnchor {
@@ -454,6 +453,8 @@ pub enum EdgeAnchor {
     Left,
     /// Keeps the distance of the children to the right window edge.
     Right,
+    /// Keeps the distance of the children to the left and the bottom window edges.
+    BottomLeft,
     /// Keeps the distance of the children to the right and the bottom window edges.
     BottomRight,
 }
@@ -470,13 +471,14 @@ pub fn fit_edge_anchors(area: Res<GameArea>, mut anchors: Query<(&EdgeAnchor, &m
     };
     for (anchor, mut transform) in &mut anchors {
         let x = match anchor {
-            EdgeAnchor::Left => frame.left(),
+            EdgeAnchor::Left | EdgeAnchor::BottomLeft => frame.left(),
             EdgeAnchor::Right | EdgeAnchor::BottomRight => -frame.left(),
         };
         if transform.translation.x != x {
             transform.translation.x = x;
         }
-        if *anchor == EdgeAnchor::BottomRight && transform.translation.y != frame.bottom_shift() {
+        let bottom = matches!(anchor, EdgeAnchor::BottomLeft | EdgeAnchor::BottomRight);
+        if bottom && transform.translation.y != frame.bottom_shift() {
             transform.translation.y = frame.bottom_shift();
         }
     }

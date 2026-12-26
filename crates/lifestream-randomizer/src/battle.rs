@@ -256,7 +256,11 @@ pub(crate) fn sync_growth(
         enemy_stats.percent = stat_percent;
     }
     encounter_rate.set_if_neq(EncounterRate {
-        percent: u16::try_from(percent("encounter_rate")).unwrap_or(u16::MAX),
+        percent: if session.state.encounters_off {
+            0
+        } else {
+            u16::try_from(percent("encounter_rate")).unwrap_or(u16::MAX)
+        },
     });
 }
 

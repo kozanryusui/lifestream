@@ -27,6 +27,8 @@ pub(super) struct UiAtlasLayout {
     pub(super) palette_rows: usize,
     /// Palette row containing cursor shadow colors with alpha `0x80`.
     pub(super) cursor_shadow_palette_row: usize,
+    /// Palette row that shows only the red cross of the refused hand.
+    pub(super) refusal_cross_palette_row: usize,
 }
 
 impl UiAtlasLayout {
@@ -90,9 +92,12 @@ impl UiAtlasLayout {
             .len()
             .checked_add(btl_win_b_h.palettes().len())
             .and_then(|count| count.checked_add(field_helper.palettes().len()))
-            .and_then(|count| count.checked_add(1))
+            .and_then(|count| count.checked_add(2))
             .ok_or_else(|| anyhow::anyhow!("UI glyph palette row count overflows"))?;
-        let cursor_shadow_palette_row = palette_rows
+        let refusal_cross_palette_row = palette_rows
+            .checked_sub(1)
+            .ok_or_else(|| anyhow::anyhow!("UI glyph palette row count underflows"))?;
+        let cursor_shadow_palette_row = refusal_cross_palette_row
             .checked_sub(1)
             .ok_or_else(|| anyhow::anyhow!("UI glyph palette row count underflows"))?;
         for color in FontColor::all() {
@@ -113,6 +118,7 @@ impl UiAtlasLayout {
             field_helper_palette_count: field_helper.palettes().len(),
             palette_rows,
             cursor_shadow_palette_row,
+            refusal_cross_palette_row,
         })
     }
 }

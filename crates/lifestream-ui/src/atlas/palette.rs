@@ -8,6 +8,7 @@ pub(super) fn build_palette_texture_pixels(
     battle_window_palettes: &[Vec<FormatColor>],
     field_helper_palettes: &[Vec<FormatColor>],
     cursor_shadow_palette: &[FormatColor],
+    refusal_cross_palette: &[FormatColor],
     layout: &UiAtlasLayout,
 ) -> anyhow::Result<Vec<u8>> {
     let pixel_count = (UI_GLYPH_PALETTE_TEXTURE_WIDTH as usize)
@@ -39,6 +40,11 @@ pub(super) fn build_palette_texture_pixels(
         layout.cursor_shadow_palette_row,
         cursor_shadow_palette,
         CURSOR_SHADOW_ALPHA,
+    );
+    write_palette_row(
+        &mut pixels,
+        layout.refusal_cross_palette_row,
+        refusal_cross_palette,
     );
     Ok(pixels)
 }

@@ -21,6 +21,7 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
         keyboard: "キーボード",
         gamepad: "ゲームパッド",
         binding_help: "【けってい】でキーを設定します。",
+        encounters: "【エンカウント】",
     },
     party_select: PartySelectText {
         party_of_one: "パーティを1人にしてください。",

@@ -15,8 +15,8 @@ pub use sprite::{UiAtlasSprite, UiAtlasUv, UiPaletteSprite};
 use crate::{
     clock::CLOCK_PALETTE_INDEX,
     resources::{
-        FieldHelperPalette, FontColor, CURSOR_HAND_PALETTE_INDEX, CURSOR_SHADOW_ALPHA,
-        CURSOR_SHADOW_PALETTE_INDEX,
+        FieldHelperPalette, FontColor, CURSOR_HAND_PALETTE_INDEX, CURSOR_REFUSED_PALETTE_INDEX,
+        CURSOR_SHADOW_ALPHA, CURSOR_SHADOW_PALETTE_INDEX, REFUSAL_CROSS_COLORS,
     },
 };
 use lifestream_app::vfs::VFS;
@@ -86,6 +86,8 @@ pub struct UiResourceAtlas {
     field_helper_palette_count: usize,
     /// Palette row containing the cursor shadow colors with alpha `0x80`.
     cursor_shadow_palette_row: usize,
+    /// Palette row that shows only the red cross of the refused hand.
+    refusal_cross_palette_row: usize,
 }
 
 mod layout;
@@ -189,5 +191,10 @@ impl UiResourceAtlas {
     /// Returns the material handle for the cursor shadow sprite.
     pub(crate) fn cursor_shadow_material(&self) -> Option<&Handle<UiGlyphMaterial>> {
         self.material_for_palette_row(self.cursor_shadow_palette_row)
+    }
+
+    /// Returns the material handle for the red cross without the refused hand.
+    pub(crate) fn refusal_cross_material(&self) -> Option<&Handle<UiGlyphMaterial>> {
+        self.material_for_palette_row(self.refusal_cross_palette_row)
     }
 }

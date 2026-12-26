@@ -19,6 +19,7 @@ pub(crate) static LIFESTREAM_TEXT: LifestreamText = LifestreamText {
         keyboard: "Teclado",
         gamepad: "Mando",
         binding_help: "Presione [OK] para configurar un control.",
+        encounters: "[COMBATES]",
     },
     party_select: PartySelectText {
         party_of_one: "Haz un partido de uno.",

@@ -58,6 +58,8 @@ pub enum InputButton {
     Target,
     /// Shows contextual help.
     Assist,
+    /// Turns random battles off and on in randomizer games with the option.
+    Encounters,
 }
 
 /// Semantic debug input command.

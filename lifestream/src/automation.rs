@@ -12,8 +12,8 @@
 //! One command per line: `<tick> <action> <button>`. Actions are `press` (held
 //! for two ticks), `hold` and `release`. Buttons are `up`, `down`, `left`,
 //! `right`, `page_previous`, `page_next`, `ok`, `cancel`, `menu`, `switch`,
-//! `start`, `camera`, `target` and `assist`. `key:<KeyCode>` presses a keyboard
-//! key by its Bevy [`KeyCode`] variant name, for example `key:KeyW` or `key:F10`;
+//! `start`, `camera`, `target`, `assist` and `encounters`. `key:<KeyCode>` presses
+//! a keyboard key by its Bevy [`KeyCode`] variant name, for example `key:KeyW` or `key:F10`;
 //! it reaches keys without a gameplay button such as the `--debug` bindings.
 //! A key that starts to be held also sends a [`KeyboardInput`] message, so
 //! text entry screens receive letters, digits, Space, Enter and Backspace.
@@ -119,6 +119,7 @@ pub(crate) fn script_steps(tick: u32, action: &str, button: &str) -> Result<Vec<
         "camera" => ScriptKey::Button(InputButton::Camera),
         "target" => ScriptKey::Button(InputButton::Target),
         "assist" => ScriptKey::Button(InputButton::Assist),
+        "encounters" => ScriptKey::Button(InputButton::Encounters),
         other => {
             let Some(name) = other.strip_prefix("key:") else {
                 bail!("unknown button `{other}`");

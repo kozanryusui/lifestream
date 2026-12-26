@@ -246,7 +246,10 @@ fn roll(
         }
         // Field units per second to raw fp8 units per frame: speed * 256 / 30.
         let raw_speed = (step.speed * 256.0 / 30.0).clamp(0.0, f32::from(u16::MAX)) as u16;
-        state.danger = state.danger.wrapping_add(raw_speed / u16::from(table.rate));
+        // Danger pauses while random battles are off, so none is due when they start again.
+        if rate.percent != 0 {
+            state.danger = state.danger.wrapping_add(raw_speed / u16::from(table.rate));
+        }
         let modifiers = match EncounterModifiers::party(&memory.memory, &catalog) {
             Ok(modifiers) => modifiers,
             Err(error) => {

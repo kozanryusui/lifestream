@@ -15,6 +15,7 @@
 //! | `LimitLearning` | Battles teach no limits while limits are items |
 //! | `BattleStatusRequest` | Traps during battles |
 //! | `ForcedEncounter`, `ForcedEncounterStarted` | Encounter and Tonberry traps |
+//! | `EncounterRate`, `EncounterToggle` | Encounter rate option and the button that turns random battles off and on |
 //! | `MovementReversal` | Reverse Controls trap |
 //! | `CreditsSkip`, `CreditsFinished` | Credits skip and statistics |
 //! | `PartyMenuActions` | Assist opens the tracker |
@@ -34,6 +35,7 @@
 //! | [`archipelago`] | Archipelago connection, checks and received items |
 //! | [`death_link`] | Death Link: game overs sent to and received from other players |
 //! | [`status`] | Connection status materia |
+//! | [`encounters`] | Button that turns random battles off and on, and its icon |
 //! | [`tracker`] | Tracker screen on the party menu |
 //! | [`traps`] | Trap effects |
 //! | [`options`] | Options window, presets, generation and spoiler log |
@@ -63,6 +65,7 @@ mod battle;
 mod connection;
 mod death_link;
 mod diamond;
+mod encounters;
 mod ending;
 mod entrances;
 mod goal;
@@ -104,7 +107,7 @@ pub use traps::{ExternalTrap, ExternalTrapSystems, ExternalTraps, ReverseControl
 
 use bevy::prelude::*;
 use bevy_clipboard::Clipboard;
-use lifestream_app::game::encounter::{ForcedEncounter, ForcedEncounterStarted};
+use lifestream_app::game::encounter::{EncounterToggle, ForcedEncounter, ForcedEncounterStarted};
 use lifestream_app::game::GameMemory;
 use lifestream_app::player_input::MovementReversal;
 use lifestream_app::scene::Scene;
@@ -220,6 +223,7 @@ impl Plugin for RandomizerPlugin {
             .init_resource::<traps::ExternalTraps>()
             .add_message::<reception::Announcement>()
             .init_resource::<ForcedEncounter>()
+            .init_resource::<EncounterToggle>()
             .init_resource::<MovementReversal>()
             .add_message::<ForcedEncounterStarted>()
             .add_systems(
@@ -245,6 +249,17 @@ impl Plugin for RandomizerPlugin {
                 Update,
                 status::show_status_materia
                     .after(archipelago::poll_archipelago)
+                    .run_if(resource_exists::<GameMemory>),
+            )
+            .add_systems(
+                Update,
+                (
+                    encounters::toggle_encounters
+                        .after(session::sync_session)
+                        .before(battle::sync_growth),
+                    encounters::show_encounter_icon,
+                )
+                    .chain()
                     .run_if(resource_exists::<GameMemory>),
             )
             // A save that loads onto the world map installs its memory and

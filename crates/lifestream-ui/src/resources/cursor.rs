@@ -6,7 +6,9 @@
 //! logical UI pixels in the 320x240 UI coordinate space.
 
 use super::{UiArtVariants, LOW_HAND_STRETCH};
-use crate::atlas::{UiAtlasSprite, UiAtlasUv, UiGlyphMaterial, UiResourceAtlas};
+use crate::atlas::{UiAtlasSprite, UiAtlasUv, UiGlyphMaterial, UiPaletteSprite, UiResourceAtlas};
+
+use std::ops::RangeInclusive;
 
 use bevy::prelude::{Handle, Resource};
 use lifestream_formats::ui::AtlasRect;
@@ -20,7 +22,10 @@ pub(crate) const CURSOR_HAND_PALETTE_INDEX: usize = 0x01;
 /// TEX palette used for the refused hand sprite.
 ///
 /// The renderer selects CLUT page `0x07` for the hand with the red cross.
-const CURSOR_REFUSED_PALETTE_INDEX: usize = 0x07;
+pub(crate) const CURSOR_REFUSED_PALETTE_INDEX: usize = 0x07;
+
+/// Palette colors of the refused hand that only its red cross uses.
+pub(crate) const REFUSAL_CROSS_COLORS: RangeInclusive<usize> = 11..=14;
 
 /// TEX palette used for the cursor shadow sprite.
 ///
@@ -80,6 +85,17 @@ const CURSOR_REFUSED_RECT: AtlasRect = AtlasRect {
     h: 32,
 };
 
+/// Hi-res region of the red cross inside [`CURSOR_REFUSED_RECT`].
+const REFUSAL_CROSS_RECT: AtlasRect = AtlasRect {
+    x: 82,
+    y: 32,
+    w: 40,
+    h: 32,
+};
+
+/// Display width of the red cross in logical UI pixels, half of its source width.
+const REFUSAL_CROSS_WIDTH: f32 = 20.0;
+
 /// Hi-res shadow sprite region in `btl_win_a_h.tex`.
 const CURSOR_SHADOW_RECT: AtlasRect = AtlasRect {
     x: 48,
@@ -104,6 +120,8 @@ pub struct CursorResource {
     /// Hand with a red cross that battle recipient hands alternate with while
     /// the battle lock refuses confirmation.
     pub refused: UiAtlasSprite,
+    /// Red cross of [`Self::refused`] without the hand, for status icons.
+    pub refusal_cross: UiPaletteSprite,
     /// Unified-atlas palette material used by the hand pointer.
     pub hand_material: Handle<UiGlyphMaterial>,
     /// Unified-atlas palette material used by [`Self::refused`].
@@ -128,6 +146,10 @@ pub(super) fn load_cursor_from_unified_atlas(
         .cursor_shadow_material()
         .cloned()
         .ok_or_else(|| anyhow::anyhow!("Cursor shadow palette is unavailable"))?;
+    let refusal_cross_material = atlas
+        .refusal_cross_material()
+        .cloned()
+        .ok_or_else(|| anyhow::anyhow!("Refusal cross palette is unavailable"))?;
     let hand = create_cursor_glyph(
         offset_rect(&CURSOR_HAND_RECT, 0, atlas.battle_window_y_offset()),
         CURSOR_HAND_WIDTH,
@@ -167,6 +189,20 @@ pub(super) fn load_cursor_from_unified_atlas(
             atlas.width() as usize,
             atlas.height() as usize,
         ),
+        refusal_cross: UiPaletteSprite {
+            sprite: create_cursor_glyph(
+                offset_rect(
+                    &REFUSAL_CROSS_RECT,
+                    atlas.btl_win_a_x_offset(),
+                    atlas.battle_window_y_offset(),
+                ),
+                REFUSAL_CROSS_WIDTH,
+                CURSOR_REFUSED_HEIGHT,
+                atlas.width() as usize,
+                atlas.height() as usize,
+            ),
+            material: refusal_cross_material,
+        },
         hand_material,
         refused_material,
         shadow_material,

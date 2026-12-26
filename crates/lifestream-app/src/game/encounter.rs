@@ -15,8 +15,8 @@ use bevy::prelude::*;
 
 /// Scales how often random battles start, in percent of the original rate.
 ///
-/// The randomizer writes it from its encounter rate option and sets 100 for
-/// other games. The random battle rolls of the field and the world map read
+/// The randomizer writes it from its encounter rate option, writes 0 while the
+/// player has random battles turned off and sets 100 for other games. The random battle rolls of the field and the world map read
 /// it every roll; 0 stops random battles. Scripted battles ignore it.
 #[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EncounterRate {
@@ -28,6 +28,19 @@ impl Default for EncounterRate {
     fn default() -> Self {
         Self { percent: 100 }
     }
+}
+
+/// Tells whether [`InputButton::Encounters`] turns random battles off and on.
+///
+/// The randomizer writes it from its options and handles the button; other
+/// games keep it off. The world map reads it, because the default gamepad
+/// button also changes the camera there.
+///
+/// [`InputButton::Encounters`]: crate::player_input::InputButton::Encounters
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct EncounterToggle {
+    /// Whether the button works in this game.
+    pub available: bool,
 }
 
 /// Battle that [`ForcedEncounter`] requests.

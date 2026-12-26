@@ -106,7 +106,7 @@ party members.
   recruited characters. Two options set how far weaker and stronger enemies
   move toward the scaling level, from Off to 100 percent in steps of 5
   (default 100). Further options limit the scaling for strong enemies, for the last
-  bosses and for Emerald and Ruby WEAPON. An option, off by default, lets the
+  bosses and for Emerald and Ruby WEAPON. An option, on by default, lets the
   EXP, AP and gil of battles follow the scaled enemy levels.
 
 ### Party
@@ -128,6 +128,13 @@ shows "Nothing to steal".
 
 ### Extras
 
+- Encounter toggle, off by default: F1 or R2 (RT) turns random battles off and
+  on while you walk on a field or the world map. A sword with a red cross in
+  the bottom left corner shows that they are off. Scripted battles and the
+  battle traps still start. Your save keeps the setting. With this option on,
+  R2 no longer changes the camera of the world map; L2 still does. The button
+  settings in Config change the button. Like most options, it changes where
+  the items of a seed are.
 - Traps: a share of the items are traps that play sounds, cause Sadness or
   Fury, cut the party's HP or reset the limit gauges. Each trap has its own
   weight. The traps that are off by default:

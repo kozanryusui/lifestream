@@ -210,6 +210,18 @@ impl Default for InputButtonConfig {
                         button: GamepadButton::Start,
                     },
                 },
+                InputButtonBinding {
+                    target: InputButton::Encounters,
+                    source: PhysicalInput::Key {
+                        key_code: KeyCode::F1,
+                    },
+                },
+                InputButtonBinding {
+                    target: InputButton::Encounters,
+                    source: PhysicalInput::GamepadButton {
+                        button: GamepadButton::RightTrigger2,
+                    },
+                },
             ],
             debug_buttons: vec![
                 DebugInputBinding {

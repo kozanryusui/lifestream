@@ -108276,6 +108276,15 @@
       "page": "Party"
     },
     {
+      "condition": "\"Encounter rate (%)\" is 1 or more",
+      "default": false,
+      "help": "F1 or R2 turns random battles off and on.",
+      "key": "encounter_toggle",
+      "kind": "toggle",
+      "name": "Encounter toggle",
+      "page": "Extras"
+    },
+    {
       "condition": null,
       "default": 0,
       "help": "Share of the items that are traps.",
@@ -108479,7 +108488,7 @@
     {
       "condition": null,
       "default": false,
-      "help": "Each song plays another song.",
+      "help": "Songs that repeat play other songs.",
       "key": "music_shuffle",
       "kind": "toggle",
       "name": "Shuffle music",
@@ -113390,7 +113399,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "66ea597d7eda3f98",
+  "version": "0acd0bfb591035af",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

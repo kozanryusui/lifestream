@@ -49,7 +49,7 @@ use crate::{
     WorldFrameSystems, WorldMapKind, WorldPhase, WorldSimulation, WorldTerrain,
 };
 use lifestream_app::game::encounter::{
-    EncounterMode, EncounterRate, EncounterRules, ForcedBattle, ForcedEncounter,
+    EncounterMode, EncounterRate, EncounterRules, EncounterToggle, ForcedBattle, ForcedEncounter,
     ForcedEncounterStarted, StartEncounter,
 };
 use lifestream_app::game::{GameMemory, GameRandom};
@@ -219,6 +219,7 @@ struct PendingBattle {
 pub(crate) fn register(app: &mut App) {
     app.add_message::<StartEncounter>()
         .init_resource::<EncounterRate>()
+        .init_resource::<EncounterToggle>()
         .init_resource::<ForcedEncounter>()
         .add_message::<ForcedEncounterStarted>()
         .add_message::<WorldBattleFinished>()

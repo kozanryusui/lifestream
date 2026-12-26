@@ -16,7 +16,8 @@
 use super::{FixedPlayerInput, InputButton};
 
 impl InputButton {
-    /// Returns the bit of the button in the pad word.
+    /// Returns the bit of the button in the pad word; 0 for
+    /// [`InputButton::Encounters`], which the original pad does not have.
     pub const fn pad_bit(&self) -> u16 {
         match self {
             Self::Camera => 0x0001,
@@ -33,6 +34,7 @@ impl InputButton {
             Self::Right => 0x2000,
             Self::Down => 0x4000,
             Self::Left => 0x8000,
+            Self::Encounters => 0,
         }
     }
 }

@@ -59,6 +59,8 @@ pub struct ConfigText {
     pub gamepad: &'static str,
     /// Help line of the key binding rows.
     pub binding_help: &'static str,
+    /// Row label of the button that turns random battles off and on.
+    pub encounters: &'static str,
 }
 
 /// Party selection text of Lifestream.

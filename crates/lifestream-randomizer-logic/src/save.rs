@@ -118,6 +118,9 @@ pub struct SaveState {
     /// their areas.
     #[serde(default)]
     pub found_entrances: BTreeSet<u8>,
+    /// Whether the player turned random battles off with the encounter button.
+    #[serde(default)]
+    pub encounters_off: bool,
     /// Ids of the locations that the player hid in the tracker lists.
     #[serde(default)]
     pub hidden_checks: BTreeSet<u32>,

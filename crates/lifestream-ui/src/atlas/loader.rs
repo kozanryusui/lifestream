@@ -99,6 +99,18 @@ fn create_resource_atlas(
             CURSOR_SHADOW_PALETTE_INDEX
         );
     };
+    let Some(refused_palette) = btl_win_b_h.palette(CURSOR_REFUSED_PALETTE_INDEX) else {
+        anyhow::bail!(
+            "btl_win_b_h.tex is missing refused cursor palette row {}",
+            CURSOR_REFUSED_PALETTE_INDEX
+        );
+    };
+    let mut refusal_cross_palette = refused_palette.to_vec();
+    for (index, color) in refusal_cross_palette.iter_mut().enumerate() {
+        if !REFUSAL_CROSS_COLORS.contains(&index) {
+            color.a = 0;
+        }
+    }
 
     let layout = UiAtlasLayout::from_textures(
         tex_a,
@@ -126,6 +138,7 @@ fn create_resource_atlas(
         btl_win_b_h.palettes(),
         field_helper.palettes(),
         cursor_shadow_palette,
+        &refusal_cross_palette,
         &layout,
     )?;
     let palette_height = texture_extent_u32(layout.palette_rows, "UI glyph palette height")?;
@@ -167,6 +180,7 @@ fn create_resource_atlas(
         battle_window_palette_count: layout.battle_window_palette_count,
         field_helper_palette_count: layout.field_helper_palette_count,
         cursor_shadow_palette_row: layout.cursor_shadow_palette_row,
+        refusal_cross_palette_row: layout.refusal_cross_palette_row,
     })
 }
 

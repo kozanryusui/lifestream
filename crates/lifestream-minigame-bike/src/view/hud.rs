@@ -223,7 +223,7 @@ pub(crate) fn spawn(commands: &mut Commands, assets: &BikeAssets, mode: &BikeMod
             .iter()
             .map(|layout| {
                 let parent = match layout.edge {
-                    Some(EdgeAnchor::Left) => Some(left),
+                    Some(EdgeAnchor::Left | EdgeAnchor::BottomLeft) => Some(left),
                     // The member layouts use left and right anchors only.
                     Some(EdgeAnchor::Right | EdgeAnchor::BottomRight) => Some(right),
                     None => None,

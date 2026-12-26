@@ -14,8 +14,8 @@ use lifestream_ui::{
     LifestreamUi, UiPointHighRes, UiRectHighRes,
 };
 
-/// Original binding actions in the displayed fourteen-row order.
-pub(super) const ACTIONS: [InputButton; 14] = [
+/// Binding actions in the displayed row order: the fourteen original ones and the encounter button.
+pub(super) const ACTIONS: [InputButton; 15] = [
     InputButton::Ok,
     InputButton::Cancel,
     InputButton::Menu,
@@ -30,10 +30,18 @@ pub(super) const ACTIONS: [InputButton; 14] = [
     InputButton::Right,
     InputButton::Down,
     InputButton::Left,
+    InputButton::Encounters,
 ];
 
+/// Top edge of the first action row in high-resolution pixels.
+const FIRST_ROW: usize = 100;
+
 /// Returns the row label of a binding action.
-fn action_label(text: &BindingActions, action: &InputButton) -> &'static str {
+fn action_label(
+    text: &BindingActions,
+    encounters: &'static str,
+    action: &InputButton,
+) -> &'static str {
     match action {
         InputButton::Ok => text.ok,
         InputButton::Cancel => text.cancel,
@@ -49,6 +57,7 @@ fn action_label(text: &BindingActions, action: &InputButton) -> &'static str {
         InputButton::Right => text.right,
         InputButton::Down => text.down,
         InputButton::Left => text.left,
+        InputButton::Encounters => encounters,
     }
 }
 
@@ -62,6 +71,7 @@ pub(super) fn draw(
     z: f32,
 ) {
     let text = &ui.text.game.config.bindings;
+    let encounters = ui.text.lifestream.config.encounters;
     let help = if state.focus == Focus::Capture {
         text.capture
     } else {
@@ -70,7 +80,7 @@ pub(super) fn draw(
     // The first value column moves right of the widest action label.
     let first_column = ACTIONS
         .iter()
-        .map(|action| ui.label_width(canvas, action_label(&text.actions, action)) * 2.0)
+        .map(|action| ui.label_width(canvas, action_label(&text.actions, encounters, action)) * 2.0)
         .fold(0.0_f32, f32::max);
     let first_column = 200.max(50 + first_column as i16 + 12);
     ui.label(
@@ -89,17 +99,17 @@ pub(super) fn draw(
             canvas,
             label,
             FontColor::White,
-            UiPointHighRes::new(first_column + 200 * column as i16, 75),
+            UiPointHighRes::new(first_column + 200 * column as i16, 70),
             z,
             1.0,
         );
     }
     for (row, action) in ACTIONS.iter().enumerate() {
-        let y = 124 + 24 * row;
+        let y = FIRST_ROW + 24 * row;
         ui.label(
             commands,
             canvas,
-            action_label(&text.actions, action),
+            action_label(&text.actions, encounters, action),
             FontColor::White,
             UiPointHighRes::new(50, y),
             z,
@@ -140,7 +150,7 @@ pub(super) fn draw(
                     canvas,
                     UiRectHighRes::new(
                         first_column - 3 + 200 * column as i16,
-                        122 + 24 * row as i16,
+                        y as i16 - 2,
                         (width + 6.0).min(240.0) as u16,
                         26,
                     ),
@@ -168,7 +178,7 @@ pub(super) fn draw(
         (),
         UiPointHighRes::new(
             first_column - 45 + 200 * state.column.index() as i16,
-            129 + 24 * state.binding as i16,
+            (FIRST_ROW + 5 + 24 * state.binding) as i16,
         ),
         z + 0.5,
     );

@@ -1,6 +1,7 @@
 //! Config directional input changes selections and authoritative settings.
 
 use super::{
+    bindings::ACTIONS,
     choices,
     selection::{BindingDevice, ColorComponent, ColorCorner, ConfigRow, SoundChannel},
     state::{ConfigMenuState, Focus},
@@ -99,8 +100,8 @@ pub(super) fn apply(
         Focus::Capture => return false,
         Focus::Bindings => {
             if vertical != 0 {
-                state.binding =
-                    (state.binding as i16 + i16::from(vertical)).rem_euclid(14) as usize;
+                state.binding = (state.binding as i16 + i16::from(vertical))
+                    .rem_euclid(ACTIONS.len() as i16) as usize;
                 changed = true;
             } else {
                 let next = if horizontal < 0 {
