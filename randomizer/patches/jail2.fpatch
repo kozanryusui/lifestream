@@ -1,6 +1,5 @@
 .language field_patch 1
 .field jail2
-.accept dic cfaaefb4f35dccd8 # ./ff7 en
 .accept l1 53812984a781605a # ./ff7 en
 
 # The yard of the Corel Prison. The world map entrance in the desert
@@ -12,16 +11,8 @@
 # party leaves on what it came in on: the Buggy keeps its riding bit
 # (Bank1U8[127] bit 1) while the party is in the fields, so the world map
 # boards it again, and the world map puts a party that came on the gold
-# chocobo back on the chocobo (entrances.rs). The
-# init does not lock triangle 124, so all paths of the yard are open,
-# including the strip along the bottom edge.
-
-entity dic {
-    entry init {
-        replace triangle.lock(triangle=124) {
-        }
-    }
-}
+# chocobo back on the chocobo (entrances.rs). The strip along the bottom
+# edge stays closed as in the original: its fence gate is drawn shut.
 
 entity l1 {
     entry init {
