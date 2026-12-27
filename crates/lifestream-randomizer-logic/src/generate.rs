@@ -462,6 +462,22 @@ pub fn starts_with(logic: &Logic, options: &HashMap<&str, OptionValue>, index: u
         .is_some_and(|rule| rule.holds(&option_state(options)))
 }
 
+/// Returns whether the item at `index` opens checks in a game with these
+/// options: by its categories or by its progression rule.
+pub fn is_progression(
+    logic: &Logic,
+    options: &HashMap<&str, OptionValue>,
+    index: usize,
+    item: &Item,
+) -> bool {
+    item.categories.contains(&Category::Progression)
+        || logic
+            .progression_rules
+            .get(index)
+            .and_then(Option::as_ref)
+            .is_some_and(|rule| rule.holds(&option_state(options)))
+}
+
 /// Returns what owning the start items and collecting every reachable placed item reaches.
 pub fn sweep<'d>(
     logic: &Logic<'d>,
@@ -573,7 +589,7 @@ pub fn generate<'d>(
     let mut filler = Vec::new();
     let mut traps = Vec::new();
     let state = option_state(options);
-    for (item, pool) in definition.items.iter().zip(&logic.pools) {
+    for (index, (item, pool)) in definition.items.iter().zip(&logic.pools).enumerate() {
         if !pool.holds(&state) || start.contains_key(item.key.as_str()) {
             continue;
         }
@@ -584,7 +600,7 @@ pub fn generate<'d>(
             }
         }
         let count = item_count(logic, options, item)?;
-        if item.categories.contains(&Category::Progression) {
+        if is_progression(logic, options, index, item) {
             progression.extend((0..count).map(|_| item.id));
         } else if item.categories.contains(&Category::Unique) {
             unique.extend((0..count).map(|_| item.id));

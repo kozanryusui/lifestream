@@ -21,6 +21,7 @@ pub(crate) use host::{
 };
 use lifestream_app::game::{GameMemory, GameRandom};
 use lifestream_formats::common::text::{Field as FieldText, Text};
+use lifestream_formats::MateriaId;
 use lifestream_media::audio::AudioCommandMessage;
 
 use bevy::prelude::*;
@@ -29,6 +30,7 @@ use lifestream_state::FF7Memory;
 use lifestream_vm_field::{FieldVM, HostCall, ScriptAnswers, ScriptSignal, UninitializedFieldVM};
 use log::error;
 use rand::RngExt;
+use std::collections::HashSet;
 use std::mem;
 
 /// Holds the destination VM validated before a field transition is accepted.
@@ -119,13 +121,14 @@ pub struct FieldScriptAnswers(pub ScriptAnswers);
 /// The owner of the patches sets it; the field VM host reads it when a
 /// script checks a set. The Bahamut set always counts materia at any AP, and
 /// the set reward stays the same in both variants.
-#[derive(Resource, Default, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Resource, Default, Debug, Clone, PartialEq, Eq)]
 pub enum FieldMasterMateriaCheck {
     /// Counts mastered materia only, as in the original.
     #[default]
     Mastered,
-    /// Counts materia at any AP.
-    Owned,
+    /// Counts owned materia at any AP and the materia that the player ever
+    /// received, which the variant holds.
+    Received(HashSet<MateriaId>),
 }
 
 /// Reports a `SIGNAL` opcode of a patched field script.

@@ -213,7 +213,8 @@ pub fn to_json(logic: &Logic) -> Value {
         .zip(&logic.pools)
         .zip(&logic.count_rules)
         .zip(&logic.start_rules)
-        .map(|(((item, pool), count_rule), start_rule)| {
+        .zip(&logic.progression_rules)
+        .map(|((((item, pool), count_rule), start_rule), progression)| {
             json!({
                 "id": item.id,
                 "key": item.key,
@@ -224,6 +225,8 @@ pub fn to_json(logic: &Logic) -> Value {
                 "pool": names.rule(pool),
                 // Absent: the item never starts.
                 "start": start_rule.as_ref().map(|rule| names.rule(rule)),
+                // Absent: the categories alone decide.
+                "progression_when": progression.as_ref().map(|rule| names.rule(rule)),
                 "categories": item.categories.iter().map(Category::name).collect::<Vec<_>>(),
                 "character": matches!(item.effect, Effect::Character(_)),
                 "effect_trap": match &item.effect {

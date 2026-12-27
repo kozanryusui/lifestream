@@ -229,9 +229,9 @@ pub(crate) fn field_vm_apply_memory_menus(
             MenuMemoryOperation::ReturnStolenMateria => {
                 materia::return_stolen(&mut memory.memory, &catalog)
             }
-            MenuMemoryOperation::CheckMateriaSet { set } => match *master_check {
-                FieldMasterMateriaCheck::Owned => {
-                    materia::check_owned_set(&mut memory.memory, &set)
+            MenuMemoryOperation::CheckMateriaSet { set } => match &*master_check {
+                FieldMasterMateriaCheck::Received(received) => {
+                    materia::check_owned_set(&mut memory.memory, &set, received)
                 }
                 FieldMasterMateriaCheck::Mastered => materia::check_set(&mut memory.memory, &set),
             },

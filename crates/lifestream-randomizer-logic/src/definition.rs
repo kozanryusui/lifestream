@@ -456,6 +456,11 @@ pub struct Item {
     pub name: String,
     /// Pools that the item belongs to.
     pub categories: Vec<Category>,
+    /// Rule over options under which the item opens checks and is placed like
+    /// [`Category::Progression`], for example the materia of the merges;
+    /// empty for never.
+    #[serde(default)]
+    pub progression_when: Option<String>,
     /// Number of copies in the pools.
     #[serde(default = "one")]
     pub count: u32,

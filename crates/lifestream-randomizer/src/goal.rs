@@ -38,7 +38,7 @@
 //!
 //! The same update sets [`FieldMasterMateriaCheck`]: while the merges are
 //! checks, the field check of the magic, summon and command sets counts
-//! materia at any AP.
+//! materia at any AP, also those that the player no longer has.
 
 use crate::session::{character_id, RandomizerSession};
 use crate::stables;
@@ -47,7 +47,7 @@ use crate::RandomizerDefinition;
 use bevy::prelude::{DetectChanges, Local, Res, ResMut};
 use lifestream_app::game::GameMemory;
 use lifestream_field::vm::{FieldMasterMateriaCheck, FieldScriptAnswers};
-use lifestream_formats::CharacterId;
+use lifestream_formats::{CharacterId, MateriaId};
 use lifestream_randomizer_logic::definition::{
     Binding, Character, Definition, Derived, Effect, LocationKind,
 };
@@ -59,7 +59,8 @@ use lifestream_randomizer_logic::start_location::with_start;
 use lifestream_state::FF7Memory;
 use lifestream_vm_field::ScriptAnswers;
 use log::error;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
+use std::slice;
 use std::sync::Arc;
 
 /// Returns the number of won boss locations, all or of a group.
@@ -116,7 +117,9 @@ pub(crate) fn session_options<'d>(
 /// items count as received in the save state, or as held in the inventory
 /// when that is more: saves from before the save state counted them hold
 /// only the inventory. An item pack counts once when the inventory holds the
-/// whole pack. Other vanilla items do not count; no rule tests them.
+/// whole pack. Materia count once when the party has one that no check gave,
+/// such as one from a shop. Other vanilla items do not count; no rule tests
+/// them.
 pub(crate) fn owned_items<'d>(
     definition: &'d Definition,
     session: &RandomizerSession,
@@ -145,6 +148,12 @@ pub(crate) fn owned_items<'d>(
                 .copied()
                 .unwrap_or(0)
                 .max(u32::from(memory.item_count(pack.item) >= pack.amount)),
+            Effect::Materia(id) => {
+                let received = session.state.owned.get(&item.id).copied().unwrap_or(0);
+                let held = MateriaId::new(*id)
+                    .is_some_and(|id| memory.owns_all_materia(slice::from_ref(&id), false));
+                received.max(u32::from(held))
+            }
             _ => session.state.owned.get(&item.id).copied().unwrap_or(0),
         };
         if count > 0 {
@@ -152,6 +161,25 @@ pub(crate) fn owned_items<'d>(
         }
     }
     items
+}
+
+/// Returns the materia that the player ever received from the randomizer.
+fn received_materia(definition: &Definition, session: &RandomizerSession) -> HashSet<MateriaId> {
+    definition
+        .items
+        .iter()
+        .filter(|item| {
+            session
+                .state
+                .owned
+                .get(&item.id)
+                .is_some_and(|count| *count > 0)
+        })
+        .filter_map(|item| match &item.effect {
+            Effect::Materia(id) => MateriaId::new(*id),
+            _ => None,
+        })
+        .collect()
 }
 
 /// Returns the rule state of the game: owned items, derived counts and options.
@@ -224,8 +252,8 @@ pub(crate) const HUGE_MATERIA_ROOM_QUERY: u16 = 46;
 
 /// Query of the observatory merges: 1 while `huge_materia_merges` is on, else 0.
 ///
-/// On 1 the master materia merges are checks that need the materia at any
-/// AP and take nothing.
+/// On 1 the master materia merges are checks that need the materia, received
+/// once at any AP, and take nothing.
 pub(crate) const MATERIA_MERGE_QUERY: u16 = 47;
 
 /// Query of the Forgotten Capital access: 1 when the Forgotten Capital Key is owned, else 0.
@@ -464,7 +492,7 @@ pub(crate) fn update_goal_answers(
         Ok(logic) => {
             let answers = answers(&logic, &session, &memory.memory);
             *master_check = if answers.get(&MATERIA_MERGE_QUERY) == Some(&1) {
-                FieldMasterMateriaCheck::Owned
+                FieldMasterMateriaCheck::Received(received_materia(&definition.0, &session))
             } else {
                 FieldMasterMateriaCheck::Mastered
             };

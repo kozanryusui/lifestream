@@ -333,7 +333,7 @@ class LifestreamWorld(World):
 
     def create_item(self, name: str) -> Item:
         item = next(item for item in DEFINITION["items"] if item["name"] == name)
-        if "progression" in item["categories"]:
+        if self.is_progression(item):
             classification = ItemClassification.progression
         elif "unique" in item["categories"]:
             classification = ItemClassification.useful
@@ -342,6 +342,12 @@ class LifestreamWorld(World):
         else:
             classification = ItemClassification.filler
         return LifestreamItem(name, classification, item["id"], self.player)
+
+    def is_progression(self, item: dict[str, Any]) -> bool:
+        """Returns whether an item opens checks with these options, as the game's
+        `is_progression`."""
+        rule = item["progression_when"]
+        return "progression" in item["categories"] or (rule is not None and self.rule_holds_options(rule))
 
     def create_event(self, region: Region, location_name: str, item_name: str) -> LifestreamLocation:
         """Adds an event location with a locked event item to the region."""
@@ -480,7 +486,7 @@ class LifestreamWorld(World):
                 if item["count_option"] and self.rule_holds_options(item["count_when"])
                 else item["count"]
             )
-            if "progression" in item["categories"]:
+            if self.is_progression(item):
                 progression += [item["name"]] * count
             elif "unique" in item["categories"]:
                 unique += [item["name"]] * count

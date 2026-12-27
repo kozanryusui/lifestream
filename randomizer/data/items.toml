@@ -292,6 +292,7 @@ key = "choco_mog"
 id = 2074
 name = "Choco/Mog Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 74 }
 
 [[item]]
@@ -299,6 +300,7 @@ key = "phoenix"
 id = 2084
 name = "Phoenix Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 84 }
 
 [[item]]
@@ -306,6 +308,7 @@ key = "shiva"
 id = 2075
 name = "Shiva Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 75 }
 
 [[item]]
@@ -313,6 +316,7 @@ key = "ifrit"
 id = 2076
 name = "Ifrit Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 76 }
 
 [[item]]
@@ -403,6 +407,7 @@ key = "transform"
 id = 2058
 name = "Transform Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 58 }
 
 [[item]]
@@ -410,6 +415,7 @@ key = "ultima"
 id = 2072
 name = "Ultima Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 72 }
 
 # Barret's limit manual; with limits as items the limit item teaches it.
@@ -1379,6 +1385,7 @@ key = "ramuh"
 id = 2077
 name = "Ramuh Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 77 }
 
 # The Battle Square man and a chocobo race prize.
@@ -1962,6 +1969,7 @@ key = "deathblow"
 id = 2041
 name = "Deathblow Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 41 }
 
 [[item]]
@@ -1969,6 +1977,7 @@ key = "titan"
 id = 2078
 name = "Titan Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 78 }
 
 [[item]]
@@ -1985,6 +1994,7 @@ key = "full_cure"
 id = 2070
 name = "Full Cure Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 70 }
 
 [[item]]
@@ -2013,6 +2023,7 @@ key = "gravity"
 id = 2061
 name = "Gravity Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 61 }
 
 [[item]]
@@ -2034,6 +2045,7 @@ key = "bahamut_zero"
 id = 2088
 name = "Bahamut ZERO Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 88 }
 
 # Bahamut and Neo Bahamut open the Bahamut ZERO check in the observatory.
@@ -2106,6 +2118,7 @@ key = "odin"
 id = 2079
 name = "Odin Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 79 }
 
 [[item]]
@@ -2113,6 +2126,7 @@ key = "destruct"
 id = 2068
 name = "Destruct Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 68 }
 
 # Vincent's limit manual from the Lost Number drop; with limits as items the
@@ -2210,6 +2224,7 @@ key = "typhon"
 id = 2087
 name = "Typhon Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 87 }
 
 [[item]]
@@ -2256,6 +2271,7 @@ key = "mime"
 id = 2043
 name = "Mime Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 43 }
 
 [[item]]
@@ -2277,6 +2293,7 @@ key = "knights_of_round"
 id = 2089
 name = "Knights of the Round Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 89 }
 
 # Wutai and the Da-chao statue.
@@ -2296,6 +2313,7 @@ key = "leviathan"
 id = 2080
 name = "Leviathan Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 80 }
 
 [[item]]
@@ -2549,6 +2567,7 @@ key = "kujata"
 id = 2082
 name = "Kujata Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 82 }
 
 # Corel Valley, its cave and the Forgotten Capital.
@@ -2578,6 +2597,7 @@ key = "comet"
 id = 2064
 name = "Comet Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 64 }
 
 # Icicle Inn. The snowboard ride to the Great Glacier is off (snow.fpatch),
@@ -2643,6 +2663,7 @@ key = "alexander"
 id = 2083
 name = "Alexander Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 83 }
 
 # Gaea's Cliff.
@@ -2735,6 +2756,7 @@ key = "hades"
 id = 2086
 name = "Hades Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 86 }
 
 [[item]]
@@ -2789,6 +2811,7 @@ key = "contain"
 id = 2069
 name = "Contain Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 69 }
 
 [[item]]
@@ -2885,6 +2908,7 @@ key = "poison"
 id = 2060
 name = "Poison Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 60 }
 
 [[item]]
@@ -2976,6 +3000,7 @@ key = "shield"
 id = 2071
 name = "Shield Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 71 }
 
 # Materia that the original game only sells, so that every materia is in
@@ -3007,6 +3032,7 @@ key = "throw"
 id = 2039
 name = "Throw Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 39 }
 
 [[item]]
@@ -3014,6 +3040,7 @@ key = "manipulate"
 id = 2042
 name = "Manipulate Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 42 }
 
 [[item]]
@@ -3021,6 +3048,7 @@ key = "fire"
 id = 2049
 name = "Fire Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 49 }
 
 [[item]]
@@ -3028,6 +3056,7 @@ key = "ice"
 id = 2050
 name = "Ice Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 50 }
 
 [[item]]
@@ -3035,6 +3064,7 @@ key = "earth"
 id = 2051
 name = "Earth Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 51 }
 
 [[item]]
@@ -3042,6 +3072,7 @@ key = "lightning"
 id = 2052
 name = "Lightning Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 52 }
 
 [[item]]
@@ -3049,6 +3080,7 @@ key = "heal"
 id = 2054
 name = "Heal Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 54 }
 
 [[item]]
@@ -3056,6 +3088,7 @@ key = "revive"
 id = 2055
 name = "Revive Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 55 }
 
 [[item]]
@@ -3063,6 +3096,7 @@ key = "seal"
 id = 2056
 name = "Seal Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 56 }
 
 [[item]]
@@ -3070,6 +3104,7 @@ key = "mystify"
 id = 2057
 name = "Mystify Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 57 }
 
 [[item]]
@@ -3077,6 +3112,7 @@ key = "exit"
 id = 2059
 name = "Exit Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 59 }
 
 [[item]]
@@ -3084,6 +3120,7 @@ key = "barrier"
 id = 2062
 name = "Barrier Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 62 }
 
 [[item]]
@@ -3091,6 +3128,7 @@ key = "time"
 id = 2065
 name = "Time Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 65 }
 
 [[item]]
@@ -3098,6 +3136,7 @@ key = "restore"
 id = 2053
 name = "Restore Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 53 }
 
 [[item]]
@@ -3105,6 +3144,7 @@ key = "steal"
 id = 2036
 name = "Steal Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 36 }
 
 [[item]]
@@ -3119,6 +3159,7 @@ key = "sense"
 id = 2037
 name = "Sense Materia"
 categories = ["unique"]
+progression_when = "option.huge_materia_merges & option.locations_original"
 effect = { materia = 37 }
 
 [[item]]

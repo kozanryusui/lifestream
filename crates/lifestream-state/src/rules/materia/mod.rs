@@ -16,6 +16,7 @@ use crate::{
 };
 use lifestream_formats::{CharacterId, MateriaId};
 use lifestream_types::MateriaType;
+use std::collections::HashSet;
 
 /// Resolves the selected party member's equipment capacity from the catalog.
 pub fn capacity(
@@ -205,13 +206,17 @@ pub fn check_set(memory: &mut FF7Memory, set: &MateriaType) {
     memory.set_materia_set_owned(owned);
 }
 
-/// Stores whether the party owns every materia of `set` at any AP in the
-/// script variable that field scripts read after the check.
+/// Stores whether every materia of `set` is owned at any AP or in `received`
+/// in the script variable that field scripts read after the check.
+///
+/// `received` holds the materia that the player ever got, so sold and lost
+/// ones count.
 ///
 /// Randomizer games use it for the magic, summon and command sets, whose
 /// original check counts mastered materia only.
-pub fn check_owned_set(memory: &mut FF7Memory, set: &MateriaType) {
-    let (ids, _) = materia_set(set);
+pub fn check_owned_set(memory: &mut FF7Memory, set: &MateriaType, received: &HashSet<MateriaId>) {
+    let (mut ids, _) = materia_set(set);
+    ids.retain(|id| !received.contains(id));
     let owned = memory.owns_all_materia(&ids, false);
     memory.set_materia_set_owned(owned);
 }

@@ -68726,6 +68726,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68753,6 +68754,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68782,6 +68784,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68810,6 +68813,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68839,6 +68843,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68866,6 +68871,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68893,6 +68899,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68920,6 +68927,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68948,6 +68956,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -68975,6 +68984,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69002,6 +69012,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69029,6 +69040,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69056,6 +69068,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69083,6 +69096,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69110,6 +69124,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69137,6 +69152,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69164,6 +69180,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69191,6 +69208,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69218,6 +69236,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69245,6 +69264,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69272,6 +69292,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69299,6 +69320,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69326,6 +69348,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69353,6 +69376,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69380,6 +69404,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69407,6 +69432,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69434,6 +69460,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69461,6 +69488,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69488,6 +69516,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69515,6 +69544,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69542,6 +69572,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69569,6 +69600,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69596,6 +69628,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69623,6 +69656,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69650,6 +69684,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69676,6 +69711,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -69704,6 +69768,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -69730,6 +69823,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -69758,6 +69880,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -69785,6 +69936,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69812,6 +69964,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69839,6 +69992,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69866,6 +70020,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69893,6 +70048,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69920,6 +70076,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69947,6 +70104,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -69974,6 +70132,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70001,6 +70160,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70030,6 +70190,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70057,6 +70218,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -70083,6 +70273,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -70116,6 +70335,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70148,6 +70368,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70175,6 +70396,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70202,6 +70424,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70229,6 +70452,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70256,6 +70480,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70283,6 +70508,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70310,6 +70536,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70337,6 +70564,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": {
         "args": {
           "at_least": false,
@@ -70374,6 +70602,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70401,6 +70630,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70428,6 +70658,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70455,6 +70686,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70482,6 +70714,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70509,6 +70742,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70536,6 +70770,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70563,6 +70798,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70590,6 +70826,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70617,6 +70854,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70644,6 +70882,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70671,6 +70910,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70698,6 +70938,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70725,6 +70966,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70752,6 +70994,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70779,6 +71022,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70806,6 +71050,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70856,6 +71101,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70906,6 +71152,7 @@
         "options": [],
         "rule": "Or"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70938,6 +71185,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -70970,6 +71218,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71002,6 +71251,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71034,6 +71284,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71066,6 +71317,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71098,6 +71350,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71130,6 +71383,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71162,6 +71416,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71194,6 +71449,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71226,6 +71482,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71258,6 +71515,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71290,6 +71548,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71322,6 +71581,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71354,6 +71614,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71386,6 +71647,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71418,6 +71680,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71450,6 +71713,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71482,6 +71746,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71532,6 +71797,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71582,6 +71848,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71632,6 +71899,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71682,6 +71950,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71732,6 +72001,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71782,6 +72052,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71832,6 +72103,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71882,6 +72154,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71932,6 +72205,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -71982,6 +72256,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72032,6 +72307,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72082,6 +72358,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72132,6 +72409,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72182,6 +72460,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72232,6 +72511,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72282,6 +72562,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72332,6 +72613,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72382,6 +72664,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72432,6 +72715,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72482,6 +72766,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72532,6 +72817,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72582,6 +72868,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72632,6 +72919,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72682,6 +72970,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72732,6 +73021,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72782,6 +73072,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72832,6 +73123,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72882,6 +73174,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72932,6 +73225,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -72982,6 +73276,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73032,6 +73327,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73082,6 +73378,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73132,6 +73429,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73182,6 +73480,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73232,6 +73531,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73282,6 +73582,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73332,6 +73633,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73382,6 +73684,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73432,6 +73735,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73482,6 +73786,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73532,6 +73837,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73582,6 +73888,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73632,6 +73939,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73682,6 +73990,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73732,6 +74041,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73782,6 +74092,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73832,6 +74143,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73882,6 +74194,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73932,6 +74245,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -73982,6 +74296,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74032,6 +74347,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74082,6 +74398,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74132,6 +74449,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74182,6 +74500,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74232,6 +74551,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74282,6 +74602,7 @@
         "options": [],
         "rule": "And"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74309,6 +74630,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74336,6 +74658,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74363,6 +74686,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74390,6 +74714,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74417,6 +74742,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74444,6 +74770,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74471,6 +74798,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74498,6 +74826,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74525,6 +74854,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74552,6 +74882,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74579,6 +74910,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74606,6 +74938,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74633,6 +74966,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74660,6 +74994,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74687,6 +75022,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74714,6 +75050,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74740,6 +75077,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -74768,6 +75134,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74795,6 +75162,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74822,6 +75190,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74849,6 +75218,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74876,6 +75246,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74903,6 +75274,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74930,6 +75302,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74957,6 +75330,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -74984,6 +75358,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75011,6 +75386,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75038,6 +75414,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75065,6 +75442,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75092,6 +75470,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75119,6 +75498,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75146,6 +75526,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75173,6 +75554,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75200,6 +75582,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75227,6 +75610,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75254,6 +75638,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75281,6 +75666,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75308,6 +75694,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75335,6 +75722,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75362,6 +75750,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75389,6 +75778,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75416,6 +75806,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75443,6 +75834,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75470,6 +75862,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75497,6 +75890,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75524,6 +75918,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75551,6 +75946,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75578,6 +75974,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75605,6 +76002,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75632,6 +76030,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75659,6 +76058,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75686,6 +76086,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75713,6 +76114,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75740,6 +76142,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75767,6 +76170,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75794,6 +76198,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75821,6 +76226,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75848,6 +76254,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75875,6 +76282,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75902,6 +76310,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75929,6 +76338,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75956,6 +76366,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -75983,6 +76394,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76010,6 +76422,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76037,6 +76450,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76064,6 +76478,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76091,6 +76506,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76118,6 +76534,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76145,6 +76562,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76172,6 +76590,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76199,6 +76618,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76226,6 +76646,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76253,6 +76674,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76280,6 +76702,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76307,6 +76730,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76334,6 +76758,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76361,6 +76786,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76388,6 +76814,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76415,6 +76842,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76442,6 +76870,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76469,6 +76898,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76496,6 +76926,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76523,6 +76954,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76550,6 +76982,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76577,6 +77010,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76604,6 +77038,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76631,6 +77066,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76658,6 +77094,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76685,6 +77122,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76712,6 +77150,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76739,6 +77178,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76766,6 +77206,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76793,6 +77234,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76820,6 +77262,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76847,6 +77290,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76874,6 +77318,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76900,6 +77345,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -76928,6 +77402,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -76955,6 +77458,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -76981,6 +77485,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -77009,6 +77542,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77036,6 +77570,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77063,6 +77598,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77089,6 +77625,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -77117,6 +77682,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77144,6 +77710,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77170,6 +77737,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -77198,6 +77794,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77225,6 +77822,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77252,6 +77850,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77284,6 +77883,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77311,6 +77911,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77338,6 +77939,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77365,6 +77967,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77392,6 +77995,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77419,6 +78023,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -77445,6 +78078,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -77478,6 +78140,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77505,6 +78168,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77532,6 +78196,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77559,6 +78224,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77586,6 +78252,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77613,6 +78280,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77640,6 +78308,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77667,6 +78336,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77699,6 +78369,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77726,6 +78397,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77753,6 +78425,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77780,6 +78453,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77806,6 +78480,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -77834,6 +78537,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77861,6 +78565,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77888,6 +78593,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77915,6 +78621,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77947,6 +78654,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -77973,6 +78681,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -78001,6 +78738,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78028,6 +78766,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78054,6 +78793,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -78087,6 +78855,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78113,6 +78882,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -78141,6 +78939,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78168,6 +78967,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78195,6 +78995,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78222,6 +79023,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78249,6 +79051,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78276,6 +79079,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78303,6 +79107,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78330,6 +79135,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78357,6 +79163,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78384,6 +79191,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78411,6 +79219,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78438,6 +79247,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78465,6 +79275,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78492,6 +79303,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78519,6 +79331,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78546,6 +79359,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78573,6 +79387,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78600,6 +79415,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78632,6 +79448,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78664,6 +79481,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78696,6 +79514,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78728,6 +79547,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78755,6 +79575,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78782,6 +79603,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78809,6 +79631,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78836,6 +79659,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78863,6 +79687,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78890,6 +79715,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78917,6 +79743,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78944,6 +79771,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -78970,6 +79798,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -78998,6 +79855,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79025,6 +79883,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79052,6 +79911,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79078,6 +79938,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -79106,6 +79995,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79133,6 +80023,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79160,6 +80051,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79187,6 +80079,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79214,6 +80107,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79241,6 +80135,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79268,6 +80163,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79294,6 +80190,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -79322,6 +80247,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79349,6 +80275,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79376,6 +80303,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79403,6 +80331,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79430,6 +80359,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79457,6 +80387,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79484,6 +80415,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79511,6 +80443,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79538,6 +80471,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79565,6 +80499,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79592,6 +80527,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79618,6 +80554,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -79646,6 +80611,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79673,6 +80639,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79705,6 +80672,7 @@
         "options": [],
         "rule": "Option"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79732,6 +80700,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79759,6 +80728,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79786,6 +80756,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79812,6 +80783,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -79840,6 +80840,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79867,6 +80868,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79894,6 +80896,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79921,6 +80924,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79948,6 +80952,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -79975,6 +80980,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80002,6 +81008,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80029,6 +81036,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80056,6 +81064,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80083,6 +81092,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80110,6 +81120,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80137,6 +81148,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80163,6 +81175,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80191,6 +81232,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80218,6 +81260,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80245,6 +81288,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80272,6 +81316,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80299,6 +81344,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80326,6 +81372,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80353,6 +81400,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80380,6 +81428,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80407,6 +81456,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80434,6 +81484,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80461,6 +81512,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80488,6 +81540,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80514,6 +81567,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80542,6 +81624,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80569,6 +81652,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80596,6 +81680,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -80622,6 +81707,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80650,6 +81764,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -80676,6 +81819,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80704,6 +81876,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -80730,6 +81931,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80758,6 +81988,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -80784,6 +82043,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80812,6 +82100,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -80838,6 +82155,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80866,6 +82212,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -80892,6 +82267,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80920,6 +82324,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -80946,6 +82379,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -80974,6 +82436,35 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -81000,6 +82491,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -81028,6 +82548,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81054,6 +82575,35 @@
         "filtered_resolution": false,
         "options": [],
         "rule": "True_"
+      },
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "huge_materia_merges",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_original",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
       },
       "start": null
     },
@@ -81082,6 +82632,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81109,6 +82660,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81136,6 +82688,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81163,6 +82716,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81190,6 +82744,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81217,6 +82772,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81244,6 +82800,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81271,6 +82828,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81298,6 +82856,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81325,6 +82884,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81352,6 +82912,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81379,6 +82940,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81406,6 +82968,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81433,6 +82996,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81460,6 +83024,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     },
     {
@@ -81487,6 +83052,7 @@
         "options": [],
         "rule": "True_"
       },
+      "progression_when": null,
       "start": null
     }
   ],
@@ -88541,10 +90107,200 @@
       },
       "region": "Huge Materia Room",
       "rule": {
-        "args": {},
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Fire Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Ice Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Earth Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Lightning Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Restore Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Heal Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Revive Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Seal Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Mystify Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Transform Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Exit Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Poison Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Gravity Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Barrier Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Comet Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Time Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Destruct Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Contain Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Full Cure Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Shield Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Ultima Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "True_"
+        "rule": "And"
       },
       "shuffle_option": null,
       "shuffled": false,
@@ -88620,8 +90376,8 @@
         "children": [
           {
             "args": {
-              "count": 2,
-              "item_name": "Huge Materia"
+              "count": 1,
+              "item_name": "Steal Materia"
             },
             "filtered_resolution": false,
             "options": [],
@@ -88629,30 +90385,100 @@
           },
           {
             "args": {
-              "at_least": false,
-              "negated": true,
-              "option": "find_huge_materia",
-              "value": null
+              "count": 1,
+              "item_name": "Sense Materia"
             },
             "filtered_resolution": false,
             "options": [],
-            "rule": "Option"
+            "rule": "Has"
           },
           {
             "args": {
-              "at_least": false,
-              "negated": true,
-              "option": "goal",
-              "value": "sephiroth"
+              "count": 1,
+              "item_name": "Throw Materia"
             },
             "filtered_resolution": false,
             "options": [],
-            "rule": "Option"
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Morph Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Deathblow Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Manipulate Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Mime Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 2,
+                  "item_name": "Huge Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": true,
+                  "option": "find_huge_materia",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": true,
+                  "option": "goal",
+                  "value": "sephiroth"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
           }
         ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Or"
+        "rule": "And"
       },
       "shuffle_option": null,
       "shuffled": false,
@@ -88728,8 +90554,8 @@
         "children": [
           {
             "args": {
-              "count": 3,
-              "item_name": "Huge Materia"
+              "count": 1,
+              "item_name": "Choco/Mog Materia"
             },
             "filtered_resolution": false,
             "options": [],
@@ -88737,30 +90563,181 @@
           },
           {
             "args": {
-              "at_least": false,
-              "negated": true,
-              "option": "find_huge_materia",
-              "value": null
+              "count": 1,
+              "item_name": "Shiva Materia"
             },
             "filtered_resolution": false,
             "options": [],
-            "rule": "Option"
+            "rule": "Has"
           },
           {
             "args": {
-              "at_least": false,
-              "negated": true,
-              "option": "goal",
-              "value": "sephiroth"
+              "count": 1,
+              "item_name": "Ifrit Materia"
             },
             "filtered_resolution": false,
             "options": [],
-            "rule": "Option"
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Ramuh Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Titan Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Odin Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Leviathan Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Bahamut Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Kujata Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Alexander Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Phoenix Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Neo Bahamut Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Hades Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Typhon Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Bahamut ZERO Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Knights of the Round Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 3,
+                  "item_name": "Huge Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": true,
+                  "option": "find_huge_materia",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": true,
+                  "option": "goal",
+                  "value": "sephiroth"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
           }
         ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "Or"
+        "rule": "And"
       },
       "shuffle_option": null,
       "shuffled": false,
@@ -107213,7 +109190,7 @@
     {
       "condition": null,
       "default": false,
-      "help": "Huge Materia merges are checks; the materia only needs to be owned.",
+      "help": "Huge Materia merges are checks; each materia must be found once.",
       "key": "huge_materia_merges",
       "kind": "toggle",
       "name": "Huge Materia merges",
@@ -107221,7 +109198,7 @@
     },
     {
       "condition": null,
-      "default": false,
+      "default": true,
       "help": "Towns need their key.",
       "key": "town_keys",
       "kind": "toggle",
@@ -107242,7 +109219,7 @@
     },
     {
       "condition": null,
-      "default": false,
+      "default": true,
       "help": "Dungeons need their key.",
       "key": "dungeon_keys",
       "kind": "toggle",
@@ -107263,7 +109240,7 @@
     },
     {
       "condition": null,
-      "default": false,
+      "default": true,
       "help": "Midgar needs its key.",
       "key": "midgar_key",
       "kind": "toggle",
@@ -113399,7 +115376,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "28f4ca2116ddb99c",
+  "version": "0bcd6f95fe2bcf17",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

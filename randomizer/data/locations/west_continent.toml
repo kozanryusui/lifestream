@@ -673,6 +673,7 @@ id = 3062
 name = "Huge Materia: Master Magic"
 region = "huge_materia_room"
 kind = "original"
+requires = "fire & ice & earth & lightning & restore & heal & revive & seal & mystify & transform & exit & poison & gravity & barrier & comet & time & destruct & contain & full_cure & shield & ultima"
 pool = "option.huge_materia_merges"
 vanilla = "master_magic"
 binding = { site = { field = "bugin1b", entity = "HUGEB", patch = "bugin1b" } }
@@ -683,7 +684,7 @@ id = 3061
 name = "Huge Materia: Master Command"
 region = "huge_materia_room"
 kind = "original"
-requires = 'huge_materia >= 2 | !option.find_huge_materia | option.goal != "sephiroth"'
+requires = 'steal & sense & throw & morph & deathblow & manipulate & mime & (huge_materia >= 2 | !option.find_huge_materia | option.goal != "sephiroth")'
 pool = 'option.huge_materia_merges & (!option.find_huge_materia | option.goal != "sephiroth" | option.huge_materia_total >= 2)'
 vanilla = "master_command"
 binding = { site = { field = "bugin1b", entity = "HUGEA", patch = "bugin1b" } }
@@ -694,7 +695,7 @@ id = 3063
 name = "Huge Materia: Master Summon"
 region = "huge_materia_room"
 kind = "original"
-requires = 'huge_materia >= 3 | !option.find_huge_materia | option.goal != "sephiroth"'
+requires = 'choco_mog & shiva & ifrit & ramuh & titan & odin & leviathan & bahamut & kujata & alexander & phoenix & neo_bahamut & hades & typhon & bahamut_zero & knights_of_round & (huge_materia >= 3 | !option.find_huge_materia | option.goal != "sephiroth")'
 pool = 'option.huge_materia_merges & (!option.find_huge_materia | option.goal != "sephiroth" | option.huge_materia_total >= 3)'
 vanilla = "master_summon"
 binding = { site = { field = "bugin1b", entity = "HUGEC", patch = "bugin1b" } }

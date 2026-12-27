@@ -512,7 +512,7 @@ default = true
 key = "huge_materia_merges"
 name = "Huge Materia merges"
 page = "locations"
-help = "Huge Materia merges are checks; the materia only needs to be owned."
+help = "Huge Materia merges are checks; each materia must be found once."
 kind = "toggle"
 default = false
 
@@ -526,7 +526,7 @@ name = "Town keys"
 page = "locations"
 help = "Towns need their key."
 kind = "toggle"
-default = false
+default = true
 
 [[option]]
 key = "locked_towns"
@@ -546,7 +546,7 @@ name = "Dungeon keys"
 page = "locations"
 help = "Dungeons need their key."
 kind = "toggle"
-default = false
+default = true
 
 [[option]]
 key = "locked_dungeons"
@@ -566,7 +566,7 @@ name = "Midgar key"
 page = "locations"
 help = "Midgar needs its key."
 kind = "toggle"
-default = false
+default = true
 
 [[option]]
 key = "entrance_shuffle"

@@ -41,6 +41,9 @@ pub struct Logic<'d> {
     /// Rule of each item that makes it a start item, by item index; tests
     /// options only. An item without a start rule never starts.
     pub start_rules: Vec<Option<Rule>>,
+    /// Rule of each item that makes it progression, by item index; tests
+    /// options only. An item without the rule follows its categories.
+    pub progression_rules: Vec<Option<Rule>>,
     /// Pool rule of each location, by location index; tests options only.
     pub location_pools: Vec<Rule>,
     /// Visibility rule of each option in the options window, by option index; tests options only.
@@ -126,16 +129,24 @@ impl<'d> Logic<'d> {
             .iter()
             .map(|item| parse(&item.count_when, &format!("count of item {}", item.key)))
             .collect::<Result<Vec<_>>>()?;
+        let optional = |rule: &Option<String>, what: String| {
+            rule.as_deref()
+                .map(|rule| Rule::parse(rule).context(what))
+                .transpose()
+        };
         let start_rules = definition
             .items
             .iter()
+            .map(|item| optional(&item.start, format!("start of item {}", item.key)))
+            .collect::<Result<Vec<_>>>()?;
+        let progression_rules = definition
+            .items
+            .iter()
             .map(|item| {
-                item.start
-                    .as_deref()
-                    .map(|rule| {
-                        Rule::parse(rule).with_context(|| format!("start of item {}", item.key))
-                    })
-                    .transpose()
+                optional(
+                    &item.progression_when,
+                    format!("progression of item {}", item.key),
+                )
             })
             .collect::<Result<Vec<_>>>()?;
         let option_visibility = definition
@@ -211,6 +222,7 @@ impl<'d> Logic<'d> {
             pools,
             count_rules,
             start_rules,
+            progression_rules,
             location_pools,
             option_visibility,
             sites,

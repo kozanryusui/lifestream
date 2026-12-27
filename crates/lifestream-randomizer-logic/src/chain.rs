@@ -13,8 +13,7 @@
 //! count as owned from the start and leave the chain the same way; the steps
 //! that remain name no location.
 
-use crate::definition::Category;
-use crate::generate::sweep;
+use crate::generate::{is_progression, sweep};
 use crate::logic::Logic;
 use crate::rule::OptionValue;
 
@@ -55,8 +54,9 @@ pub fn chain<'d>(
     let progression: HashMap<u32, &'d str> = definition
         .items
         .iter()
-        .filter(|item| item.categories.contains(&Category::Progression))
-        .map(|item| (item.id, item.key.as_str()))
+        .enumerate()
+        .filter(|(index, item)| is_progression(logic, options, *index, item))
+        .map(|(_, item)| (item.id, item.key.as_str()))
         .collect();
     let mut owned = start.clone();
     for (key, count) in received {
