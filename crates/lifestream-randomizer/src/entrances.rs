@@ -288,6 +288,7 @@ pub(crate) fn sync_world_entrances(
                 zone: MIDGAR_ZONE,
                 distance: RAID_DISTANCE,
                 destination,
+                solid: false,
             }),
             Err(error) => error!("Randomizer Midgar Raid entrance is invalid: {error:#}"),
         }
@@ -303,6 +304,7 @@ pub(crate) fn sync_world_entrances(
                 zone: CRATER_ZONE,
                 distance: CRATER_DISTANCE,
                 destination,
+                solid: true,
             }),
             Err(error) => error!("Randomizer crater entrance is invalid: {error:#}"),
         }

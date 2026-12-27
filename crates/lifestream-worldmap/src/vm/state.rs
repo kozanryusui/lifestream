@@ -5,8 +5,8 @@
 
 use crate::entrance::EntranceRefusal;
 use crate::{
-    model::WorldModel, WorldConfiguration, WorldDestinationOverrides, WorldEntranceLocks,
-    WorldEntranceRiders, WorldMapKind, WorldZoneEntrances,
+    model::WorldModel, WorldConfiguration, WorldCraterBarrier, WorldDestinationOverrides,
+    WorldEntranceLocks, WorldEntranceRiders, WorldMapKind, WorldZoneEntrances,
 };
 use bevy::prelude::*;
 use lifestream_app::game::entrance::WorldEntranceShuffle;
@@ -111,6 +111,10 @@ pub struct HostState {
     pub(crate) rider_special: Option<TriangleSpecial>,
     /// Zone entrances, copied from the resource before each script pass.
     pub zone_entrances: WorldZoneEntrances,
+    /// Crater barrier, copied from the resource before each script pass.
+    pub crater_barrier: WorldCraterBarrier,
+    /// Whether the model of [`HostState::crater_barrier`] stands on the map.
+    pub(crate) crater_barrier_shown: bool,
     /// Index of the zone entrance in range at the last check; the outer
     /// `None` means no check ran since world entry.
     pub(crate) zone_entrance: Option<Option<usize>>,
@@ -171,6 +175,8 @@ impl HostState {
             entrance_riders: WorldEntranceRiders::default(),
             rider_special: None,
             zone_entrances: WorldZoneEntrances::default(),
+            crater_barrier: WorldCraterBarrier::default(),
+            crater_barrier_shown: false,
             zone_entrance: None,
             zone_entrance_model: None,
             entrance_refusal: EntranceRefusal::default(),

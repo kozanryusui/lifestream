@@ -29,7 +29,12 @@
 //! [`WorldZoneEntrances`] adds entrances that a controlled model enters by
 //! coming close to a script zone. Plugins fill it; the vanilla game leaves it
 //! empty. After each script pass, the world VM host requests the destination
-//! when the model comes within the entrance distance, once per approach.
+//! when the model comes within the entrance distance, once per approach. A
+//! locked solid entrance also holds the model outside that distance.
+//!
+//! [`WorldCraterBarrier`] raises the barrier of the original over the Northern
+//! Crater at a game moment at which the world scripts do not. The Highwind
+//! bounces off it with the scripted event of the original.
 
 use crate::audio::AudioCommand;
 use crate::model::WorldModel;
@@ -57,6 +62,19 @@ const REFUSAL_WINDOW: WindowId = WindowId::SECOND;
 ///
 /// A one-line window is 25 pixels high: 16 pixels of text plus the borders.
 const REFUSAL_BOUNDS: (i16, i16, u16, u16) = (16, 16, 288, 25);
+
+/// Raises the barrier over the Northern Crater.
+///
+/// Plugins write it at any time; the world map reads it before each script
+/// pass. While it holds a text, the barrier model stands over the crater, and
+/// the Highwind bounces off as before game moment 1580 of the original, with
+/// this text instead of Cid's line. The vanilla game leaves it empty: the
+/// world scripts then raise the barrier by game moment.
+#[derive(Resource, Debug, Clone, Default, PartialEq, Eq)]
+pub struct WorldCraterBarrier {
+    /// Text of the barrier while it is up. It has one line.
+    pub text: Option<String>,
+}
 
 /// Lists the locked world map entrances.
 ///
@@ -167,6 +185,9 @@ pub struct ZoneEntrance {
     pub distance: i32,
     /// Field destination and entrance that the request selects.
     pub destination: WorldFieldDestination,
+    /// Whether the model cannot come closer while the destination is locked.
+    /// The entrance then also fires at the first step after the lock opens.
+    pub solid: bool,
 }
 
 /// Puts the arriving party back on its ridden chocobo at a remounting rider entrance.
@@ -305,15 +326,16 @@ impl EntranceRefusal {
             return;
         }
         info!("World entrance {destination} is locked");
-        let (x, y, width, height) = REFUSAL_BOUNDS;
-        dialogs.place(&REFUSAL_WINDOW, x, y, width, height);
-        dialogs.set_mode(&REFUSAL_WINDOW, WindowMode::Normal, true);
-        dialogs.show(
-            &REFUSAL_WINDOW,
-            Text::<FieldText>::from_str_lossy(text).text,
-            None,
-        );
+        show_refusal(dialogs, &REFUSAL_WINDOW, text);
         self.window = Some(*control);
         *control = false;
     }
+}
+
+/// Shows a refusal text in the given dialog slot.
+pub(crate) fn show_refusal(dialogs: &mut DialogHost, window: &WindowId, text: &str) {
+    let (x, y, width, height) = REFUSAL_BOUNDS;
+    dialogs.place(window, x, y, width, height);
+    dialogs.set_mode(window, WindowMode::Normal, true);
+    dialogs.show(window, Text::<FieldText>::from_str_lossy(text).text, None);
 }

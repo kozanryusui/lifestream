@@ -12,8 +12,8 @@ use crate::{
     navigation::NavigationMode,
     session::WorldSimulation,
     terrain::WorldTerrain,
-    WorldChocoboCatch, WorldDestinationOverrides, WorldDialog, WorldEntranceLocks,
-    WorldEntranceRiders, WorldPhase, WorldWithheldModels, WorldZoneEntrances,
+    WorldChocoboCatch, WorldCraterBarrier, WorldDestinationOverrides, WorldDialog,
+    WorldEntranceLocks, WorldEntranceRiders, WorldPhase, WorldWithheldModels, WorldZoneEntrances,
 };
 use lifestream_app::game::entrance::{WorldEntranceChecked, WorldEntranceShuffle};
 use lifestream_app::game::{GameMemory, GameRandom};
@@ -72,15 +72,17 @@ pub(crate) fn initialize(
     overrides: Res<WorldDestinationOverrides>,
     riders: Res<WorldEntranceRiders>,
     zones: Res<WorldZoneEntrances>,
-    (catch, withheld, shuffle): (
+    (catch, withheld, shuffle, barrier): (
         Res<WorldChocoboCatch>,
         Res<WorldWithheldModels>,
         Res<WorldEntranceShuffle>,
+        Res<WorldCraterBarrier>,
     ),
 ) {
     runtime.state.entrance_locks = locks.clone();
     runtime.state.withheld_models = withheld.clone();
     runtime.state.zone_entrances = zones.clone();
+    runtime.state.crater_barrier = barrier.clone();
     runtime.state.destination_overrides = overrides.clone();
     runtime.state.entrance_shuffle = shuffle.clone();
     runtime.state.entrance_riders = riders.clone();
@@ -144,12 +146,12 @@ pub(crate) fn initialize(
 /// Executes scripts after input and environment sampling.
 ///
 /// It copies changed [`WorldEntranceLocks`], [`WorldDestinationOverrides`],
-/// [`WorldEntranceShuffle`], [`WorldEntranceRiders`] and [`WorldZoneEntrances`]
-/// in every frame, also while the simulation does not run. Before the pass it
+/// [`WorldEntranceShuffle`], [`WorldEntranceRiders`], [`WorldZoneEntrances`]
+/// and [`WorldCraterBarrier`] in every frame, also while the simulation does not run. Before the pass it
 /// gives control back when a closed refusal window ends. After the pass it
 /// requests the destination of a rider entrance that the ridden chocobo
-/// enters or of a zone entrance that the controlled model comes close to, and
-/// reports the entrances that the party tried to enter as
+/// enters or of a zone entrance that the controlled model comes close to,
+/// raises or drops the crater barrier, and reports the entrances that the party tried to enter as
 /// [`WorldEntranceChecked`].
 pub(crate) fn tick(
     mut memory: ResMut<GameMemory>,
@@ -167,9 +169,10 @@ pub(crate) fn tick(
     overrides: Res<WorldDestinationOverrides>,
     riders: Res<WorldEntranceRiders>,
     zones: Res<WorldZoneEntrances>,
-    (catch, shuffle, mut checked): (
+    (catch, shuffle, barrier, mut checked): (
         Res<WorldChocoboCatch>,
         Res<WorldEntranceShuffle>,
+        Res<WorldCraterBarrier>,
         MessageWriter<WorldEntranceChecked>,
     ),
 ) {
@@ -191,6 +194,9 @@ pub(crate) fn tick(
     }
     if zones.is_changed() {
         state.zone_entrances = zones.clone();
+    }
+    if barrier.is_changed() {
+        state.crater_barrier = barrier.clone();
     }
     if simulation.running() {
         runtime.vm.caught_chocobo = catch.caught;
@@ -264,7 +270,7 @@ pub(crate) fn tick(
             &mut chocobo,
             &mut random.rng,
         ) {
-            error!("world rider or zone entrance failed: {error:#}");
+            error!("world rider entrance, zone entrance or crater barrier failed: {error:#}");
             simulation.fail(&mut next);
             return;
         }

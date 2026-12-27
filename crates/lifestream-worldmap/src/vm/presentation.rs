@@ -8,18 +8,25 @@ use crate::angle;
 use crate::audio::{track_for, AudioCommand};
 use crate::camera::{CameraControl, WorldCameraMode};
 use crate::effects::{plan_burst, EffectCommand};
+use crate::entrance::show_refusal;
 use crate::fade::FadeCommand;
 use crate::navigation::NavigationMode;
 use crate::WorldMapKind;
 
 use anyhow::{anyhow, Result};
 use bevy::prelude::Vec2;
+use lifestream_types::WindowId;
 use lifestream_vm_world::entity::EntityRef;
 use lifestream_vm_world::host::presentation::{
     camera::{CameraAutomation, CameraCommand, MinimapMode},
     environment::EnvironmentCommand,
+    window::WindowCommand,
     PresentationCommand,
 };
+
+/// World message of the Highwind event at the crater barrier, a line of Cid.
+/// The text of [`crate::WorldCraterBarrier`] replaces it.
+const BOUNCE_MESSAGE: i32 = 54;
 
 impl Host<'_> {
     /// Applies camera or environment changes and rejects unavailable presentation owners.
@@ -94,6 +101,14 @@ impl Host<'_> {
                     rate,
                     toward_maximum,
                 });
+                Ok(())
+            }
+            PresentationCommand::Window(WindowCommand::Message(BOUNCE_MESSAGE))
+                if self.state.crater_barrier.text.is_some() =>
+            {
+                if let Some(text) = &self.state.crater_barrier.text {
+                    show_refusal(self.dialogs, &WindowId::FIRST, text);
+                }
                 Ok(())
             }
             PresentationCommand::Window(command) => self.dialog.apply(self.dialogs, command),

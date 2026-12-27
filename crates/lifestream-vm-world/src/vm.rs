@@ -147,6 +147,21 @@ impl WorldVm {
             })
     }
 
+    /// Spawns a model outside script execution and requests its initial event.
+    ///
+    /// A model that is already active stays as it is. The selection of the
+    /// running scripts does not change.
+    pub fn spawn_model(&mut self, model: &WorldModel, host: &mut impl WorldHost) -> Result<()> {
+        if self.entities.find(model).is_some() {
+            return Ok(());
+        }
+        let selected = self.entities.selected;
+        self.entities.allocate(*model, host)?;
+        self.request_model(model, 0)?;
+        self.entities.selected = selected;
+        Ok(())
+    }
+
     /// Releases an entity outside script execution, as a finished chocobo release run does.
     pub fn release(&mut self, entity: &EntityRef, host: &mut impl WorldHost) -> Result<()> {
         self.entities.release(entity, host)

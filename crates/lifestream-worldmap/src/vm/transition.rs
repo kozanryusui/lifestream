@@ -12,9 +12,11 @@
 
 use super::{state::ScriptedBattle, Host, PendingTransition};
 use crate::audio::{self, AudioCommand};
+use crate::coordinates::{self, NearbyImage};
 use crate::{chocobo::ChocoboSequenceState, model::WorldModel, WorldMapKind};
 
 use anyhow::{ensure, Context, Result};
+use bevy::math::Vec3;
 use lifestream_vm_world::{
     entity::EntityRef,
     host::{
@@ -24,6 +26,13 @@ use lifestream_vm_world::{
     },
 };
 use log::info;
+
+/// Script zone of the Northern Crater centre.
+const CRATER_ZONE: i32 = 14;
+
+/// Zone distance at which the Highwind bounces off the crater barrier, as in
+/// the original. It covers the impassable centre at every flight height.
+const CRATER_BARRIER_DISTANCE: i32 = 256;
 
 impl Host<'_> {
     /// Applies vehicle interaction before the next script instruction.
@@ -291,13 +300,67 @@ impl Host<'_> {
         self.apply_transition(&EntityRef::System, TransitionCommand::Field(destination))
     }
 
+    /// Reports whether the last step brought the controlled model closer to a
+    /// zone on the ground.
+    fn approaches_zone(&self, zone: u8) -> Result<bool> {
+        let centre = self
+            .environment
+            .zones
+            .get(usize::from(zone))
+            .context("zone outside 0..16")?
+            .position;
+        let distance = |from: &Vec3| {
+            coordinates::displacement(from, &centre, NearbyImage::Collision)
+                .abs()
+                .element_sum()
+        };
+        Ok(self
+            .simulation
+            .controlled
+            .as_ref()
+            .and_then(|id| self.simulation.actors.get(id))
+            .is_some_and(|actor| distance(&actor.position) < distance(&actor.previous_position)))
+    }
+
+    /// Returns the actor of the crater barrier model.
+    pub(super) fn crater_barrier_actor(&self) -> Option<EntityRef> {
+        self.simulation
+            .actors
+            .iter()
+            .find(|(_, actor)| actor.model == Some(WorldModel::Barrier))
+            .map(|(id, _)| *id)
+    }
+
+    /// Reports whether the player flies the Highwind into the crater barrier.
+    ///
+    /// The bounce takes the control away until its message closes, so it does
+    /// not start again while it runs.
+    pub(super) fn hits_crater_barrier(&self) -> Result<bool> {
+        if self.state.crater_barrier.text.is_none()
+            || !self.state.control
+            || self.state.pending_transition.is_some()
+        {
+            return Ok(false);
+        }
+        let Some(controlled) = self.simulation.controlled.filter(|id| {
+            self.simulation
+                .actors
+                .get(id)
+                .is_some_and(|actor| actor.model == Some(WorldModel::Highwind))
+        }) else {
+            return Ok(false);
+        };
+        let distance = self.distance(&controlled, SpatialQuery::ZoneDistance(CRATER_ZONE))?;
+        Ok(distance <= CRATER_BARRIER_DISTANCE)
+    }
+
     /// Requests the destination of a zone entrance that the controlled model
     /// came within range of since the last check.
     ///
     /// The first check after world entry, and the first check after the
     /// controlled model changes, only record the entrance in range: an
     /// arrival inside the range, or boarding a vehicle inside it, does not
-    /// fire it.
+    /// fire it. A locked solid entrance refuses every step towards the zone.
     pub(super) fn enter_zone_entrance(&mut self) -> Result<()> {
         let model = self
             .simulation
@@ -316,6 +379,23 @@ impl Host<'_> {
                     break;
                 }
             }
+        }
+        let held = inside
+            .and_then(|index| self.state.zone_entrances.entrances.get(index))
+            .filter(|entrance| {
+                let locks = &self.state.entrance_locks.locked;
+                entrance.solid && locks.contains_key(&entrance.destination.number())
+            })
+            .map(|entrance| (entrance.zone, entrance.destination.clone()));
+        if let Some((zone, destination)) = held {
+            // Outside for the latch, so the entrance fires once the lock opens.
+            self.state.zone_entrance = Some(None);
+            self.state.zone_entrance_model = model.map(|(_, model)| model);
+            // A model that is already inside can still leave.
+            if self.approaches_zone(zone)? {
+                self.apply_transition(&EntityRef::System, TransitionCommand::Field(destination))?;
+            }
+            return Ok(());
         }
         let controlled_model = model.as_ref().map(|(_, model)| *model);
         let model_changed = self.state.zone_entrance_model != controlled_model;
