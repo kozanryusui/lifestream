@@ -4,11 +4,11 @@
 .accept hei1 f0143ffad1210e57 # ./ff7 en
 .accept hei2 a74c9e0f49df51ff # ./ff7 en
 .accept hei3 122431b9bfa398f2 # ./ff7 en
-.accept ballet 81c7d36a5d2f5772 # ./ff7 en
 
 # The submarine fight from both sides (formation 785, a boss check) runs
-# once, on the first arrival from the reactor. The scene after it does not
-# set the party to Cloud and Barret. After the jump from the reactor
+# once, on the first arrival from the reactor. The scene of Barret after it
+# does not play: it needs him in the second party slot, and from the third
+# slot his walk through Cloud never ends. After the jump from the reactor
 # (semkin_7, field 427) the field keeps the escape song and its battle song,
 # as below game moment 1283; otherwise it plays the sea song of later visits.
 # The soldiers of the fight (hei1, hei2, hei3) show on that arrival while
@@ -33,7 +33,13 @@ entity produce {
     }
     entry main {
         before camera.height(offset=0) {
+            # The hatch has no way down but the jump of the scene.
             if submarine_fight_won {
+                player.enabled(value=false)
+                menu.enabled(value=false)
+                call(cloud.slot3, priority=6)
+                player.enabled(value=true)
+                menu.enabled(value=true)
                 return
             }
         }
@@ -45,9 +51,16 @@ entity produce {
                 set submarine_fight_won
             }
         }
-        replace party.set() {
-        }
         replace dialog.show(nth=1) {
+        }
+        # The end of the scene for a party without Barret.
+        after wait(frames=8) {
+            camera.center(easing=3, frames=15, player=true)
+            camera.wait()
+            camera.player()
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
         }
     }
 }
@@ -103,17 +116,6 @@ entity hei3 {
                     model.visible(value=true)
                 }
             }
-        }
-    }
-}
-
-entity ballet {
-    entry slot3 {
-        replace dialog.show(nth=1) {
-        }
-        replace dialog.show(nth=1) {
-        }
-        replace dialog.show(nth=1) {
         }
     }
 }
