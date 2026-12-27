@@ -22,8 +22,9 @@ pub(crate) use state::HostState;
 pub use state::{PendingTransition, WorldWithheldModels};
 
 use crate::{
-    chocobo::ChocoboSequence, environment::Environment, navigation::NavigationMode,
-    session::WorldSimulation, terrain::WorldTerrain, WorldConfiguration, WorldDialog,
+    chocobo::ChocoboSequence, environment::Environment, model::WorldModel,
+    navigation::NavigationMode, session::WorldSimulation, terrain::WorldTerrain,
+    WorldConfiguration, WorldDialog, WorldMapKind,
 };
 
 use anyhow::Result;
@@ -35,6 +36,10 @@ use lifestream_state::{FF7Memory, WorldSnapshot};
 use lifestream_vm_world::{entity::EntityRef, WorldProgram, WorldVm};
 use rand::rngs::SmallRng;
 use std::sync::Arc;
+
+/// Highwind event of the crater barrier: a flash and a sound, the way back and
+/// a message, which shows the text of the barrier.
+const HIGHWIND_BOUNCE_EVENT: u8 = 20;
 
 /// Retains script and host ownership while world gameplay owns the scene.
 #[derive(Resource)]
@@ -132,8 +137,8 @@ impl WorldRuntime {
         self.vm.release(entity, &mut host)
     }
 
-    /// Requests the destination of a rider or zone entrance after an ordinary
-    /// script pass.
+    /// Requests the destination of a rider or zone entrance and runs the
+    /// crater barrier after an ordinary script pass.
     pub(crate) fn enter_extra_entrances(
         &mut self,
         simulation: &mut WorldSimulation,
@@ -158,7 +163,22 @@ impl WorldRuntime {
             rng,
         };
         host.enter_rider_entrance()?;
-        host.enter_zone_entrance()
+        host.enter_zone_entrance()?;
+        let up = host.state.crater_barrier.text.is_some()
+            && host.terrain.family == WorldMapKind::Surface;
+        if up != host.state.crater_barrier_shown {
+            host.state.crater_barrier_shown = up;
+            if up {
+                self.vm.spawn_model(&WorldModel::Barrier, &mut host)?;
+            } else if let Some(barrier) = host.crater_barrier_actor() {
+                self.vm.release(&barrier, &mut host)?;
+            }
+        }
+        if host.hits_crater_barrier()? {
+            self.vm
+                .request_model(&WorldModel::Highwind, HIGHWIND_BOUNCE_EVENT)?;
+        }
+        Ok(())
     }
 
     /// Executes an accepted script pass or exit continuation.

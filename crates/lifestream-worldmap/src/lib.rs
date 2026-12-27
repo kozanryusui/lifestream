@@ -55,8 +55,8 @@ pub use encounter::{
 };
 use entity::WorldPhysicalEntity;
 pub use entrance::{
-    Remount, RiderEntrance, WorldDestinationOverrides, WorldEntranceLocks, WorldEntranceRiders,
-    WorldZoneEntrances, ZoneEntrance,
+    Remount, RiderEntrance, WorldCraterBarrier, WorldDestinationOverrides, WorldEntranceLocks,
+    WorldEntranceRiders, WorldZoneEntrances, ZoneEntrance,
 };
 pub use fade::WorldFade;
 pub use lifecycle::WorldEnterSystems;
@@ -94,6 +94,7 @@ impl Plugin for WorldPlugin {
         app.add_message::<WorldEntranceChecked>();
         app.init_resource::<WorldEntranceRiders>();
         app.init_resource::<WorldZoneEntrances>();
+        app.init_resource::<WorldCraterBarrier>();
         app.init_resource::<WorldChocoboCatch>();
         app.init_resource::<WorldWithheldModels>();
         if !app.is_plugin_added::<ModelMaterialPlugin>() {

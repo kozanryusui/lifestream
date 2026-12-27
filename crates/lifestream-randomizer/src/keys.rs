@@ -7,10 +7,10 @@
 //! the Lunar Harp, stay locked until the player owns the item, also with
 //! `keys` off. The world map or the field then refuses the way and shows the
 //! lock text, which names the item, such as "Locked. The Mythril Mine Key
-//! opens it.". The crater barrier locks both ways into the Northern Cave,
-//! the Highwind landing (destination 59) and the chocobo entrance
-//! (destination 35), while the Huge Materia condition of the goal is unmet
-//! (goal query 2). Without a session nothing is locked.
+//! opens it.". While the Huge Materia condition of the goal is unmet
+//! (goal query 2), [`WorldCraterBarrier`] keeps the Highwind away from the
+//! Northern Crater, and the chocobo entrance (destination 35) is locked.
+//! Without a session nothing is locked.
 
 use crate::goal::{owned_items, HUGE_MATERIA_MET_QUERY};
 use crate::session::RandomizerSession;
@@ -21,17 +21,16 @@ use lifestream_app::game::GameMemory;
 use lifestream_field::triggers::exit::FieldExitLocks;
 use lifestream_field::vm::FieldScriptAnswers;
 use lifestream_randomizer_logic::definition::Effect;
-use lifestream_worldmap::WorldEntranceLocks;
+use lifestream_worldmap::{WorldCraterBarrier, WorldEntranceLocks};
 use std::collections::BTreeMap;
 
-/// World map destinations into the Northern Cave: the chocobo entrance and
-/// the Highwind landing.
-const CRATER_DESTINATIONS: [u8; 2] = [35, 59];
+/// World map destination of the chocobo entrance into the Northern Cave.
+const CRATER_CHOCOBO_DESTINATION: u8 = 35;
 
 /// Refusal text of the crater barrier.
 const BARRIER_TEXT: &str = "The barrier holds. The Huge Materia break it.";
 
-/// Writes the entrance and exit locks of the items that the player does not own.
+/// Writes the entrance and exit locks of the items that the player does not own, and the crater barrier.
 ///
 /// Runs every frame; the world map reads the locks before its next script
 /// pass, so a received key opens its entrances at once.
@@ -42,14 +41,15 @@ pub(crate) fn sync_entrance_locks(
     answers: Res<FieldScriptAnswers>,
     locks: Option<ResMut<WorldEntranceLocks>>,
     exit_locks: Option<ResMut<FieldExitLocks>>,
+    barrier: Option<ResMut<WorldCraterBarrier>>,
 ) {
     let mut locked = BTreeMap::new();
     let mut locked_exits = BTreeMap::new();
+    let mut barrier_text = None;
     if let Some(session) = session {
         if answers.0 .0.get(&HUGE_MATERIA_MET_QUERY) == Some(&0) {
-            for destination in CRATER_DESTINATIONS {
-                locked.insert(destination, BARRIER_TEXT.to_owned());
-            }
+            locked.insert(CRATER_CHOCOBO_DESTINATION, BARRIER_TEXT.to_owned());
+            barrier_text = Some(BARRIER_TEXT.to_owned());
         }
         // Key items count by their bits in the game memory.
         let owned = owned_items(&definition.0, &session, &memory.memory);
@@ -74,6 +74,9 @@ pub(crate) fn sync_entrance_locks(
     }
     if let Some(mut locks) = locks {
         locks.set_if_neq(WorldEntranceLocks { locked });
+    }
+    if let Some(mut barrier) = barrier {
+        barrier.set_if_neq(WorldCraterBarrier { text: barrier_text });
     }
     if let Some(mut exit_locks) = exit_locks {
         exit_locks.set_if_neq(FieldExitLocks {

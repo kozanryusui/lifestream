@@ -32,7 +32,7 @@ running destination scene.
 
 - [mod.rs](lib.rs) registers the plugin and fixed phases.
 - [lifecycle](lifecycle/mod.rs) loads family data and handles scene entry and exit.
-- [vm](vm/mod.rs) hosts scripts; [session](session/mod.rs) owns physical actors; [entrance.rs](entrance.rs) refuses locked field entrances, redirects overridden ones and opens rider entrances to ridden chocobos.
+- [vm](vm/mod.rs) hosts scripts; [session](session/mod.rs) owns physical actors; [entrance.rs](entrance.rs) refuses locked field entrances, redirects overridden ones, opens rider entrances to ridden chocobos and holds the state of the crater barrier.
 - [vehicles](vehicles/README.md) owns boarding, placement, flight, and submarine travel; [chocobo](chocobo/mod.rs) owns route progress; [glacier](glacier/mod.rs) owns storms, snow, and guide poles; [zolom](zolom/mod.rs) owns marsh pursuit and trail.
 - [dialog.rs](dialog.rs), [audio](audio/mod.rs), and [fade.rs](fade.rs) own presentation resources.
 - [frame.rs](frame.rs) owns the world UI camera: uniform logical pixels for navigation, fade, snow, and dialogs, with the compact map anchored to the window's bottom-right corner.
