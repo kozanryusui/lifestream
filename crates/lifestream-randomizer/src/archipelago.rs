@@ -18,7 +18,8 @@
 //! - writes [`ExternalItem`] for every received item from the save's
 //!   received index on; delivery advances the index, so a reloaded older save
 //!   receives the newer items again;
-//! - sends the goal status after [`GoalReached`];
+//! - sends the goal status after [`GoalReached`], and on every connection of a
+//!   game that reached its goal;
 //! - records the hints that townspeople show ([`HintShown`]);
 //! - with the `death_link` option on, takes part in the Death Link: it sends
 //!   [`PartyDied`] and writes [`DeathLinkReceived`] for the deaths of the
@@ -432,6 +433,11 @@ pub(crate) fn poll_archipelago(
             Event::Connected => {
                 link.retry = None;
                 status.message.clear();
+                // The goal can be reached offline, also before the game was saved and loaded.
+                link.goal_pending |= matches!(link.purpose, Purpose::Session { .. })
+                    && session
+                        .as_ref()
+                        .is_some_and(|session| session.state.goal_reached);
                 on_connected(link, &definition.0, &mut status);
             }
             Event::Error(_) => {
