@@ -352,6 +352,12 @@ pub(crate) fn resolve(
     let repeat = (passes > 1)
         .then(|| prepared.as_ref().ok().cloned())
         .flatten();
+    // Later Quadra Magic casts of a spell choose among the recipients of this cast.
+    let recipients = prepared
+        .as_ref()
+        .ok()
+        .filter(|_| queued.quadra.is_some_and(|remaining| remaining > 0))
+        .map(|invocation| invocation.targets.clone());
     let outcome = execute(&mut actors, &mut params, &mut scene, &id, queued, prepared);
     // A replacing follow-up drops this action before presentation and reactions.
     if let Some(follow_up) = outcome
@@ -368,8 +374,10 @@ pub(crate) fn resolve(
         execution.phase = CommandPhase::Selected;
         return;
     }
-    // Quadra Magic ends early when the struck side has no living recipient left.
-    if queued.quadra.is_some_and(|remaining| remaining > 0) {
+    // Quadra Magic ends early when no recipient is left for the next cast: none
+    // of the selected actors for a spell, nobody on the struck side for a Summon.
+    if let Some(recipients) = recipients {
+        let summon = matches!(queued.command, BattleCommand::Summon { .. });
         let struck = outcome
             .as_ref()
             .ok()
@@ -382,14 +390,18 @@ pub(crate) fn resolve(
             });
         let living = actors.iter().any(
             |ActorDataReadOnlyItem {
+                 identity,
                  ai,
                  status: statuses,
                  flags,
                  ..
              }| {
-                struck == Some(usize::from(&ai.slot) >= 4)
-                    && flags.targetable
-                    && !statuses.current.contains(&StatusEffect::Death)
+                let next = if summon {
+                    struck == Some(usize::from(&ai.slot) >= 4)
+                } else {
+                    recipients.contains(&identity.id)
+                };
+                next && flags.targetable && !statuses.current.contains(&StatusEffect::Death)
             },
         );
         if !living {

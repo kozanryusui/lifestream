@@ -143,8 +143,10 @@ impl FormationMasks {
 /// command is active and the scene is unpaused. Script writes between actions
 /// therefore take effect after the next action: an enemy that a script makes
 /// targetable, such as Hojo's revived arm, becomes targetable after its
-/// appear action plays.
+/// appear action plays. A refresh that falls due while a command is active or
+/// the scene is paused stays `owed` until then.
 pub(crate) fn refresh_masks(
+    mut owed: Local<bool>,
     mut scenes: Query<(&mut TargetingPolicy, &TimerHolds, &ActiveCommand)>,
     actors: Query<(&AiActor, &ActorFlags, &StatusState, &TargetProperties)>,
     finished: Query<(), Added<PlaybackFinished>>,
@@ -153,8 +155,8 @@ pub(crate) fn refresh_masks(
     let Ok((mut policy, holds, active)) = scenes.single_mut() else {
         return;
     };
-    let due = policy.masks.is_none() || !finished.is_empty() || !joined.is_empty();
-    if holds.paused || !due || (active.current.is_some() && policy.masks.is_some()) {
+    *owed |= policy.masks.is_none() || !finished.is_empty() || !joined.is_empty();
+    if holds.paused || !*owed || (active.current.is_some() && policy.masks.is_some()) {
         return;
     }
     let masks = FormationMasks::sample(
@@ -164,6 +166,7 @@ pub(crate) fn refresh_masks(
         policy.captivity_mode,
     );
     policy.masks = Some(masks);
+    *owed = false;
 }
 
 /// Borrows recipient properties for a preparation or menu pass.
