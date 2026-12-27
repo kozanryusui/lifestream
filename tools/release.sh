@@ -192,7 +192,11 @@ trap 'rm -f "${notes}"' EXIT
         cat "${notes_file}"
         echo
     fi
-    echo "For Archipelago games, use \`$(basename "${apworld_zip}")\` from this release."
+    if [[ "${patch}" == 0 ]]; then
+        echo "For Archipelago games, use \`$(basename "${apworld_zip}")\` from this release."
+    else
+        echo "The apworld of ${previous_tag} also works. For a new Archipelago game you can use \`$(basename "${apworld_zip}")\`."
+    fi
     if [[ "${changes}" == true && -n "${previous_tag}" ]]; then
         echo
         echo "## Changes since ${previous_tag}"
