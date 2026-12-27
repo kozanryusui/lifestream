@@ -226,6 +226,10 @@ on GitHub with the [GitHub CLI](https://cli.github.com). The Linux build runs
 in the Steam Runtime 3 SDK container and needs docker or podman. The header
 of the script lists the steps and options.
 
+Every release has a branch `release/<version>`. A patch release is built on
+its own branch and keeps the saves and Archipelago games of the release
+before it working.
+
 ### Control channel
 
 `--control <PORT>` (development builds) opens a line-based text protocol on

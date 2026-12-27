@@ -88,6 +88,11 @@ When `AGENTS.local.md` exists at the repository root, read it too. It holds loca
 - To fix errors, make minimal necessary changes to resolve the issue.
 - If fixing the error requires large architectural changes, ask the user before proceeding.
 
+# Releases and branches
+- Every released version has a tag `<version>` and a branch `release/<version>`.
+- New features go into minor releases (0.x.0) only. A patch release (0.x.y) starts from the branch of the release before it and takes only cherry-picked fixes.
+- Saves and Archipelago games may break between minor releases, but never between patch releases. A patch release does not change `randomizer/data`.
+
 # Comments
 - Include explanatory comments in your code. ALWAYS write well-documented code.
 - When writing comments, use clear and easy-to-understand language and write in short sentences.
