@@ -67,7 +67,6 @@ pub(crate) fn advance(
                 &mut commands,
                 parent.parent(),
                 Vec3::splat(250.0 / 255.0),
-                false,
                 &mut meshes,
                 &mut materials,
             );

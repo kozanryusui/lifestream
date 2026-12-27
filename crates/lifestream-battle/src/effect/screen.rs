@@ -4,16 +4,19 @@
 //! Publication fits their geometry to the battle camera each rendered frame.
 //! The next fixed update removes the quads; action teardown also removes them.
 //! Actor streams and critical hits also start a delayed white flash. Actor
-//! streams and the battle ending start a persistent darkening ramp, whose worker
-//! creates a subtractive quad on each battle frame. Effects raise and fade a
-//! white overlay that the scene shares between all effects, and start a
-//! persistent whiteout that holds until scene teardown. Effects also add a
-//! listed color on each battle frame through invocation-owned color lists.
+//! streams and the battle ending start a persistent darkening ramp, a
+//! subtractive quad over the scene and the markers above the actors. Effects
+//! raise and fade a white overlay that the scene shares between all effects,
+//! and start a persistent whiteout that holds until scene teardown. Effects
+//! also add a listed color on each battle frame through invocation-owned color
+//! lists.
 
 use crate::{color, effect::recipe::OverlayRamp, turn::clock::TimerHolds};
 use lifestream_fixed::Q12;
-use lifestream_render::layer::SceneLayer;
+use lifestream_render::layer::{SceneLayer, UiPlane};
 use lifestream_render::model::{ModelDepth, ModelLightingMode, ModelMaterial};
+use lifestream_ui::camera::{UI_HEIGHT, UI_WIDTH};
+use lifestream_ui::color::UiColorMaterial;
 
 use bevy::{camera::visibility::RenderLayers, prelude::*};
 use std::{num::NonZeroU8, sync::Arc};
@@ -23,6 +26,10 @@ const WHITE_FLASH: f32 = color::flat(0xfa);
 
 /// Ramp updates that draw gray 0 through 224 before the ramp holds full gray.
 const RAMP_STEPS: u8 = 15;
+
+/// Depth of the ramp in the UI pass: over the damage numbers and the status
+/// markers, below the battle windows.
+const RAMP_Z: f32 = UiPlane::WINDOW_Z - 5.0;
 
 /// Delays a white screen flash under an action scope.
 ///
@@ -37,10 +44,10 @@ pub(crate) struct DelayedScreenFlash {
 
 /// Ramps the screen to black and keeps it black until scene teardown.
 ///
-/// Actor execution and the battle ending create it under the scene root. Each
-/// update subtracts a gray from the screen: the first update subtracts 0, later
-/// updates add 16 to the gray up to 224, and from the sixteenth update on the
-/// quad subtracts 255.
+/// Actor execution and the battle ending create it under the scene root, and
+/// [`advance_workers`] gives its entity the quad. Each update sets the gray that
+/// the quad subtracts from the screen: 0 on the first update, 16 more on each
+/// later update up to 224, and 255 from the sixteenth update on.
 #[derive(Component, Default)]
 pub(crate) struct ScreenRamp {
     /// Updates drawn so far, saturating at [`RAMP_STEPS`].
@@ -133,7 +140,6 @@ pub(crate) fn advance_overlay(
             &mut commands,
             root,
             Vec3::splat(gray),
-            false,
             &mut meshes,
             &mut materials,
         );
@@ -186,7 +192,6 @@ pub(crate) fn advance_whiteout(
             &mut commands,
             root,
             Vec3::splat(color::flat(gray)),
-            false,
             &mut meshes,
             &mut materials,
         );
@@ -242,7 +247,6 @@ pub(crate) fn advance_colors(
             &mut commands,
             list.root,
             *color,
-            false,
             &mut meshes,
             &mut materials,
         );
@@ -256,9 +260,14 @@ pub(crate) fn advance_colors(
 pub(crate) fn advance_workers(
     mut commands: Commands,
     mut delayed: Query<(Entity, &mut DelayedScreenFlash, &ChildOf)>,
-    mut ramps: Query<(Entity, &mut ScreenRamp)>,
+    mut ramps: Query<(
+        Entity,
+        &mut ScreenRamp,
+        Option<&MeshMaterial2d<UiColorMaterial>>,
+    )>,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<ModelMaterial>>,
+    mut colors: ResMut<Assets<UiColorMaterial>>,
 ) {
     for (entity, mut flash, parent) in &mut delayed {
         if flash.remaining != 0 {
@@ -269,44 +278,54 @@ pub(crate) fn advance_workers(
             &mut commands,
             parent.parent(),
             Vec3::splat(WHITE_FLASH),
-            false,
             &mut meshes,
             &mut materials,
         );
         commands.entity(entity).despawn();
     }
-    for (entity, mut ramp) in &mut ramps {
+    for (entity, mut ramp, material) in &mut ramps {
         let gray = if ramp.step < RAMP_STEPS {
             color::flat(i32::from(ramp.step) * 16)
         } else {
             1.0
         };
         ramp.step = ramp.step.saturating_add(1).min(RAMP_STEPS);
-        spawn(
-            &mut commands,
-            entity,
-            Vec3::splat(gray),
-            true,
-            &mut meshes,
-            &mut materials,
-        );
+        let color = Color::srgb(gray, gray, gray);
+        if let Some(material) = material {
+            if let Some(mut material) = colors.get_mut(&material.0) {
+                material.color = color;
+            }
+            continue;
+        }
+        // Six frame widths cover the visible area of every window shape.
+        let size = Vec2::splat(UI_WIDTH * 6.0);
+        commands.entity(entity).insert((
+            Mesh2d(meshes.add(Rectangle::from_size(size))),
+            MeshMaterial2d(colors.add(UiColorMaterial {
+                color,
+                additive: true,
+                subtractive: true,
+                ..default()
+            })),
+            Transform::from_xyz(UI_WIDTH / 2.0, UI_HEIGHT / 2.0, RAMP_Z),
+            RenderLayers::layer(UiPlane::Battle.id()),
+        ));
     }
 }
 
-/// Marks an additive or subtractive screen quad authoritative until the next fixed update.
+/// Marks an additive screen quad authoritative until the next fixed update.
 #[derive(Component)]
 pub(crate) struct ScreenFlash;
 
 /// Creates a flash lasting through the current fixed-clock interval.
 ///
 /// The scope owns the quad. Color channels are normalized display-space RGB and
-/// must be finite and within zero through one. The color adds to the screen, or
-/// subtracts from it when `subtractive` is set. Call after [`retire`] in the tick.
+/// must be finite and within zero through one. The color adds to the screen.
+/// Call after [`retire`] in the tick.
 pub(crate) fn spawn(
     commands: &mut Commands,
     scope: Entity,
     color: Vec3,
-    subtractive: bool,
     meshes: &mut Assets<Mesh>,
     materials: &mut Assets<ModelMaterial>,
 ) {
@@ -321,7 +340,6 @@ pub(crate) fn spawn(
     // blended parts close to the camera, such as Sephiroth's eyes in the
     // last battle, which the distance sort would otherwise put after it.
     material.depth = ModelDepth::Overlay;
-    material.subtractive = subtractive;
     commands.spawn((
         ScreenFlash,
         Mesh3d(meshes.add(mesh)),

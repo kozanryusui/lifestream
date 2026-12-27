@@ -4,7 +4,8 @@
 //! [`UiColorMaterial`]. It multiplies a color with an optional texture and the
 //! mesh's vertex colors, and discards fragments outside the window clip
 //! rectangle selected by the mesh's clip slot. Additive materials add the
-//! color to the target and keep the target alpha.
+//! color to the target, subtractive materials subtract it; both keep the
+//! target alpha.
 
 use crate::clip::{UiClipPlugin, UI_CLIP_BUFFER};
 
@@ -68,6 +69,8 @@ pub struct UiColorMaterial {
     /// Whether the output adds to the target color (`GL_ONE, GL_ONE`) instead
     /// of composing through [`Self::alpha_mode`]; the target alpha stays.
     pub additive: bool,
+    /// Whether an additive output is subtracted from the target color instead.
+    pub subtractive: bool,
     /// Left, right, bottom and top boundaries in logical world coordinates that
     /// the material draws inside; absence draws everywhere.
     pub clip_rect: Option<Vec4>,
@@ -86,6 +89,7 @@ impl Default for UiColorMaterial {
             alpha_mode: AlphaMode2d::Blend,
             texture: None,
             additive: false,
+            subtractive: false,
             clip_rect: None,
             clip_rects: UI_CLIP_BUFFER,
         }
@@ -112,6 +116,8 @@ impl From<Color> for UiColorMaterial {
 pub struct UiColorMaterialKey {
     /// Whether the pipeline adds the output to the target.
     additive: bool,
+    /// Whether that pipeline subtracts the output instead.
+    subtractive: bool,
 }
 
 impl From<&UiColorMaterial> for UiColorMaterialKey {
@@ -119,6 +125,7 @@ impl From<&UiColorMaterial> for UiColorMaterialKey {
     fn from(material: &UiColorMaterial) -> Self {
         Self {
             additive: material.additive,
+            subtractive: material.subtractive,
         }
     }
 }
@@ -216,7 +223,11 @@ impl Material2d for UiColorMaterial {
             color: BlendComponent {
                 src_factor: BlendFactor::One,
                 dst_factor: BlendFactor::One,
-                operation: BlendOperation::Add,
+                operation: if key.bind_group_data.subtractive {
+                    BlendOperation::ReverseSubtract
+                } else {
+                    BlendOperation::Add
+                },
             },
             alpha: BlendComponent {
                 src_factor: BlendFactor::Zero,

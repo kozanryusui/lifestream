@@ -391,7 +391,6 @@ fn flash(
         commands,
         owner,
         Vec3::splat(250.0 / 255.0),
-        false,
         meshes,
         materials,
     );
