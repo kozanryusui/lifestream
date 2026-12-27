@@ -34,6 +34,7 @@ pub mod animation;
 pub mod background;
 mod body;
 pub mod camera;
+mod companion;
 pub mod data;
 #[cfg(feature = "dev-tools")]
 pub mod debug;

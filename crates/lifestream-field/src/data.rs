@@ -7,6 +7,7 @@
 //! with, which for a save load is the loaded memory, so a transform can depend
 //! on the save before its systems run. Vanilla play registers no transform.
 
+use crate::companion;
 use crate::model::FieldCast;
 use crate::quirks;
 use lifestream_app::vfs::VFS;
@@ -39,7 +40,8 @@ pub struct LoadedField {
     pub(crate) cast: FieldCast,
 }
 
-/// Loads the field file of `name` and applies the transforms in order.
+/// Loads the field file of `name`, applies the transforms in order and adds
+/// the missing companions of a party with a selectable leader.
 ///
 /// `memory` is the game memory that the field loads with.
 pub fn load_field(
@@ -55,6 +57,8 @@ pub fn load_field(
         transform(name, memory, vfs, &mut field)
             .map_err(|error| anyhow!("field {name}: data transform: {error:#}"))?;
     }
+    companion::add(&mut field, memory)
+        .map_err(|error| anyhow!("field {name}: companions: {error:#}"))?;
     Ok(LoadedField {
         cast: FieldCast::new(&field, memory),
         fld: field,
