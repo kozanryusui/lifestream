@@ -1,0 +1,19 @@
+.language field_patch 1
+.field yufy2
+.accept SWITCH 3b1d985364e8d8ab # ./ff7 en
+
+# The basement of Yuffie's house. The start flag of the Wutai bell path also
+# switches on the levers of the cage. Their first use plays the scene in
+# which Yuffie flees, and waits for Yuffie, who is not there. The flag of a
+# played scene (Bank2U8[190] bit 7) is set, so the levers only lower and
+# raise the cage, as after the quest.
+
+.flag scene_played at bank2[190] bit 7
+
+entity SWITCH {
+    entry init {
+        start {
+            set scene_played
+        }
+    }
+}
