@@ -3,6 +3,8 @@
 //! With `music_shuffle` on, every repeating music track plays another
 //! repeating track. The tracks that play once ([`ONE_SHOT_TRACKS`]) keep their
 //! place, because scenes such as a night at an inn take their timing from them.
+//! The Prelude keeps its place too, because it is the music of the title
+//! screen. The title screen and its menus play no shuffled music or sounds.
 //!
 //! With `sound_shuffle` on, every sound plays another sound of the same
 //! [`SoundKind`]: repeating, streamed or short. Scripts which stop a looping
@@ -21,7 +23,8 @@ use crate::RandomizerDefinition;
 
 use std::collections::HashMap;
 
-use bevy::prelude::{Local, Res, ResMut};
+use bevy::prelude::{Local, Res, ResMut, State};
+use lifestream_app::scene::TitleScene;
 use lifestream_media::audio::{AudioTrackCache, SoundEffectCache, SoundKind};
 use lifestream_randomizer_logic::rng::SeedRng;
 use lifestream_randomizer_logic::rule::OptionValue;
@@ -37,6 +40,9 @@ const TRACK_COUNT: u16 = 98;
 /// 98 `roll` (the ending).
 const ONE_SHOT_TRACKS: [u16; 13] = [5, 14, 15, 22, 48, 57, 89, 90, 92, 93, 94, 96, 98];
 
+/// Music ID of the Prelude `pre`, which the title screen plays.
+const TITLE_TRACK: u16 = 95;
+
 /// Salt of the music draws.
 const MUSIC_SALT: u64 = 0x4d55_5349_4300_0000;
 
@@ -51,16 +57,19 @@ type ShuffleKey = (u64, bool, bool);
 /// Runs every frame in `Last` after the session follows the game memory, so
 /// the substitutes are ready before the next field, battle or world map
 /// plays its music. It writes the substitutes again only when the game seed
-/// or an option changes, and clears them without a randomizer game. It waits
+/// or an option changes, and clears them on the title screen and without a
+/// randomizer game. It waits
 /// with the sounds until the sound atlas is loaded.
 pub(crate) fn sync_audio_shuffle(
     session: Option<Res<RandomizerSession>>,
     definition: Res<RandomizerDefinition>,
+    title: Option<Res<State<TitleScene>>>,
     mut tracks: ResMut<AudioTrackCache>,
     mut sounds: ResMut<SoundEffectCache>,
     mut applied: Local<Option<ShuffleKey>>,
 ) {
-    let key = session.map(|session| {
+    // The session of the last game stays until another one starts.
+    let key = session.filter(|_| title.is_none()).map(|session| {
         let on =
             |key: &str| session.state.option(&definition.0, key) == Some(OptionValue::Integer(1));
         (
@@ -77,7 +86,7 @@ pub(crate) fn sync_audio_shuffle(
 
     tracks.substitutes = if music {
         let repeating = (1..=TRACK_COUNT)
-            .filter(|track| !ONE_SHOT_TRACKS.contains(track))
+            .filter(|track| *track != TITLE_TRACK && !ONE_SHOT_TRACKS.contains(track))
             .collect();
         shuffle_groups(&[repeating], seed ^ MUSIC_SALT)
     } else {
