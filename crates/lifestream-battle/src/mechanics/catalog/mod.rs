@@ -161,12 +161,12 @@ const MAGIC_PER_LEVEL: f32 = 1.79;
 const STRENGTH_PER_LEVEL: f32 = 2.13;
 
 /// Enemies whose level in the scene data is far below their strength, with the
-/// level that the level scaling takes as their own: Ruby Weapon (level 59) and
-/// its tentacles (level 37).
+/// level that the level scaling takes as their own: Ruby Weapon (level 59), its
+/// tentacles (level 37) and the Eyes of Emerald Weapon (level 50).
 ///
 /// From their scene levels, a scaling toward level 99 would give Ruby Weapon
 /// about 3.5 million HP. At level 99 they keep the stats of the scene data.
-const RATED_LEVELS: [(u16, u8); 2] = [(11, 99), (12, 99)];
+const RATED_LEVELS: [(u16, u8); 3] = [(11, 99), (12, 99), (15, 99)];
 
 /// Enemies whose HP stand for another level than their other stats, with that
 /// level: Safer Sephiroth (level 87) takes the level of Jenova SYNTHESIS and

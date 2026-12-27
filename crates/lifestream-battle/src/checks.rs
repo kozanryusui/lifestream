@@ -165,8 +165,8 @@ pub struct ScalingExemption {
 /// Rocket Launcher and Blugu, within the range of the enemies of the target
 /// level. A stat of 0 stays 0, except Magic. Luck and Evade keep their values.
 /// The caps are those of [`EnemyStatParameters::percent`]. Enemies of level 0
-/// do not change. Ruby Weapon and its tentacles count as level 99, because
-/// their own levels are far below their strength. The HP of Safer Sephiroth
+/// do not change. Ruby Weapon, its tentacles and the Eyes of Emerald Weapon
+/// count as level 99, because their own levels are far below their strength. The HP of Safer Sephiroth
 /// count as level 61, the level of Jenova SYNTHESIS and Bizarro Sephiroth.
 ///
 /// With [`Self::rewards`], EXP, AP and gil follow the typical rewards of the
