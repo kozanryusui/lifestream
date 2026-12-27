@@ -4,8 +4,16 @@
 # Usage: tools/release.sh <version> [--notes <file>] [--no-changes] [--yes]
 #
 # The version is the workspace version in Cargo.toml; the apworld takes it as
-# its world version. The script:
-#   1. checks the tree: clean, based on origin/main, tag not taken, gh logged in;
+# its world version. Every release has a branch release/<version>:
+#   - A minor release (x.y.0) comes from the main line. The script pushes it to
+#     main and creates its branch.
+#   - A patch release (x.y.z) comes from its branch, which starts at the tag of
+#     the patch version before it. The script pushes only this branch. Saves and
+#     Archipelago games must keep working, so randomizer/data stays the same.
+#
+# The script:
+#   1. checks the tree: clean, based on origin/main or on the patch version
+#      before it, tag not taken, gh logged in;
 #   2. sets the version and commits "Release <version>" when it changes;
 #   3. checks that the committed definition JSON and stream API files are current;
 #   4. builds the Windows executable and scans it for host paths and names;
@@ -14,7 +22,7 @@
 #   6. builds the apworld;
 #   7. packs the executables, the apworld and the stream API files into
 #      target/dist with LICENSE;
-#   8. after confirmation, pushes the commit and the tag to main and creates
+#   8. after confirmation, pushes the commit and the tag and creates
 #      a draft release with the four packages. Publish the draft on GitHub.
 #
 # --notes puts the text of a file above the generated change list.
@@ -87,10 +95,23 @@ repo="${LIFESTREAM_REPO:-$(git remote get-url origin | sed -E 's#\.git$##; s#.*[
 [[ "${repo}" =~ ^[^/]+/[^/]+$ ]] || fail "cannot read the repository from the origin URL; set LIFESTREAM_REPO"
 [[ -z "$(git status --porcelain)" ]] || fail "the working tree has changes"
 git fetch --quiet --tags origin
-git merge-base --is-ancestor origin/main HEAD || fail "HEAD does not contain origin/main"
+branch="release/${version}"
+patch="${version##*.}"
+if [[ "${patch}" == 0 ]]; then
+    git merge-base --is-ancestor origin/main HEAD || fail "HEAD does not contain origin/main"
+    [[ -z "$(git ls-remote --heads origin "refs/heads/${branch}")" ]] || fail "branch ${branch} exists on origin"
+    previous_tag="$(git describe --tags --abbrev=0 2> /dev/null || true)"
+    push_refs=("refs/heads/main" "refs/heads/${branch}")
+else
+    previous_tag="${version%.*}.$((patch - 1))"
+    [[ "$(git branch --show-current)" == "${branch}" ]] || fail "a patch release needs the branch ${branch}"
+    git merge-base --is-ancestor "refs/tags/${previous_tag}" HEAD || fail "HEAD does not contain ${previous_tag}"
+    git diff --quiet "refs/tags/${previous_tag}" HEAD -- randomizer/data ||
+        fail "randomizer/data differs from ${previous_tag}; its Archipelago games would not connect"
+    push_refs=("refs/heads/${branch}")
+fi
 ! git rev-parse --quiet --verify "refs/tags/${version}" > /dev/null || fail "tag ${version} exists"
 [[ -z "$(git ls-remote --tags origin "refs/tags/${version}")" ]] || fail "tag ${version} exists on origin"
-previous_tag="$(git describe --tags --abbrev=0 2> /dev/null || true)"
 
 # 2. Version
 step "Version ${version}"
@@ -187,12 +208,15 @@ echo
 cat "${notes}"
 echo
 if [[ "${confirmed}" != true ]]; then
-    read -r -p "Push ${commit:0:9} and tag ${version} to ${repo} and create the draft release? [y/N] " answer
+    read -r -p "Push ${commit:0:9} (${push_refs[*]}) and tag ${version} to ${repo} and create the draft release? [y/N] " answer
     [[ "${answer}" == y || "${answer}" == Y ]] || fail "stopped before the push; the zips stay in ${dist}"
 fi
 step "Push and draft release"
 git tag "${version}" "${commit}"
-git push --quiet origin "${commit}:refs/heads/main" "refs/tags/${version}"
+git push --quiet --atomic origin "${push_refs[@]/#/${commit}:}" "refs/tags/${version}"
 gh release create "${version}" --repo "${repo}" --draft --verify-tag \
     --title "${version}" --notes-file "${notes}" \
     "${windows_zip}" "${linux_tar}" "${apworld_zip}" "${api_zip}"
+newest="$(git tag --list '[0-9]*' | sort -V | tail -n 1)"
+[[ "${newest}" == "${version}" ]] ||
+    echo "${newest} is newer: clear \"Set as the latest release\" when you publish the draft"
