@@ -74,6 +74,7 @@ pub(crate) mod sephiroth {
     /// | `0x17` | Last 2x-Cut pass | The swing of the attack stream `0x14` (strike at motion frame 2, motions `0x1e` and `0x1c`) in place of the strike in motion 0, then the return |
     /// | `0x19`, `0x1a` | 4x-Cut passes 2 and 3 | The same swing at the target, without the return |
     /// | `0x20`, `0x21` | Item on a party member, on an enemy | Motions 9 and 10 have 1 frame; a wait of 13 and 14 ticks after them gives them the 14 and 15 frames of the other party models |
+    /// | `0x12` | Blown away by an attack | The stream of the other party models: slide 400 units back over 6 ticks, then hide the model; his own stream plays motion `0x0b` in an endless loop, so the action never ends |
     /// | `0x09` | Cover | The cover stream of the other party models: move in front of the covered member, motion 8 (1 frame, as theirs), a wait of 15 ticks, then the move back home; his own stream plays motion 8 only |
     ///
     /// The first pass of each command (`0x16`, `0x18`) runs to the target and
@@ -81,7 +82,7 @@ pub(crate) mod sephiroth {
     /// these keep their bodies. Without the item wait, the item effect starts
     /// before the item sound of the stream (sound `0x15` after 6 ticks), and
     /// that sound stops the sound of the effect.
-    const REWRITES: [(usize, &[u8], &[u8]); 6] = [
+    const REWRITES: [(usize, &[u8], &[u8]); 7] = [
         (
             0x17,
             &[0xf7, 0x02, 0x00, 0x00, 0xfa, 0xf0, 0x1d, 0xe5, 0xee],
@@ -128,6 +129,11 @@ pub(crate) mod sephiroth {
             ],
         ),
         (
+            0x12,
+            &[0x0b, 0xfe, 0xc0],
+            &[0xe5, 0xc4, 0x90, 0x01, 0x06, 0x12, 0xe7, 0x00, 0xf1],
+        ),
+        (
             0x09,
             &[0x08, 0xee],
             &[
@@ -137,8 +143,8 @@ pub(crate) mod sephiroth {
     ];
 
     /// Gives Sephiroth's cut passes his attack swing, his item streams the
-    /// motion length of the other party models and his cover stream their
-    /// move to the covered member.
+    /// motion length of the other party models, and his cover and blown-away
+    /// streams their movement.
     ///
     /// The new bodies of [`REWRITES`] go to the end of the program bytes, and
     /// the streams start there. Modified data whose streams do not start with
