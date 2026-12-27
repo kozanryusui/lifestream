@@ -334,12 +334,11 @@ fn captured(
     else {
         return;
     };
-    let quad = meshes.add(Rectangle::from_size(frame.size));
-    let center = Vec2::new(frame.left(), frame.bottom_shift()) + frame.size / 2.0;
+    // The global plane stretches the interface frame over the whole area.
     commands.spawn((
-        Mesh2d(quad.clone()),
+        Mesh2d(meshes.add(Rectangle::new(UI_WIDTH, UI_HEIGHT))),
         MeshMaterial2d(swirl.display.clone()),
-        Transform::from_translation(center.extend(0.0)),
+        Transform::from_xyz(UI_WIDTH / 2.0, UI_HEIGHT / 2.0, 0.0),
         RenderLayers::layer(UiPlane::Global.id()),
         ChildOf(swirl.root),
     ));
@@ -375,6 +374,8 @@ fn captured(
         display.color = Color::WHITE;
     }
     let layer = RenderLayers::layer(UiPlane::SwirlFeedback.id());
+    let quad = meshes.add(Rectangle::from_size(frame.size));
+    let center = Vec2::new(frame.left(), frame.bottom_shift()) + frame.size / 2.0;
     let camera = commands
         .spawn((
             Camera2d,
