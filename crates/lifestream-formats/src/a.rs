@@ -86,7 +86,7 @@ impl Parsable for AnimationFile {
     }
 }
 
-#[derive(BinRead, BinWrite, Debug)]
+#[derive(BinRead, BinWrite, Debug, Clone)]
 #[br(import {joint_count: u32}) ]
 /// A single animation frame with root and joint transforms.
 pub struct AnimationFrame {

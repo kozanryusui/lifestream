@@ -10,10 +10,13 @@
 //!
 //! Don Corneo's mansion shows Cloud in a dress. Tifa and Aerith have dress
 //! models too. The first available of Cloud, Tifa and Aerith wears the dress,
-//! whoever leads.
+//! whoever leads. For the jump into Midgar the seat holder wears their own
+//! parachute; characters without a parachute model jump without one. A field
+//! that shows Cloud with his sword on the back shows other seat holders in
+//! their usual outfit.
 
 use lifestream_app::vfs::VFS;
-use lifestream_render::model::figure::{of_skeleton, usual, Figure, DRESSES};
+use lifestream_render::model::figure::{of_skeleton, usual, Figure, DRESSES, PARACHUTES};
 
 use anyhow::{Context, Result};
 use lifestream_formats::{fld::ModelData, CharacterId, A, FLD};
@@ -62,7 +65,16 @@ fn replacement(model: &ModelData, memory: &FF7Memory) -> Option<&'static Figure>
     {
         return None;
     } else {
-        usual(memory.seat(original.character))?
+        let character = memory.seat(original.character);
+        if character == original.character {
+            return None;
+        }
+        let parachute = PARACHUTES
+            .iter()
+            .any(|parachute| parachute.skeleton == original.skeleton)
+            .then(|| PARACHUTES.iter().find(|own| own.character == character))
+            .flatten();
+        parachute.or_else(|| usual(character))?
     };
     (figure.skeleton != original.skeleton).then_some(figure)
 }

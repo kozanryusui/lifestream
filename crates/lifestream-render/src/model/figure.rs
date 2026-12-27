@@ -8,6 +8,7 @@
 //! | --- | --- |
 //! | stand, walk or run of a character | the same action of the new figure |
 //! | other, both figures have human skeletons | the clip, converted by joint name |
+//! | a jump, climb, crawl, collapse, wash or rest, for Red XIII | his own clip for it, stretched to the original length |
 //! | other, for Red XIII or Cait Sith | the own stand clip in the original length |
 //!
 //! Callers wait for clips and play parts of them, so every replacement of a
@@ -38,7 +39,7 @@ pub struct Figure {
     /// Upper-case skeleton file stem.
     pub skeleton: &'static str,
     /// Clip file stems of stand, walk and run.
-    clips: [&'static str; 3],
+    pub clips: [&'static str; 3],
     /// Whether the skeleton has the human joints, so that clips convert.
     human: bool,
 }
@@ -67,7 +68,7 @@ pub const FIGURES: [Figure; 10] = [
     figure(
         CharacterId::Sephiroth,
         "BKHD",
-        ["BLDD", "BBGC", "BBGD"],
+        ["BLDD", "EHJC", "BBGD"],
         true,
     ),
 ];
@@ -79,8 +80,49 @@ pub const DRESSES: [Figure; 3] = [
     figure(CharacterId::Aeris, "AZBB", ["AVBF", "AVCA", "AVCB"], true),
 ];
 
-/// Second stand and walk clips of Cloud and Sephiroth.
-const OTHER_CLIPS: [(&str, Action); 2] = [("AAFE", Action::Stand), ("EHJC", Action::Walk)];
+/// Characters with a parachute, for the jump into Midgar. The others use their
+/// usual figure there.
+pub const PARACHUTES: [Figure; 6] = [
+    figure(CharacterId::Cloud, "AFIE", ["ACFE", "AAFF", "AAGA"], true),
+    figure(CharacterId::Barret, "AIBA", ["ADCB", "ADCC", "ADCD"], true),
+    figure(CharacterId::Tifa, "AGGB", ["ABCD", "ABCE", "ABCF"], true),
+    figure(
+        CharacterId::RedXIII,
+        "HVJF",
+        ["AEAE", "AEAF", "AEBA"],
+        false,
+    ),
+    figure(CharacterId::Yuffie, "AHDF", ["ACFB", "ACFC", "ACFD"], true),
+    figure(CharacterId::Cid, "AIHB", ["ABIE", "ABIF", "ABJA"], true),
+];
+
+/// Cloud with his sword on the back.
+const ARMED: Figure = figure(CharacterId::Cloud, "BHFF", ["AAFE", "AAFF", "AAGA"], true);
+
+/// Second stand, walk and run clips of Cloud and Sephiroth.
+const OTHER_CLIPS: [(&str, Action); 3] = [
+    ("AAFE", Action::Stand),
+    ("BBGC", Action::Walk),
+    ("EAIC", Action::Run),
+];
+
+/// A clip of Red XIII that stands for a special clip of a human figure.
+enum RedClip {
+    /// The clip shows the whole movement once.
+    Whole(&'static str),
+    /// The walk repeats, about once per [`STEP_FRAMES`] frames.
+    Crawl,
+    /// The walk repeats upright, and the root follows the special clip.
+    Climb,
+}
+
+/// Frames of a walk cycle in a climb or crawl clip, about the length of the
+/// cycles that the human figures climb with.
+const STEP_FRAMES: usize = 30;
+
+/// Moves Red XIII's upright body to the ladder, in model units: down to the
+/// height of a climbing human, and toward the ladder.
+const CLIMB_OFFSET: (f32, f32) = (-8.0, -2.5);
 
 const fn figure(
     character: CharacterId,
@@ -101,12 +143,14 @@ pub fn usual(character: CharacterId) -> Option<&'static Figure> {
     FIGURES.iter().find(|figure| figure.character == character)
 }
 
-/// Returns the usual or dressed figure of a skeleton file.
+/// Returns the figure of a skeleton file in any outfit.
 pub fn of_skeleton(name: &str) -> Option<&'static Figure> {
     let name = stem(name);
     FIGURES
         .iter()
         .chain(&DRESSES)
+        .chain(&PARACHUTES)
+        .chain([&ARMED])
         .find(|figure| figure.skeleton == name)
 }
 
@@ -116,7 +160,29 @@ impl Figure {
         let name = stem(name);
         match action(&name) {
             Some(action) => self.action(vfs, action),
-            None => self.convert(vfs, original, load(vfs, &name)?),
+            None => {
+                let source = load(vfs, &name)?;
+                let own = (self.character == CharacterId::RedXIII && original.human)
+                    .then(|| red_clip(&name))
+                    .flatten();
+                match own {
+                    Some(RedClip::Whole(own)) => {
+                        let own = load(vfs, own)?;
+                        repeat(&source, own, 1)
+                    }
+                    Some(RedClip::Crawl) => {
+                        let cycles = steps(&source);
+                        repeat(&source, self.action(vfs, Action::Walk)?, cycles)
+                    }
+                    Some(RedClip::Climb) => {
+                        let stand = original.action(vfs, Action::Stand)?;
+                        let cycles = steps(&source);
+                        let walk = repeat(&source, self.action(vfs, Action::Walk)?, cycles)?;
+                        climb(&source, first(&stand)?, walk)
+                    }
+                    None => self.convert(vfs, original, source),
+                }
+            }
         }
     }
 
@@ -158,6 +224,71 @@ fn action(name: &str) -> Option<Action> {
             .into_iter()
             .find(|action| figure.clip_stem(*action) == name)
     })
+}
+
+/// Returns the clip of Red XIII that stands for a special clip of a human figure.
+fn red_clip(name: &str) -> Option<RedClip> {
+    Some(match name {
+        // Jumps.
+        "BTCE" | "HMID" | "HXAE" | "DDEC" | "DDEB" | "DDFC" | "CNJD" | "CXJD" | "HQIE" | "FIAB"
+        | "HOAB" | "HOAC" | "HYCA" => RedClip::Whole("HYDF"),
+        // Collapse in the cold.
+        "CKFB" => RedClip::Whole("GVAD"),
+        // Touching the ground or water.
+        "DJEE" => RedClip::Whole("EGCF"),
+        // Shaking off the snow.
+        "EWHB" => RedClip::Whole("EWIA"),
+        // Lying, sleeping and getting up.
+        "DGIC" | "CUEA" => RedClip::Whole("ETFA"),
+        "CUEB" => RedClip::Whole("HCJA"),
+        "AVDE" | "DCFE" => RedClip::Crawl,
+        "AVFD" | "CMHF" | "BYGC" | "DCEC" | "DCFA" | "EAFF" | "GRDC" | "HFEA" | "HFEB" | "EFEB"
+        | "HOAD" => RedClip::Climb,
+        // Every clip in this range is a climb on Gaea's Cliff.
+        name if ("HQJF"..="HSDF").contains(&name) => RedClip::Climb,
+        _ => return None,
+    })
+}
+
+/// Returns the number of walk cycles that fill the length of a clip.
+fn steps(source: &A) -> usize {
+    (source.frames.len() / STEP_FRAMES).max(1)
+}
+
+/// Repeats an own clip `cycles` times over the length of a special clip.
+fn repeat(source: &A, own: A, cycles: usize) -> Result<A> {
+    let length = source.frames.len();
+    // A single pass ends on the last frame, a repeated one before its first.
+    let (span, last) = if cycles == 1 {
+        (own.frames.len().saturating_sub(1), length.saturating_sub(1))
+    } else {
+        (own.frames.len() * cycles, length)
+    };
+    let frames = (0..length)
+        .map(|index| {
+            own.frames
+                .get(index * span / last.max(1) % own.frames.len().max(1))
+                .cloned()
+                .context("clip has no frames")
+        })
+        .collect::<Result<_>>()?;
+    Ok(A { frames, ..own })
+}
+
+/// Turns a walk upright and moves its root like the root of a climb clip.
+fn climb(source: &A, original_stand: &AnimationFrame, mut walk: A) -> Result<A> {
+    let origin = original_stand.root_joint_translation;
+    let (down, forward) = CLIMB_OFFSET;
+    for (frame, moved) in walk.frames.iter_mut().zip(&source.frames) {
+        let moved = moved.root_joint_translation;
+        frame.root_joint_rotation.a = 270.0;
+        frame.root_joint_translation = VectorF32 {
+            x: moved.x,
+            y: moved.y + down,
+            z: moved.z - origin.z + forward,
+        };
+    }
+    Ok(walk)
 }
 
 /// Returns the upper-case file name without its extension.
