@@ -91,6 +91,16 @@ pub enum EffectOperation {
     /// release; cancellation also releases it. The effect owner stays until
     /// the lock releases, but the lock does not hold the action.
     LockBattle(LockRelease),
+    /// Holds the recipient selection for a number of battle frames.
+    ///
+    /// This is the menu and camera part of [`Self::LockBattle`]: the menu
+    /// refuses recipient confirmation and the selection does not move the
+    /// camera, but ATB gauges and status clocks run on. An effect uses it when
+    /// the original holds no lock but its picture depends on the camera.
+    LockSelection {
+        /// Definition-owned battle frames until release, in `1..=4096`.
+        ticks: u16,
+    },
     /// Mixes birth-selected actors toward a color through fade word writes.
     ///
     /// While it lives, the fade replaces the actors' appearance and status tints
@@ -454,7 +464,7 @@ impl EffectOperation {
                 recipe.check()?;
                 target.check()?;
             }
-            Self::LockBattle(LockRelease::Ticks(ticks)) => {
+            Self::LockBattle(LockRelease::Ticks(ticks)) | Self::LockSelection { ticks } => {
                 ensure!(
                     (1..=4096).contains(ticks),
                     "battle lock lifetime is invalid"

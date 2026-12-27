@@ -29,7 +29,7 @@ Actor and result presentation supply requests and invocation bindings.
 - [runtime/result.rs](runtime/result.rs) holds action continuation, forwards failures and retires action-bound owners.
 - [runtime/completion.rs](runtime/completion.rs) latches return and drainage until caller teardown.
 - [runtime/deadline.rs](runtime/deadline.rs) bounds invocation lifetimes and force-completes stalled effects with a warning.
-- [lock.rs](lock.rs) holds battle timers and refuses recipient confirmation for `EffectOperation::LockBattle` leases.
+- [lock.rs](lock.rs) holds battle timers and refuses recipient confirmation for `EffectOperation::LockBattle` leases; `LockSelection` leases leave the timers running.
 - [marker.rs](marker.rs) presents screen markers; [mesh/mod.rs](mesh/mod.rs), [particle/mod.rs](particle/mod.rs), [trail/mod.rs](trail/mod.rs), [line/mod.rs](line/mod.rs), [polygon/mod.rs](polygon/mod.rs), [lightning/mod.rs](lightning/mod.rs), [capture/mod.rs](capture/mod.rs) and [sprite/sequence.rs](sprite/sequence.rs) own the finite visual controllers.
 - [recipe/quad_trail.rs](recipe/quad_trail.rs) defines quad trails whose definition builders rebuild textured or untextured quads from a per-frame anchor sample history; [trail/quads.rs](trail/quads.rs) samples, rebuilds and writes them once per battle frame.
 - [recipe/line.rs](recipe/line.rs) defines pixel-width line pools: endpoint samples or seeking segments in anchor, camera-facing or span space; [line/mod.rs](line/mod.rs) ages them and draws constant-width quads.

@@ -12,6 +12,10 @@
 //! the actor-stream lock [`TimerHolds::effect`], because both set the same lock;
 //! cancellation leaves it for the action completion to clear.
 //!
+//! A lease without [`BattleLock::timers`] publishes
+//! [`TimerHolds::untargetable`] instead: it holds the recipient selection, but
+//! gauges and clocks run on, and its release leaves the actor-stream lock.
+//!
 //! A drained lease counts its frames after its owner's root has returned or
 //! released and the owner's holding parts have ended
 //! ([`EffectPrimaryDrained`]); detached parts, sounds and resources do not delay
@@ -36,6 +40,9 @@ use log::warn;
 pub(crate) struct BattleLock {
     /// Scene-owned root whose timer holds the lease sets.
     pub root: Entity,
+    /// Definition-owned choice to stop ATB gauges and status clocks; without it
+    /// the lease holds only the recipient selection.
+    pub timers: bool,
     /// Lease-owned elapsed battle frames outside explicit pause, starting at zero.
     ///
     /// A `drained` lease starts counting on the first battle frame after its
@@ -57,7 +64,8 @@ pub(crate) struct BattleLock {
 /// Runs on due battle frames in [`FixedUpdate`] before ATB advancement, so a
 /// lease that the effect starts holds the timers from the next battle frame.
 /// Pause holds the age. A lease whose age reaches its lifetime releases the
-/// hold on the same frame and clears [`TimerHolds::effect`] of its root.
+/// hold on the same frame; with [`BattleLock::timers`] it also clears
+/// [`TimerHolds::effect`] of its root.
 pub(crate) fn advance(
     mut commands: Commands,
     mut locks: Query<(Entity, &mut BattleLock, Option<&ChildOf>)>,
@@ -65,6 +73,7 @@ pub(crate) fn advance(
     mut roots: Query<(Entity, &mut TimerHolds)>,
 ) {
     let mut locked = HashSet::new();
+    let mut untargetable = HashSet::new();
     let mut released = HashSet::new();
     for (entity, mut lock, owner) in &mut locks {
         let paused = roots
@@ -88,18 +97,26 @@ pub(crate) fn advance(
             lock.age = lock.age.saturating_add(1);
         }
         if counting && lock.age >= lock.ticks {
-            released.insert(lock.root);
+            if lock.timers {
+                released.insert(lock.root);
+            }
             commands.entity(entity).despawn();
         } else if roots.get(lock.root).is_err() {
             commands.entity(entity).despawn();
-        } else {
+        } else if lock.timers {
             locked.insert(lock.root);
+        } else {
+            untargetable.insert(lock.root);
         }
     }
     for (root, mut holds) in &mut roots {
         let value = locked.contains(&root);
         if holds.locked != value {
             holds.locked = value;
+        }
+        let value = untargetable.contains(&root);
+        if holds.untargetable != value {
+            holds.untargetable = value;
         }
         // The effect and the actor stream set the same lock, so a release also
         // clears the actor stream lock.

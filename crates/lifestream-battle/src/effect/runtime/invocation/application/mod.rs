@@ -173,10 +173,15 @@ impl EffectOutput<'_, '_> {
                 batch::PreparedOperation::Actors(change) => {
                     actors::apply(commands, root, entity, change);
                 }
-                batch::PreparedOperation::LockBattle { ticks, drained } => {
+                batch::PreparedOperation::LockBattle {
+                    timers,
+                    ticks,
+                    drained,
+                } => {
                     commands.spawn((
                         BattleLock {
                             root,
+                            timers,
                             age: 0,
                             waited: 0,
                             ticks,

@@ -116,6 +116,9 @@ pub(crate) struct TimerHolds {
     /// Effect-owned battle lock; [`crate::effect::lock::advance`] publishes it
     /// on every battle frame from the live leases.
     pub locked: bool,
+    /// Effect-owned hold of the recipient selection that leaves the timers running;
+    /// [`crate::effect::lock::advance`] publishes it like [`Self::locked`].
+    pub untargetable: bool,
     /// End condition sampled at the last action boundary of an undecided battle.
     ///
     /// [`crate::outcome::advance`] writes it whenever no command is active, like
@@ -209,12 +212,14 @@ pub(crate) fn release_entry(
 }
 
 impl TimerHolds {
-    /// Reports whether an actor stream or an effect lease holds the battle lock.
+    /// Reports whether an actor stream or an effect lease holds the recipient selection.
     ///
-    /// While it is set, timers stop, the menu refuses recipient confirmation,
-    /// recipient hands blink at a fixed anchor and recipient help is empty.
+    /// While it is set, the menu refuses recipient confirmation, recipient hands
+    /// blink at a fixed anchor, recipient help is empty and the selection does not
+    /// move the camera. Every such hold except [`Self::untargetable`] is the battle
+    /// lock and also stops the timers.
     pub fn battle_locked(&self) -> bool {
-        self.effect || self.locked
+        self.effect || self.locked || self.untargetable
     }
 
     /// Reports whether the current holds suppress battle timer advancement.

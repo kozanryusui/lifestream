@@ -48,7 +48,8 @@
 //!
 //! The original sets the battle lock when the effect starts, before the gate,
 //! and clears it in the main counter's cleanup on 1717. Lifestream holds a
-//! one-frame lock lease on each frame of the gate wait and a lease of 1717
+//! two-frame lock lease on each frame of the gate wait, because a lease ages
+//! before it holds and must reach the next frame's lease, and a lease of 1717
 //! frames from main counter 1, so the lock ends after counter 1717 and the
 //! arena return runs without it.
 //!
@@ -255,7 +256,7 @@ impl EffectBehavior for Supernova {
                     1,
                     ArenaMeshes::Members(REMOVED_MESHES),
                 ))?;
-                effect.start(EffectOperation::LockBattle(LockRelease::Ticks(1)))?;
+                effect.start(EffectOperation::LockBattle(LockRelease::Ticks(2)))?;
                 return Ok(Flow::Running);
             }
         };

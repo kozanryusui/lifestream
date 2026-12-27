@@ -100,8 +100,10 @@ pub(super) struct BatchInputs<'a> {
 
 /// Contains an emission whose assets and captured inputs are ready for submission.
 pub(super) enum PreparedOperation {
-    /// Sets the scene's battle lock under effect ownership.
+    /// Sets the scene's battle lock, or its selection part, under effect ownership.
     LockBattle {
+        /// Whether the lock also stops the battle timers.
+        timers: bool,
         /// Definition-owned battle frames until release, counted after the owner's drainage when `drained` is set.
         ticks: u16,
         /// Definition-owned choice to count `ticks` from the effect owner's drainage.
@@ -501,13 +503,20 @@ pub(super) fn prepare(
             EffectOperation::FormationPose { index } => PreparedOperation::FormationPose(*index),
             EffectOperation::LockBattle(release) => match release {
                 LockRelease::Ticks(ticks) => PreparedOperation::LockBattle {
+                    timers: true,
                     ticks: *ticks,
                     drained: false,
                 },
                 LockRelease::Drained { tail } => PreparedOperation::LockBattle {
+                    timers: true,
                     ticks: *tail,
                     drained: true,
                 },
+            },
+            EffectOperation::LockSelection { ticks } => PreparedOperation::LockBattle {
+                timers: false,
+                ticks: *ticks,
+                drained: false,
             },
             // Starting a branch operation removes the wrapper.
             EffectOperation::Detached(_) => bail!("effect operation is still wrapped as detached"),

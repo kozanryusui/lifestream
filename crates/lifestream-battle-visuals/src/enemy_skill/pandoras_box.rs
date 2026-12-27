@@ -8,7 +8,7 @@
 //!
 //! | Age | Operations |
 //! | --- | --- |
-//! | 0 | Plays sound group `0x127`, `0x128` at the stereo center; starts `LIGHT`. |
+//! | 0 | Holds the recipient selection for 255 frames; plays sound group `0x127`, `0x128` at the stereo center; starts `LIGHT`. |
 //! | 23..=224 | Hides the stage and every actor; freezes the status color pulse of the party. |
 //! | 24 | Starts two `STER` star meshes. |
 //! | 30..=215 | Starts streaks: 7 per frame below age 100, 10 below 140, 14 below 160 and 18 after. |
@@ -76,6 +76,10 @@
 //! - The tiles draw with the blend and depth state of the preceding pass-0 draw
 //!   in the original; Lifestream draws them with blending over every model
 //!   (render state inherited from earlier draws).
+//! - The original sets no battle lock, so a recipient selection during the
+//!   effect moves the camera away from the scene. Lifestream holds the
+//!   selection until the root returns; the battle timers run on as in the
+//!   original.
 
 use crate::native::{word, world_float, world_vec, wrap};
 use crate::random::rand15;
@@ -556,6 +560,9 @@ impl EffectBehavior for PandorasBox {
                         recipe: SoundRecipe::center(sound),
                     });
                 }
+                operations.push(EffectOperation::LockSelection {
+                    ticks: RETURN_AGE as u16,
+                });
                 operations.push(light());
             }
             HIDE_AGE => {
