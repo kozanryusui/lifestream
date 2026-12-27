@@ -166,7 +166,9 @@ pub(crate) fn begin_tick(mut poses: Query<&mut TransformSamples, With<ActorHome>
 /// Applies a position or facing request to the executing actor's fixed pose.
 ///
 /// Native XYZ maps to Bevy (x, -y, -z) through the battle scale. Facing is a
-/// rotation around Bevy Y. Target-dependent requests require action bindings.
+/// rotation around Bevy Y. Target-dependent requests require action bindings,
+/// except [`ActorMovement::FaceArrangement`]: without an action, as in the dead
+/// pose, an actor of a pincer or side attack keeps the facing of its home.
 pub(crate) fn apply(
     operation: &ActorMovement,
     arrangement: &BattleLayout,
@@ -200,21 +202,12 @@ pub(crate) fn apply(
             pose.current.rotation = home.facing;
         }
         ActorMovement::FaceArrangement => {
-            match (arrangement, role) {
+            if matches!(
+                (arrangement, role),
                 (BattleLayout::Preemptive, ActorRole::Enemy)
-                | (BattleLayout::BackAttack, ActorRole::Party) => {
-                    home.facing = Quat::from_rotation_y(-PI)
-                }
-                (
-                    BattleLayout::SideAttack
-                    | BattleLayout::PincerAttack2
-                    | BattleLayout::SideAttack2,
-                    ActorRole::Enemy,
-                )
-                | (BattleLayout::PincerAttack, ActorRole::Party) => {
-                    bail!("formation-facing request requires action actor bindings")
-                }
-                _ => {}
+                    | (BattleLayout::BackAttack, ActorRole::Party)
+            ) {
+                home.facing = Quat::from_rotation_y(-PI);
             }
             pose.current.rotation = home.facing;
         }
