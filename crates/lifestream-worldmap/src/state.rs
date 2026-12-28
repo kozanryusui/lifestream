@@ -72,9 +72,13 @@ impl WorldLeader {
     /// Selects the model for the leader of the party.
     ///
     /// Without a selectable leader, the first of Cloud, Tifa and Cid in the
-    /// party walks on the map. A selected leader without a world model uses
-    /// the Cloud actor; [`crate::model::WorldAppearance`] gives it the figure.
+    /// party walks on the map. A selected leader always uses the Cloud actor,
+    /// because the scripts let only Cloud into the Great Glacier and the back
+    /// of Icicle Inn; [`crate::model::WorldAppearance`] gives it the figure.
     pub(crate) fn of_party(memory: &FF7Memory) -> Self {
+        if memory.leader().is_some() {
+            return Self::Cloud;
+        }
         let choices = [
             (CharacterId::Cloud, Self::Cloud),
             (CharacterId::Tifa, Self::Tifa),
@@ -83,10 +87,7 @@ impl WorldLeader {
         let party = memory.party_members();
         choices
             .into_iter()
-            .find(|(character, _)| match memory.leader() {
-                Some(leader) => *character == leader,
-                None => party.contains(character),
-            })
+            .find(|(character, _)| party.contains(character))
             .map_or(Self::Cloud, |(_, leader)| leader)
     }
 

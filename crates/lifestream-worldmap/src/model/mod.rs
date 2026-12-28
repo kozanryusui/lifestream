@@ -92,7 +92,7 @@ fn load_assets(
 pub(crate) struct ModelCatalog {
     /// Definitions keyed by model identity; instances borrow their handles.
     pub(crate) definitions: BTreeMap<WorldModel, Arc<ModelAssets>>,
-    /// Figures of leaders without a world model, loaded when they first lead.
+    /// Figures of leaders other than Cloud, added when they first lead.
     pub(crate) leaders: Vec<(CharacterId, Arc<ModelAssets>)>,
 }
 
