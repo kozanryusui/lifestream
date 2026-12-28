@@ -64,15 +64,19 @@ impl WorldHost for Host<'_> {
         };
         if !matches!(entity, EntityRef::System) {
             // Slots first, then the extra positions of vehicles that share a slot.
+            // The leader slot can hold the model of an earlier leader.
             let saved = &self.state.saved;
             if let Some(saved) = saved
                 .entities
                 .iter()
                 .chain(&saved.extra_entities)
                 .find(|saved| {
-                    model
-                        .as_ref()
-                        .is_some_and(|model| saved.model == u8::from(model))
+                    model.as_ref().is_some_and(|model| {
+                        saved.model == u8::from(model)
+                            || model.is_leader()
+                                && WorldModel::try_from(saved.model)
+                                    .is_ok_and(|saved| saved.is_leader())
+                    })
                 })
             {
                 actor.position = Vec3::new(saved.x as f32, saved.y as f32, saved.z as f32);
