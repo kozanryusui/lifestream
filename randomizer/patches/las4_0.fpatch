@@ -21,7 +21,8 @@
 # depends on the path of the party split). The entity of the party leader is
 # invisible. In its place stands a treasure chest, the model of the next
 # room (las4_1), which gives the gift of the leader; an opened chest stays
-# open.
+# open. The chest has no collision, so it cannot block the way or trap the
+# player.
 #
 # The line to the final descent (l2) checks the goal first. While a
 # condition is unmet, Cloud names it and the descent does not start; with a
@@ -629,7 +630,6 @@ entity chest new {
             }
             if taken < 2 {
                 interaction.enabled(value=true)
-                collision.enabled(value=true)
                 model.visible(value=true)
             }
         }
