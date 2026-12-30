@@ -35,6 +35,7 @@ pub(super) fn apply(command: &BattleCommand, targets: &mut FieldBattleCommandTar
             let request = start_encounter(*id, &targets.settings.flags);
             targets.requests.write(request);
             targets.exit.requested = true;
+            targets.exit.battle = true;
         }
         BattleCommand::SetBattleFlags { flags } => {
             targets.settings.flags = *flags;
