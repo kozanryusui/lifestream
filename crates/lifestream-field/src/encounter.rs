@@ -21,7 +21,10 @@
 
 use crate::map::jump::FieldDeparture;
 use crate::simulation::FieldSimulation;
-use crate::{field_running, Field, FieldDataLoadedSystems, FieldPhase};
+use crate::{
+    field_entities_advance, field_running, Field, FieldDataLoadedSystems, FieldExitFrame,
+    FieldFrameSystems, FieldPhase,
+};
 use lifestream_app::game::{GameMemory, GameRandom};
 use lifestream_app::resource::ItemCatalog;
 
@@ -161,18 +164,27 @@ impl Plugin for FieldEncounterPlugin {
                 reset.in_set(FieldDataLoadedSystems::ClearTransient),
             )
             .add_systems(PreUpdate, resume)
-            .add_systems(FixedUpdate, roll.run_if(field_running));
+            .add_systems(
+                FixedUpdate,
+                roll.after(FieldFrameSystems::Simulation)
+                    .run_if(field_running)
+                    .run_if(field_entities_advance),
+            );
     }
 }
 
 /// Signals the field VM that a battle returned or failed to start.
 ///
-/// Runs in [`PreUpdate`], before the fixed ticks of the frame, so the VM sees
-/// the signal at its next tick.
+/// It also ends the stop of the field after a battle request
+/// ([`FieldExitFrame`]); the battle scene stops the field from here on. Runs in
+/// [`PreUpdate`], before the fixed ticks of the frame, so the VM sees the
+/// signal at its next tick.
 fn resume(
     mut finished: MessageReader<FieldBattleFinished>,
     mut simulation: ResMut<FieldSimulation>,
+    mut exit: ResMut<FieldExitFrame>,
 ) {
+    exit.battle = false;
     for _ in finished.read() {
         simulation.signal(VmSignal::BattleComplete);
     }
@@ -188,7 +200,9 @@ fn reset(mut settings: ResMut<FieldEncounterSettings>, mut state: ResMut<FieldEn
 ///
 /// Every eighth moving frame also advances the field step counter in the
 /// game memory and heals the wearers of the Cat's Bell. [`EncounterRate`] scales the battle threshold. While a map jump is pending, steps count for nothing, as in
-/// the original, where the exit line suppresses the encounter check.
+/// the original, where the exit line suppresses the encounter check. The roll
+/// runs after the scripts and does not run in a frame in which a script started
+/// a battle, because the application takes a battle request per frame.
 ///
 /// A [`ForcedEncounter`] starts at the first check with random battles on:
 /// a table battle skips the threshold roll, an inescapable battle starts its
@@ -207,6 +221,7 @@ fn roll(
     rate: Res<EncounterRate>,
     mut forced: ResMut<ForcedEncounter>,
     mut started: MessageWriter<ForcedEncounterStarted>,
+    mut exit: ResMut<FieldExitFrame>,
 ) {
     let Some(field) = field.filter(|_| departure.is_none()) else {
         steps.clear();
@@ -238,6 +253,7 @@ fn roll(
             request.rules.disable_escape = true;
             request.rules.stage = Some(stage);
             requests.write(request);
+            exit.battle = true;
             started.write(ForcedEncounterStarted {
                 battle: ForcedBattle::Inescapable { formation, stage },
             });
@@ -281,6 +297,7 @@ fn roll(
         let mut request = start_encounter(formation, &flags);
         request.rules.random = true;
         requests.write(request);
+        exit.battle = true;
         if forced_table {
             forced.pending = None;
             started.write(ForcedEncounterStarted {

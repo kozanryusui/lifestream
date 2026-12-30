@@ -532,14 +532,17 @@ pub(crate) fn field_run_apply(world: &mut World) {
 /// active, so the field frame stops for them, as the original stops calling
 /// the field module while the menu module runs. It runs while the title or
 /// the game over screen loads a field. It also stops when
-/// the field handed the window to the world map or a minigame: fixed catch-up
-/// ticks can run before the director applies the request in [`Last`], and the
-/// field must not change memory after the handoff.
+/// the field handed the window to the world map, a minigame or a battle: fixed
+/// catch-up ticks can run before the application applies the request in
+/// [`Last`], and the field must not change memory or request another battle
+/// after the handoff.
 fn field_frame_active(
     stack: Res<State<SceneStack>>,
     departure: Option<Res<FieldDeparture>>,
+    exit: Res<FieldExitFrame>,
 ) -> bool {
-    !departure.is_some_and(|departure| matches!(*departure, FieldDeparture::HandedOff(_)))
+    !exit.battle
+        && !departure.is_some_and(|departure| matches!(*departure, FieldDeparture::HandedOff(_)))
         && !matches!(
             stack.active,
             Scene::World | Scene::Battle | Scene::Menu | Scene::Minigame(_)
@@ -560,6 +563,10 @@ fn field_frame_active(
 pub(crate) struct FieldExitFrame {
     /// Whether a battle or a map jump started in this fixed frame.
     pub(crate) requested: bool,
+    /// Whether a scripted or random battle was requested in this rendered
+    /// frame. It stops the field until [`PreUpdate`] of the next frame clears
+    /// it, so a frame never requests two battles.
+    pub(crate) battle: bool,
 }
 
 /// Clears [`FieldExitFrame`] at the start of a running field frame.
