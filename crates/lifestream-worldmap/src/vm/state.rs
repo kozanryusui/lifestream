@@ -127,20 +127,20 @@ pub struct HostState {
     /// Trigger destinations that the party tried to enter since the last
     /// script pass; the pass reports them as entrance check messages.
     pub(crate) checked_entrances: Vec<u8>,
-    /// Models that script spawns hold back, copied from the resource before
-    /// the first script pass.
-    pub withheld_models: WorldWithheldModels,
+    /// Spawn rules in effect for this world visit.
+    pub model_spawns: WorldModelSpawns,
 }
 
-/// Lists the world models that the world scripts do not spawn.
+/// Controls world model spawns for the next world entry.
 ///
-/// Plugins write it at any time; the world map reads it before the first
-/// script pass of a world entry, which spawns the story models. The vanilla
-/// game leaves it empty.
+/// The randomizer sets the rules for the active session. The world map
+/// copies them before the first script pass. Defaults preserve story timing.
 #[derive(Resource, Debug, Clone, Default, PartialEq, Eq)]
-pub struct WorldWithheldModels {
+pub struct WorldModelSpawns {
     /// Models that no script spawn creates.
-    pub models: Vec<WorldModel>,
+    pub withheld: Vec<WorldModel>,
+    /// Spawns Ruby WEAPON as soon as Ultimate WEAPON's crash scene ends.
+    pub immediate_ruby: bool,
 }
 
 impl HostState {
@@ -181,7 +181,7 @@ impl HostState {
             zone_entrance_model: None,
             entrance_refusal: EntranceRefusal::default(),
             checked_entrances: Vec::new(),
-            withheld_models: WorldWithheldModels::default(),
+            model_spawns: WorldModelSpawns::default(),
         }
     }
 

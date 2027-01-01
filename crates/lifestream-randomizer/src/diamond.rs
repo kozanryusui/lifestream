@@ -1,12 +1,13 @@
 //! Spawns Diamond WEAPON once the player owns every placed Huge Materia, and
-//! holds Ultimate WEAPON back until Diamond WEAPON is won. Also gives Ultimate
+//! holds Ultimate WEAPON back until Diamond WEAPON is won. Ruby WEAPON
+//! appears when Ultimate WEAPON's crash scene ends. Also gives Ultimate
 //! WEAPON its starting HP and leaves out its flight over the world map
 //! ([`prepare_ultimate_weapon`]).
 //!
 //! Ultimate WEAPON spawns from game moment 1580 in the original, so the
 //! randomizer moment would show it from the start, and an early Highwind
-//! could lead to its drop. [`sync_ultimate_weapon`] keeps it in
-//! [`WorldWithheldModels`] until the boss location of Diamond WEAPON is won.
+//! could lead to its drop. [`sync_weapon_spawns`] keeps it in
+//! [`WorldModelSpawns`] until the boss location of Diamond WEAPON is won.
 //!
 //! The original raises Diamond WEAPON in a Highwind scene and lets him walk
 //! from the sea to Midgar. Randomizer games skip both: [`sync_diamond_weapon`]
@@ -37,7 +38,7 @@ use bevy::prelude::{DetectChanges, Local, Res, ResMut};
 use lifestream_app::game::GameMemory;
 use lifestream_randomizer_logic::logic::Logic;
 use lifestream_state::{BankId, FF7Memory, VehiclePlacement};
-use lifestream_worldmap::{WorldModel, WorldWithheldModels};
+use lifestream_worldmap::{WorldModel, WorldModelSpawns};
 use log::{error, info};
 
 /// Key of the boss location of Diamond WEAPON.
@@ -153,17 +154,15 @@ pub(crate) fn repair_diamond_weapon(mut memory: ResMut<GameMemory>) {
     }
 }
 
-/// Holds Ultimate WEAPON back on the world map until Diamond WEAPON is won.
+/// Delays Ultimate WEAPON until Diamond WEAPON falls and enables Ruby WEAPON
+/// when Ultimate WEAPON's crash scene ends.
 ///
 /// Runs every frame in `Last`, after the session follows the memory and
-/// before the world map accepts an arrival, so a save that loads onto the
-/// world map also holds it back. The world map reads the list at its next entry, so a
-/// win shows Ultimate WEAPON from the next world map start. Games without a
-/// session spawn it as the original does.
-pub(crate) fn sync_ultimate_weapon(
+/// before world entry. Games without a session use the original spawn rules.
+pub(crate) fn sync_weapon_spawns(
     session: Option<Res<RandomizerSession>>,
     definition: Res<RandomizerDefinition>,
-    mut withheld: ResMut<WorldWithheldModels>,
+    mut spawns: ResMut<WorldModelSpawns>,
 ) {
     let held = session.as_ref().is_some_and(|session| {
         !definition
@@ -183,9 +182,12 @@ pub(crate) fn sync_ultimate_weapon(
     } else {
         Vec::new()
     };
-    if withheld.models != models {
+    if spawns.withheld != models {
         info!("Randomizer holds back the world models {models:?}");
-        withheld.models = models;
+        spawns.withheld = models;
+    }
+    if spawns.immediate_ruby != session.is_some() {
+        spawns.immediate_ruby = session.is_some();
     }
 }
 

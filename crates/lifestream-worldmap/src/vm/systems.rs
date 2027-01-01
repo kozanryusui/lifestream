@@ -13,7 +13,7 @@ use crate::{
     session::WorldSimulation,
     terrain::WorldTerrain,
     WorldChocoboCatch, WorldCraterBarrier, WorldDestinationOverrides, WorldDialog,
-    WorldEntranceLocks, WorldEntranceRiders, WorldPhase, WorldWithheldModels, WorldZoneEntrances,
+    WorldEntranceLocks, WorldEntranceRiders, WorldModelSpawns, WorldPhase, WorldZoneEntrances,
 };
 use lifestream_app::game::entrance::{WorldEntranceChecked, WorldEntranceShuffle};
 use lifestream_app::game::{GameMemory, GameRandom};
@@ -72,15 +72,15 @@ pub(crate) fn initialize(
     overrides: Res<WorldDestinationOverrides>,
     riders: Res<WorldEntranceRiders>,
     zones: Res<WorldZoneEntrances>,
-    (catch, withheld, shuffle, barrier): (
+    (catch, spawns, shuffle, barrier): (
         Res<WorldChocoboCatch>,
-        Res<WorldWithheldModels>,
+        Res<WorldModelSpawns>,
         Res<WorldEntranceShuffle>,
         Res<WorldCraterBarrier>,
     ),
 ) {
     runtime.state.entrance_locks = locks.clone();
-    runtime.state.withheld_models = withheld.clone();
+    runtime.state.model_spawns = spawns.clone();
     runtime.state.zone_entrances = zones.clone();
     runtime.state.crater_barrier = barrier.clone();
     runtime.state.destination_overrides = overrides.clone();

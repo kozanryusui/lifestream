@@ -184,8 +184,8 @@ impl WorldHost for Host<'_> {
         Ok(())
     }
 
-    /// Holds back the models of [`crate::WorldWithheldModels`].
+    /// Holds back the models of [`crate::WorldModelSpawns`].
     fn spawns(&self, model: &WorldModel) -> bool {
-        !self.state.withheld_models.models.contains(model)
+        !self.state.model_spawns.withheld.contains(model)
     }
 }

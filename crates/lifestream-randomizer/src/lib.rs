@@ -273,7 +273,7 @@ impl Plugin for RandomizerPlugin {
                     audio_shuffle::sync_audio_shuffle,
                     music::sync_world_music,
                     stables::sync_chocobo_catch,
-                    diamond::sync_ultimate_weapon.run_if(resource_exists::<GameMemory>),
+                    diamond::sync_weapon_spawns.run_if(resource_exists::<GameMemory>),
                     battle::sync_weapon_flags.run_if(resource_exists::<GameMemory>),
                     (
                         session::repair_vehicles,

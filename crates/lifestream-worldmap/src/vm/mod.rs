@@ -19,7 +19,7 @@ pub(crate) use command::WorldVmCommands;
 pub(crate) use host::Host;
 pub(super) use plugin::WorldVmPlugin;
 pub(crate) use state::HostState;
-pub use state::{PendingTransition, WorldWithheldModels};
+pub use state::{PendingTransition, WorldModelSpawns};
 
 use crate::{
     chocobo::ChocoboSequence, environment::Environment, model::WorldModel,
@@ -32,7 +32,7 @@ use lifestream_ui::dialog::DialogHost;
 
 use bevy::prelude::*;
 use lifestream_formats::world::WorldFieldDestinations;
-use lifestream_state::{FF7Memory, WorldSnapshot};
+use lifestream_state::{FF7Memory, WorldAccess, WorldSnapshot};
 use lifestream_vm_world::{entity::EntityRef, WorldProgram, WorldVm};
 use rand::rngs::SmallRng;
 use std::sync::Arc;
@@ -40,6 +40,10 @@ use std::sync::Arc;
 /// Highwind event of the crater barrier: a flash and a sound, the way back and
 /// a message, which shows the text of the barrier.
 const HIGHWIND_BOUNCE_EVENT: u8 = 20;
+
+const ULTIMATE_CRASH_FINISHED: u16 = 0x1c34;
+const RUBY_UNLOCKED: u16 = 0x1c3c;
+const RUBY_DEFEATED: u16 = 0x03db;
 
 /// Retains script and host ownership while world gameplay owns the scene.
 #[derive(Resource)]
@@ -182,6 +186,9 @@ impl WorldRuntime {
     }
 
     /// Executes an accepted script pass or exit continuation.
+    ///
+    /// With immediate spawning enabled, the first surface pass after Ultimate
+    /// WEAPON crashes unlocks Ruby WEAPON. This also covers older saves.
     pub(crate) fn tick(
         &mut self,
         memory: &mut FF7Memory,
@@ -206,6 +213,18 @@ impl WorldRuntime {
             state: &mut self.state,
             rng,
         };
-        self.vm.tick(memory, &mut host)
+        self.vm.tick(memory, &mut host)?;
+        // A field return checks Ruby's unlock bit. Set it with the live
+        // spawn so the next field visit preserves access to the fight.
+        if host.state.model_spawns.immediate_ruby
+            && host.terrain.family == WorldMapKind::Surface
+            && memory.read_world(ULTIMATE_CRASH_FINISHED, &WorldAccess::Bit)? != 0
+            && memory.read_world(RUBY_UNLOCKED, &WorldAccess::Bit)? == 0
+            && memory.read_world(RUBY_DEFEATED, &WorldAccess::Bit)? == 0
+        {
+            self.vm.spawn_model(&WorldModel::RubyWeapon, &mut host)?;
+            memory.write_world(RUBY_UNLOCKED, &WorldAccess::Bit, 1)?;
+        }
+        Ok(())
     }
 }

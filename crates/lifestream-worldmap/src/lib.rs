@@ -70,8 +70,8 @@ pub use state::{WorldArrival, WorldConfiguration, WorldLeader, WorldMapKind, Wor
 pub use terrain::is_bridge;
 pub use terrain::{WorldBaseTerrainBlocks, WorldTerrain};
 pub use vm::systems::simulation_running;
+pub use vm::WorldModelSpawns;
 pub use vm::WorldRuntime;
-pub use vm::WorldWithheldModels;
 
 use bevy::prelude::*;
 use lifestream_app::game::entrance::{WorldEntranceChecked, WorldEntranceShuffle};
@@ -96,7 +96,7 @@ impl Plugin for WorldPlugin {
         app.init_resource::<WorldZoneEntrances>();
         app.init_resource::<WorldCraterBarrier>();
         app.init_resource::<WorldChocoboCatch>();
-        app.init_resource::<WorldWithheldModels>();
+        app.init_resource::<WorldModelSpawns>();
         if !app.is_plugin_added::<ModelMaterialPlugin>() {
             app.add_plugins(ModelMaterialPlugin);
         }
