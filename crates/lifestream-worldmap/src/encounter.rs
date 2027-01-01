@@ -193,13 +193,13 @@ pub enum WorldYuffieEncounters {
 
 /// Holds encounter tables and roll progress for the active world scene.
 #[derive(Resource)]
-struct WorldEncounterState {
+pub(crate) struct WorldEncounterState {
     /// Encounter tables from `enc_w.bin`; absence disables random encounters.
     tables: Option<WorldEncounters>,
     /// Moving-frame counter; values above 15 attempt a roll and restart at zero.
     counter: i32,
     /// Accumulated encounter meter in rate units scaled by `1 << 10`.
-    meter: i32,
+    pub(crate) meter: i32,
     /// Formation of the latest random battle, used to avoid repeats.
     last_formation: Option<u16>,
     /// World battle that waits for its return; [`open`] sets it, [`resume`]

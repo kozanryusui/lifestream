@@ -7,13 +7,15 @@ use super::WorldRuntime;
 use crate::{
     audio::{self, AudioCommand},
     chocobo::ChocoboSequence,
+    encounter::WorldEncounterState,
     entrance,
     environment::Environment,
     navigation::NavigationMode,
     session::WorldSimulation,
     terrain::WorldTerrain,
     WorldChocoboCatch, WorldCraterBarrier, WorldDestinationOverrides, WorldDialog,
-    WorldEntranceLocks, WorldEntranceRiders, WorldModelSpawns, WorldPhase, WorldZoneEntrances,
+    WorldEntranceLocks, WorldEntranceRiders, WorldModel, WorldModelSpawns, WorldPhase,
+    WorldZoneEntrances,
 };
 use lifestream_app::game::entrance::{WorldEntranceChecked, WorldEntranceShuffle};
 use lifestream_app::game::{GameMemory, GameRandom};
@@ -169,11 +171,12 @@ pub(crate) fn tick(
     overrides: Res<WorldDestinationOverrides>,
     riders: Res<WorldEntranceRiders>,
     zones: Res<WorldZoneEntrances>,
-    (catch, shuffle, barrier, mut checked): (
+    (catch, shuffle, barrier, mut checked, mut encounters): (
         Res<WorldChocoboCatch>,
         Res<WorldEntranceShuffle>,
         Res<WorldCraterBarrier>,
         MessageWriter<WorldEntranceChecked>,
+        ResMut<WorldEncounterState>,
     ),
 ) {
     // The copies run also while the simulation waits, for example on the
@@ -280,6 +283,10 @@ pub(crate) fn tick(
             checked.write(WorldEntranceChecked { trigger });
         }
         if let Some(model) = runtime.state.pending_vehicle_dismount.take() {
+            // Walking starts with no danger from driving the buggy.
+            if model == WorldModel::Buggy {
+                encounters.meter = 0;
+            }
             if let Err(error) = runtime.vm.request_model(&model, 5) {
                 error!("Could not notify vehicle dismount: {error:#}");
                 simulation.fail(&mut next);
