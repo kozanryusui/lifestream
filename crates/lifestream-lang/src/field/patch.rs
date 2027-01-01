@@ -26,7 +26,7 @@
 //! | `.field NAME` | Field that the patch changes |
 //! | `.accept ENTITY FINGERPRINT` | Accepted version of an entity's code; [`fingerprint`] computes it |
 //! | `.var`, `.flag`, `.const` | Memory names for the new code, as in `definitions.fasm` |
-//! | `.model NAME from FIELD N` | A copy of model `N` of field `FIELD`, appended to the models of the field; the new code binds it as `model=NAME`. `scale=S` after it sets the raw model scale of the copy, for fields whose models use another scale, such as 1536 in `gaia_32` |
+//! | `.model NAME from FIELD N` | Appends a copy of model `N` from `FIELD` for use as `model=NAME`. Optional `scale=S` sets its raw scale. Optional `lighting=M` copies the ambient color and three lights from original model `M` of the destination field. |
 //! | `.song NAME N` | An entry of song `N`, 0 to 254, appended to the songs of the field; the new code selects it as `track=NAME` |
 //! | `.exit N field=F x=X y=Y triangle=T facing=D` | Sends exit `N` of the field (the order of `field debug --info`) to field id `F` at `X`, `Y` on walkmesh triangle `T`, facing raw direction `D` of 256 |
 //! | `.dialog NAME "TEXT"` | A new dialog with the text, appended to the dialogs of the field; the new code shows it as `text=NAME`; `\n` breaks the line, `\t` indents a choice row, `{Character_N}` shows the name of character `N` and `{PartyCharacter_N}` the name of the character in party slot `N` (0 is the leader) |
@@ -125,6 +125,9 @@ pub struct ModelImport {
     /// Raw model scale of the copy, 0 to 9999; `None` keeps the scale of
     /// the source.
     pub scale: Option<u32>,
+    /// Index of the original destination model that supplies the ambient color and lights.
+    /// An absent index keeps the source lighting.
+    pub lighting: Option<usize>,
 }
 
 /// Names the new target of a field exit.
@@ -482,25 +485,31 @@ pub fn parse(path: PathBuf, text: String) -> Result<Patch> {
                         dialogs.push((name.to_string(), unquote(&value)));
                     }
                     [".", "model", name, "from", source, index, rest @ ..] => {
-                        let scale = match rest {
-                            [] => Ok(None),
-                            ["scale", "=", value] => match value.parse::<u32>() {
-                                Ok(scale) if scale <= 9999 => Ok(Some(scale)),
-                                _ => Err(()),
-                            },
-                            _ => Err(()),
-                        };
-                        match (index.parse(), scale) {
-                            (Ok(model), Ok(scale)) => models.push(ModelImport {
+                        let mut scale = None;
+                        let mut lighting = None;
+                        let valid = rest.chunks(3).all(|option| match option {
+                            ["scale", "=", value] if scale.is_none() => {
+                                scale = value.parse::<u32>().ok().filter(|s| *s <= 9999);
+                                scale.is_some()
+                            }
+                            ["lighting", "=", value] if lighting.is_none() => {
+                                lighting = value.parse().ok();
+                                lighting.is_some()
+                            }
+                            _ => false,
+                        });
+                        match index.parse() {
+                            Ok(model) if valid => models.push(ModelImport {
                                 name: name.to_string(),
                                 field: source.to_string(),
                                 model,
                                 scale,
+                                lighting,
                             }),
                             _ => diagnostics.push(Diagnostic::error(
                                 Code::Syntax,
                                 line.span.clone(),
-                                "expected `.model NAME from FIELD N` with an optional `scale=S` of 0 to 9999",
+                                "expected `.model NAME from FIELD N` with optional `scale=S` (0 to 9999) and `lighting=M` (destination model index)",
                             )),
                         }
                     }

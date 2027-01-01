@@ -454,6 +454,16 @@ pub fn apply(
         if let Some(scale) = import.scale {
             model.scale = scale;
         }
+        if let Some(index) = import.lighting {
+            let donor = field.models.get(index).with_context(|| {
+                format!(
+                    "field {}: model {} references missing lighting model {index}",
+                    patch.field, import.name
+                )
+            })?;
+            model.ambient_color = donor.ambient_color;
+            model.lights.clone_from(&donor.lights);
+        }
         models.push(model);
     }
     let music_names: HashMap<String, usize> = patch

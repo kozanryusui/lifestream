@@ -9,8 +9,9 @@
 .accept yufi 5822d89f3596c438 # ./ff7 en
 .accept vincent e989823af58681e3 # ./ff7 en
 # Imported models follow the order of the new entities.
-.model aerith from ancnt1 8
-.model seph from nvmkin31 1
+# Cloud (model 0) has the lighting of the party in the cave.
+.model aerith from ancnt1 8 lighting=0
+.model seph from nvmkin31 1 lighting=0
 .model chest from las4_1 8
 
 # The bottom of the Northern Cave, at game moment 1998 (start.rs), where the
