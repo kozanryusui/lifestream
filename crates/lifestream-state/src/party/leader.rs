@@ -101,10 +101,18 @@ impl FF7Memory {
         })
     }
 
-    /// Returns the index into [`Self::script_names`] of each menu party member.
+    /// Returns indices into [`Self::script_names`] in dialog choice order.
+    ///
+    /// With a selectable leader, the participant dialog in `coloin1` uses
+    /// field slots. Battle positions can differ after a leader change.
     pub fn script_party_names(&self) -> [Option<usize>; PARTY_SLOT_COUNT] {
-        self.party_members().map(|member| {
-            let index = usize::from(self.seat(member).to_raw());
+        let members = if self.extension.leader.is_some() {
+            self.field_party_members()
+        } else {
+            self.party_members()
+        };
+        members.map(|member| {
+            let index = usize::from(member.to_raw());
             (index < 9).then_some(index)
         })
     }

@@ -221,16 +221,6 @@ pub(super) fn candidate(world: &mut World, root: Entity) -> Result<Option<EndFla
         flags.timeout = true;
         flags.ended = true;
     }
-    // Battle Square turns an escape into a defeat at the end of the current battle.
-    if world
-        .get::<BattleMode>(root)
-        .and_then(BattleMode::square)
-        .is_some_and(|square| !square.quit)
-        && flags.escape
-    {
-        flags.escape = false;
-        flags.defeat = true;
-    }
     flags.write(world, root)?;
     Ok(flags.latched().then_some(flags))
 }
@@ -242,10 +232,13 @@ pub(super) fn normalize(
     mut flags: EndFlags,
 ) -> Result<BattleOutcome> {
     // Battle Square and reward suppression block the rewards below.
-    if world
-        .get::<BattleMode>(root)
-        .is_some_and(|mode| mode.square().is_some())
-    {
+    if let Some(square) = world.get::<BattleMode>(root).and_then(BattleMode::square) {
+        // Earlier samples recompute defeat from living actors. Keep escape
+        // latched until the result is final so a living fighter can forfeit.
+        if flags.escape && !square.quit {
+            flags.escape = false;
+            flags.defeat = true;
+        }
         flags.square = true;
     }
     if world
