@@ -137,7 +137,7 @@ pub(crate) struct ResultMessage {
     /// Kernel battle text entry (section 16).
     pub entry: usize,
     /// Values replacing the entry's `0xffff` placeholders in order.
-    pub parameters: Vec<u16>,
+    pub parameters: Vec<u32>,
     /// Display duration in battle frames; absence uses the saved message speed.
     pub duration: Option<u16>,
     /// Battle frames the message waits as the first queued message before it shows.

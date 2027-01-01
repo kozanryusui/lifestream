@@ -194,6 +194,7 @@ impl Plugin for BattlePlugin {
             .init_resource::<checks::EnemyStatParameters>()
             .init_resource::<checks::FormationSwaps>()
             .init_resource::<checks::LimitLearning>()
+            .init_resource::<checks::CommandRules>()
             .add_message::<actor::program::ActorReleased>()
             .add_systems(
                 Last,

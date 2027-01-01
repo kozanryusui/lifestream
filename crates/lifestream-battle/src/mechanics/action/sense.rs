@@ -13,7 +13,7 @@
 //! | `0x72` or `0x75` | HP, maximum HP, and MP and maximum MP when maximum MP is nonzero |
 //! | `0x6d` | `0x5d + element` for each weak element, once per enemy kind |
 //!
-//! Recipients with at least 30000 maximum HP are skipped. When every recipient
+//! Restricted Sense skips recipients with at least 30000 maximum HP. When every recipient
 //! is skipped, the first hit announces entry `0x76` instead.
 
 use super::result::ResultMessage;
@@ -50,9 +50,12 @@ pub(super) struct SenseTarget {
 }
 
 /// Returns the messages each recipient announces, in recipient order.
-pub(super) fn messages(targets: &[SenseTarget]) -> Vec<Vec<ResultMessage>> {
+pub(super) fn messages(targets: &[SenseTarget], unrestricted: bool) -> Vec<Vec<ResultMessage>> {
     // Native maximum HP is compared before any message is built.
-    let eligible: Vec<bool> = targets.iter().map(|target| target.hp_max < 30000).collect();
+    let eligible: Vec<bool> = targets
+        .iter()
+        .map(|target| unrestricted || target.hp_max < 30000)
+        .collect();
     let mut output: Vec<Vec<ResultMessage>> = targets.iter().map(|_| Vec::new()).collect();
     if !eligible.iter().any(|eligible| *eligible) {
         if let Some(first) = output.first_mut() {
@@ -104,18 +107,17 @@ pub(super) fn messages(targets: &[SenseTarget]) -> Vec<Vec<ResultMessage>> {
         messages.push(ResultMessage {
             entry: 0x74,
             parameters: vec![
-                target.lane,
-                target.letter.map_or(0xffff, u16::from),
-                u16::from(target.level),
+                u32::from(target.lane),
+                target.letter.map_or(0xffff, u32::from),
+                u32::from(target.level),
             ],
             duration,
             delay: 0,
             sound: true,
         });
-        // Values truncate to 16 bits before formatting.
-        let mut parameters = vec![target.hp as u16, target.hp_max as u16];
+        let mut parameters = vec![target.hp, target.hp_max];
         let entry = if target.mp_max != 0 {
-            parameters.extend([target.mp, target.mp_max]);
+            parameters.extend([u32::from(target.mp), u32::from(target.mp_max)]);
             0x75
         } else {
             0x72
@@ -130,7 +132,7 @@ pub(super) fn messages(targets: &[SenseTarget]) -> Vec<Vec<ResultMessage>> {
         for element in weak {
             messages.push(ResultMessage {
                 entry: 0x6d,
-                parameters: vec![0x5d + element],
+                parameters: vec![0x5d + u32::from(element)],
                 duration,
                 delay: 0,
                 sound: false,

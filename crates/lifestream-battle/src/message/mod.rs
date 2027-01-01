@@ -27,7 +27,7 @@ use lifestream_app::resource::KernelText;
 
 use anyhow::{Context as ContextExt, Result};
 use bevy::prelude::*;
-use lifestream_formats::common::text::Character;
+use lifestream_formats::common::text::{Character, Field, Text as GameText};
 use lifestream_types::SoundChannel;
 use lifestream_vm_battle::actor::ActorSlot;
 use log::error;
@@ -315,33 +315,41 @@ pub(crate) fn overlay(world: &mut World, message: &ResultMessage, frames: u16) -
 /// Expands a kernel battle text entry with the message parameters and actor names.
 fn expand(world: &mut World, message: &ResultMessage) -> Result<Vec<Character>> {
     let mut parameters = message.parameters.iter();
-    let characters: Vec<_> = world
+    let template = world
         .get_resource::<KernelText>()
         .context("message kernel text is absent")?
         .sections
         .get(16)
         .and_then(|entries| entries.get(message.entry))
-        .context("battle text entry is absent")?
-        .iter()
-        .map(|character| {
-            let mut fill = |value: &u16| match (*value, parameters.next()) {
-                (0xffff, Some(parameter)) => *parameter,
-                _ => *value,
-            };
-            match character {
-                Character::NameItem(value) => Character::NameItem(fill(value)),
-                Character::NameTarget(value) => Character::NameTarget(fill(value)),
-                Character::NameTargetLetter(value) => Character::NameTargetLetter(fill(value)),
-                Character::Number(value) => Character::Number(fill(value)),
-                Character::NameWeakElement(value) => Character::NameWeakElement(fill(value)),
-                Character::NameUsedSkill(value) => Character::NameUsedSkill(fill(value)),
-                Character::NameCharacterBattle(value) => {
-                    Character::NameCharacterBattle(fill(value))
-                }
-                _ => character.clone(),
+        .context("battle text entry is absent")?;
+    let mut characters = Vec::new();
+    for character in template {
+        // Sense can report HP above the 16-bit kernel number range.
+        if let Character::Number(0xffff) = character {
+            if let Some(value) = parameters.next() {
+                characters.extend(GameText::<Field>::from_str_lossy(value.to_string()).text);
+                continue;
             }
-        })
-        .collect();
+        }
+        let mut fill = |value: &u16| -> Result<u16> {
+            if *value == 0xffff {
+                if let Some(parameter) = parameters.next() {
+                    return u16::try_from(*parameter)
+                        .context("battle message identifier exceeds 16 bits");
+                }
+            }
+            Ok(*value)
+        };
+        characters.push(match character {
+            Character::NameItem(value) => Character::NameItem(fill(value)?),
+            Character::NameTarget(value) => Character::NameTarget(fill(value)?),
+            Character::NameTargetLetter(value) => Character::NameTargetLetter(fill(value)?),
+            Character::NameWeakElement(value) => Character::NameWeakElement(fill(value)?),
+            Character::NameUsedSkill(value) => Character::NameUsedSkill(fill(value)?),
+            Character::NameCharacterBattle(value) => Character::NameCharacterBattle(fill(value)?),
+            _ => character.clone(),
+        });
+    }
     text::resolve(world, &characters)
 }
 
@@ -390,7 +398,7 @@ pub(crate) fn announce_limit_breaks(world: &mut World, mut previous: Local<Vec<(
     for (_, character) in filled {
         let message = ResultMessage {
             entry: 0x26,
-            parameters: vec![character],
+            parameters: vec![u32::from(character)],
             duration: None,
             delay: 0,
             sound: false,

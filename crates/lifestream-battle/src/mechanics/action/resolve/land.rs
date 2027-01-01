@@ -178,7 +178,7 @@ pub(super) fn land(
                 if !inventory.add(item) {
                     error!("Battle steal could not store item {}", item.raw());
                 }
-                (0x2f, vec![item.raw()])
+                (0x2f, vec![u32::from(item.raw())])
             }
             Theft::Stolen(RewardItem::Materia(materia)) => {
                 error!("Battle steal of materia {materia:?} has no stock owner");
@@ -212,7 +212,10 @@ pub(super) fn land(
         *manipulated = true;
         messages.push(ResultMessage {
             entry: 0x5a,
-            parameters: vec![usize::from(&ai.slot) as u16, enemy_letter(enemies, entity)],
+            parameters: vec![
+                usize::from(&ai.slot) as u32,
+                u32::from(enemy_letter(enemies, entity)),
+            ],
             duration: None,
             delay: 0,
             sound: false,
@@ -237,7 +240,7 @@ pub(super) fn land(
                 if !inventory.add(item) {
                     error!("Battle Morph could not store item {}", item.raw());
                 }
-                vec![item.raw()]
+                vec![u32::from(item.raw())]
             }
             RewardItem::Materia(materia) => {
                 error!("Battle Morph into materia {materia:?} has no stock owner");
@@ -310,7 +313,7 @@ pub(super) fn land(
     // whether or not it lands, and reacts with the learning pose.
     let learned_skill = match &queued.command {
         BattleCommand::SceneAttack { attack, .. }
-            if acting_enemy && (0x48..0x60).contains(attack) =>
+            if acting_enemy && !params.rules.skills_from_items && (0x48..0x60).contains(attack) =>
         {
             Some(*attack)
         }
@@ -327,7 +330,7 @@ pub(super) fn land(
     if let Some(attack) = learned_skill {
         messages.push(ResultMessage {
             entry: 0x73,
-            parameters: vec![attack],
+            parameters: vec![u32::from(attack)],
             duration: None,
             delay: 0,
             sound: false,
@@ -392,7 +395,7 @@ pub(super) fn land(
                                 inventory.consume(reservation);
                                 messages.push(ResultMessage {
                                     entry: 0x53,
-                                    parameters: vec![item.raw()],
+                                    parameters: vec![u32::from(item.raw())],
                                     duration: None,
                                     delay: 0,
                                     sound: false,
@@ -414,7 +417,7 @@ pub(super) fn land(
                         memory.memory.set_gil(party_gil - amount);
                         messages.push(ResultMessage {
                             entry: 0x55,
-                            parameters: vec![amount as u16],
+                            parameters: vec![amount as u32],
                             duration: None,
                             delay: 0,
                             sound: false,
@@ -436,7 +439,7 @@ pub(super) fn land(
                 memory.memory.set_gil(gil.saturating_add(thief.stolen_gil));
                 messages.push(ResultMessage {
                     entry: 0x54,
-                    parameters: vec![thief.stolen_gil as u16],
+                    parameters: vec![thief.stolen_gil as u32],
                     duration: None,
                     delay: 0,
                     sound: false,
@@ -449,7 +452,7 @@ pub(super) fn land(
                 }
                 messages.push(ResultMessage {
                     entry: 0x52,
-                    parameters: vec![item.raw()],
+                    parameters: vec![u32::from(item.raw())],
                     duration: None,
                     delay: 0,
                     sound: false,

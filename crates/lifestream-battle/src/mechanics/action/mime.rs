@@ -140,14 +140,14 @@ pub(crate) fn dispatch(world: &mut World) {
             let message = match unknown {
                 Some(attack) => ResultMessage {
                     entry: 0x57,
-                    parameters: vec![usize::from(&lane) as u16, attack],
+                    parameters: vec![usize::from(&lane) as u32, u32::from(attack)],
                     duration: None,
                     delay: 0,
                     sound: false,
                 },
                 None => ResultMessage {
                     entry: 0x58,
-                    parameters: vec![usize::from(&lane) as u16],
+                    parameters: vec![usize::from(&lane) as u32],
                     duration: None,
                     delay: 0,
                     sound: false,

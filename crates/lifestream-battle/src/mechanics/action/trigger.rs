@@ -229,7 +229,7 @@ pub(crate) fn sneak(world: &mut World) {
     for lane in announced {
         let message = ResultMessage {
             entry: 0x7a,
-            parameters: vec![usize::from(&lane) as u16],
+            parameters: vec![usize::from(&lane) as u32],
             duration: None,
             delay: 0,
             sound: false,

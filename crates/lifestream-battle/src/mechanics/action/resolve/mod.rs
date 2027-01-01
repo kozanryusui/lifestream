@@ -40,6 +40,7 @@ use super::{
 use crate::{
     actor::{appearance::ModelAppearance, placement::FormationArrangement, pose::HurtAction},
     ai::{globals::AiGlobals, runtime::AiFault, status::ScriptScratch},
+    checks::CommandRules,
     combatant::{
         affinities::Affinities,
         cover::CoverChance,
@@ -143,6 +144,8 @@ pub(crate) struct SceneData {
 /// Supplies the resources and the actor-side components of action resolution.
 #[derive(SystemParam)]
 pub(crate) struct ResolveParams<'w, 's> {
+    /// Determines Sense eligibility and how Enemy Skills are learned.
+    rules: Res<'w, CommandRules>,
     /// Inserts manipulation links and transformation records.
     commands: Commands<'w, 's>,
     /// Supplies gil, escape counts and play time; steals change the gil.
@@ -920,7 +923,10 @@ fn failed(
                 let lane = usize::from(&ai.slot) as u16;
                 Some(ResultMessage {
                     entry: 0x5c,
-                    parameters: vec![lane, land::enemy_letter(&params.enemies, entity)],
+                    parameters: vec![
+                        u32::from(lane),
+                        u32::from(land::enemy_letter(&params.enemies, entity)),
+                    ],
                     duration: None,
                     delay: 0,
                     sound: false,

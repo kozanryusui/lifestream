@@ -32,8 +32,8 @@ use lifestream_app::game::encounter::EncounterRate;
 use lifestream_app::game::GameMemory;
 use lifestream_app::resource::ItemCatalog;
 use lifestream_battle::checks::{
-    BattleWon, EnemyItemRemovals, EnemyStatParameters, ExtItemCredited, ExtraDrops, FormationSwaps,
-    GrowthParameters, LevelScaling, ScalingExemption,
+    BattleWon, CommandRules, EnemyItemRemovals, EnemyStatParameters, ExtItemCredited, ExtraDrops,
+    FormationSwaps, GrowthParameters, LevelScaling, ScalingExemption,
 };
 use lifestream_field::map::FieldMapList;
 use lifestream_field::vm::FieldVmResource;
@@ -188,6 +188,16 @@ pub(crate) fn sync_battle_checks(
                     let target = drops.enemies.entry(*enemy).or_default();
                     if open {
                         target.push(RewardItem::Extension(id));
+                        // Grosspanzer Mobile (293) destroys Big (291) and
+                        // Small (292) without a separate kill for each turret.
+                        // The result screen credits duplicate check items once.
+                        if matches!(*enemy, 291 | 292) {
+                            drops
+                                .enemies
+                                .entry(293)
+                                .or_default()
+                                .push(RewardItem::Extension(id));
+                        }
                     }
                 }
             }
@@ -208,20 +218,21 @@ pub(crate) fn sync_battle_checks(
     }
 }
 
-/// Sets the battle reward percentages, the enemy stat percentage and the
-/// [`EncounterRate`] from the balance options of the session.
+/// Sets [`CommandRules`], reward and enemy stat percentages and [`EncounterRate`]
+/// from the session options.
 ///
-/// Runs when the session starts or changes, and restores 100 percent when
-/// it ends.
+/// Runs when the session starts or changes and restores defaults when it ends.
 pub(crate) fn sync_growth(
     session: Option<Res<RandomizerSession>>,
     definition: Res<RandomizerDefinition>,
     mut growth: ResMut<GrowthParameters>,
+    mut commands: ResMut<CommandRules>,
     mut enemy_stats: ResMut<EnemyStatParameters>,
     mut encounter_rate: ResMut<EncounterRate>,
 ) {
     let Some(session) = session else {
         growth.set_if_neq(GrowthParameters::default());
+        commands.set_if_neq(CommandRules::default());
         enemy_stats.set_if_neq(EnemyStatParameters::default());
         encounter_rate.set_if_neq(EncounterRate::default());
         return;
@@ -236,6 +247,11 @@ pub(crate) fn sync_growth(
             100
         }
     };
+    commands.set_if_neq(CommandRules {
+        unrestricted_sense: true,
+        skills_from_items: matches!(session.state.option(&definition.0, "enemy_skill_mode"),
+            Some(OptionValue::Text(mode)) if mode == "items"),
+    });
     growth.set_if_neq(GrowthParameters {
         experience_percent: percent("exp_percent"),
         ap_percent: percent("ap_percent"),

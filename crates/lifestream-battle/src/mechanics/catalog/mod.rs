@@ -123,8 +123,8 @@ pub(crate) enum FormationMode {
     /// Applies Battle Square mode bit `0x40`.
     ///
     /// The formation uses stage `0x25` and initial camera `camera`, is escapable
-    /// with escape counter 1, and its enemies have double HP and Strength and
-    /// Magic multiplied by `125 / 100`, capped at 255.
+    /// with escape counter 1 and doubles enemy HP. Without level scaling,
+    /// Strength and Magic increase by 25% up to 255.
     BattleSquare {
         /// Initial camera id; the original selects `0x60 + random(4)`.
         camera: u8,
@@ -200,21 +200,25 @@ fn typical_mp(level: f32) -> f32 {
     40.0 + 0.16 * level.powf(1.95)
 }
 
-/// Returns the typical EXP of an enemy of `level`: `12 + 0.048 * level^2.72`,
-/// fitted as [`typical_hp`]; the offset 12 is the EXP of the enemies of levels
-/// 1 to 4.
+/// Estimates EXP from early encounters and character growth above level 50.
 fn typical_exp(level: f32) -> f32 {
-    12.0 + 0.048 * level.powf(2.72)
+    // Few ordinary enemies reach level 60. Use the level 50 reward as the
+    // anchor so WEAPON and final boss rewards do not set the late slope.
+    // Level costs grow with level squared. The extra 0.2 lets the party
+    // gain about 15% more of a level per fight at level 99 than at 50.
+    let early = 12.0 + 0.048 * level.powf(2.72);
+    let late = (12.0 + 0.048 * 50_f32.powf(2.72)) * (level / 50.0).powf(2.2);
+    let blend = ((level - 50.0) / 15.0).clamp(0.0, 1.0);
+    early + blend * (late - early)
 }
 
-/// Returns the typical AP of an enemy of `level`: `1.5 + 0.009 * level^2.48`,
-/// fitted as [`typical_exp`].
+/// Estimates AP from ordinary encounters up to level 50 and quadratic growth above it.
 fn typical_ap(level: f32) -> f32 {
-    1.5 + 0.009 * level.powf(2.48)
+    (1.5 + 0.009 * level.min(50.0).powf(2.48)) * (level.max(50.0) / 50.0).powi(2)
 }
 
 /// Returns the typical gil of an enemy of `level`: `9 + 0.49 * level^2.06`,
-/// fitted as [`typical_exp`].
+/// fitted as [`typical_hp`].
 fn typical_gil(level: f32) -> f32 {
     9.0 + 0.49 * level.powf(2.06)
 }
@@ -401,9 +405,12 @@ pub(crate) fn formation_view(
             let combat = &mut member.combat;
             combat.vitals.0.hp = combat.vitals.0.hp.saturating_mul(2);
             combat.vitals.0.hp_max = combat.vitals.0.hp_max.saturating_mul(2);
-            // Strength and Magic are bytes, so 255 * 125 fits a u16 before the division.
-            combat.stats.attack = (combat.stats.attack * 125 / 100).min(255);
-            combat.stats.magic = (combat.stats.magic * 125 / 100).min(255);
+            // In scaled rounds the level curve sets attack power. The arena
+            // bonus would increase damage again for a solo participant.
+            if enemy_stats.level.is_none() {
+                combat.stats.attack = (combat.stats.attack * 125 / 100).min(255);
+                combat.stats.magic = (combat.stats.magic * 125 / 100).min(255);
+            }
         }
         let scene_vitals = member.combat.vitals.0;
         let scene_stats = member.combat.stats.clone();
@@ -416,10 +423,19 @@ pub(crate) fn formation_view(
                 .iter()
                 .find(|(enemy, _)| *enemy == enemy_id)
                 .map_or(member.combat.stats.level, |(_, level)| *level);
-            let hp_level = HP_LEVELS
-                .iter()
-                .find(|(enemy, _)| *enemy == enemy_id)
-                .map_or(level, |(_, level)| *level);
+            // Special Battle starts with Sea Worm. Its 9000 HP before the
+            // arena bonus correspond to level 55 on the HP curve.
+            let hp_level = if matches!(mode, FormationMode::BattleSquare { .. })
+                && id.value == 960
+                && enemy_id == 280
+            {
+                55
+            } else {
+                HP_LEVELS
+                    .iter()
+                    .find(|(enemy, _)| *enemy == enemy_id)
+                    .map_or(level, |(_, level)| *level)
+            };
             scale_to_level(
                 level,
                 hp_level,

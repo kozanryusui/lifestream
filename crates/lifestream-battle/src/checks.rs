@@ -27,6 +27,18 @@ use lifestream_formats::StatusEffect;
 use std::collections::{BTreeSet, HashMap};
 use std::num::NonZeroU16;
 
+/// Selects command rules for the active game.
+///
+/// The randomizer sets these rules for the session. Hit resolution reads
+/// them during combat.
+#[derive(Resource, Default, PartialEq, Eq, Clone, Copy)]
+pub struct CommandRules {
+    /// Allows Sense on targets with at least 30000 maximum HP.
+    pub unrestricted_sense: bool,
+    /// Disables learning Enemy Skills from hits when items grant the skills.
+    pub skills_from_items: bool,
+}
+
 /// Lists guaranteed drops that won battles add to their spoils.
 ///
 /// The owner of the drops fills it and keeps it current, for example when a
@@ -170,9 +182,10 @@ pub struct ScalingExemption {
 /// count as level 61, the level of Jenova SYNTHESIS and Bizarro Sephiroth.
 ///
 /// With [`Self::rewards`], EXP, AP and gil follow the typical rewards of the
-/// two levels in the same way: EXP by `c(T) / c(L)` with
-/// `c(x) = 12 + 0.048 * x^2.72`, AP with `c(x) = 1.5 + 0.009 * x^2.48`, gil
-/// with `c(x) = 9 + 0.49 * x^2.06`. A reward of 0 stays 0, a reward above 0
+/// two levels by the ratio of target to source. Through level 50, EXP uses
+/// `12 + 0.048 * x^2.72` and AP uses `1.5 + 0.009 * x^2.48`. Above 50, AP
+/// grows quadratically and EXP blends into growth with exponent 2.2 by
+/// level 65. Gil uses `9 + 0.49 * x^2.06`. A reward of 0 stays 0, a reward above 0
 /// stays at least 1, and AP stops at 65535.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LevelScaling {
@@ -184,7 +197,7 @@ pub struct LevelScaling {
     /// Share of the level gap that enemies below the anchor close, in percent
     /// from 0 through 100; 0 keeps them.
     pub strengthen_percent: u8,
-    /// Whether the EXP and AP of a moved enemy follow its new level.
+    /// Whether EXP, AP and gil follow the new level.
     pub rewards: bool,
 }
 

@@ -166,9 +166,11 @@ pub(super) fn run(
             // Sense messages share a duration derived from every recipient. The
             // original queues them before the action's visual, so they show while
             // it plays instead of after it.
-            state
-                .leading
-                .extend(sense::messages(&senses).into_iter().flatten());
+            state.leading.extend(
+                sense::messages(&senses, params.rules.unrestricted_sense)
+                    .into_iter()
+                    .flatten(),
+            );
             state.groups.push(VisualGroup {
                 kind: if group == 0 {
                     VisualGroupKind::Primary
