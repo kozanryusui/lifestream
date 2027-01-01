@@ -10,6 +10,7 @@
 use crate::{
     actor::{placement::ActorExtent, ActorAttachments, ModelPoints, PointPose},
     effect::{
+        mesh::ViewCover,
         position::PositionBinding,
         recipe::{
             AnchorRadial, AnchorSlot, AnchorSource, ContinuityKey, EffectAnchor, FrameSlot,
@@ -299,8 +300,8 @@ pub(crate) enum AnchorSample {
     Invocation,
     /// Locks the birth to the rendered camera.
     View {
-        /// Definition-selected zoom to the visible area ([`AnchorSource::ViewCover`]).
-        cover: bool,
+        /// Scaling of the camera-local image selected by the sprite recipe.
+        cover: Option<ViewCover>,
     },
     /// Retains the fixed visual age sampled by this birth.
     Visual {
@@ -425,13 +426,20 @@ impl AnchorSampler<'_> {
             captured.anchor = camera.transform_point(*point);
             captured.radial = 0.0;
         }
-        if let AnchorSource::View { point } | AnchorSource::ViewCover { point } = &anchor.source {
+        if let AnchorSource::View { point }
+        | AnchorSource::ViewWide { point }
+        | AnchorSource::ViewCover { point } = &anchor.source
+        {
             // Rendering replaces the anchor with the camera position each frame.
             captured.anchor = Vec3::ZERO;
             captured.offset = *point;
             captured.radial = 0.0;
             sample = AnchorSample::View {
-                cover: matches!(anchor.source, AnchorSource::ViewCover { .. }),
+                cover: match anchor.source {
+                    AnchorSource::ViewCover { .. } => Some(ViewCover::Zoom),
+                    AnchorSource::ViewWide { .. } => Some(ViewCover::Widen),
+                    _ => None,
+                },
             };
         }
         if let AnchorSource::Between { from, to, fraction } = &anchor.source {

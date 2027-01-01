@@ -254,7 +254,7 @@ fn lightning(age: u32) -> EffectOperation {
             ticks: 1,
         },
         color: SpriteColor::gray(value),
-        anchor: EffectAnchor::view(LIGHTNING_POINT),
+        anchor: EffectAnchor::view_wide(LIGHTNING_POINT),
         scale: SpriteScale::Fixed {
             scale: Vec2::new(sign * Q12(0x1800).to_f32(), Q12(0x1400).to_f32()),
         },

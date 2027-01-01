@@ -11,6 +11,7 @@ use crate::{
     camera::frame,
     catalog::BATTLE_RATE,
     effect::{
+        mesh::ViewCover,
         particle::ParticlePosition,
         recipe::{RadialSample, TrackPlane},
     },
@@ -47,11 +48,8 @@ pub(crate) struct Billboard {
 /// Effect application inserts it for view-anchored births; the billboard anchor and radial offset are unused.
 #[derive(Component)]
 pub(crate) struct ViewLocked {
-    /// Definition-selected zoom of the camera-local X and Y and the sprite
-    /// size about the view center, so that an image that fills the 320 by 240
-    /// view fills the visible area
-    /// ([`crate::effect::recipe::AnchorSource::ViewCover`]).
-    pub cover: bool,
+    /// Scaling of the sprite about the view center, selected at birth.
+    pub cover: Option<ViewCover>,
 }
 
 /// Holds the placement that a continued sprite moves from during its birth frame.
@@ -266,7 +264,11 @@ pub(crate) fn present(
             None => camera_rotation,
         };
         let mut translation = if let Some(locked) = view_locked {
-            if locked.cover {
+            if let Some(ViewCover::Widen) = locked.cover {
+                let width = frame::visible_ratio(view_camera).x.max(1.0);
+                offset.x *= width;
+                scale.x *= width;
+            } else if let Some(ViewCover::Zoom) = locked.cover {
                 // The visible area is `ratio * (320, 240)` and adds rows only below
                 // the view, which centers on row 120, as for covering meshes.
                 // Zooming the camera-local X and Y and the size zooms the image

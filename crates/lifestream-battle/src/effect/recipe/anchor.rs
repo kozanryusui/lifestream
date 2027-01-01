@@ -166,6 +166,11 @@ pub enum AnchorSource {
         /// Definition-owned camera-local position in Bevy world units: X right, Y up, negative Z forward.
         point: Vec3,
     },
+    /// Stretches a camera-local sprite horizontally for views wider than 4:3.
+    ViewWide {
+        /// Camera-local position in Bevy units, with Y up and negative Z forward.
+        point: Vec3,
+    },
     /// Places a sprite like [`AnchorSource::View`] and zooms it to cover the visible area.
     ///
     /// An image that fills the 320 by 240 view keeps filling the window. In a
@@ -336,6 +341,11 @@ impl EffectAnchor {
     /// Selects a camera-local sprite position in Bevy world units.
     pub const fn view(point: Vec3) -> Self {
         Self::from_source(AnchorSource::View { point })
+    }
+
+    /// Locks the sprite to the camera and extends its width above a 4:3 aspect ratio.
+    pub const fn view_wide(point: Vec3) -> Self {
+        Self::from_source(AnchorSource::ViewWide { point })
     }
 
     /// Selects a camera-local sprite position that zooms to cover the visible area, in Bevy world units.

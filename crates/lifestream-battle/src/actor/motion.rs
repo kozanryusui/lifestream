@@ -308,7 +308,6 @@ pub(crate) fn advance(
         let Some(rotation) = pose.rotations.get(binding.index) else {
             continue;
         };
-        let earlier = shortest(samples.current.rotation * samples.previous.rotation.inverse());
         samples.previous = samples.current;
         let scale = actors
             .iter()
@@ -332,23 +331,9 @@ pub(crate) fn advance(
         };
         // The original shows each frame without blending. The card ring of
         // Joker and Death Dealer turns 104 units a frame and returns from 311
-        // to 0, which the symmetric ring shows the same. A step that reverses
-        // the previous step and is more than twice as large is such a jump, so
-        // it shows without interpolation instead of turning backward. Other
-        // joints reverse as part of their motion and always interpolate.
-        let step = shortest(*rotation * samples.previous.rotation.inverse());
-        if binding.ring
-            && earlier.length() > REVERSAL_MIN_STEP
-            && earlier.dot(step) < 0.0
-            && step.length() > 2.0 * earlier.length()
-        {
-            trace!(
-                target: "battle_motion",
-                "player {} joint {} reverses at frame {}",
-                binding.player,
-                binding.index,
-                player.frame
-            );
+        // to 0. Held frames erase the preceding step, so the ring uses
+        // discrete poses even when the previous two samples coincide.
+        if binding.ring {
             samples.previous = samples.current;
         }
         // Root translations are 16-bit words that wrap, such as Motor Ball's
@@ -366,19 +351,6 @@ pub(crate) fn advance(
             samples.previous = samples.current;
         }
     }
-}
-
-/// Smallest previous joint step, in radians, that a reversal check compares against.
-const REVERSAL_MIN_STEP: f32 = 0.01;
-
-/// Returns the rotation vector of the shorter turn of a unit quaternion, in radians.
-fn shortest(rotation: Quat) -> Vec3 {
-    let rotation = if rotation.w < 0.0 {
-        -rotation
-    } else {
-        rotation
-    };
-    rotation.to_scaled_axis()
 }
 
 /// Root translation step, in native units, above which a frame step is a 16-bit wrap.
