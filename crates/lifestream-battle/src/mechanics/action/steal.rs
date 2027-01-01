@@ -34,14 +34,14 @@ pub(super) enum Theft {
 /// Rolls a steal attempt and marks the enemy when it succeeds.
 ///
 /// `rewards` is absent for party recipients. `boosted` reports the thief's
-/// steal-rate accessory. `stolen_checks` prevents a second theft of a shared
+/// steal-rate accessory. `credited_checks` prevents a second theft of a shared
 /// reward during the battle. A success suppresses the enemy's ordinary drops.
 pub(super) fn attempt(
     thief_level: u8,
     recipient_level: u8,
     boosted: bool,
     rewards: Option<&mut EnemyRewards>,
-    stolen_checks: &[ExtItemId],
+    credited_checks: &[ExtItemId],
     random: &mut SmallRng,
 ) -> Theft {
     let Some(rewards) = rewards else {
@@ -52,7 +52,7 @@ pub(super) fn attempt(
     };
     // All replacement slots of every copy carry the same check. A group
     // action can resolve several targets before the session receives credit.
-    if matches!(&first.item, RewardItem::Extension(id) if stolen_checks.contains(id)) {
+    if matches!(&first.item, RewardItem::Extension(id) if credited_checks.contains(id)) {
         return Theft::Nothing;
     }
     // The gate re-rolls the first steal slot with an always-passing threshold.

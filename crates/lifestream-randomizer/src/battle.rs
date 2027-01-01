@@ -4,8 +4,8 @@
 //! [`ExtItemKind::Check`] whose id is [`CHECK_ITEM_BASE`] plus the location id
 //! and whose name is the name of the item placed there. While a location is
 //! open, [`ExtraDrops`] grants its check item on victory for the formation,
-//! a defeated enemy or a skill an enemy used on the party. [`EnemySteals`]
-//! grants its check when a theft succeeds. [`ExtItemCredited`] records
+//! a defeated enemy or a skill an enemy used on the party. [`EnemyChecks`]
+//! grants checks for steals and Morph kills. [`ExtItemCredited`] records
 //! both kinds of check for delivery. Won boss battles count for the
 //! boss and group goals, also when boss locations are off.
 //!
@@ -32,7 +32,7 @@ use lifestream_app::game::encounter::EncounterRate;
 use lifestream_app::game::GameMemory;
 use lifestream_app::resource::ItemCatalog;
 use lifestream_battle::checks::{
-    BattleWon, CommandRules, EnemyItemRemovals, EnemyStatParameters, EnemySteals, ExtItemCredited,
+    BattleWon, CommandRules, EnemyChecks, EnemyItemRemovals, EnemyStatParameters, ExtItemCredited,
     ExtraDrops, FormationSwaps, GrowthParameters, LevelScaling, ScalingExemption,
 };
 use lifestream_field::map::FieldMapList;
@@ -141,7 +141,7 @@ pub(crate) fn sync_withheld_items(
     });
 }
 
-/// Registers the check items and sets victory rewards and steal slots for the session.
+/// Registers check items and sets victory, steal and Morph rewards for the session.
 ///
 /// Runs when the session starts or changes, and clears both when it ends.
 pub(crate) fn sync_battle_checks(
@@ -149,7 +149,7 @@ pub(crate) fn sync_battle_checks(
     definition: Res<RandomizerDefinition>,
     catalog: Option<ResMut<ItemCatalog>>,
     mut drops: ResMut<ExtraDrops>,
-    mut steals: ResMut<EnemySteals>,
+    mut checks: ResMut<EnemyChecks>,
     mut enemy_stats: ResMut<EnemyStatParameters>,
     mut active: Local<bool>,
 ) {
@@ -166,12 +166,12 @@ pub(crate) fn sync_battle_checks(
     let items = &mut catalog.0.extension_items;
     items.retain(|item| item.kind != ExtItemKind::Check);
     *drops = ExtraDrops::default();
-    *steals = EnemySteals::default();
+    *checks = EnemyChecks::default();
     enemy_stats.skill_costs.clear();
     let Some(session) = session else {
         return;
     };
-    steals.guaranteed = matches!(session.state.option(&definition.0, "steal_rate"),
+    checks.guaranteed = matches!(session.state.option(&definition.0, "steal_rate"),
         Some(OptionValue::Text(rate)) if rate == "guaranteed");
     for location in &definition.0.locations {
         let id = ExtItemId(CHECK_ITEM_BASE + location.id);
@@ -196,12 +196,17 @@ pub(crate) fn sync_battle_checks(
                         .insert(0x48 + u16::from(*index), RewardItem::Extension(id));
                 }
             }
-            Binding::EnemySteal(check) => {
+            Binding::EnemySteal(check) | Binding::EnemyMorph(check) => {
                 if !session.state.is_filled(location.id) {
                     continue;
                 }
+                let rewards = if location.kind == LocationKind::EnemyMorph {
+                    &mut checks.morphs
+                } else {
+                    &mut checks.steals
+                };
                 for enemy in &check.enemies {
-                    steals.checks.insert(*enemy, open.then_some(id));
+                    rewards.insert(*enemy, open.then_some(id));
                 }
             }
             Binding::Enemy(check) => {

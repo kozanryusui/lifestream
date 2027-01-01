@@ -155,6 +155,8 @@ impl ResultMessage {
     pub(crate) const SKILL_CHECK: usize = 0x100;
     /// Announces a successful theft with the extension item ID as its parameter.
     pub(crate) const STOLEN_CHECK: usize = 0x101;
+    /// Names the check item earned from a Morph kill.
+    pub(crate) const MORPH_CHECK: usize = 0x102;
 }
 
 /// Retains a hit's identity, display and authoritative boundary snapshots.

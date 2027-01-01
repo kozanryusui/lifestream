@@ -172,7 +172,7 @@ pub(super) fn land(
             target_stats.level,
             boosted,
             enemy.as_deref_mut(),
-            &inventory.stolen_checks,
+            &inventory.credited_checks,
             &mut random.rng,
         );
         let (entry, parameters) = match &theft {
@@ -188,7 +188,7 @@ pub(super) fn land(
             }
             Theft::Stolen(RewardItem::Extension(item)) => {
                 // Theft survives escape, so send credit before victory rewards.
-                inventory.stolen_checks.push(*item);
+                inventory.credited_checks.push(*item);
                 commands.write_message(ExtItemCredited { item: *item });
                 (ResultMessage::STOLEN_CHECK, vec![item.0])
             }
@@ -228,42 +228,53 @@ pub(super) fn land(
         && before.vitals.hp != 0
         && application.after.vitals.hp == 0;
     // A Morph kill takes the enemy's reward once and replaces its drops.
-    let morph = rewards
-        .get_mut(entity)
-        .ok()
-        .filter(|_| morphed)
-        .and_then(|mut enemy| {
-            let item = enemy.morph.take()?;
-            enemy.drops_suppressed = true;
-            Some(item)
-        });
-    if let Some(item) = morph {
-        let parameters = match &item {
-            RewardItem::Item(item) => {
-                if !inventory.add(item) {
-                    error!("Battle Morph could not store item {}", item.raw());
+    if let Some(mut enemy) = rewards.get_mut(entity).ok().filter(|_| morphed) {
+        let check = enemy
+            .morph_check
+            .take()
+            .filter(|id| !inventory.credited_checks.contains(id));
+        let morph = enemy.morph.take();
+        let transformed = check.is_some() || morph.is_some();
+        enemy.drops_suppressed |= transformed;
+        if let Some(item) = check {
+            inventory.credited_checks.push(item);
+            commands.write_message(ExtItemCredited { item });
+            messages.push(ResultMessage {
+                entry: ResultMessage::MORPH_CHECK,
+                parameters: vec![item.0],
+                duration: None,
+                delay: 0,
+                sound: false,
+            });
+        }
+        if let Some(item) = morph {
+            let parameters = match &item {
+                RewardItem::Item(item) => {
+                    if !inventory.add(item) {
+                        error!("Battle Morph could not store item {}", item.raw());
+                    }
+                    vec![u32::from(item.raw())]
                 }
-                vec![u32::from(item.raw())]
-            }
-            RewardItem::Materia(materia) => {
-                error!("Battle Morph into materia {materia:?} has no stock owner");
-                Vec::new()
-            }
-            // Morph rewards come from scene data, which holds no extension items.
-            RewardItem::Extension(item) => {
-                error!("Battle Morph into extension item {item:?} has no owner");
-                Vec::new()
-            }
-        };
-        messages.push(ResultMessage {
-            entry: 0x56,
-            parameters,
-            duration: None,
-            delay: 0,
-            sound: false,
-        });
+                RewardItem::Materia(materia) => {
+                    error!("Battle Morph into materia {materia:?} has no stock owner");
+                    Vec::new()
+                }
+                // Morph rewards come from scene data, which holds no extension items.
+                RewardItem::Extension(item) => {
+                    error!("Battle Morph into extension item {item:?} has no owner");
+                    Vec::new()
+                }
+            };
+            messages.push(ResultMessage {
+                entry: 0x56,
+                parameters,
+                duration: None,
+                delay: 0,
+                sound: false,
+            });
+        }
         // Long fades and modes from 17 keep their disappearance.
-        if let Ok(mut appearance) = appearances.get_mut(entity) {
+        if let Some(mut appearance) = appearances.get_mut(entity).ok().filter(|_| transformed) {
             if !matches!(
                 appearance.disappearance,
                 DisappearanceMode::LongFade | DisappearanceMode::Inactive { value: 17.. }

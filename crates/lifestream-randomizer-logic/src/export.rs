@@ -268,6 +268,7 @@ pub fn to_json(logic: &Logic) -> Value {
                     Binding::Battle(_) => "battle",
                     Binding::Enemy(_) => "enemy",
                     Binding::EnemySteal(_) => "enemy_steal",
+                    Binding::EnemyMorph(_) => "enemy_morph",
                     Binding::EnemySkill(_) => "enemy_skill",
                     Binding::Shop(_) => "shop",
                 },

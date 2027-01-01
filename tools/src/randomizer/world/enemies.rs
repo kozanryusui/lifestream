@@ -110,6 +110,8 @@ enum Slot {
 const ENEMY_LOCATION_BASE: u32 = 7000;
 /// Steal location IDs add the lowest enemy ID in the group to this base.
 const STEAL_LOCATION_BASE: u32 = 9000;
+/// Morph location IDs add the lowest enemy ID in the group to this base.
+const MORPH_LOCATION_BASE: u32 = 10000;
 
 /// Region of the enemy locations. The start region has an exit without a
 /// rule to it; the rule of each location decides the access.
@@ -472,8 +474,8 @@ impl Enemies {
     /// Returns the TOML text of the enemy locations.
     ///
     /// The enemies of the formations with the same name share a location in
-    /// region [`ENEMY_REGION`] for each of drops and steals. IDs add the lowest
-    /// enemy ID to [`ENEMY_LOCATION_BASE`] or [`STEAL_LOCATION_BASE`].
+    /// region [`ENEMY_REGION`] for each of drops, steals and Morph rewards.
+    /// IDs add the lowest enemy ID to the base of each location kind.
     /// `pools` holds the pool rule by location key; every location also needs
     /// [`RANDOM_BATTLES`]. Unbeatable enemies only have a steal.
     /// Fails when an unbeatable enemy names no
@@ -530,6 +532,8 @@ impl Enemies {
         let mut steals = String::from(
             "\n# Steal checks use 9000 plus the lowest enemy ID and require a theft command.\n",
         );
+        let mut morphs =
+            String::from("\n# Morph checks require a finishing blow on a defeatable enemy.\n");
         for (lowest, name, enemies) in checks {
             let slug: String = name
                 .to_lowercase()
@@ -572,6 +576,16 @@ impl Enemies {
                     quote(&rule),
                     quote(&pool),
                 ));
+                let morph_id = MORPH_LOCATION_BASE + u32::from(lowest);
+                morphs.push_str(&format!(
+                    "\n[[location]]\nkey = {}\nid = {morph_id}\nname = {}\nregion = {}\nkind = \"enemy_morph\"\n\
+                     requires = {}\nbinding = {{ enemy_morph = {{ enemies = [{ids}] }} }}\npool = {}\n",
+                    quote(&format!("morph_{slug}")),
+                    quote(&format!("Morph: {name}")),
+                    quote(ENEMY_REGION),
+                    quote(&format!("({rule}) & (morph | master_command)")),
+                    quote(&pool),
+                ));
             }
             let steal_id = STEAL_LOCATION_BASE + u32::from(lowest);
             steals.push_str(&format!(
@@ -585,6 +599,7 @@ impl Enemies {
             ));
         }
         text.push_str(&steals);
+        text.push_str(&morphs);
         Ok(text)
     }
 }

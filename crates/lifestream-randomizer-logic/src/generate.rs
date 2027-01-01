@@ -86,6 +86,7 @@ pub fn kind_enabled(options: &HashMap<&str, OptionValue>, kind: &LocationKind) -
         LocationKind::Boss => toggle(options, "locations_boss"),
         LocationKind::Enemy => toggle(options, "locations_enemy"),
         LocationKind::EnemySteal => toggle(options, "locations_enemy_steals"),
+        LocationKind::EnemyMorph => toggle(options, "locations_enemy_morphs"),
         LocationKind::EnemySkill => toggle(options, "locations_enemy_skills"),
         LocationKind::Shop => toggle(options, "locations_shop"),
         LocationKind::Minigame => false,

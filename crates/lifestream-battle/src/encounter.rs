@@ -7,7 +7,7 @@
 
 use super::{
     catalog::{self, BattleCatalog, FormationId, FormationMode},
-    checks::{EnemyStatParameters, EnemySteals, FormationSwaps},
+    checks::{EnemyChecks, EnemyStatParameters, FormationSwaps},
     entry::{self, EntryOptions},
     outcome::reward::{RewardItem, StealChance},
     state::{BattleDuration, BattleRequest, BattleSession, EncounterFailed, EncounterRequest},
@@ -36,7 +36,7 @@ pub(super) fn prepare(
     catalog: Res<ItemCatalog>,
     enemy_stats: Res<EnemyStatParameters>,
     swaps: Res<FormationSwaps>,
-    steals: Res<EnemySteals>,
+    checks: Res<EnemyChecks>,
     mut random: ResMut<GameRandom>,
     mut requests: MessageWriter<BattleRequest>,
     mut failures: MessageWriter<EncounterFailed>,
@@ -119,7 +119,14 @@ pub(super) fn prepare(
                 // items before equipment removal can discard any slot rates.
                 if encounter.rules.random {
                     for member in &mut view.combat.members {
-                        let Some(check) = steals.checks.get(&member.enemy) else {
+                        if let Some(check) = checks.morphs.get(&member.enemy) {
+                            member.rewards.morph_check = *check;
+                            // Ghost Ship also gives the Guide Book for the Kalm traveler.
+                            if member.enemy != 246 {
+                                member.rewards.morph = None;
+                            }
+                        }
+                        let Some(check) = checks.steals.get(&member.enemy) else {
                             continue;
                         };
                         let slots = &mut member.rewards.steals;
@@ -127,7 +134,7 @@ pub(super) fn prepare(
                             slots.clear();
                             continue;
                         };
-                        if steals.guaranteed || slots.is_empty() {
+                        if checks.guaranteed || slots.is_empty() {
                             slots.clear();
                             slots.push(StealChance {
                                 item: RewardItem::Extension(*id),

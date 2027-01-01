@@ -2609,6 +2609,7 @@ effect = { item = 250 }
 key = "morph"
 id = 2040
 name = "Morph Materia"
+start = "option.locations_enemy_morphs & option.morph_start_materia"
 # Morphing the Ghost Ship gives the Guide Book of the Kalm traveller trade.
 categories = ["progression"]
 effect = { materia = 40 }

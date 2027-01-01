@@ -244,7 +244,7 @@ fn check_battles(vfs: &VFS, definition: &Definition, problems: &mut Vec<String>)
                     location.key
                 ));
             }
-            Binding::Enemy(check) | Binding::EnemySteal(check) => {
+            Binding::Enemy(check) | Binding::EnemySteal(check) | Binding::EnemyMorph(check) => {
                 for enemy in check
                     .enemies
                     .iter()

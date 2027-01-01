@@ -12,6 +12,7 @@ use crate::{
     combatant::{enemy::EnemyMember, reward::RewardFactors, state::AiActor, status::StatusState},
     random::BattleRandom,
 };
+use lifestream_state::catalog::ExtItemId;
 
 use anyhow::{Context as ContextExt, Result};
 use bevy::prelude::*;
@@ -56,6 +57,8 @@ pub(crate) struct EnemyRewards {
     pub steals: Vec<StealChance>,
     /// Definition-owned Morph reward, taken when a Morph kill grants it.
     pub morph: Option<RewardItem>,
+    /// Check credited when Morph deals the finishing blow.
+    pub morph_check: Option<ExtItemId>,
     /// Steal or Morph bookkeeping suppresses drops while retaining monetary and growth rewards.
     ///
     /// A successful steal or Morph reward sets it, which also blocks further steals from this enemy.

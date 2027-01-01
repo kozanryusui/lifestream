@@ -26,7 +26,7 @@
 //!
 //! `locations/enemies.generated.toml` comes from the same command as well.
 //! Enemies with the same name share a steal location and, when they can
-//! be defeated, a drop location.
+//! be defeated, separate drop and Morph locations.
 //!
 //! Every item and location has a stable numeric `id`, which is also its
 //! Archipelago id, and a `key` that rules and patches use. Ids are arranged
@@ -50,6 +50,7 @@
 //! | Locations | 7000 + lowest enemy id | Enemy drops |
 //! | Locations | 8000 + skill index | Enemy Skills |
 //! | Locations | 9000 + lowest enemy id | Enemy steals |
+//! | Locations | 10000 + lowest enemy id | Enemy Morphs |
 
 use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
@@ -515,6 +516,8 @@ pub enum LocationKind {
     Enemy,
     /// First successful theft from an enemy in a random encounter.
     EnemySteal,
+    /// First finishing blow with Morph in a random encounter.
+    EnemyMorph,
     /// First victory after an enemy uses the skill on the party.
     EnemySkill,
     /// Single-purchase shop slots.
@@ -531,6 +534,7 @@ impl LocationKind {
             Self::Boss => "boss",
             Self::Enemy => "enemy",
             Self::EnemySteal => "enemy_steal",
+            Self::EnemyMorph => "enemy_morph",
             Self::EnemySkill => "enemy_skill",
             Self::Shop => "shop",
             Self::Minigame => "minigame",
@@ -633,6 +637,8 @@ pub enum Binding {
     Enemy(EnemyCheck),
     /// A successful theft from any enemy in the group.
     EnemySteal(EnemyCheck),
+    /// A finishing blow with Morph on any member of the group.
+    EnemyMorph(EnemyCheck),
     /// Enemy Skill index from 0 to 23 in the materia menu.
     EnemySkill(u8),
     /// A shop purchase.

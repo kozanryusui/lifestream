@@ -316,13 +316,21 @@ pub(crate) fn overlay(world: &mut World, message: &ResultMessage, frames: u16) -
 /// Expands a kernel battle text entry with the message parameters and actor names.
 fn expand(world: &mut World, message: &ResultMessage) -> Result<Vec<Character>> {
     let mut parameters = message.parameters.iter();
-    if message.entry == ResultMessage::STOLEN_CHECK {
-        let id = ExtItemId(*parameters.next().context("missing stolen check ID")?);
+    if matches!(
+        message.entry,
+        ResultMessage::STOLEN_CHECK | ResultMessage::MORPH_CHECK
+    ) {
+        let id = ExtItemId(*parameters.next().context("missing battle check ID")?);
         let item = world
             .get_resource::<ItemCatalog>()
             .and_then(|catalog| catalog.0.extension_item(&id))
-            .context("missing stolen check item")?;
-        let mut characters = GameText::<Field>::from_str_lossy("Stole ".to_string()).text;
+            .context("missing battle check item")?;
+        let prefix = if message.entry == ResultMessage::STOLEN_CHECK {
+            "Stole "
+        } else {
+            "Morphed into "
+        };
+        let mut characters = GameText::<Field>::from_str_lossy(prefix.to_string()).text;
         characters.extend_from_slice(&item.name);
         return Ok(characters);
     }

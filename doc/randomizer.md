@@ -80,6 +80,12 @@ party members.
   - Regular rolls each original steal slot until one succeeds. Enemies
     with no steal slots always give the reward on the first attempt.
     Guaranteed makes every eligible theft succeed.
+- Enemy Morphs gives a separate reward the first time Morph deals the
+  finishing blow to each eligible enemy type in random encounters, even
+  if it normally gives no item. You keep the check if you escape.
+  Ghost Ship still gives the Guide Book. Scripted battles keep their
+  usual Morph rewards.
+  - Start with Materia puts Morph materia in your inventory.
 - Enemy Skills adds a check for each of the 24 skills. Win after an enemy
   uses the skill on the party to claim the reward. A battle message marks
   the first contact. The target needs no Enemy Skill materia. Select the

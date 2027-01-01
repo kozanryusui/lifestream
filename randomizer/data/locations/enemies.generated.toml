@@ -4284,3 +4284,2135 @@ kind = "enemy_steal"
 requires = "(event.enemy_364) & (steal | master_command)"
 binding = { enemy_steal = { enemies = [364] } }
 pool = "option.encounter_rate >= 1"
+
+# Morph checks require a finishing blow on a defeatable enemy.
+
+[[location]]
+key = "morph_mp"
+id = 10016
+name = "Morph: MP"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_16) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [16] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_guard_hound"
+id = 10017
+name = "Morph: Guard Hound"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_17) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [17] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_mono_drive"
+id = 10018
+name = "Morph: Mono Drive"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_18) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [18] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_grunt"
+id = 10019
+name = "Morph: Grunt"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_19) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [19] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_1st_ray"
+id = 10020
+name = "Morph: 1st Ray"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_20) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [20] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_sweeper"
+id = 10021
+name = "Morph: Sweeper"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_21) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [21] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_grashtrike"
+id = 10023
+name = "Morph: Grashtrike"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_23) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [23] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "morph_rocket_launcher"
+id = 10024
+name = "Morph: Rocket Launcher"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_24 | event.enemy_245) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [24, 245] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_whole_eater"
+id = 10025
+name = "Morph: Whole Eater"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_25) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [25] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_chuse_tank"
+id = 10026
+name = "Morph: Chuse Tank"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_26) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [26] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "morph_blugu"
+id = 10027
+name = "Morph: Blugu"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_27) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [27] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "morph_hedgehog_pie"
+id = 10028
+name = "Morph: Hedgehog Pie"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_28) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [28] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_smogger"
+id = 10029
+name = "Morph: Smogger"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_29) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [29] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "morph_special_combatant"
+id = 10030
+name = "Morph: Special Combatant"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_30) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [30] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "morph_blood_taste"
+id = 10031
+name = "Morph: Blood Taste"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_31) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [31] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "morph_proto_machinegun"
+id = 10032
+name = "Morph: Proto Machinegun"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_32) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [32] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "morph_vice"
+id = 10034
+name = "Morph: Vice"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_34) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [34] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_sahagin"
+id = 10038
+name = "Morph: Sahagin"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_38) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [38] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_ceasar"
+id = 10039
+name = "Morph: Ceasar"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_39) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [39] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_eligor"
+id = 10040
+name = "Morph: Eligor"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_40) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [40] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_ghost"
+id = 10041
+name = "Morph: Ghost"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_41) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [41] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_cripshay"
+id = 10042
+name = "Morph: Cripshay"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_42) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [42] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_deenglow"
+id = 10043
+name = "Morph: Deenglow"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_43) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [43] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_hell_house"
+id = 10044
+name = "Morph: Hell House"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_44 | event.enemy_45) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [44, 45] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_aero_combatant"
+id = 10046
+name = "Morph: Aero Combatant"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_46 | event.enemy_47) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [46, 47] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "morph_warning_board"
+id = 10050
+name = "Morph: Warning Board"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_50) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [50] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_machine_gun"
+id = 10051
+name = "Morph: Machine Gun"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_51) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [51] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_laser_cannon"
+id = 10052
+name = "Morph: Laser Cannon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_52) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [52] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_hammer_blaster"
+id = 10053
+name = "Morph: Hammer Blaster"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_53) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [53] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_sword_dance"
+id = 10055
+name = "Morph: Sword Dance"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_55) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [55] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_soldier_3rd"
+id = 10056
+name = "Morph: SOLDIER:3rd"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_56) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [56] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_mighty_grunt"
+id = 10057
+name = "Morph: Mighty Grunt"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_57 | event.enemy_58) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [57, 58] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_moth_slasher"
+id = 10059
+name = "Morph: Moth Slasher"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_59) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [59] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grenade_combatant"
+id = 10060
+name = "Morph: Grenade Combatant"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_60) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [60] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_brain_pod"
+id = 10061
+name = "Morph: Brain Pod"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_61) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [61] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_vargid_police"
+id = 10062
+name = "Morph: Vargid Police"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_62) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [62] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_zenene"
+id = 10063
+name = "Morph: Zenene"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_63) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [63] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_devil_ride"
+id = 10072
+name = "Morph: Devil Ride"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_72) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [72] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_custom_sweeper"
+id = 10073
+name = "Morph: Custom Sweeper"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_73) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [73] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_kalm_fang"
+id = 10074
+name = "Morph: Kalm Fang"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_74) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [74] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_prowler"
+id = 10075
+name = "Morph: Prowler"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_75) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [75] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_elfadunk"
+id = 10076
+name = "Morph: Elfadunk"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_76) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [76] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_mu"
+id = 10077
+name = "Morph: Mu"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_77) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [77] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_mandragora"
+id = 10079
+name = "Morph: Mandragora"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_79) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [79] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_levrikon"
+id = 10080
+name = "Morph: Levrikon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_80) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [80] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_madouge"
+id = 10082
+name = "Morph: Madouge"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_82) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [82] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_crawler"
+id = 10083
+name = "Morph: Crawler"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_83) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [83] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_ark_dragon"
+id = 10084
+name = "Morph: Ark Dragon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_84) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [84] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_castanets"
+id = 10085
+name = "Morph: Castanets"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_85) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [85] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_zemzelett"
+id = 10086
+name = "Morph: Zemzelett"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_86) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [86] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_nerosuferoth"
+id = 10087
+name = "Morph: Nerosuferoth"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_87) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [87] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_hell_rider_vr2"
+id = 10088
+name = "Morph: Hell Rider VR2"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_88) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [88] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_formula"
+id = 10089
+name = "Morph: Formula"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_89) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [89] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_capparwire"
+id = 10090
+name = "Morph: Capparwire"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_90) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [90] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_scrutin_eye"
+id = 10093
+name = "Morph: Scrutin Eye"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_93) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [93] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_marine"
+id = 10094
+name = "Morph: Marine"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_94) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [94] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grangalan"
+id = 10096
+name = "Morph: Grangalan"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_96) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [96] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grangalan_jr"
+id = 10097
+name = "Morph: Grangalan Jr."
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_97) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [97] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grangalan_jr_jr"
+id = 10098
+name = "Morph: Grangalan Jr.Jr."
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_98) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [98] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_beachplug"
+id = 10099
+name = "Morph: Beachplug"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_99) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [99] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_search_crown"
+id = 10100
+name = "Morph: Search Crown"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_100) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [100] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_needle_kiss"
+id = 10101
+name = "Morph: Needle Kiss"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_101) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [101] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bloatfloat"
+id = 10102
+name = "Morph: Bloatfloat"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_102) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [102] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bagnadrana"
+id = 10103
+name = "Morph: Bagnadrana"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_103) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [103] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_cokatolis"
+id = 10104
+name = "Morph: Cokatolis"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_104) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [104] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bomb"
+id = 10105
+name = "Morph: Bomb"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_105) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [105] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_death_claw"
+id = 10106
+name = "Morph: Death Claw"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_106) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [106] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_2_faced"
+id = 10107
+name = "Morph: 2-Faced"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_107) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [107] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bandit"
+id = 10108
+name = "Morph: Bandit"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_108) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [108] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bullmotor"
+id = 10109
+name = "Morph: Bullmotor"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_109) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [109] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_land_worm"
+id = 10110
+name = "Morph: Land Worm"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_110) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [110] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_spencer"
+id = 10113
+name = "Morph: Spencer"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_113) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [113] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_joker"
+id = 10114
+name = "Morph: Joker"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_114) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [114] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_flapbeat"
+id = 10115
+name = "Morph: Flapbeat"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_115) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [115] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_harpy"
+id = 10116
+name = "Morph: Harpy"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_116) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [116] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grand_horn"
+id = 10117
+name = "Morph: Grand Horn"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_117) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [117] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_gagighandi"
+id = 10118
+name = "Morph: Gagighandi"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_118) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [118] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_touch_me"
+id = 10119
+name = "Morph: Touch Me"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_119) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [119] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_crown_lance"
+id = 10120
+name = "Morph: Crown Lance"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_120) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [120] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_flower_prong"
+id = 10121
+name = "Morph: Flower Prong"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_121 | event.enemy_122 | event.enemy_123) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [121, 122, 123] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_slaps"
+id = 10124
+name = "Morph: Slaps"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_124) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [124] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_kimara_bug"
+id = 10125
+name = "Morph: Kimara Bug"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_125) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [125] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_heavy_tank"
+id = 10126
+name = "Morph: Heavy Tank"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_126) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [126] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_skeeskee"
+id = 10129
+name = "Morph: Skeeskee"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_129) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [129] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_griffin"
+id = 10130
+name = "Morph: Griffin"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_130) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [130] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_golem"
+id = 10131
+name = "Morph: Golem"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_131) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [131] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bagrisk"
+id = 10132
+name = "Morph: Bagrisk"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_132) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [132] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_desert_sahagin"
+id = 10133
+name = "Morph: Desert Sahagin"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_133) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [133] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_gi_spector"
+id = 10134
+name = "Morph: Gi Spector"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_134) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [134] } }
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
+
+[[location]]
+key = "morph_sneaky_step"
+id = 10135
+name = "Morph: Sneaky Step"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_135) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [135] } }
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
+
+[[location]]
+key = "morph_heg"
+id = 10136
+name = "Morph: Heg"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_136) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [136] } }
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
+
+[[location]]
+key = "morph_nibel_wolf"
+id = 10140
+name = "Morph: Nibel Wolf"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_140) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [140] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_velcher_task"
+id = 10141
+name = "Morph: Velcher Task"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_141) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [141] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bahba_velamyu"
+id = 10142
+name = "Morph: Bahba Velamyu"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_142) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [142] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_valron"
+id = 10143
+name = "Morph: Valron"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_143) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [143] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_battery_cap"
+id = 10144
+name = "Morph: Battery Cap"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_144) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [144] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_mirage"
+id = 10145
+name = "Morph: Mirage"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_145) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [145] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_dorky_face"
+id = 10146
+name = "Morph: Dorky Face"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_146) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [146] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_jersey"
+id = 10147
+name = "Morph: Jersey"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_147) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [147] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_black_bat"
+id = 10148
+name = "Morph: Black Bat"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_148) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [148] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_ghirofelgo"
+id = 10149
+name = "Morph: Ghirofelgo"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_149) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [149] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_ying"
+id = 10151
+name = "Morph: Ying"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_151) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [151] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_yang"
+id = 10152
+name = "Morph: Yang"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_152) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [152] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_dragon"
+id = 10157
+name = "Morph: Dragon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_157) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [157] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_sonic_speed"
+id = 10158
+name = "Morph: Sonic Speed"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_158) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [158] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_twin_brain"
+id = 10159
+name = "Morph: Twin Brain"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_159) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [159] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_zuu"
+id = 10160
+name = "Morph: Zuu"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_160) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [160] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_kyuvilduns"
+id = 10161
+name = "Morph: Kyuvilduns"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_161) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [161] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_screamer"
+id = 10162
+name = "Morph: Screamer"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_162) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [162] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_thunderbird"
+id = 10167
+name = "Morph: Thunderbird"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_167) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [167] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_razor_weed"
+id = 10168
+name = "Morph: Razor Weed"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_168) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [168] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_edgehead"
+id = 10169
+name = "Morph: Edgehead"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_169) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [169] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bizarre_bug"
+id = 10170
+name = "Morph: Bizarre Bug"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_170) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [170] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_tail_vault"
+id = 10171
+name = "Morph: Tail Vault"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_171) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [171] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_adamantaimai"
+id = 10172
+name = "Morph: Adamantaimai"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_172) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [172] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_foulander"
+id = 10174
+name = "Morph: Foulander"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_174) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [174] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_garuda"
+id = 10175
+name = "Morph: Garuda"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_175) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [175] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_jayjujayme"
+id = 10176
+name = "Morph: Jayjujayme"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_176) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [176] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_under_lizard"
+id = 10185
+name = "Morph: Under Lizard"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_185) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [185] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_kelzmelzer"
+id = 10186
+name = "Morph: Kelzmelzer"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_186) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [186] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_dual_horn"
+id = 10187
+name = "Morph: Dual Horn"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_187) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [187] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_tonadu"
+id = 10188
+name = "Morph: Tonadu"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_188) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [188] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_toxic_frog"
+id = 10189
+name = "Morph: Toxic Frog"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_189) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [189] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_doorbull"
+id = 10191
+name = "Morph: Doorbull"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_191) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [191] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_ancient_dragon"
+id = 10192
+name = "Morph: Ancient Dragon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_192) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [192] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_vlakorados"
+id = 10197
+name = "Morph: Vlakorados"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_197) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [197] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_trickplay"
+id = 10198
+name = "Morph: Trickplay"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_198) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [198] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_boundfat"
+id = 10200
+name = "Morph: Boundfat"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_200) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [200] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_malldancer"
+id = 10201
+name = "Morph: Malldancer"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_201) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [201] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grimguard"
+id = 10202
+name = "Morph: Grimguard"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_202) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [202] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_hungry"
+id = 10203
+name = "Morph: Hungry"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_203) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [203] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_acrophies"
+id = 10204
+name = "Morph: Acrophies"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_204) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [204] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_ice_golem"
+id = 10205
+name = "Morph: Ice Golem"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_205) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [205] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_shred"
+id = 10206
+name = "Morph: Shred"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_206) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [206] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_lessaloploth"
+id = 10207
+name = "Morph: Lessaloploth"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_207) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [207] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_frozen_nail"
+id = 10208
+name = "Morph: Frozen Nail"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_208) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [208] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_jumping"
+id = 10209
+name = "Morph: Jumping"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_209) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [209] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_snow"
+id = 10210
+name = "Morph: Snow"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_210) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [210] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bandersnatch"
+id = 10211
+name = "Morph: Bandersnatch"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_211) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [211] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_magnade"
+id = 10212
+name = "Morph: Magnade"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_212) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [212] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_malboro"
+id = 10215
+name = "Morph: Malboro"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_215) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [215] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_blue_dragon"
+id = 10216
+name = "Morph: Blue Dragon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_216) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [216] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_headbomber"
+id = 10218
+name = "Morph: Headbomber"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_218) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [218] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_stilva"
+id = 10219
+name = "Morph: Stilva"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_219) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [219] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_zolokalter"
+id = 10220
+name = "Morph: Zolokalter"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_220) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [220] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_evilhead"
+id = 10221
+name = "Morph: Evilhead"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_221) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [221] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_cuahl"
+id = 10222
+name = "Morph: Cuahl"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_222) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [222] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_gigas"
+id = 10223
+name = "Morph: Gigas"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_223) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [223] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grenade"
+id = 10224
+name = "Morph: Grenade"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_224) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [224] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_gremlin"
+id = 10225
+name = "Morph: Gremlin"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_225) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [225] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_ironite"
+id = 10226
+name = "Morph: Ironite"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_226) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [226] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_sculpture"
+id = 10227
+name = "Morph: Sculpture"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_227) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [227] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_wind_wing"
+id = 10230
+name = "Morph: Wind Wing"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_230) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [230] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_dragon_rider"
+id = 10231
+name = "Morph: Dragon Rider"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_231) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [231] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_killbin"
+id = 10232
+name = "Morph: Killbin"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_232) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [232] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_roulette_cannon"
+id = 10235
+name = "Morph: Roulette Cannon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_235) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [235] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_soldier_2nd"
+id = 10237
+name = "Morph: SOLDIER:2nd"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_237) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [237] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_death_machine"
+id = 10238
+name = "Morph: Death Machine"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_238) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [238] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_slalom"
+id = 10239
+name = "Morph: Slalom"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_239) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [239] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_scissors"
+id = 10240
+name = "Morph: Scissors"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_240) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [240] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_scissors_upper"
+id = 10241
+name = "Morph: Scissors(Upper)"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_241) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [241] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_scissors_lower"
+id = 10242
+name = "Morph: Scissors(Lower)"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_242) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [242] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_guard_system"
+id = 10243
+name = "Morph: Guard System"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_243) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [243] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_quick_machine_gun"
+id = 10244
+name = "Morph: Quick Machine Gun"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_244) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [244] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_ghost_ship"
+id = 10246
+name = "Morph: Ghost Ship"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_246) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [246] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_corvette"
+id = 10247
+name = "Morph: Corvette"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_247) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [247] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_diver_nest"
+id = 10248
+name = "Morph: Diver Nest"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_248) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [248] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_senior_grunt"
+id = 10252
+name = "Morph: Senior Grunt"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_252) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [252] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_hard_attacker"
+id = 10253
+name = "Morph: Hard Attacker"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_253) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [253] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_guardian"
+id = 10254
+name = "Morph: Guardian"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_254) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [254] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_gun_carrier"
+id = 10257
+name = "Morph: Gun Carrier"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_257) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [257] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_rilfsak"
+id = 10261
+name = "Morph: Rilfsak"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_261) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [261] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_diablo"
+id = 10262
+name = "Morph: Diablo"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_262) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [262] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_epiolnis"
+id = 10263
+name = "Morph: Epiolnis"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_263) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [263] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_serpent"
+id = 10268
+name = "Morph: Serpent"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_268) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [268] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_poodler"
+id = 10269
+name = "Morph: Poodler"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_269) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [269] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_bad_rap"
+id = 10270
+name = "Morph: Bad Rap"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_270) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [270] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_unknown"
+id = 10271
+name = "Morph: Unknown"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_271) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [271] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_unknown_3"
+id = 10272
+name = "Morph: Unknown 3"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_272) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [272] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_unknown_2"
+id = 10273
+name = "Morph: Unknown 2"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_273) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [273] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_hippogriff"
+id = 10276
+name = "Morph: Hippogriff"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_276) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [276] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_head_hunter"
+id = 10277
+name = "Morph: Head Hunter"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_277) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [277] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_spiral"
+id = 10278
+name = "Morph: Spiral"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_278) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [278] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_crysales"
+id = 10279
+name = "Morph: Crysales"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_279) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [279] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_sea_worm"
+id = 10280
+name = "Morph: Sea Worm"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_280) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [280] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_behemoth"
+id = 10285
+name = "Morph: Behemoth"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_285) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [285] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_cromwell"
+id = 10286
+name = "Morph: Cromwell"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_286) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [286] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_manhole"
+id = 10287
+name = "Morph: Manhole"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_287) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [287] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_crazy_saw"
+id = 10289
+name = "Morph: Crazy Saw"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_289) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [289] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_shadow_maker"
+id = 10290
+name = "Morph: Shadow Maker"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_290) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [290] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grosspanzer_big"
+id = 10291
+name = "Morph: Grosspanzer·Big"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_291) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [291] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grosspanzer_small"
+id = 10292
+name = "Morph: Grosspanzer·Small"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_292) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [292] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_grosspanzer_mobile"
+id = 10293
+name = "Morph: Grosspanzer·Mobile"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_293) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [293] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_gargoyle"
+id = 10294
+name = "Morph: Gargoyle"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_294 | event.enemy_295) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [294, 295] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_soldier_1st"
+id = 10301
+name = "Morph: SOLDIER:1st"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_301) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [301] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_xcannon"
+id = 10302
+name = "Morph: XCannon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_302) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [302] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_maximum_kimaira"
+id = 10304
+name = "Morph: Maximum Kimaira"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_304) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [304] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_magic_pot"
+id = 10310
+name = "Morph: Magic Pot"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_310) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [310] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_christopher"
+id = 10311
+name = "Morph: Christopher"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_311) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [311] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_gighee"
+id = 10312
+name = "Morph: Gighee"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_312) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [312] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_king_behemoth"
+id = 10313
+name = "Morph: King Behemoth"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_313) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [313] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_allemagne"
+id = 10314
+name = "Morph: Allemagne"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_314) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [314] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_dragon_zombie"
+id = 10315
+name = "Morph: Dragon Zombie"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_315) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [315] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_armored_golem"
+id = 10316
+name = "Morph: Armored Golem"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_316) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [316] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_master_tonberry"
+id = 10317
+name = "Morph: Master Tonberry"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_317) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [317] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_pollensalta"
+id = 10318
+name = "Morph: Pollensalta"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_318) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [318] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_mover"
+id = 10319
+name = "Morph: Mover"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_319) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [319] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_parasite"
+id = 10321
+name = "Morph: Parasite"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_321) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [321] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_dark_dragon"
+id = 10322
+name = "Morph: Dark Dragon"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_322) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [322] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_death_dealer"
+id = 10323
+name = "Morph: Death Dealer"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_323) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [323] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_cactuer"
+id = 10337
+name = "Morph: Cactuer"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_337) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [337] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_goblin"
+id = 10338
+name = "Morph: Goblin"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_338) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [338] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "morph_cactuar"
+id = 10364
+name = "Morph: Cactuar"
+region = "random_encounters"
+kind = "enemy_morph"
+requires = "(event.enemy_364) & (morph | master_command)"
+binding = { enemy_morph = { enemies = [364] } }
+pool = "option.encounter_rate >= 1"

@@ -436,6 +436,24 @@ value_help = ["Roll each original steal slot until one succeeds.", "Every steal 
 default = "regular"
 
 [[option]]
+key = "locations_enemy_morphs"
+name = "Enemy Morphs"
+page = "locations"
+help = "Defeat an enemy with Morph for a reward once per enemy type in random encounters."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "morph_start_materia"
+name = "Start with Materia"
+page = "locations"
+help = "Start with Morph materia in the inventory."
+visible = "option.locations_enemy_morphs"
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
 key = "locations_enemy_skills"
 name = "Enemy Skills"
 page = "locations"

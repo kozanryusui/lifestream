@@ -97,6 +97,7 @@ pub(super) fn prepare(
             ap: definition.ap,
             drops,
             steals,
+            morph_check: None,
             morph: definition.morph.as_ref().map(reward_item).transpose()?,
             drops_suppressed: false,
             stolen_item: None,

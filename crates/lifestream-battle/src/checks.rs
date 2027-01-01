@@ -9,8 +9,8 @@
 //! | [`FormationSwaps`] | Formations that start in place of requested ones, on the requested stage |
 //! | [`LimitLearning`] | Whether battles teach Limits from kills and uses |
 //! | [`BattleStatusRequest`] | Changes the condition of the party during a battle |
-//! | [`EnemySteals`] | Replaces steal slots in random encounters |
-//! | [`ExtItemCredited`] | Reports an extension item credited during theft or at the result screen |
+//! | [`EnemyChecks`] | Replaces steals and Morph rewards in random encounters |
+//! | [`ExtItemCredited`] | Reports a check during combat or at the result screen |
 //! | [`BattleWon`] | Reports a won battle with its formation |
 //!
 //! The randomizer uses them for boss and enemy checks, its boss and enemy shuffles and
@@ -270,22 +270,23 @@ impl Default for LimitLearning {
     }
 }
 
-/// Selects replacement steals for random encounters in the active session.
+/// Selects steal and Morph rewards for random encounters in the active session.
 ///
-/// The randomizer supplies the checks before encounter preparation. A
-/// scripted fight keeps its steal slots even when it uses the same enemy.
+/// The randomizer fills the maps before encounter preparation. A taken check
+/// has no item. Scripted battles and enemies outside each map keep their rewards.
 #[derive(Resource, Default)]
-pub struct EnemySteals {
-    /// Maps enemy IDs to open check items. A taken check has no item.
-    /// Enemies outside the map keep their original slots.
-    pub checks: HashMap<u16, Option<ExtItemId>>,
+pub struct EnemyChecks {
+    /// Maps enemy IDs to steal checks.
+    pub steals: HashMap<u16, Option<ExtItemId>>,
+    /// Maps enemy IDs to Morph checks.
+    pub morphs: HashMap<u16, Option<ExtItemId>>,
     /// Makes every replacement steal succeed regardless of slot rates.
     pub guaranteed: bool,
 }
 
-/// Reports an extension item credited by a theft or confirmed spoils.
+/// Reports an extension item credited during combat or from confirmed spoils.
 ///
-/// The owner records the check when the theft succeeds, even if the party
+/// The owner records successful steals and Morph kills even if the party
 /// later escapes. The result screen reports victory rewards on confirmation.
 #[derive(Message, Debug, Clone)]
 pub struct ExtItemCredited {
