@@ -34,7 +34,7 @@ const ROW_STEP: i16 = 36;
 /// Indent of a row label per indent step, in native menu pixels.
 const INDENT_STEP: i16 = 28;
 /// Number of rows that fit below the page line.
-const VISIBLE_ROWS: usize = 10;
+pub(super) const VISIBLE_ROWS: usize = 10;
 /// X of the values in native menu pixels.
 const VALUE_X: i16 = 400;
 /// Centers of the scroll arrows in low-resolution logical pixels: the screen

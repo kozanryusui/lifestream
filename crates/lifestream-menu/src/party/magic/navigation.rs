@@ -16,7 +16,7 @@ pub(super) fn grid(input: &PlayerInput, state: &mut MagicMenuState, cell_count: 
         count: cell_count,
         columns: if state.category == 0 { 3 } else { 2 },
         visible_rows: 7,
-        page: None,
+        page: Some(if state.category == 0 { 21 } else { 14 }),
         horizontal: true,
         horizontal_first: false,
         top: TopRow::Stay,

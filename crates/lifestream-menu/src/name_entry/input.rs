@@ -68,13 +68,13 @@ pub(crate) fn name_entry_handle_input(
     let mut cursor_changed = false;
     let mut name_buffer_changed = false;
     let mut sound_effect = None;
-    if player_input.was_pressed(InputButton::Up) {
+    if player_input.was_pressed_or_repeated(InputButton::Up) {
         cursor_changed = state.move_up();
-    } else if player_input.was_pressed(InputButton::Down) {
+    } else if player_input.was_pressed_or_repeated(InputButton::Down) {
         cursor_changed = state.move_down();
-    } else if player_input.was_pressed(InputButton::Left) {
+    } else if player_input.was_pressed_or_repeated(InputButton::Left) {
         cursor_changed = state.move_left();
-    } else if player_input.was_pressed(InputButton::Right) {
+    } else if player_input.was_pressed_or_repeated(InputButton::Right) {
         cursor_changed = state.move_right();
     } else if player_input.was_pressed(InputButton::Start) {
         cursor_changed =

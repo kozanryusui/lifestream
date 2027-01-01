@@ -96,25 +96,36 @@ impl ScrollList {
         } else {
             None
         };
-        let page = shape.page.and_then(|page| {
-            if pressed(InputButton::PagePrevious) {
-                Some(selected.saturating_sub(page))
-            } else if pressed(InputButton::PageNext) {
-                Some(self.down(shape, page))
-            } else {
-                None
-            }
-        });
-        let destination = match shape.horizontal_first {
+        let direction = match shape.horizontal_first {
             true => horizontal.or(vertical),
             false => vertical.or(horizontal),
-        }
-        .or(page)?;
+        };
+        let previous = self.first;
+        let destination = if let Some(cell) = direction {
+            cell
+        } else {
+            // Move the window by whole rows so a partial last page keeps
+            // the cursor in its visible row and column where possible.
+            let rows = shape.page? / columns;
+            let last = shape
+                .count
+                .div_ceil(columns)
+                .saturating_sub(shape.visible_rows);
+            let first = if pressed(InputButton::PagePrevious) {
+                previous.saturating_sub(rows)
+            } else if pressed(InputButton::PageNext) {
+                (previous + rows).min(last)
+            } else {
+                return None;
+            };
+            let offset = selected.saturating_sub(previous * columns);
+            self.first = first;
+            (first * columns + offset).min(shape.count - 1)
+        };
         if destination == selected {
             return None;
         }
         self.selected = destination;
-        let previous = self.first;
         self.keep_visible(shape);
         Some(previous)
     }

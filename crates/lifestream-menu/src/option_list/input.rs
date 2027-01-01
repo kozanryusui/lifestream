@@ -1,8 +1,8 @@
 //! Moves the selection, changes values and closes the option list.
 
 use super::{
-    OptionList, OptionListCancel, OptionListEvent, OptionListEventKind, OptionListScreen,
-    OptionListStack, OptionListValue,
+    render::VISIBLE_ROWS, OptionList, OptionListCancel, OptionListEvent, OptionListEventKind,
+    OptionListScreen, OptionListStack, OptionListValue,
 };
 use crate::input::MenuInput;
 use crate::text_entry::{self, TextEntry, TextEntryFinished};
@@ -178,6 +178,27 @@ pub(super) fn input(
         .map(|page| page.shown_rows())
         .unwrap_or_default();
     let count = shown.len();
+    // The tracker uses tabs at the root and a scrolling list in each detail view.
+    if page_count == 1 && count > VISIBLE_ROWS {
+        let top = if input.was_pressed_or_repeated(InputButton::PagePrevious) {
+            Some(screen.top.saturating_sub(VISIBLE_ROWS))
+        } else if input.was_pressed_or_repeated(InputButton::PageNext) {
+            Some((screen.top + VISIBLE_ROWS).min(count - VISIBLE_ROWS))
+        } else {
+            None
+        };
+        if let Some(top) = top {
+            let position = shown.iter().position(|index| *index == row).unwrap_or(0);
+            if let Some(next) = shown.get(top + position.saturating_sub(screen.top)) {
+                if list.row != *next {
+                    list.row = *next;
+                    screen.top = top;
+                    sounds.write(PlaySound::menu(SoundEffect::Cursor));
+                }
+            }
+            return;
+        }
+    }
     let vertical = if input.was_pressed_or_repeated(InputButton::Up) {
         count.saturating_sub(1)
     } else if input.was_pressed_or_repeated(InputButton::Down) {
