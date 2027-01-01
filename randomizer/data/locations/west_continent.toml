@@ -2828,3 +2828,25 @@ vanilla = "mega_all"
 requires = "character_vincent"
 pool = "option.character_vincent"
 binding = { site = { field = "las4_0", entity = "vincent", patch = "las4_0" } }
+
+[[location]]
+key = "las4_0_gift_aerith"
+id = 3248
+name = "Northern Cave (Bottom): Aerith's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "elixir"
+requires = "character_aerith"
+pool = "option.character_aerith"
+binding = { site = { field = "las4_0", entity = "aerith", patch = "las4_0" } }
+
+[[location]]
+key = "las4_0_gift_sephiroth"
+id = 3249
+name = "Northern Cave (Bottom): Sephiroth's Gift"
+region = "northern_cave"
+kind = "original"
+vanilla = "hero_drink"
+requires = "character_sephiroth"
+pool = "option.character_sephiroth"
+binding = { site = { field = "las4_0", entity = "seph", patch = "las4_0" } }

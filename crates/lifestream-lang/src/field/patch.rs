@@ -31,7 +31,7 @@
 //! | `.exit N field=F x=X y=Y triangle=T facing=D` | Sends exit `N` of the field (the order of `field debug --info`) to field id `F` at `X`, `Y` on walkmesh triangle `T`, facing raw direction `D` of 256 |
 //! | `.dialog NAME "TEXT"` | A new dialog with the text, appended to the dialogs of the field; the new code shows it as `text=NAME`; `\n` breaks the line, `\t` indents a choice row, `{Character_N}` shows the name of character `N` and `{PartyCharacter_N}` the name of the character in party slot `N` (0 is the leader) |
 //! | `entity NAME { ... }` | Changes of the entity with that name; `entityN`, with its index `N`, names an entity without a name or one of several entities with the same name |
-//! | `entity NAME new { ... }` | A new entity, appended to the entities of the field; each of its entries holds `start` blocks only, and `init` is the code that runs at the field start, before an empty main |
+//! | `entity NAME new { ... }` | Appends an entity with `start` blocks and optional `reward` markers. Its `init` runs at field start before an empty main. |
 //! | `entry NAME { ... }` | Operations inside the code of an entry slot: `init` or `main` (slot 0), `talk`, `contact`, `cross`, `near`, `enter`, `leave`, `slotN`; `init` and `main` share their anchors, and `start` inserts at the start of the init code or after the first return of slot 0, where the main code starts |
 //! | `entry NAME own { ... }` | As `entry`, but the code of its `start` blocks runs only for this slot: other slots that share the slot's code, such as a contact that shares the talk code, start after the new code |
 //! | `replace ANCHOR { ... }` | Replaces the anchored instruction with the new code; an empty block removes it |
@@ -585,16 +585,19 @@ pub fn parse(path: PathBuf, text: String) -> Result<Patch> {
                         continue;
                     };
                     let operations = operations(&file, text, entry_body, &mut diagnostics);
-                    // A new entity has no code to anchor.
+                    // Reward anchors resolve after the start blocks are in place.
                     if new
-                        && operations
-                            .iter()
-                            .any(|operation| !matches!(operation, Operation::Start { .. }))
+                        && operations.iter().any(|operation| {
+                            !matches!(
+                                operation,
+                                Operation::Start { .. } | Operation::Reward { .. }
+                            )
+                        })
                     {
                         diagnostics.push(Diagnostic::error(
                             Code::Entry,
                             entry_head.span.clone(),
-                            "the entries of a new entity hold `start` blocks only",
+                            "entries of a new entity accept only `start` blocks and `reward` markers",
                         ));
                     }
                     entries.push(EntryPatch {

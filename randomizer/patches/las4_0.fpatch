@@ -8,6 +8,9 @@
 .accept cait c67fcdb73e18598a # ./ff7 en
 .accept yufi 5822d89f3596c438 # ./ff7 en
 .accept vincent e989823af58681e3 # ./ff7 en
+# Imported models follow the order of the new entities.
+.model aerith from ancnt1 8
+.model seph from nvmkin31 1
 .model chest from las4_1 8
 
 # The bottom of the Northern Cave, at game moment 1998 (start.rs), where the
@@ -17,8 +20,7 @@
 # character available.
 #
 # Only the characters in the roster stand here. Each gives one gift once, a
-# check with its own flag (Bank3U8[142] bits 0 to 6; the original gift
-# depends on the path of the party split). The entity of the party leader is
+# check with its own flag. The entity of the party leader is
 # invisible. In its place stands a treasure chest, the model of the next
 # room (las4_1), which gives the gift of the leader; an opened chest stays
 # open. The chest has no collision, so it cannot block the way or trap the
@@ -37,6 +39,9 @@
 .dialog need_bosses "{Character_0}\n“There are still bosses to defeat...”"
 .dialog need_items "{Character_0}\n“We need more equipment to defeat him...”"
 .dialog goal_elsewhere "{Character_0}\n“Our goal is somewhere else...”"
+.dialog aer_give "{Character_3}\n“Here! I thought you might like this.”"
+.dialog aer_done "{Character_3}\n“We're almost there, aren't we?”"
+.dialog silence "Sephiroth\n“...”"
 .var goal_met: u16 at temp[40]
 .var have: u16 at temp[42]
 .var need: u16 at temp[44]
@@ -57,6 +62,8 @@
 .flag cait_gift at bank3[142] bit 4
 .flag yufi_gift at bank3[142] bit 5
 .flag vincent_gift at bank3[142] bit 6
+.flag aerith_gift at bank5[198] bit 0
+.flag seph_gift at bank5[198] bit 1
 .var here: u8 at temp[252]
 .var leads: u8 at temp[253]
 .var taken: u8 at temp[251]
@@ -561,6 +568,102 @@ entity vincent {
     }
 }
 
+entity aerith new {
+    entry init {
+        start {
+            model.bind(model=aerith)
+            collision.enabled(value=false)
+            interaction.enabled(value=false)
+            model.visible(value=false)
+            host.query(query=63, into=here)
+            host.query(query=55, into=leads)
+            if moment < 1999 {
+                if here == 1 {
+                    if leads != 3 {
+                        place(x=-516, y=318, z=-147, triangle=10)
+                        face(angle=45)
+                        interaction.enabled(value=true)
+                        model.visible(value=true)
+                    }
+                }
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            host.query(query=55, into=leads)
+            if leads != 3 {
+                turn(entity=cloud, frames=8, direction=closest)
+                window.layout(window=1, x=30, y=100, width=240, height=41)
+                if aerith_gift {
+                    dialog.show(window=1, text=aer_done)
+                } else {
+                    dialog.show(window=1, text=aer_give)
+                }
+            }
+            if not aerith_gift {
+                host.signal(id=3248)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=22)
+                set aerith_gift
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=3)
+    }
+}
+
+entity seph new {
+    entry init {
+        start {
+            model.bind(model=seph)
+            collision.enabled(value=false)
+            interaction.enabled(value=false)
+            model.visible(value=false)
+            host.query(query=70, into=here)
+            host.query(query=55, into=leads)
+            if moment < 1999 {
+                if here == 1 {
+                    if leads != 10 {
+                        place(x=-449, y=69, z=-299, triangle=38)
+                        face(angle=45)
+                        interaction.enabled(value=true)
+                        model.visible(value=true)
+                    }
+                }
+            }
+        }
+    }
+    entry talk {
+        start {
+            player.enabled(value=false)
+            menu.enabled(value=false)
+            host.query(query=55, into=leads)
+            if leads != 10 {
+                turn(entity=cloud, frames=8, direction=closest)
+                window.layout(window=1, x=30, y=100, width=240, height=41)
+                dialog.show(window=1, text=silence)
+            }
+            if not seph_gift {
+                host.signal(id=3249)
+                sound.play(sound=360)
+                window.layout(window=1, x=60, y=100, width=200, height=25)
+                dialog.show(window=1, text=5)
+                set seph_gift
+            }
+            player.enabled(value=true)
+            menu.enabled(value=true)
+            return
+        }
+        reward dialog.show(nth=2)
+    }
+}
+
 entity chest new {
     entry init {
         start {
@@ -571,6 +674,22 @@ entity chest new {
             host.query(query=55, into=leads)
             taken = 2
             if moment < 1999 {
+                if leads == 3 {
+                    place(x=-516, y=318, z=-147, triangle=10)
+                    face(angle=45)
+                    taken = 0
+                    if aerith_gift {
+                        taken = 1
+                    }
+                }
+                if leads == 10 {
+                    place(x=-449, y=69, z=-299, triangle=38)
+                    face(angle=45)
+                    taken = 0
+                    if seph_gift {
+                        taken = 1
+                    }
+                }
                 if leads == 1 {
                     place(x=-449, y=414, z=-182, triangle=8)
                     face(angle=0)
@@ -651,6 +770,12 @@ entity chest new {
                 menu.enabled(value=false)
                 sound.play(sound=256)
                 animation.play(clip=chest.anim_0, first=0, last=29, completion=hold)
+                if leads == 3 {
+                    request(aerith.talk, priority=6)
+                }
+                if leads == 10 {
+                    request(seph.talk, priority=6)
+                }
                 if leads == 1 {
                     request(ballet.talk, priority=6)
                 }

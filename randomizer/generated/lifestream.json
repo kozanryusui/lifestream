@@ -107617,6 +107617,70 @@
     {
       "binding": "site",
       "group": null,
+      "id": 3248,
+      "key": "las4_0_gift_aerith",
+      "kind": "original",
+      "name": "Northern Cave (Bottom): Aerith's Gift",
+      "pool": {
+        "args": {
+          "at_least": false,
+          "negated": false,
+          "option": "character_aerith",
+          "value": null
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Northern Cave",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Aerith"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": "Elixir"
+    },
+    {
+      "binding": "site",
+      "group": null,
+      "id": 3249,
+      "key": "las4_0_gift_sephiroth",
+      "kind": "original",
+      "name": "Northern Cave (Bottom): Sephiroth's Gift",
+      "pool": {
+        "args": {
+          "at_least": false,
+          "negated": false,
+          "option": "character_sephiroth",
+          "value": null
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Northern Cave",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Sephiroth"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": "Hero Drink"
+    },
+    {
+      "binding": "site",
+      "group": null,
       "id": 1001,
       "key": "md8_b1_aegis_armlet",
       "kind": "original",
@@ -157150,7 +157214,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "8329493924d48575",
+  "version": "a86c10a325589fd3",
   "world_entrances": [
     {
       "arrival": "Kalm Area",
