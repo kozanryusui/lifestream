@@ -112,6 +112,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../../randomizer/data/locations/midgar.toml"),
     ),
     (
+        "locations/enemy_skills.toml",
+        include_str!("../../../randomizer/data/locations/enemy_skills.toml"),
+    ),
+    (
         "locations/enemies.generated.toml",
         include_str!("../../../randomizer/data/locations/enemies.generated.toml"),
     ),
@@ -507,6 +511,8 @@ pub enum LocationKind {
     Boss,
     /// First defeat of a listed enemy.
     Enemy,
+    /// First victory after an enemy uses the skill on the party.
+    EnemySkill,
     /// Single-purchase shop slots.
     Shop,
     /// Minigame prizes.
@@ -520,6 +526,7 @@ impl LocationKind {
             Self::Original => "original",
             Self::Boss => "boss",
             Self::Enemy => "enemy",
+            Self::EnemySkill => "enemy_skill",
             Self::Shop => "shop",
             Self::Minigame => "minigame",
         }
@@ -620,6 +627,8 @@ pub enum Binding {
     Battle(Battle),
     /// A defeat of an enemy of the check in any formation.
     Enemy(EnemyCheck),
+    /// Enemy Skill index from 0 to 23 in the materia menu.
+    EnemySkill(u8),
     /// A shop purchase.
     Shop(ShopSlot),
 }

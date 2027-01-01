@@ -315,6 +315,12 @@ pub(crate) fn overlay(world: &mut World, message: &ResultMessage, frames: u16) -
 /// Expands a kernel battle text entry with the message parameters and actor names.
 fn expand(world: &mut World, message: &ResultMessage) -> Result<Vec<Character>> {
     let mut parameters = message.parameters.iter();
+    if message.entry == ResultMessage::SKILL_CHECK {
+        let attack = *parameters.next().context("missing skill check attack")?;
+        let mut characters = GameText::<Field>::from_str_lossy("Check: ".to_string()).text;
+        characters.push(Character::NameUsedSkill(u16::try_from(attack)?));
+        return text::resolve(world, &characters);
+    }
     let template = world
         .get_resource::<KernelText>()
         .context("message kernel text is absent")?

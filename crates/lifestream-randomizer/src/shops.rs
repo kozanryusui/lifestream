@@ -99,11 +99,19 @@ pub(crate) fn withheld_offers(
 ) -> Result<Vec<StockOffer>> {
     let logic = Logic::new(definition)?;
     let options = session_options(&logic, session);
+    let skill_checks = options.get("locations_enemy_skills") == Some(&OptionValue::Integer(1))
+        && matches!(
+            options.get("encounter_rate"),
+            Some(OptionValue::Integer(1..))
+        );
     Ok(definition
         .items
         .iter()
         .filter(|item| {
-            item.categories.contains(&Category::Progression) && item_in_game(&logic, &options, item)
+            let needed_for_skill =
+                skill_checks && matches!(item.key.as_str(), "manipulate" | "enemy_skill");
+            (item.categories.contains(&Category::Progression) || needed_for_skill)
+                && item_in_game(&logic, &options, item)
         })
         .filter_map(|item| match &item.effect {
             Effect::Item(id) => Some(StockOffer::Item(*id)),

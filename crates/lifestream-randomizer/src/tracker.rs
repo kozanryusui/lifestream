@@ -16,6 +16,7 @@
 //! The Reachable and Enemies pages hide their lists behind a key press, so
 //! a player who does not want spoilers can use the other pages. OK on an
 //! enemy lists the reachable regions whose random encounters contain it.
+//! OK on an Enemy Skill check shows its reachable sources.
 //!
 //! Areas, checks and shops follow the order of the story, with the world map
 //! first and the bosses of an area after its other checks. An area without
@@ -295,6 +296,26 @@ fn goal_page(
     }
 }
 
+/// Collects encounter events on satisfied paths through a skill requirement.
+fn skill_sources(rule: &Rule, reached: &State, enemies: &mut Vec<u16>) {
+    if !rule.holds(reached) {
+        return;
+    }
+    match rule {
+        Rule::And(parts) | Rule::Or(parts) => {
+            for part in parts {
+                skill_sources(part, reached, enemies);
+            }
+        }
+        Rule::Event(key) => {
+            if let Some(id) = key.strip_prefix("enemy_").and_then(|id| id.parse().ok()) {
+                enemies.push(id);
+            }
+        }
+        _ => {}
+    }
+}
+
 /// Returns the tracker window of the session and the lists that OK opens above it.
 fn tracker_list(
     definition: &Definition,
@@ -350,11 +371,23 @@ fn tracker_list(
                 ..label_row(&name, &group)
             },
         ));
-        let Binding::Enemy(check) = &location.binding else {
-            continue;
-        };
         let mut areas: Vec<OptionListRow> = Vec::new();
-        let sources = check.enemies.iter().flat_map(|enemy| {
+        let mut casters = Vec::new();
+        let ids = match &location.binding {
+            Binding::Enemy(check) => &check.enemies,
+            Binding::EnemySkill(12) => {
+                // Beta comes from the marsh pursuit outside the encounter tables.
+                areas.push(label_row("Midgar Zolom - Marsh", ""));
+                &casters
+            }
+            Binding::EnemySkill(_) => {
+                let rule = logic.locations.get(index).context("missing skill rule")?;
+                skill_sources(rule, &reached, &mut casters);
+                &casters
+            }
+            _ => continue,
+        };
+        let sources = ids.iter().flat_map(|enemy| {
             logic
                 .enemy_sources(*enemy)
                 .map(move |source| (enemy, source))
@@ -374,15 +407,38 @@ fn tracker_list(
                 Some(field) => format!("{region} ({field})"),
                 None => region.to_string(),
             };
+            let label = if location.kind == LocationKind::EnemySkill {
+                let caster = definition
+                    .locations
+                    .iter()
+                    .find_map(|other| match &other.binding {
+                        Binding::Enemy(check) if check.enemies.contains(enemy) => {
+                            other.name.strip_prefix("Enemy: ")
+                        }
+                        _ => None,
+                    });
+                // Chocobos have no defeat check. Mu and Trickplay supply
+                // L4 Suicide for Chocobuckle in the learning modes.
+                let caster = match (caster, enemy) {
+                    (Some(name), _) => name,
+                    (None, 340 | 350) => "Chocobo",
+                    _ => continue,
+                };
+                format!("{caster} - {label}")
+            } else {
+                label
+            };
             if !areas.iter().any(|row| row.label == label) {
                 areas.push(label_row(&label, ""));
             }
         }
         let enemy = name.strip_prefix("Enemy: ").unwrap_or(&name);
-        enemies.push(OptionListRow {
-            key,
-            ..label_row(enemy, "Shows the regions of the enemy.")
-        });
+        if location.kind == LocationKind::Enemy {
+            enemies.push(OptionListRow {
+                key,
+                ..label_row(enemy, "Shows the regions of the enemy.")
+            });
+        }
         enemy_areas.insert(
             location.id,
             single_page_list(

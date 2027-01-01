@@ -40,7 +40,7 @@ use super::{
 use crate::{
     actor::{appearance::ModelAppearance, placement::FormationArrangement, pose::HurtAction},
     ai::{globals::AiGlobals, runtime::AiFault, status::ScriptScratch},
-    checks::CommandRules,
+    checks::{CommandRules, ExtraDrops},
     combatant::{
         affinities::Affinities,
         cover::CoverChance,
@@ -146,6 +146,8 @@ pub(crate) struct SceneData {
 pub(crate) struct ResolveParams<'w, 's> {
     /// Determines Sense eligibility and how Enemy Skills are learned.
     rules: Res<'w, CommandRules>,
+    /// Identifies enemy attacks that add a reward on first contact with the party.
+    drops: Res<'w, ExtraDrops>,
     /// Inserts manipulation links and transformation records.
     commands: Commands<'w, 's>,
     /// Supplies gil, escape counts and play time; steals change the gil.

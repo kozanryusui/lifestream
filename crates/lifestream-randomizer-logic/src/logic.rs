@@ -293,10 +293,11 @@ impl<'d> Logic<'d> {
             .flat_map(|site| &site.sources)
     }
 
-    /// Returns the enemies whose events a rule of an exit, an event or a
-    /// location other than an enemy location tests, such as the Ghost Ship
-    /// for the Morph of the Guide Book. The enemy shuffle leaves their
-    /// formations at their own sites.
+    /// Returns the enemies that must stay at their sites for progression.
+    ///
+    /// Enemy drops and Enemy Skill checks follow the shuffled formations.
+    /// Other requirements keep their sources in place, such as the Ghost
+    /// Ship for the Guide Book.
     pub fn held_enemies(&self) -> BTreeSet<u16> {
         let keys: HashMap<String, u16> = self
             .definition
@@ -309,7 +310,12 @@ impl<'d> Logic<'d> {
             .locations
             .iter()
             .zip(&self.locations)
-            .filter(|(location, _)| location.kind != LocationKind::Enemy)
+            .filter(|(location, _)| {
+                !matches!(
+                    location.kind,
+                    LocationKind::Enemy | LocationKind::EnemySkill
+                )
+            })
             .map(|(_, rule)| rule);
         let mut enemies = BTreeSet::new();
         for rule in self

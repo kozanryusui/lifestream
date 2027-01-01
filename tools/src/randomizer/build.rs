@@ -238,6 +238,12 @@ fn check_battles(vfs: &VFS, definition: &Definition, problems: &mut Vec<String>)
                     }
                 }
             }
+            Binding::EnemySkill(index) if *index >= 24 => {
+                problems.push(format!(
+                    "location {}: invalid Enemy Skill {index}",
+                    location.key
+                ));
+            }
             Binding::Enemy(check) => {
                 for enemy in check
                     .enemies

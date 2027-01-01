@@ -260,6 +260,7 @@ effect = { materia = 11 }
 key = "enemy_skill"
 id = 2044
 name = "Enemy Skill Materia"
+progression_when = "option.locations_enemy_skills & option.encounter_rate >= 1"
 categories = ["unique"]
 count = 4
 effect = { materia = 44 }
@@ -3234,7 +3235,7 @@ key = "manipulate"
 id = 2042
 name = "Manipulate Materia"
 categories = ["unique"]
-progression_when = "option.huge_materia_merges & option.locations_original"
+progression_when = "(option.huge_materia_merges & option.locations_original) | (option.locations_enemy_skills & option.encounter_rate >= 1)"
 effect = { materia = 42 }
 
 [[item]]

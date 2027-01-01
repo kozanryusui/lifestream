@@ -31,7 +31,7 @@ DEFINITION: dict[str, Any] = json.loads(pkgutil.get_data(__name__, "data/lifestr
 
 # Location kinds and the toggle option that enables them; other kinds do not take part yet.
 KIND_OPTIONS = {"original": "locations_original", "boss": "locations_boss", "enemy": "locations_enemy",
-                "shop": "locations_shop"}
+                "enemy_skill": "locations_enemy_skills", "shop": "locations_shop"}
 
 # Pairs of range options where the first must not exceed the second.
 LIMITS = [("huge_materia_needed", "huge_materia_total"), ("holy_needed", "holy_total")]

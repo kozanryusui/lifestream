@@ -309,6 +309,24 @@ pub(super) fn land(
             }
         }
     }
+    // The check follows the learning rule for misses and immunity. A group
+    // attack or a repeat cast announces the reward only on first contact.
+    if let BattleCommand::SceneAttack { attack, .. } = &queued.command {
+        if acting_enemy
+            && matches!(identity.source, ActorSource::Party { .. })
+            && params.drops.skills.contains_key(attack)
+            && !inventory.skill_checks.contains(attack)
+        {
+            inventory.skill_checks.push(*attack);
+            messages.push(ResultMessage {
+                entry: ResultMessage::SKILL_CHECK,
+                parameters: vec![u32::from(*attack)],
+                duration: None,
+                delay: 0,
+                sound: true,
+            });
+        }
+    }
     // A party member with Enemy Skill materia learns an enemy's Enemy Skill
     // whether or not it lands, and reacts with the learning pose.
     let learned_skill = match &queued.command {

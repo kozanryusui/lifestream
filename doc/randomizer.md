@@ -72,6 +72,13 @@ party members.
 - The locations that hold random items: chests and events, boss drops,
   Emerald and Ruby WEAPON, enemy drops (once per enemy), shop checks, Gold
   Saucer minigame prizes and Huge Materia merges.
+- Enemy Skills adds a check for each of the 24 skills. Win after an enemy
+  uses the skill on the party to claim the reward. A battle message marks
+  the first contact. The target needs no Enemy Skill materia. Select the
+  check under Reachable to see where to find the enemy.
+  Some skills require Manipulate or Master Command. For Chocobuckle, feed
+  a level 16 or 36 Chocobo Mimett Greens and cast L4 Suicide on it.
+  In Items mode, find L4 Suicide as an item first.
 - Boss shuffle starts another boss in each boss fight. If Emerald and Ruby
   WEAPON hold random items, two options, off by default, let them take part.
   They can then stand in an early boss fight, so keep the level scaling on.

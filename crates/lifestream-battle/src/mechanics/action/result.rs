@@ -134,7 +134,7 @@ pub(crate) struct HitPresentation {
 /// Retains a battle text entry that a hit announces when it is revealed.
 #[derive(Clone, Debug)]
 pub(crate) struct ResultMessage {
-    /// Kernel battle text entry (section 16).
+    /// Kernel battle text entry (section 16) or [`ResultMessage::SKILL_CHECK`].
     pub entry: usize,
     /// Values replacing the entry's `0xffff` placeholders in order.
     pub parameters: Vec<u32>,
@@ -148,6 +148,11 @@ pub(crate) struct ResultMessage {
     ///
     /// Sense sets it on each recipient's name and level line.
     pub sound: bool,
+}
+
+impl ResultMessage {
+    /// Announces a pending victory reward with the attack ID as its parameter.
+    pub(crate) const SKILL_CHECK: usize = 0x100;
 }
 
 /// Retains a hit's identity, display and authoritative boundary snapshots.

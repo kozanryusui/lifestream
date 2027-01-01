@@ -480,6 +480,25 @@ pub(crate) fn formation_view(
             stats.defense = byte(stats.defense / 2) * 2;
             stats.magic_defense = byte(stats.magic_defense / 2) * 2;
         }
+        if !enemy_stats.skill_costs.is_empty() {
+            // L4 Suicide must still trigger Chocobuckle on the level 16 and
+            // level 36 Chocobos after the party changes level.
+            if matches!(enemy_id, 340 | 350) && enemy_stats.skill_costs.contains_key(&0x5a) {
+                member.combat.stats.level = scene_stats.level;
+            }
+            // Leave enough MP for each pending skill. Dragon Zombie can
+            // use Shadow Flare before it casts Pandora's Box on death.
+            let needed = definition
+                .attack_ids
+                .iter()
+                .flatten()
+                .filter_map(|attack| enemy_stats.skill_costs.get(attack))
+                .copied()
+                .fold(0u16, u16::saturating_add);
+            let vitals = &mut member.combat.vitals.0;
+            vitals.mp_max = vitals.mp_max.max(needed);
+            vitals.mp = vitals.mp_max;
+        }
         if enemy_stats.level.is_some() || stat_percent != 100 {
             member.script_stats = Some(ScriptStats::new(
                 (&scene_vitals, &scene_stats),

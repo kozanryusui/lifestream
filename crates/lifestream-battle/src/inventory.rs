@@ -1,4 +1,4 @@
-//! Owns available item stock and reservations during battle.
+//! Owns item stock, reservations and pending Enemy Skill rewards during battle.
 //!
 //! Preparation snapshots persistent inventory. Accepted commands remove available
 //! units and own reservation tokens. Cancellation returns tokens; item preparation
@@ -20,6 +20,8 @@ use lifestream_state::FF7Memory;
 /// Retains inventory positions and quantities for the accepted battle.
 #[derive(Component)]
 pub(crate) struct BattleInventory {
+    /// Enemy attack IDs that grant a reward on victory, in first contact order.
+    pub skill_checks: Vec<u16>,
     /// Entry-time persistent item slots guarding the final inventory writeback.
     pub initial: Vec<ItemInventorySlot>,
     /// Persistent inventory positions retained through battle, in slot order.
@@ -67,6 +69,7 @@ impl BattleInventory {
             .map(|slot| slot.to_inventory_slot())
             .collect();
         Self {
+            skill_checks: Vec::new(),
             slots: initial
                 .iter()
                 .map(|slot| match slot {

@@ -1,10 +1,10 @@
-//! Turns boss and enemy locations into battle check items.
+//! Turns boss, enemy and Enemy Skill locations into battle check items.
 //!
 //! Each battle location has a check item: an extension item of kind
 //! [`ExtItemKind::Check`] whose id is [`CHECK_ITEM_BASE`] plus the location id
 //! and whose name is the name of the item placed there. While a location is
-//! open, its check item is a guaranteed drop of its formation (bosses) or of
-//! its enemy (enemy checks), through the battle's [`ExtraDrops`]. When the
+//! open, [`ExtraDrops`] grants its check item on victory for the formation,
+//! a defeated enemy or a skill an enemy used on the party. When the
 //! result screen credits a check item, the location is checked and its placed
 //! item waits for delivery after the battle. Won boss battles count for the
 //! boss and group goals, also when boss locations are off.
@@ -149,6 +149,7 @@ pub(crate) fn sync_battle_checks(
     definition: Res<RandomizerDefinition>,
     catalog: Option<ResMut<ItemCatalog>>,
     mut drops: ResMut<ExtraDrops>,
+    mut enemy_stats: ResMut<EnemyStatParameters>,
     mut active: Local<bool>,
 ) {
     let Some(mut catalog) = catalog else {
@@ -164,6 +165,7 @@ pub(crate) fn sync_battle_checks(
     let items = &mut catalog.0.extension_items;
     items.retain(|item| item.kind != ExtItemKind::Check);
     *drops = ExtraDrops::default();
+    enemy_stats.skill_costs.clear();
     let Some(session) = session else {
         return;
     };
@@ -180,6 +182,14 @@ pub(crate) fn sync_battle_checks(
                     if open {
                         target.push(RewardItem::Extension(id));
                     }
+                }
+            }
+            Binding::EnemySkill(index) => {
+                if open {
+                    // Enemy Skill attacks start at 0x48 in the kernel.
+                    drops
+                        .skills
+                        .insert(0x48 + u16::from(*index), RewardItem::Extension(id));
                 }
             }
             Binding::Enemy(check) => {
@@ -215,6 +225,13 @@ pub(crate) fn sync_battle_checks(
             description: Vec::new(),
             kind: ExtItemKind::Check,
         });
+    }
+    for &attack in drops.skills.keys() {
+        if let Some(action) = catalog.0.kernel_action(attack) {
+            enemy_stats.skill_costs.insert(attack, action.mp_cost);
+        } else {
+            error!("Missing kernel attack {attack} for Enemy Skill check");
+        }
     }
 }
 

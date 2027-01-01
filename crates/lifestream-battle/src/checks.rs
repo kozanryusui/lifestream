@@ -2,7 +2,7 @@
 //!
 //! | Item | Use |
 //! | --- | --- |
-//! | [`ExtraDrops`] | Guaranteed drops per formation or per enemy, added to the spoils of a won battle |
+//! | [`ExtraDrops`] | Victory rewards for formations, defeated enemies and enemy skills used on the party |
 //! | [`EnemyItemRemovals`] | Items that enemy drops, steals and Morph do not give |
 //! | [`GrowthParameters`] | Percentages of the EXP, AP and gil that battles give |
 //! | [`EnemyStatParameters`] | Level scaling and percentage of the HP, MP and combat stats of enemies |
@@ -52,6 +52,8 @@ pub struct ExtraDrops {
     pub formations: HashMap<u16, Vec<RewardItem>>,
     /// Drops of each defeated enemy by enemy id.
     pub enemies: HashMap<u16, Vec<RewardItem>>,
+    /// Pending victory rewards by enemy attack ID, cleared when the owner credits the check.
+    pub skills: HashMap<u16, RewardItem>,
 }
 
 /// Lists items that enemies do not give.
@@ -109,6 +111,8 @@ impl Default for GrowthParameters {
 /// [`LevelScaling::rewards`].
 #[derive(Resource, Debug, Clone, PartialEq, Eq)]
 pub struct EnemyStatParameters {
+    /// Kernel MP costs by attack ID for pending Enemy Skill checks.
+    pub skill_costs: HashMap<u16, u16>,
     /// Stat percentage of the enemies outside [`Self::bosses`]; 100 keeps the
     /// original values.
     pub percent: u32,
@@ -129,6 +133,7 @@ impl Default for EnemyStatParameters {
         Self {
             percent: 100,
             boss_percent: 100,
+            skill_costs: HashMap::new(),
             bosses: BTreeSet::new(),
             level: None,
             exemptions: Vec::new(),

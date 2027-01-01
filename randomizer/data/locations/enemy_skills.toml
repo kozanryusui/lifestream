@@ -1,0 +1,241 @@
+# Rules use repeatable sources. A cast from a boss also counts in battle.
+# Event IDs follow the formations when encounters are shuffled.
+
+[[location]]
+key = "learn_frog_song"
+id = 8000
+name = "Enemy Skill: Frog Song"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_119 | event.enemy_189 | event.enemy_311'
+binding = { enemy_skill = 0 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_l4_suicide"
+id = 8001
+name = "Enemy Skill: L4 Suicide"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_77 | event.enemy_198'
+binding = { enemy_skill = 1 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_magic_hammer"
+id = 8002
+name = "Enemy Skill: Magic Hammer"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_168 & (manipulate | master_command)'
+binding = { enemy_skill = 2 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_white_wind"
+id = 8003
+name = "Enemy Skill: White Wind"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_86 & (manipulate | master_command)'
+binding = { enemy_skill = 3 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_big_guard"
+id = 8004
+name = "Enemy Skill: Big Guard"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_99 & (manipulate | master_command)'
+binding = { enemy_skill = 4 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_angel_whisper"
+id = 8005
+name = "Enemy Skill: Angel Whisper"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_318 & (manipulate | master_command)'
+binding = { enemy_skill = 5 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_dragon_force"
+id = 8006
+name = "Enemy Skill: Dragon Force"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_322 & (manipulate | master_command)'
+binding = { enemy_skill = 6 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_death_force"
+id = 8007
+name = "Enemy Skill: Death Force"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_172 & (manipulate | master_command)'
+binding = { enemy_skill = 7 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_flame_thrower"
+id = 8008
+name = "Enemy Skill: Flame Thrower"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_84 | event.enemy_157'
+binding = { enemy_skill = 8 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_laser"
+id = 8009
+name = "Enemy Skill: Laser"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_106 | (event.enemy_322 & (manipulate | master_command))'
+binding = { enemy_skill = 9 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_matra_magic"
+id = 8010
+name = "Enemy Skill: Matra Magic"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_73 | event.enemy_109 | event.enemy_238'
+binding = { enemy_skill = 10 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_bad_breath"
+id = 8011
+name = "Enemy Skill: Bad Breath"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_215'
+binding = { enemy_skill = 11 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_beta"
+id = 8012
+name = "Enemy Skill: Beta"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'region.world_kalm | region.world_mythril_mine'
+binding = { enemy_skill = 12 }
+
+[[location]]
+key = "learn_aqualung"
+id = 8013
+name = "Enemy Skill: Aqualung"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_116 | event.enemy_268'
+binding = { enemy_skill = 13 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_trine"
+id = 8014
+name = "Enemy Skill: Trine"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_219 & (manipulate | master_command)'
+binding = { enemy_skill = 14 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_magic_breath"
+id = 8015
+name = "Enemy Skill: Magic Breath"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_219 | (event.enemy_321 & (manipulate | master_command))'
+binding = { enemy_skill = 15 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_question_marks"
+id = 8016
+name = "Enemy Skill: ????"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_147 | event.enemy_285'
+binding = { enemy_skill = 16 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_goblin_punch"
+id = 8017
+name = "Enemy Skill: Goblin Punch"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_338'
+binding = { enemy_skill = 17 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_chocobuckle"
+id = 8018
+name = "Enemy Skill: Chocobuckle"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.mimett_greens & (event.enemy_340 | event.enemy_350) & enemy_skill & ((option.enemy_skill_mode == "items" & skill_l4_suicide) | (option.enemy_skill_mode != "items" & (event.enemy_77 | event.enemy_198)))'
+binding = { enemy_skill = 18 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_l5_death"
+id = 8019
+name = "Enemy Skill: L5 Death"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_321 & (manipulate | master_command)'
+binding = { enemy_skill = 19 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_death_sentence"
+id = 8020
+name = "Enemy Skill: Death Sentence"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_200 | event.enemy_134 | event.enemy_135'
+binding = { enemy_skill = 20 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_roulette"
+id = 8021
+name = "Enemy Skill: Roulette"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_323'
+binding = { enemy_skill = 21 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_shadow_flare"
+id = 8022
+name = "Enemy Skill: Shadow Flare"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_315'
+binding = { enemy_skill = 22 }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "learn_pandoras_box"
+id = 8023
+name = "Enemy Skill: Pandora's Box"
+region = "random_encounters"
+kind = "enemy_skill"
+requires = 'event.enemy_315'
+binding = { enemy_skill = 23 }
+pool = "option.encounter_rate >= 1"

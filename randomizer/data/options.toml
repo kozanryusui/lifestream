@@ -405,6 +405,14 @@ kind = "toggle"
 default = false
 
 [[option]]
+key = "locations_enemy_skills"
+name = "Enemy Skills"
+page = "locations"
+help = "Win after an enemy uses a skill on the party for a reward per skill. No Enemy Skill materia needed."
+kind = "toggle"
+default = false
+
+[[option]]
 key = "enemy_shuffle"
 name = "Enemy shuffle"
 page = "locations"

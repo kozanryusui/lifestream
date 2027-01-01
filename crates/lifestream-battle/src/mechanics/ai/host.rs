@@ -9,8 +9,10 @@ use super::{
     globals::AiGlobals,
     history::{AiHistory, ElementResponse},
     output::{AiOutput, AiOutputs, ScheduledOutput},
+    spawn::AiFormation,
     status,
 };
+use crate::checks::ExtraDrops;
 use crate::combatant::affinities::{ElementSet, ResponseCategory};
 use crate::{
     action::target::TargetRelations,
@@ -285,12 +287,27 @@ impl BattleHost for CombatHost<'_> {
     /// Reads the selected persistent field-bank byte.
     fn read_persistent_byte(&mut self, index: usize) -> Result<u8> {
         let (bank, address) = persistent_address(index)?;
-        Ok(self
+        let value = self
             .world
             .get_resource::<GameMemory>()
             .context("AI persistent memory is absent")?
             .memory
-            .read_u8(&bank, address))
+            .read_u8(&bank, address);
+        // Dragon Zombie tests bit 0 of byte 94 before it casts Pandora's
+        // Box on death. Allow a retry until the party wins the reward.
+        if index == 94
+            && self
+                .world
+                .get::<AiFormation>(self.root)
+                .is_some_and(|formation| matches!(formation.id.value, 881 | 901 | 903))
+            && self
+                .world
+                .get_resource::<ExtraDrops>()
+                .is_some_and(|drops| drops.skills.contains_key(&0x5f))
+        {
+            return Ok(value & !1);
+        }
+        Ok(value)
     }
 
     /// Writes the selected persistent byte before the next script operation.

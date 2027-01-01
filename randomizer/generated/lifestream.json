@@ -79540,7 +79540,35 @@
         "options": [],
         "rule": "True_"
       },
-      "progression_when": null,
+      "progression_when": {
+        "children": [
+          {
+            "args": {
+              "at_least": false,
+              "negated": false,
+              "option": "locations_enemy_skills",
+              "value": null
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          },
+          {
+            "args": {
+              "at_least": true,
+              "negated": false,
+              "option": "encounter_rate",
+              "value": 1
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Option"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
       "start": null
     },
     {
@@ -92471,31 +92499,67 @@
       "progression_when": {
         "children": [
           {
-            "args": {
-              "at_least": false,
-              "negated": false,
-              "option": "huge_materia_merges",
-              "value": null
-            },
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "huge_materia_merges",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "locations_original",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
             "filtered_resolution": false,
             "options": [],
-            "rule": "Option"
+            "rule": "And"
           },
           {
-            "args": {
-              "at_least": false,
-              "negated": false,
-              "option": "locations_original",
-              "value": null
-            },
+            "children": [
+              {
+                "args": {
+                  "at_least": false,
+                  "negated": false,
+                  "option": "locations_enemy_skills",
+                  "value": null
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              },
+              {
+                "args": {
+                  "at_least": true,
+                  "negated": false,
+                  "option": "encounter_rate",
+                  "value": 1
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Option"
+              }
+            ],
             "filtered_resolution": false,
             "options": [],
-            "rule": "Option"
+            "rule": "And"
           }
         ],
         "filtered_resolution": false,
         "options": [],
-        "rule": "And"
+        "rule": "Or"
       },
       "start": null
     },
@@ -111829,6 +111893,1392 @@
       "vanilla": "Titan Bangle"
     },
     {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8000,
+      "key": "learn_frog_song",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Frog Song",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 119"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 189"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 311"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8001,
+      "key": "learn_l4_suicide",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: L4 Suicide",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 77"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 198"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8002,
+      "key": "learn_magic_hammer",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Magic Hammer",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 168"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Manipulate Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Master Command Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8003,
+      "key": "learn_white_wind",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: White Wind",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 86"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Manipulate Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Master Command Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8004,
+      "key": "learn_big_guard",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Big Guard",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 99"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Manipulate Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Master Command Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8005,
+      "key": "learn_angel_whisper",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Angel Whisper",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 318"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Manipulate Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Master Command Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8006,
+      "key": "learn_dragon_force",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Dragon Force",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 322"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Manipulate Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Master Command Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8007,
+      "key": "learn_death_force",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Death Force",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 172"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Manipulate Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Master Command Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8008,
+      "key": "learn_flame_thrower",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Flame Thrower",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 84"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 157"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8009,
+      "key": "learn_laser",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Laser",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 106"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Enemy 322"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "count": 1,
+                      "item_name": "Manipulate Materia"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Has"
+                  },
+                  {
+                    "args": {
+                      "count": 1,
+                      "item_name": "Master Command Materia"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Has"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Or"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "And"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8010,
+      "key": "learn_matra_magic",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Matra Magic",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 73"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 109"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 238"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8011,
+      "key": "learn_bad_breath",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Bad Breath",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Enemy 215"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8012,
+      "key": "learn_beta",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Beta",
+      "pool": {
+        "args": {},
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "True_"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "region_name": "Kalm Area"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "CanReachRegion"
+          },
+          {
+            "args": {
+              "region_name": "Mythril Mine Area"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "CanReachRegion"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8013,
+      "key": "learn_aqualung",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Aqualung",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 116"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 268"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8014,
+      "key": "learn_trine",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Trine",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 219"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Manipulate Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Master Command Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8015,
+      "key": "learn_magic_breath",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Magic Breath",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 219"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Enemy 321"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "count": 1,
+                      "item_name": "Manipulate Materia"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Has"
+                  },
+                  {
+                    "args": {
+                      "count": 1,
+                      "item_name": "Master Command Materia"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Has"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Or"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "And"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8016,
+      "key": "learn_question_marks",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: ????",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 147"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 285"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8017,
+      "key": "learn_goblin_punch",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Goblin Punch",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Enemy 338"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8018,
+      "key": "learn_chocobuckle",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Chocobuckle",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Mimett Greens"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Enemy 340"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Enemy 350"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy Skill Materia"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": false,
+                      "option": "enemy_skill_mode",
+                      "value": "items"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "args": {
+                      "count": 1,
+                      "item_name": "Enemy Skill: L4 Suicide"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Has"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              },
+              {
+                "children": [
+                  {
+                    "args": {
+                      "at_least": false,
+                      "negated": true,
+                      "option": "enemy_skill_mode",
+                      "value": "items"
+                    },
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Option"
+                  },
+                  {
+                    "children": [
+                      {
+                        "args": {
+                          "count": 1,
+                          "item_name": "Enemy 77"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Has"
+                      },
+                      {
+                        "args": {
+                          "count": 1,
+                          "item_name": "Enemy 198"
+                        },
+                        "filtered_resolution": false,
+                        "options": [],
+                        "rule": "Has"
+                      }
+                    ],
+                    "filtered_resolution": false,
+                    "options": [],
+                    "rule": "Or"
+                  }
+                ],
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "And"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8019,
+      "key": "learn_l5_death",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: L5 Death",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 321"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "children": [
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Manipulate Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              },
+              {
+                "args": {
+                  "count": 1,
+                  "item_name": "Master Command Materia"
+                },
+                "filtered_resolution": false,
+                "options": [],
+                "rule": "Has"
+              }
+            ],
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Or"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "And"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8020,
+      "key": "learn_death_sentence",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Death Sentence",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "children": [
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 200"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 134"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          },
+          {
+            "args": {
+              "count": 1,
+              "item_name": "Enemy 135"
+            },
+            "filtered_resolution": false,
+            "options": [],
+            "rule": "Has"
+          }
+        ],
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Or"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8021,
+      "key": "learn_roulette",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Roulette",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Enemy 323"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8022,
+      "key": "learn_shadow_flare",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Shadow Flare",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Enemy 315"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
+      "binding": "enemy_skill",
+      "group": null,
+      "id": 8023,
+      "key": "learn_pandoras_box",
+      "kind": "enemy_skill",
+      "name": "Enemy Skill: Pandora's Box",
+      "pool": {
+        "args": {
+          "at_least": true,
+          "negated": false,
+          "option": "encounter_rate",
+          "value": 1
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Option"
+      },
+      "region": "Random Encounters",
+      "rule": {
+        "args": {
+          "count": 1,
+          "item_name": "Enemy 315"
+        },
+        "filtered_resolution": false,
+        "options": [],
+        "rule": "Has"
+      },
+      "shuffle_option": null,
+      "shuffled": false,
+      "vanilla": null
+    },
+    {
       "binding": "enemy",
       "group": null,
       "id": 7016,
@@ -119995,6 +121445,15 @@
     {
       "condition": null,
       "default": false,
+      "help": "Win after an enemy uses a skill on the party for a reward per skill. No Enemy Skill materia needed.",
+      "key": "locations_enemy_skills",
+      "kind": "toggle",
+      "name": "Enemy Skills",
+      "page": "Locations"
+    },
+    {
+      "condition": null,
+      "default": false,
       "help": "Random enemy encounters are shuffled with each other.",
       "key": "enemy_shuffle",
       "kind": "toggle",
@@ -126343,7 +127802,7 @@
       "region": "Mideel"
     }
   ],
-  "version": "e3dee69fcd1e22b7",
+  "version": "b5465e1a71ac8398",
   "world_entrances": [
     {
       "arrival": "Kalm Area",

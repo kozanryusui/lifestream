@@ -5,6 +5,7 @@
 //! scene. Party growth and result-menu transactions consume that proposal later.
 
 use crate::checks::{ExtraDrops, GrowthParameters};
+use crate::inventory::BattleInventory;
 use crate::{
     action::target::TargetRelations,
     ai::spawn::AiFormation,
@@ -119,7 +120,7 @@ pub(super) enum RewardScope {
 /// Death and Petrify qualify; excluded actors contribute nothing. Drop slots
 /// consume gameplay random bytes in ascending enemy lane order and stop at the
 /// first successful slot. Suppressed drops consume no random values. The
-/// [`ExtraDrops`] of the formation and of the defeated enemies follow the
+/// [`ExtraDrops`] for the formation, enemy skills and defeated enemies follow the
 /// rolled drops, once each, also for suppressed enemies, and only when
 /// `victory` is set. With [`RewardScope::ExtraDrops`] the proposal holds only
 /// the extra drops. The totals scale by the [`GrowthParameters`]. The caller invokes this once and retains its proposal
@@ -158,6 +159,17 @@ pub(super) fn assemble(
     let mut guaranteed: Vec<RewardItem> = formation
         .and_then(|formation| extra.as_ref()?.formations.get(&formation).cloned())
         .unwrap_or_default();
+    if let Some(extra) = &extra {
+        let inventory = world
+            .get::<BattleInventory>(root)
+            .context("missing battle inventory")?;
+        guaranteed.extend(
+            inventory
+                .skill_checks
+                .iter()
+                .filter_map(|attack| extra.skills.get(attack).cloned()),
+        );
+    }
     let mut factors = world.query::<&RewardFactors>();
     let gil_factor = factors.iter(world).fold(0x10_u64, |total, factors| {
         (total + u64::from(factors.gil_bonus)).min(0x20)
