@@ -45,8 +45,8 @@ Highlights:
 
 - Sephiroth as a playable party member.
 - Shuffled item locations: chests and events, boss drops, Emerald and Ruby
-  WEAPON, enemy drops, shops, Gold Saucer minigame prizes and Huge Materia
-  merges.
+  WEAPON, enemy drops, steals, Enemy Skills, shops, Gold Saucer minigame
+  prizes and Huge Materia merges.
 - Boss shuffle, enemy shuffle and world map entrance shuffle.
 - Keys that lock towns, dungeons and Midgar until you find them.
 - Goals: defeat Sephiroth, collect Holy Materia fragments, defeat Emerald and

@@ -108,6 +108,8 @@ enum Slot {
 /// First id of the enemy locations; the id adds the lowest enemy id of the
 /// location, which must be below 1000 to stay in the 7000 block.
 const ENEMY_LOCATION_BASE: u32 = 7000;
+/// Steal location IDs add the lowest enemy ID in the group to this base.
+const STEAL_LOCATION_BASE: u32 = 9000;
 
 /// Region of the enemy locations. The start region has an exit without a
 /// rule to it; the rule of each location decides the access.
@@ -470,11 +472,11 @@ impl Enemies {
     /// Returns the TOML text of the enemy locations.
     ///
     /// The enemies of the formations with the same name share a location in
-    /// region [`ENEMY_REGION`]. Its id is [`ENEMY_LOCATION_BASE`] plus the
-    /// lowest enemy id; its rule needs the event of any of the enemies.
+    /// region [`ENEMY_REGION`] for each of drops and steals. IDs add the lowest
+    /// enemy ID to [`ENEMY_LOCATION_BASE`] or [`STEAL_LOCATION_BASE`].
     /// `pools` holds the pool rule by location key; every location also needs
-    /// [`RANDOM_BATTLES`]. The unbeatable enemies of
-    /// the input get no location. Fails when an unbeatable enemy names no
+    /// [`RANDOM_BATTLES`]. Unbeatable enemies only have a steal.
+    /// Fails when an unbeatable enemy names no
     /// enemy of the formations or when two names give the same key.
     pub fn locations_toml(
         &self,
@@ -495,7 +497,7 @@ impl Enemies {
         }
         for entry in &input.unbeatable_enemies {
             ensure!(
-                by_name.remove(entry.name.as_str()).is_some(),
+                by_name.contains_key(entry.name.as_str()),
                 "unbeatable_enemy {} names no enemy of the formations",
                 entry.name
             );
@@ -518,13 +520,16 @@ impl Enemies {
              # A check that a character is needed for leaves the game with it; all\n\
              # checks leave the game at an encounter rate of 0 %.\n\
              #\n\
-             # Unbeatable enemies without a check:\n",
+             # Unbeatable enemies without a drop check:\n",
         );
         for entry in &input.unbeatable_enemies {
             text.push_str(&format!("# - {}:\n", entry.name));
             wrap(&mut text, "#   ", &entry.reason);
         }
         let mut keys = BTreeSet::new();
+        let mut steals = String::from(
+            "\n# Steal checks use 9000 plus the lowest enemy ID and require a theft command.\n",
+        );
         for (lowest, name, enemies) in checks {
             let slug: String = name
                 .to_lowercase()
@@ -547,22 +552,39 @@ impl Enemies {
                 .map(|enemy| format!("event.{}", enemy_event_key(*enemy)))
                 .collect();
             let ids: Vec<String> = enemies.iter().map(u16::to_string).collect();
-            text.push_str(&format!(
-                "\n[[location]]\nkey = {}\nid = {id}\nname = {}\nregion = {}\nkind = \"enemy\"\n\
-                 requires = {}\nbinding = {{ enemy = {{ enemies = [{}] }} }}\n",
-                quote(&key),
-                quote(&format!("Enemy: {name}")),
-                quote(ENEMY_REGION),
-                quote(&rule.join(" | ")),
-                ids.join(", ")
-            ));
-            // An enemy check needs random battles besides its characters.
             let pool = match pools.get(&key) {
                 Some(pool) => format!("{RANDOM_BATTLES} & ({pool})"),
                 None => RANDOM_BATTLES.to_string(),
             };
-            text.push_str(&format!("pool = {}\n", quote(&pool)));
+            let rule = rule.join(" | ");
+            let ids = ids.join(", ");
+            if !input
+                .unbeatable_enemies
+                .iter()
+                .any(|entry| entry.name == name)
+            {
+                text.push_str(&format!(
+                    "\n[[location]]\nkey = {}\nid = {id}\nname = {}\nregion = {}\nkind = \"enemy\"\n\
+                     requires = {}\nbinding = {{ enemy = {{ enemies = [{ids}] }} }}\npool = {}\n",
+                    quote(&key),
+                    quote(&format!("Enemy: {name}")),
+                    quote(ENEMY_REGION),
+                    quote(&rule),
+                    quote(&pool),
+                ));
+            }
+            let steal_id = STEAL_LOCATION_BASE + u32::from(lowest);
+            steals.push_str(&format!(
+                "\n[[location]]\nkey = {}\nid = {steal_id}\nname = {}\nregion = {}\nkind = \"enemy_steal\"\n\
+                 requires = {}\nbinding = {{ enemy_steal = {{ enemies = [{ids}] }} }}\npool = {}\n",
+                quote(&format!("steal_{slug}")),
+                quote(&format!("Steal: {name}")),
+                quote(ENEMY_REGION),
+                quote(&format!("({rule}) & (steal | master_command)")),
+                quote(&pool),
+            ));
         }
+        text.push_str(&steals);
         Ok(text)
     }
 }

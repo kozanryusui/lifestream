@@ -13,6 +13,7 @@
 //! | Slots | In source order, slot rate `r` succeeds when `(random & 0x3f) <= r * ((factor << 9) / 100) / 256`, rounding toward zero. |
 
 use crate::outcome::reward::{EnemyRewards, RewardItem};
+use lifestream_state::catalog::ExtItemId;
 
 use rand::{rngs::SmallRng, RngExt};
 
@@ -33,18 +34,25 @@ pub(super) enum Theft {
 /// Rolls a steal attempt and marks the enemy when it succeeds.
 ///
 /// `rewards` is absent for party recipients. `boosted` reports the thief's
-/// steal-rate accessory. A success suppresses the enemy's drops.
+/// steal-rate accessory. `stolen_checks` prevents a second theft of a shared
+/// reward during the battle. A success suppresses the enemy's ordinary drops.
 pub(super) fn attempt(
     thief_level: u8,
     recipient_level: u8,
     boosted: bool,
     rewards: Option<&mut EnemyRewards>,
+    stolen_checks: &[ExtItemId],
     random: &mut SmallRng,
 ) -> Theft {
     let Some(rewards) = rewards else {
         return Theft::Nothing;
     };
-    if rewards.steals.is_empty() {
+    let Some(first) = rewards.steals.first() else {
+        return Theft::Nothing;
+    };
+    // All replacement slots of every copy carry the same check. A group
+    // action can resolve several targets before the session receives credit.
+    if matches!(&first.item, RewardItem::Extension(id) if stolen_checks.contains(id)) {
         return Theft::Nothing;
     }
     // The gate re-rolls the first steal slot with an always-passing threshold.
@@ -58,8 +66,10 @@ pub(super) fn attempt(
     }
     let scale = (factor << 9) / 100;
     for slot in &rewards.steals {
-        let threshold = i32::from(slot.rate) * scale / 256;
-        if i32::from(random.random::<u8>() & 0x3f) <= threshold {
+        if slot.rate.is_none_or(|rate| {
+            let threshold = i32::from(rate) * scale / 256;
+            i32::from(random.random::<u8>() & 0x3f) <= threshold
+        }) {
             rewards.drops_suppressed = true;
             return Theft::Stolen(slot.item.clone());
         }

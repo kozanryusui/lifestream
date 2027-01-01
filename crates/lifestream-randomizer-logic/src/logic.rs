@@ -295,7 +295,7 @@ impl<'d> Logic<'d> {
 
     /// Returns the enemies that must stay at their sites for progression.
     ///
-    /// Enemy drops and Enemy Skill checks follow the shuffled formations.
+    /// Enemy drops, steals and Enemy Skill checks follow the shuffled formations.
     /// Other requirements keep their sources in place, such as the Ghost
     /// Ship for the Guide Book.
     pub fn held_enemies(&self) -> BTreeSet<u16> {
@@ -313,7 +313,7 @@ impl<'d> Logic<'d> {
             .filter(|(location, _)| {
                 !matches!(
                     location.kind,
-                    LocationKind::Enemy | LocationKind::EnemySkill
+                    LocationKind::Enemy | LocationKind::EnemySteal | LocationKind::EnemySkill
                 )
             })
             .map(|(_, rule)| rule);

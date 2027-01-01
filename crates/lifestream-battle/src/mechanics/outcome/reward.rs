@@ -36,8 +36,9 @@ pub(crate) struct DropChance {
 pub(crate) struct StealChance {
     /// Definition-owned inventory reward granted when the roll succeeds.
     pub item: RewardItem,
-    /// Definition-owned base rate in `0..=63`, scaled by the thief's level advantage.
-    pub rate: u8,
+    /// Base rate in sixty-fourths before level and accessory scaling.
+    /// A missing rate guarantees the theft.
+    pub rate: Option<u8>,
 }
 
 /// Supplies an enemy's live reward values until ending assembles its proposal.
@@ -51,7 +52,7 @@ pub(crate) struct EnemyRewards {
     pub ap: u16,
     /// Definition-owned drop slots in source order.
     pub drops: Vec<DropChance>,
-    /// Definition-owned steal slots in source order, rolled by Steal and Mug.
+    /// Steal slots in roll order after encounter replacements.
     pub steals: Vec<StealChance>,
     /// Definition-owned Morph reward, taken when a Morph kill grants it.
     pub morph: Option<RewardItem>,

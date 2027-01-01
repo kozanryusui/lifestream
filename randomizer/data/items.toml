@@ -3339,7 +3339,8 @@ key = "steal"
 id = 2036
 name = "Steal Materia"
 categories = ["unique"]
-progression_when = "option.huge_materia_merges & option.locations_original"
+start = "option.locations_enemy_steals & option.steal_start_materia"
+progression_when = "(option.huge_materia_merges & option.locations_original) | (option.locations_enemy_steals & option.encounter_rate >= 1)"
 effect = { materia = 36 }
 
 [[item]]

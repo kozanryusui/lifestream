@@ -99,18 +99,23 @@ pub(crate) fn withheld_offers(
 ) -> Result<Vec<StockOffer>> {
     let logic = Logic::new(definition)?;
     let options = session_options(&logic, session);
-    let skill_checks = options.get("locations_enemy_skills") == Some(&OptionValue::Integer(1))
-        && matches!(
-            options.get("encounter_rate"),
-            Some(OptionValue::Integer(1..))
-        );
+    let encounters = matches!(
+        options.get("encounter_rate"),
+        Some(OptionValue::Integer(1..))
+    );
+    let skill_checks =
+        encounters && options.get("locations_enemy_skills") == Some(&OptionValue::Integer(1));
+    let steals =
+        encounters && options.get("locations_enemy_steals") == Some(&OptionValue::Integer(1));
     Ok(definition
         .items
         .iter()
         .filter(|item| {
             let needed_for_skill =
                 skill_checks && matches!(item.key.as_str(), "manipulate" | "enemy_skill");
-            (item.categories.contains(&Category::Progression) || needed_for_skill)
+            (item.categories.contains(&Category::Progression)
+                || needed_for_skill
+                || (steals && item.key == "steal"))
                 && item_in_game(&logic, &options, item)
         })
         .filter_map(|item| match &item.effect {

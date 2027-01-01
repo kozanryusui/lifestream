@@ -405,6 +405,37 @@ kind = "toggle"
 default = false
 
 [[option]]
+key = "locations_enemy_steals"
+name = "Enemy Steals"
+page = "locations"
+help = "Steal a reward once per enemy type in random encounters."
+kind = "toggle"
+default = false
+
+[[option]]
+key = "steal_start_materia"
+name = "Start with Materia"
+page = "locations"
+help = "Start with Steal materia in the inventory."
+visible = "option.locations_enemy_steals"
+indent = 1
+kind = "toggle"
+default = false
+
+[[option]]
+key = "steal_rate"
+name = "Steal Rate"
+page = "locations"
+help = "Enemies with no original steal always give their reward on the first attempt."
+visible = "option.locations_enemy_steals"
+indent = 1
+kind = "choice"
+values = ["regular", "guaranteed"]
+labels = ["Regular", "Guaranteed"]
+value_help = ["Roll each original steal slot until one succeeds.", "Every steal attempt on an unchecked enemy succeeds."]
+default = "regular"
+
+[[option]]
 key = "locations_enemy_skills"
 name = "Enemy Skills"
 page = "locations"

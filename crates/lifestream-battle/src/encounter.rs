@@ -7,8 +7,9 @@
 
 use super::{
     catalog::{self, BattleCatalog, FormationId, FormationMode},
-    checks::{EnemyStatParameters, FormationSwaps},
+    checks::{EnemyStatParameters, EnemySteals, FormationSwaps},
     entry::{self, EntryOptions},
+    outcome::reward::{RewardItem, StealChance},
     state::{BattleDuration, BattleRequest, BattleSession, EncounterFailed, EncounterRequest},
 };
 use lifestream_app::game::{GameMemory, GameRandom};
@@ -35,6 +36,7 @@ pub(super) fn prepare(
     catalog: Res<ItemCatalog>,
     enemy_stats: Res<EnemyStatParameters>,
     swaps: Res<FormationSwaps>,
+    steals: Res<EnemySteals>,
     mut random: ResMut<GameRandom>,
     mut requests: MessageWriter<BattleRequest>,
     mut failures: MessageWriter<EncounterFailed>,
@@ -113,6 +115,31 @@ pub(super) fn prepare(
                 )
             })
             .and_then(|mut view| {
+                // Use the actual enemies after the shuffle. Replace their
+                // items before equipment removal can discard any slot rates.
+                if encounter.rules.random {
+                    for member in &mut view.combat.members {
+                        let Some(check) = steals.checks.get(&member.enemy) else {
+                            continue;
+                        };
+                        let slots = &mut member.rewards.steals;
+                        let Some(id) = check else {
+                            slots.clear();
+                            continue;
+                        };
+                        if steals.guaranteed || slots.is_empty() {
+                            slots.clear();
+                            slots.push(StealChance {
+                                item: RewardItem::Extension(*id),
+                                rate: None,
+                            });
+                        } else {
+                            for slot in slots {
+                                slot.item = RewardItem::Extension(*id);
+                            }
+                        }
+                    }
+                }
                 if let Some(scaling) = &enemy_stats.level {
                     for member in &view.combat.members {
                         info!(

@@ -72,6 +72,14 @@ party members.
 - The locations that hold random items: chests and events, boss drops,
   Emerald and Ruby WEAPON, enemy drops (once per enemy), shop checks, Gold
   Saucer minigame prizes and Huge Materia merges.
+- Enemy Steals gives a reward for the first successful theft from each
+  enemy type in random encounters. Steal, Mug and Steal As Well count.
+  You keep the check if you escape. Scripted battles keep their usual
+  steal rules. Enemy Drops remains a separate check.
+  - Start with Materia puts Steal materia in your inventory.
+  - Regular rolls each original steal slot until one succeeds. Enemies
+    with no steal slots always give the reward on the first attempt.
+    Guaranteed makes every eligible theft succeed.
 - Enemy Skills adds a check for each of the 24 skills. Win after an enemy
   uses the skill on the party to claim the reward. A battle message marks
   the first contact. The target needs no Enemy Skill materia. Select the

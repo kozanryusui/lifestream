@@ -189,6 +189,7 @@ impl Plugin for BattlePlugin {
             )
             .add_systems(OnExit(Scene::Battle), mechanics::external::clear)
             .init_resource::<checks::ExtraDrops>()
+            .init_resource::<checks::EnemySteals>()
             .init_resource::<checks::EnemyItemRemovals>()
             .init_resource::<checks::GrowthParameters>()
             .init_resource::<checks::EnemyStatParameters>()

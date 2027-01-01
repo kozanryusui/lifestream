@@ -14,8 +14,8 @@
 //! `regions.toml` lists per region, [`enemies`] writes
 //! `randomizer/data/enemies.generated.toml`: the formations of the random
 //! encounters with their enemies, slot kinds and regions, and
-//! `randomizer/data/locations/enemies.generated.toml`: an enemy check per
-//! enemy name of the formations. `tools randomizer build` runs [`check`] on
+//! `randomizer/data/locations/enemies.generated.toml`: drops and steals
+//! grouped by enemy name. `tools randomizer build` runs [`check`] on
 //! the three files.
 //!
 //! | Mode | Action |

@@ -75,7 +75,10 @@ pub(super) fn prepare(
     for slot in &definition.items {
         let item = reward_item(&slot.item)?;
         match &slot.kind {
-            EnemyItemKind::Steal { rate } => steals.push(StealChance { item, rate: *rate }),
+            EnemyItemKind::Steal { rate } => steals.push(StealChance {
+                item,
+                rate: Some(*rate),
+            }),
             EnemyItemKind::Drop { chance } => drops.push(DropChance {
                 item,
                 chance: NonZeroU8::new(*chance).context("enemy drop chance is zero")?,

@@ -9,7 +9,8 @@
 //! | [`FormationSwaps`] | Formations that start in place of requested ones, on the requested stage |
 //! | [`LimitLearning`] | Whether battles teach Limits from kills and uses |
 //! | [`BattleStatusRequest`] | Changes the condition of the party during a battle |
-//! | [`ExtItemCredited`] | Reports an extension item that the result screen credited |
+//! | [`EnemySteals`] | Replaces steal slots in random encounters |
+//! | [`ExtItemCredited`] | Reports an extension item credited during theft or at the result screen |
 //! | [`BattleWon`] | Reports a won battle with its formation |
 //!
 //! The randomizer uses them for boss and enemy checks, its boss and enemy shuffles and
@@ -269,10 +270,23 @@ impl Default for LimitLearning {
     }
 }
 
-/// Reports an extension item that the battle result screen credited.
+/// Selects replacement steals for random encounters in the active session.
 ///
-/// The result screen writes it when the player confirms the spoils; the
-/// owner of the item reads it, for example to check a randomizer location.
+/// The randomizer supplies the checks before encounter preparation. A
+/// scripted fight keeps its steal slots even when it uses the same enemy.
+#[derive(Resource, Default)]
+pub struct EnemySteals {
+    /// Maps enemy IDs to open check items. A taken check has no item.
+    /// Enemies outside the map keep their original slots.
+    pub checks: HashMap<u16, Option<ExtItemId>>,
+    /// Makes every replacement steal succeed regardless of slot rates.
+    pub guaranteed: bool,
+}
+
+/// Reports an extension item credited by a theft or confirmed spoils.
+///
+/// The owner records the check when the theft succeeds, even if the party
+/// later escapes. The result screen reports victory rewards on confirmation.
 #[derive(Message, Debug, Clone)]
 pub struct ExtItemCredited {
     /// Extension item identity.

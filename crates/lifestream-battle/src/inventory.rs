@@ -15,11 +15,14 @@
 
 use bevy::prelude::*;
 use lifestream_formats::{ItemId, ItemInventorySlot};
+use lifestream_state::catalog::ExtItemId;
 use lifestream_state::FF7Memory;
 
 /// Retains inventory positions and quantities for the accepted battle.
 #[derive(Component)]
 pub(crate) struct BattleInventory {
+    /// Checks taken this battle, shared by all copies of the same enemy.
+    pub stolen_checks: Vec<ExtItemId>,
     /// Enemy attack IDs that grant a reward on victory, in first contact order.
     pub skill_checks: Vec<u16>,
     /// Entry-time persistent item slots guarding the final inventory writeback.
@@ -69,6 +72,7 @@ impl BattleInventory {
             .map(|slot| slot.to_inventory_slot())
             .collect();
         Self {
+            stolen_checks: Vec::new(),
             skill_checks: Vec::new(),
             slots: initial
                 .iter()

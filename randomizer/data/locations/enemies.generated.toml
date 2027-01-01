@@ -8,7 +8,7 @@
 # A check that a character is needed for leaves the game with it; all
 # checks leave the game at an encounter rate of 0 %.
 #
-# Unbeatable enemies without a check:
+# Unbeatable enemies without a drop check:
 # - Chocobo:
 #   the chocobo battles end with a capture or an escape; the player cannot
 #   defeat the Chocobo
@@ -2141,4 +2141,2146 @@ region = "random_encounters"
 kind = "enemy"
 requires = "event.enemy_364"
 binding = { enemy = { enemies = [364] } }
+pool = "option.encounter_rate >= 1"
+
+# Steal checks use 9000 plus the lowest enemy ID and require a theft command.
+
+[[location]]
+key = "steal_mp"
+id = 9016
+name = "Steal: MP"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_16) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [16] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_guard_hound"
+id = 9017
+name = "Steal: Guard Hound"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_17) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [17] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_mono_drive"
+id = 9018
+name = "Steal: Mono Drive"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_18) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [18] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_grunt"
+id = 9019
+name = "Steal: Grunt"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_19) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [19] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_1st_ray"
+id = 9020
+name = "Steal: 1st Ray"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_20) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [20] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_sweeper"
+id = 9021
+name = "Steal: Sweeper"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_21) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [21] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_grashtrike"
+id = 9023
+name = "Steal: Grashtrike"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_23) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [23] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "steal_rocket_launcher"
+id = 9024
+name = "Steal: Rocket Launcher"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_24 | event.enemy_245) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [24, 245] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_whole_eater"
+id = 9025
+name = "Steal: Whole Eater"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_25) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [25] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_chuse_tank"
+id = 9026
+name = "Steal: Chuse Tank"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_26) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [26] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "steal_blugu"
+id = 9027
+name = "Steal: Blugu"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_27) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [27] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "steal_hedgehog_pie"
+id = 9028
+name = "Steal: Hedgehog Pie"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_28) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [28] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_smogger"
+id = 9029
+name = "Steal: Smogger"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_29) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [29] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "steal_special_combatant"
+id = 9030
+name = "Steal: Special Combatant"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_30) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [30] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "steal_blood_taste"
+id = 9031
+name = "Steal: Blood Taste"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_31) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [31] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "steal_proto_machinegun"
+id = 9032
+name = "Steal: Proto Machinegun"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_32) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [32] } }
+pool = "option.encounter_rate >= 1 & (option.character_barret)"
+
+[[location]]
+key = "steal_vice"
+id = 9034
+name = "Steal: Vice"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_34) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [34] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_sahagin"
+id = 9038
+name = "Steal: Sahagin"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_38) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [38] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_ceasar"
+id = 9039
+name = "Steal: Ceasar"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_39) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [39] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_eligor"
+id = 9040
+name = "Steal: Eligor"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_40) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [40] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_ghost"
+id = 9041
+name = "Steal: Ghost"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_41) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [41] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_cripshay"
+id = 9042
+name = "Steal: Cripshay"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_42) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [42] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_deenglow"
+id = 9043
+name = "Steal: Deenglow"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_43) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [43] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_hell_house"
+id = 9044
+name = "Steal: Hell House"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_44 | event.enemy_45) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [44, 45] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_aero_combatant"
+id = 9046
+name = "Steal: Aero Combatant"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_46 | event.enemy_47) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [46, 47] } }
+pool = "option.encounter_rate >= 1 & ((option.character_cloud | option.character_tifa | option.character_aerith))"
+
+[[location]]
+key = "steal_warning_board"
+id = 9050
+name = "Steal: Warning Board"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_50) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [50] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_machine_gun"
+id = 9051
+name = "Steal: Machine Gun"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_51) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [51] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_laser_cannon"
+id = 9052
+name = "Steal: Laser Cannon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_52) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [52] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_hammer_blaster"
+id = 9053
+name = "Steal: Hammer Blaster"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_53) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [53] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_sword_dance"
+id = 9055
+name = "Steal: Sword Dance"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_55) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [55] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_soldier_3rd"
+id = 9056
+name = "Steal: SOLDIER:3rd"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_56) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [56] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_mighty_grunt"
+id = 9057
+name = "Steal: Mighty Grunt"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_57 | event.enemy_58) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [57, 58] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_moth_slasher"
+id = 9059
+name = "Steal: Moth Slasher"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_59) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [59] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grenade_combatant"
+id = 9060
+name = "Steal: Grenade Combatant"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_60) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [60] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_brain_pod"
+id = 9061
+name = "Steal: Brain Pod"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_61) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [61] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_vargid_police"
+id = 9062
+name = "Steal: Vargid Police"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_62) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [62] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_zenene"
+id = 9063
+name = "Steal: Zenene"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_63) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [63] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_devil_ride"
+id = 9072
+name = "Steal: Devil Ride"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_72) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [72] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_custom_sweeper"
+id = 9073
+name = "Steal: Custom Sweeper"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_73) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [73] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_kalm_fang"
+id = 9074
+name = "Steal: Kalm Fang"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_74) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [74] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_prowler"
+id = 9075
+name = "Steal: Prowler"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_75) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [75] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_elfadunk"
+id = 9076
+name = "Steal: Elfadunk"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_76) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [76] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_mu"
+id = 9077
+name = "Steal: Mu"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_77) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [77] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_mandragora"
+id = 9079
+name = "Steal: Mandragora"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_79) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [79] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_levrikon"
+id = 9080
+name = "Steal: Levrikon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_80) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [80] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_madouge"
+id = 9082
+name = "Steal: Madouge"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_82) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [82] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_crawler"
+id = 9083
+name = "Steal: Crawler"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_83) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [83] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_ark_dragon"
+id = 9084
+name = "Steal: Ark Dragon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_84) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [84] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_castanets"
+id = 9085
+name = "Steal: Castanets"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_85) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [85] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_zemzelett"
+id = 9086
+name = "Steal: Zemzelett"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_86) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [86] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_nerosuferoth"
+id = 9087
+name = "Steal: Nerosuferoth"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_87) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [87] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_hell_rider_vr2"
+id = 9088
+name = "Steal: Hell Rider VR2"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_88) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [88] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_formula"
+id = 9089
+name = "Steal: Formula"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_89) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [89] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_capparwire"
+id = 9090
+name = "Steal: Capparwire"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_90) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [90] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_scrutin_eye"
+id = 9093
+name = "Steal: Scrutin Eye"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_93) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [93] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_marine"
+id = 9094
+name = "Steal: Marine"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_94) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [94] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grangalan"
+id = 9096
+name = "Steal: Grangalan"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_96) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [96] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grangalan_jr"
+id = 9097
+name = "Steal: Grangalan Jr."
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_97) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [97] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grangalan_jr_jr"
+id = 9098
+name = "Steal: Grangalan Jr.Jr."
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_98) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [98] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_beachplug"
+id = 9099
+name = "Steal: Beachplug"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_99) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [99] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_search_crown"
+id = 9100
+name = "Steal: Search Crown"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_100) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [100] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_needle_kiss"
+id = 9101
+name = "Steal: Needle Kiss"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_101) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [101] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bloatfloat"
+id = 9102
+name = "Steal: Bloatfloat"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_102) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [102] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bagnadrana"
+id = 9103
+name = "Steal: Bagnadrana"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_103) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [103] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_cokatolis"
+id = 9104
+name = "Steal: Cokatolis"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_104) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [104] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bomb"
+id = 9105
+name = "Steal: Bomb"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_105) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [105] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_death_claw"
+id = 9106
+name = "Steal: Death Claw"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_106) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [106] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_2_faced"
+id = 9107
+name = "Steal: 2-Faced"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_107) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [107] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bandit"
+id = 9108
+name = "Steal: Bandit"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_108) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [108] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bullmotor"
+id = 9109
+name = "Steal: Bullmotor"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_109) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [109] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_land_worm"
+id = 9110
+name = "Steal: Land Worm"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_110) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [110] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_spencer"
+id = 9113
+name = "Steal: Spencer"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_113) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [113] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_joker"
+id = 9114
+name = "Steal: Joker"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_114) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [114] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_flapbeat"
+id = 9115
+name = "Steal: Flapbeat"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_115) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [115] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_harpy"
+id = 9116
+name = "Steal: Harpy"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_116) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [116] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grand_horn"
+id = 9117
+name = "Steal: Grand Horn"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_117) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [117] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_gagighandi"
+id = 9118
+name = "Steal: Gagighandi"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_118) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [118] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_touch_me"
+id = 9119
+name = "Steal: Touch Me"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_119) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [119] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_crown_lance"
+id = 9120
+name = "Steal: Crown Lance"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_120) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [120] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_flower_prong"
+id = 9121
+name = "Steal: Flower Prong"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_121 | event.enemy_122 | event.enemy_123) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [121, 122, 123] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_slaps"
+id = 9124
+name = "Steal: Slaps"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_124) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [124] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_kimara_bug"
+id = 9125
+name = "Steal: Kimara Bug"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_125) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [125] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_heavy_tank"
+id = 9126
+name = "Steal: Heavy Tank"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_126) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [126] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_skeeskee"
+id = 9129
+name = "Steal: Skeeskee"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_129) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [129] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_griffin"
+id = 9130
+name = "Steal: Griffin"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_130) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [130] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_golem"
+id = 9131
+name = "Steal: Golem"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_131) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [131] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bagrisk"
+id = 9132
+name = "Steal: Bagrisk"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_132) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [132] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_desert_sahagin"
+id = 9133
+name = "Steal: Desert Sahagin"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_133) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [133] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_gi_spector"
+id = 9134
+name = "Steal: Gi Spector"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_134) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [134] } }
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
+
+[[location]]
+key = "steal_sneaky_step"
+id = 9135
+name = "Steal: Sneaky Step"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_135) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [135] } }
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
+
+[[location]]
+key = "steal_heg"
+id = 9136
+name = "Steal: Heg"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_136) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [136] } }
+pool = "option.encounter_rate >= 1 & (option.character_red_xiii)"
+
+[[location]]
+key = "steal_nibel_wolf"
+id = 9140
+name = "Steal: Nibel Wolf"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_140) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [140] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_velcher_task"
+id = 9141
+name = "Steal: Velcher Task"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_141) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [141] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bahba_velamyu"
+id = 9142
+name = "Steal: Bahba Velamyu"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_142) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [142] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_valron"
+id = 9143
+name = "Steal: Valron"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_143) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [143] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_battery_cap"
+id = 9144
+name = "Steal: Battery Cap"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_144) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [144] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_mirage"
+id = 9145
+name = "Steal: Mirage"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_145) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [145] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_dorky_face"
+id = 9146
+name = "Steal: Dorky Face"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_146) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [146] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_jersey"
+id = 9147
+name = "Steal: Jersey"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_147) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [147] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_black_bat"
+id = 9148
+name = "Steal: Black Bat"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_148) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [148] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_ghirofelgo"
+id = 9149
+name = "Steal: Ghirofelgo"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_149) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [149] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_ying"
+id = 9151
+name = "Steal: Ying"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_151) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [151] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_yang"
+id = 9152
+name = "Steal: Yang"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_152) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [152] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_dragon"
+id = 9157
+name = "Steal: Dragon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_157) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [157] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_sonic_speed"
+id = 9158
+name = "Steal: Sonic Speed"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_158) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [158] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_twin_brain"
+id = 9159
+name = "Steal: Twin Brain"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_159) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [159] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_zuu"
+id = 9160
+name = "Steal: Zuu"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_160) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [160] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_kyuvilduns"
+id = 9161
+name = "Steal: Kyuvilduns"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_161) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [161] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_screamer"
+id = 9162
+name = "Steal: Screamer"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_162) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [162] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_thunderbird"
+id = 9167
+name = "Steal: Thunderbird"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_167) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [167] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_razor_weed"
+id = 9168
+name = "Steal: Razor Weed"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_168) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [168] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_edgehead"
+id = 9169
+name = "Steal: Edgehead"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_169) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [169] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bizarre_bug"
+id = 9170
+name = "Steal: Bizarre Bug"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_170) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [170] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_tail_vault"
+id = 9171
+name = "Steal: Tail Vault"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_171) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [171] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_adamantaimai"
+id = 9172
+name = "Steal: Adamantaimai"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_172) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [172] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_foulander"
+id = 9174
+name = "Steal: Foulander"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_174) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [174] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_garuda"
+id = 9175
+name = "Steal: Garuda"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_175) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [175] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_jayjujayme"
+id = 9176
+name = "Steal: Jayjujayme"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_176) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [176] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_under_lizard"
+id = 9185
+name = "Steal: Under Lizard"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_185) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [185] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_kelzmelzer"
+id = 9186
+name = "Steal: Kelzmelzer"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_186) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [186] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_dual_horn"
+id = 9187
+name = "Steal: Dual Horn"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_187) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [187] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_tonadu"
+id = 9188
+name = "Steal: Tonadu"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_188) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [188] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_toxic_frog"
+id = 9189
+name = "Steal: Toxic Frog"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_189) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [189] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_doorbull"
+id = 9191
+name = "Steal: Doorbull"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_191) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [191] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_ancient_dragon"
+id = 9192
+name = "Steal: Ancient Dragon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_192) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [192] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_vlakorados"
+id = 9197
+name = "Steal: Vlakorados"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_197) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [197] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_trickplay"
+id = 9198
+name = "Steal: Trickplay"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_198) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [198] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_boundfat"
+id = 9200
+name = "Steal: Boundfat"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_200) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [200] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_malldancer"
+id = 9201
+name = "Steal: Malldancer"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_201) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [201] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grimguard"
+id = 9202
+name = "Steal: Grimguard"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_202) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [202] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_hungry"
+id = 9203
+name = "Steal: Hungry"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_203) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [203] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_acrophies"
+id = 9204
+name = "Steal: Acrophies"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_204) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [204] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_ice_golem"
+id = 9205
+name = "Steal: Ice Golem"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_205) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [205] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_shred"
+id = 9206
+name = "Steal: Shred"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_206) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [206] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_lessaloploth"
+id = 9207
+name = "Steal: Lessaloploth"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_207) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [207] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_frozen_nail"
+id = 9208
+name = "Steal: Frozen Nail"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_208) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [208] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_jumping"
+id = 9209
+name = "Steal: Jumping"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_209) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [209] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_snow"
+id = 9210
+name = "Steal: Snow"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_210) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [210] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bandersnatch"
+id = 9211
+name = "Steal: Bandersnatch"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_211) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [211] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_magnade"
+id = 9212
+name = "Steal: Magnade"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_212) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [212] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_malboro"
+id = 9215
+name = "Steal: Malboro"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_215) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [215] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_blue_dragon"
+id = 9216
+name = "Steal: Blue Dragon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_216) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [216] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_headbomber"
+id = 9218
+name = "Steal: Headbomber"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_218) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [218] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_stilva"
+id = 9219
+name = "Steal: Stilva"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_219) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [219] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_zolokalter"
+id = 9220
+name = "Steal: Zolokalter"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_220) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [220] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_evilhead"
+id = 9221
+name = "Steal: Evilhead"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_221) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [221] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_cuahl"
+id = 9222
+name = "Steal: Cuahl"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_222) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [222] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_gigas"
+id = 9223
+name = "Steal: Gigas"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_223) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [223] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grenade"
+id = 9224
+name = "Steal: Grenade"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_224) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [224] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_gremlin"
+id = 9225
+name = "Steal: Gremlin"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_225) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [225] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_ironite"
+id = 9226
+name = "Steal: Ironite"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_226) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [226] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_sculpture"
+id = 9227
+name = "Steal: Sculpture"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_227) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [227] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_wind_wing"
+id = 9230
+name = "Steal: Wind Wing"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_230) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [230] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_dragon_rider"
+id = 9231
+name = "Steal: Dragon Rider"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_231) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [231] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_killbin"
+id = 9232
+name = "Steal: Killbin"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_232) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [232] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_roulette_cannon"
+id = 9235
+name = "Steal: Roulette Cannon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_235) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [235] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_soldier_2nd"
+id = 9237
+name = "Steal: SOLDIER:2nd"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_237) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [237] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_death_machine"
+id = 9238
+name = "Steal: Death Machine"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_238) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [238] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_slalom"
+id = 9239
+name = "Steal: Slalom"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_239) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [239] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_scissors"
+id = 9240
+name = "Steal: Scissors"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_240) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [240] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_scissors_upper"
+id = 9241
+name = "Steal: Scissors(Upper)"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_241) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [241] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_scissors_lower"
+id = 9242
+name = "Steal: Scissors(Lower)"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_242) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [242] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_guard_system"
+id = 9243
+name = "Steal: Guard System"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_243) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [243] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_quick_machine_gun"
+id = 9244
+name = "Steal: Quick Machine Gun"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_244) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [244] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_ghost_ship"
+id = 9246
+name = "Steal: Ghost Ship"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_246) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [246] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_corvette"
+id = 9247
+name = "Steal: Corvette"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_247) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [247] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_diver_nest"
+id = 9248
+name = "Steal: Diver Nest"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_248) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [248] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_senior_grunt"
+id = 9252
+name = "Steal: Senior Grunt"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_252) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [252] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_hard_attacker"
+id = 9253
+name = "Steal: Hard Attacker"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_253) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [253] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_guardian"
+id = 9254
+name = "Steal: Guardian"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_254) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [254] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_gun_carrier"
+id = 9257
+name = "Steal: Gun Carrier"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_257) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [257] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_rilfsak"
+id = 9261
+name = "Steal: Rilfsak"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_261) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [261] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_diablo"
+id = 9262
+name = "Steal: Diablo"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_262) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [262] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_epiolnis"
+id = 9263
+name = "Steal: Epiolnis"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_263) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [263] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_serpent"
+id = 9268
+name = "Steal: Serpent"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_268) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [268] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_poodler"
+id = 9269
+name = "Steal: Poodler"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_269) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [269] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_bad_rap"
+id = 9270
+name = "Steal: Bad Rap"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_270) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [270] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_unknown"
+id = 9271
+name = "Steal: Unknown"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_271) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [271] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_unknown_3"
+id = 9272
+name = "Steal: Unknown 3"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_272) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [272] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_unknown_2"
+id = 9273
+name = "Steal: Unknown 2"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_273) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [273] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_hippogriff"
+id = 9276
+name = "Steal: Hippogriff"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_276) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [276] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_head_hunter"
+id = 9277
+name = "Steal: Head Hunter"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_277) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [277] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_spiral"
+id = 9278
+name = "Steal: Spiral"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_278) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [278] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_crysales"
+id = 9279
+name = "Steal: Crysales"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_279) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [279] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_sea_worm"
+id = 9280
+name = "Steal: Sea Worm"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_280) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [280] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_behemoth"
+id = 9285
+name = "Steal: Behemoth"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_285) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [285] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_cromwell"
+id = 9286
+name = "Steal: Cromwell"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_286) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [286] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_manhole"
+id = 9287
+name = "Steal: Manhole"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_287) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [287] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_crazy_saw"
+id = 9289
+name = "Steal: Crazy Saw"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_289) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [289] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_shadow_maker"
+id = 9290
+name = "Steal: Shadow Maker"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_290) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [290] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grosspanzer_big"
+id = 9291
+name = "Steal: Grosspanzer·Big"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_291) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [291] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grosspanzer_small"
+id = 9292
+name = "Steal: Grosspanzer·Small"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_292) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [292] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_grosspanzer_mobile"
+id = 9293
+name = "Steal: Grosspanzer·Mobile"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_293) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [293] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_gargoyle"
+id = 9294
+name = "Steal: Gargoyle"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_294 | event.enemy_295) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [294, 295] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_soldier_1st"
+id = 9301
+name = "Steal: SOLDIER:1st"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_301) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [301] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_xcannon"
+id = 9302
+name = "Steal: XCannon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_302) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [302] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_maximum_kimaira"
+id = 9304
+name = "Steal: Maximum Kimaira"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_304) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [304] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_magic_pot"
+id = 9310
+name = "Steal: Magic Pot"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_310) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [310] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_christopher"
+id = 9311
+name = "Steal: Christopher"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_311) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [311] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_gighee"
+id = 9312
+name = "Steal: Gighee"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_312) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [312] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_king_behemoth"
+id = 9313
+name = "Steal: King Behemoth"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_313) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [313] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_allemagne"
+id = 9314
+name = "Steal: Allemagne"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_314) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [314] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_dragon_zombie"
+id = 9315
+name = "Steal: Dragon Zombie"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_315) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [315] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_armored_golem"
+id = 9316
+name = "Steal: Armored Golem"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_316) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [316] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_master_tonberry"
+id = 9317
+name = "Steal: Master Tonberry"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_317) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [317] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_pollensalta"
+id = 9318
+name = "Steal: Pollensalta"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_318) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [318] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_mover"
+id = 9319
+name = "Steal: Mover"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_319) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [319] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_parasite"
+id = 9321
+name = "Steal: Parasite"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_321) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [321] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_dark_dragon"
+id = 9322
+name = "Steal: Dark Dragon"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_322) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [322] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_death_dealer"
+id = 9323
+name = "Steal: Death Dealer"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_323) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [323] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_cactuer"
+id = 9337
+name = "Steal: Cactuer"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_337) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [337] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_goblin"
+id = 9338
+name = "Steal: Goblin"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_338) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [338] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_chocobo"
+id = 9339
+name = "Steal: Chocobo"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_339 | event.enemy_340 | event.enemy_341 | event.enemy_342 | event.enemy_343 | event.enemy_344 | event.enemy_347 | event.enemy_349 | event.enemy_350) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [339, 340, 341, 342, 343, 344, 347, 349, 350] } }
+pool = "option.encounter_rate >= 1"
+
+[[location]]
+key = "steal_cactuar"
+id = 9364
+name = "Steal: Cactuar"
+region = "random_encounters"
+kind = "enemy_steal"
+requires = "(event.enemy_364) & (steal | master_command)"
+binding = { enemy_steal = { enemies = [364] } }
 pool = "option.encounter_rate >= 1"

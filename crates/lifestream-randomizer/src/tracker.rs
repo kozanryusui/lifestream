@@ -9,7 +9,7 @@
 //! | Goal | The goal, whether the crater barrier and the final descent are open, each active condition with its counter, the checks of the item conditions, the WEAPONs of the Weapon Hunt and the target level of enemy level scaling |
 //! | Areas | Checked out of all randomized locations, in total and per tracker group of the regions |
 //! | Reachable | "Show available checks."; OK lists the unchecked locations that the logic reaches with the items the game holds |
-//! | Enemies | "Show available enemies.", while enemy drops take part; OK lists the reachable unchecked enemy locations |
+//! | Enemies | OK lists reachable enemies with unchecked drops or steals |
 //! | Entrances | With the entrance shuffle on, the shuffled world map entrances that the party tried to enter, as "area: world map entrance" |
 //! | Shops | The shops whose window the player opened; OK lists the regular offers of the shop |
 //!
@@ -350,7 +350,10 @@ fn tracker_list(
         if !state.is_filled(location.id) {
             continue;
         }
-        enemy_checks |= location.kind == LocationKind::Enemy;
+        enemy_checks |= matches!(
+            location.kind,
+            LocationKind::Enemy | LocationKind::EnemySteal
+        );
         if state.checked.contains(&location.id) {
             continue;
         }
@@ -374,7 +377,7 @@ fn tracker_list(
         let mut areas: Vec<OptionListRow> = Vec::new();
         let mut casters = Vec::new();
         let ids = match &location.binding {
-            Binding::Enemy(check) => &check.enemies,
+            Binding::Enemy(check) | Binding::EnemySteal(check) => &check.enemies,
             Binding::EnemySkill(12) => {
                 // Beta comes from the marsh pursuit outside the encounter tables.
                 areas.push(label_row("Midgar Zolom - Marsh", ""));
@@ -433,7 +436,10 @@ fn tracker_list(
             }
         }
         let enemy = name.strip_prefix("Enemy: ").unwrap_or(&name);
-        if location.kind == LocationKind::Enemy {
+        if matches!(
+            location.kind,
+            LocationKind::Enemy | LocationKind::EnemySteal
+        ) {
             enemies.push(OptionListRow {
                 key,
                 ..label_row(enemy, "Shows the regions of the enemy.")

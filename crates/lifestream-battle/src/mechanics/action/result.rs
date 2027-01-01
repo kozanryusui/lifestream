@@ -134,7 +134,7 @@ pub(crate) struct HitPresentation {
 /// Retains a battle text entry that a hit announces when it is revealed.
 #[derive(Clone, Debug)]
 pub(crate) struct ResultMessage {
-    /// Kernel battle text entry (section 16) or [`ResultMessage::SKILL_CHECK`].
+    /// Kernel battle text entry (section 16) or a check announcement.
     pub entry: usize,
     /// Values replacing the entry's `0xffff` placeholders in order.
     pub parameters: Vec<u32>,
@@ -153,6 +153,8 @@ pub(crate) struct ResultMessage {
 impl ResultMessage {
     /// Announces a pending victory reward with the attack ID as its parameter.
     pub(crate) const SKILL_CHECK: usize = 0x100;
+    /// Announces a successful theft with the extension item ID as its parameter.
+    pub(crate) const STOLEN_CHECK: usize = 0x101;
 }
 
 /// Retains a hit's identity, display and authoritative boundary snapshots.

@@ -23,7 +23,8 @@ use crate::{
     },
 };
 use lifestream_app::game::GameMemory;
-use lifestream_app::resource::KernelText;
+use lifestream_app::resource::{ItemCatalog, KernelText};
+use lifestream_state::catalog::ExtItemId;
 
 use anyhow::{Context as ContextExt, Result};
 use bevy::prelude::*;
@@ -315,6 +316,16 @@ pub(crate) fn overlay(world: &mut World, message: &ResultMessage, frames: u16) -
 /// Expands a kernel battle text entry with the message parameters and actor names.
 fn expand(world: &mut World, message: &ResultMessage) -> Result<Vec<Character>> {
     let mut parameters = message.parameters.iter();
+    if message.entry == ResultMessage::STOLEN_CHECK {
+        let id = ExtItemId(*parameters.next().context("missing stolen check ID")?);
+        let item = world
+            .get_resource::<ItemCatalog>()
+            .and_then(|catalog| catalog.0.extension_item(&id))
+            .context("missing stolen check item")?;
+        let mut characters = GameText::<Field>::from_str_lossy("Stole ".to_string()).text;
+        characters.extend_from_slice(&item.name);
+        return Ok(characters);
+    }
     if message.entry == ResultMessage::SKILL_CHECK {
         let attack = *parameters.next().context("missing skill check attack")?;
         let mut characters = GameText::<Field>::from_str_lossy("Check: ".to_string()).text;

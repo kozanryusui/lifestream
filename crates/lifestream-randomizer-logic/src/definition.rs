@@ -25,8 +25,8 @@
 //! formations to the sources of others ([`crate::logic::Logic::with_formations`]).
 //!
 //! `locations/enemies.generated.toml` comes from the same command as well.
-//! It holds an enemy location per enemy name of the formations: enemies with
-//! the same name share the location.
+//! Enemies with the same name share a steal location and, when they can
+//! be defeated, a drop location.
 //!
 //! Every item and location has a stable numeric `id`, which is also its
 //! Archipelago id, and a `key` that rules and patches use. Ids are arranged
@@ -47,7 +47,9 @@
 //! | Items | 10100.. | GP amounts |
 //! | Items | 11000.. | Flag items |
 //! | Locations | 1000 per survey region | Midgar 1000, east continent 2000, west continent 3000, Mideel 4000, north 5000, world map 6000 |
-//! | Locations | 7000 + lowest enemy id | Enemy checks |
+//! | Locations | 7000 + lowest enemy id | Enemy drops |
+//! | Locations | 8000 + skill index | Enemy Skills |
+//! | Locations | 9000 + lowest enemy id | Enemy steals |
 
 use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
@@ -511,6 +513,8 @@ pub enum LocationKind {
     Boss,
     /// First defeat of a listed enemy.
     Enemy,
+    /// First successful theft from an enemy in a random encounter.
+    EnemySteal,
     /// First victory after an enemy uses the skill on the party.
     EnemySkill,
     /// Single-purchase shop slots.
@@ -526,6 +530,7 @@ impl LocationKind {
             Self::Original => "original",
             Self::Boss => "boss",
             Self::Enemy => "enemy",
+            Self::EnemySteal => "enemy_steal",
             Self::EnemySkill => "enemy_skill",
             Self::Shop => "shop",
             Self::Minigame => "minigame",
@@ -601,9 +606,8 @@ impl Battle {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct EnemyCheck {
-    /// Enemy ids of the scene data, ascending; the defeat of any of them in
-    /// any formation credits the check. Enemies with the same name share a
-    /// check.
+    /// Scene enemy IDs in ascending order. Any member can grant the group's
+    /// reward through the action specified by the [`Binding`].
     pub enemies: Vec<u16>,
 }
 
@@ -627,6 +631,8 @@ pub enum Binding {
     Battle(Battle),
     /// A defeat of an enemy of the check in any formation.
     Enemy(EnemyCheck),
+    /// A successful theft from any enemy in the group.
+    EnemySteal(EnemyCheck),
     /// Enemy Skill index from 0 to 23 in the materia menu.
     EnemySkill(u8),
     /// A shop purchase.

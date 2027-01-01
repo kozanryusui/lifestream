@@ -31,6 +31,7 @@ use crate::{
         target::TargetRelations,
     },
     actor::appearance::DisappearanceMode,
+    checks::ExtItemCredited,
     combatant::{
         affinities::Affinities,
         enemy::EnemyMember,
@@ -171,6 +172,7 @@ pub(super) fn land(
             target_stats.level,
             boosted,
             enemy.as_deref_mut(),
+            &inventory.stolen_checks,
             &mut random.rng,
         );
         let (entry, parameters) = match &theft {
@@ -184,10 +186,11 @@ pub(super) fn land(
                 error!("Battle steal of materia {materia:?} has no stock owner");
                 (0x2f, Vec::new())
             }
-            // Steal slots come from scene data, which holds no extension items.
             Theft::Stolen(RewardItem::Extension(item)) => {
-                error!("Battle steal of extension item {item:?} has no owner");
-                (0x2f, Vec::new())
+                // Theft survives escape, so send credit before victory rewards.
+                inventory.stolen_checks.push(*item);
+                commands.write_message(ExtItemCredited { item: *item });
+                (ResultMessage::STOLEN_CHECK, vec![item.0])
             }
             Theft::Failed => (0x30, Vec::new()),
             Theft::Nothing => (0x31, Vec::new()),
