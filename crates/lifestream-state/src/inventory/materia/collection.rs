@@ -6,12 +6,35 @@
 //! randomizer covers every materia that the game holds.
 
 use super::theft::record_characters;
-use super::MateriaInstance;
+use super::{EnemySkillSet, MateriaInstance};
 use crate::catalog::ItemCatalog;
 use crate::FF7Memory;
 use lifestream_formats::MateriaId;
 
 impl FF7Memory {
+    /// Applies the skills unlocked by items to equipped, stored and stolen Enemy Skill materia.
+    pub fn teach_enemy_skills(&mut self, skills: EnemySkillSet) {
+        let teach = |socket: &mut Option<MateriaInstance>| {
+            if let Some(MateriaInstance::EnemySkill { learned, .. }) = socket {
+                *learned = EnemySkillSet::from_raw(learned.to_raw() | skills.to_raw());
+            }
+        };
+        for (slot, _) in record_characters(self) {
+            if let Some(record) = self.record_at_mut(slot) {
+                record
+                    .materia_weapon
+                    .iter_mut()
+                    .chain(record.materia_armor.iter_mut())
+                    .for_each(teach);
+            }
+        }
+        self.savemap
+            .party_materia
+            .iter_mut()
+            .chain(self.savemap.yuffie_stolen_materia.iter_mut())
+            .for_each(teach);
+    }
+
     /// Returns whether the party owns materia of every id in `ids`.
     ///
     /// With `mastered` set, only mastered materia counts; otherwise materia at

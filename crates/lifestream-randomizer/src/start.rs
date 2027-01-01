@@ -262,8 +262,7 @@ pub(crate) fn start_game(
     };
     let definition = definition.0.clone();
     let mut state = state;
-    // The keys of the open areas are owned from the start; Archipelago also
-    // sends them as starting items, which only adds to the counts.
+    // The start area must open before the first network delivery.
     for item in &definition.items {
         if state.open_keys.contains(&item.key) {
             state.owned.insert(item.id, 1);

@@ -5,7 +5,8 @@
 //! | `limits` | Items and Progressive: the character forgets its limits; Random start: it knows a random selection of its limits instead |
 //! | `random_equipment` | A random weapon and armor that it can equip, and a random accessory or none, from the share that `random_equipment_strength` opens |
 //! | `starting_materia` | Up to this many random materia in the slots of its weapon and armor, without master materia |
-//! | `materia_ap`, `enemy_skills` | The starting materia, and materia from checks, come with random AP and the set number of Enemy Skills |
+//! | `materia_ap` | Starting materia and materia from checks receive random AP |
+//! | `enemy_skill_mode` | Enemy Skill materia start empty, with randomly selected skills or with all skills received as items |
 //!
 //! The start roster joins on the first frame of the session, when the
 //! catalogs exist; later characters join when their item arrives. The limit
@@ -133,8 +134,12 @@ pub(crate) struct JoinRules {
     extended_items: bool,
     /// Whether granted materia comes with random AP.
     materia_ap: bool,
-    /// Number of Enemy Skills that a granted Enemy Skill materia knows.
+    /// Maximum number of randomly drawn Enemy Skills.
     enemy_skills: u32,
+    /// Draws a count from zero through the maximum for each materia.
+    up_to: bool,
+    /// Skills received before the materia.
+    unlocked: u32,
     /// Game seed ([`SaveState::game_seed`]); [`join_rng`] derives the draws of
     /// each join from it.
     seed: u64,
@@ -160,6 +165,13 @@ impl JoinRules {
             Some(OptionValue::Text(strength)) => match strength.as_str() {
                 "low" => EquipmentStrength::Low,
                 "high" => EquipmentStrength::High,
+                "random_tier" => {
+                    match SmallRng::seed_from_u64(state.game_seed()).random_range(0..3) {
+                        0 => EquipmentStrength::Low,
+                        1 => EquipmentStrength::Medium,
+                        _ => EquipmentStrength::High,
+                    }
+                }
                 _ => EquipmentStrength::Medium,
             },
             _ => EquipmentStrength::Medium,
@@ -171,7 +183,14 @@ impl JoinRules {
             starting_materia: usize::try_from(number("starting_materia")).unwrap_or(0),
             extended_items: number("extended_items") == 1,
             materia_ap: number("materia_ap") == 1,
-            enemy_skills: u32::try_from(number("enemy_skills")).unwrap_or(0).min(24),
+            enemy_skills: match state.option(definition, "enemy_skill_mode") {
+                Some(OptionValue::Text(mode)) if mode == "random_skills" => {
+                    number("enemy_skills").clamp(0, 24) as u32
+                }
+                _ => 0,
+            },
+            up_to: matches!(state.option(definition, "enemy_skill_count"), Some(OptionValue::Text(mode)) if mode == "up_to"),
+            unlocked: state.enemy_skill_bits,
             seed: state.game_seed(),
         }
     }
@@ -221,7 +240,7 @@ fn is_master(catalog: &ItemCatalog, id: &MateriaId) -> bool {
 /// Returns a materia instance of a granted materia with the AP and Enemy Skill rules.
 ///
 /// Random AP is uniform from 0 to the AP of the last level, which is mastered.
-/// An Enemy Skill materia knows `enemy_skills` random skills.
+/// Enemy Skill materia start empty, with a random selection or with the skills received so far.
 pub(crate) fn granted_materia(
     catalog: &ItemCatalog,
     rules: &JoinRules,
@@ -235,8 +254,13 @@ pub(crate) fn granted_materia(
     let progress = match plain {
         MateriaInstance::EnemySkill { .. } => {
             let mut free: Vec<u32> = (0..24).collect();
-            let mut bits = 0_u32;
-            for _ in 0..rules.enemy_skills {
+            let mut bits = rules.unlocked;
+            let count = if rules.up_to && rules.enemy_skills > 0 {
+                rng.random_range(0..=rules.enemy_skills)
+            } else {
+                rules.enemy_skills
+            };
+            for _ in 0..count {
                 let bit = free.remove(rng.random_range(0..free.len()));
                 bits |= 1 << bit;
             }

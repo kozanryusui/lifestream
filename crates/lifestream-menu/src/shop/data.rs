@@ -111,6 +111,15 @@ pub struct ShopOfferBought {
     pub offer: u32,
 }
 
+/// Reports a check row drawn in the Buy window.
+///
+/// The tracker records the id in the current game. Redraws can repeat it.
+#[derive(Message, Debug, Clone, Copy)]
+pub struct ShopOfferShown {
+    /// Location id from [`CheckOffer::id`].
+    pub offer: u32,
+}
+
 /// Reports that a shop window opened.
 ///
 /// The menu writes it when the field script opens the shop; plugins read it,
@@ -161,6 +170,7 @@ pub(super) fn register_shop_data(app: &mut App) {
     app.init_resource::<ShopExtensions>()
         .add_message::<ShopOfferBought>()
         .add_message::<ShopOpened>()
+        .add_message::<ShopOfferShown>()
         .add_systems(
             OnEnter(AppState::LoadRequiredResources),
             load_shop_data.in_set(AppLoadSystems::RequiredResources),

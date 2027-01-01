@@ -386,6 +386,11 @@ position = { mesh = [20, 18], local = [6059, 2256] }
 # Facing east: 0x40 of 0x100 per turn.
 heading = 1024
 
+# Corel Desert dock, on sub pen triangle 130 at (127331, 148753).
+[[vehicle.place]]
+starts = ["costa_del_sol", "north_corel", "gongaga", "cosmo_canyon", "nibelheim", "rocket_town"]
+position = { mesh = [15, 18], local = [4451, 1297] }
+
 # Entrances. Destinations 32 (sichi) and 34 (yougan) are left out: a start
 # flag closes sichi, and yougan needs a moment below 1602.
 

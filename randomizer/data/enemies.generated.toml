@@ -2177,6 +2177,7 @@ enemies = [364]
 
 [[formation.source]]
 region = "corel_prison"
+field = "desert1"
 
 [[formation]]
 id = 301
@@ -2186,6 +2187,15 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "md1_1"
+
+[[formation.source]]
+region = "reactor1"
+field = "md1_2"
+
+[[formation.source]]
+region = "reactor1"
+field = "md1stin"
 
 [[formation]]
 id = 302
@@ -2195,6 +2205,15 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "md1_1"
+
+[[formation.source]]
+region = "reactor1"
+field = "md1_2"
+
+[[formation.source]]
+region = "reactor1"
+field = "md1stin"
 
 [[formation]]
 id = 303
@@ -2204,6 +2223,15 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "md1_1"
+
+[[formation.source]]
+region = "reactor1"
+field = "md1_2"
+
+[[formation.source]]
+region = "reactor1"
+field = "md1stin"
 
 [[formation]]
 id = 304
@@ -2214,6 +2242,15 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "md1_1"
+
+[[formation.source]]
+region = "reactor1"
+field = "md1_2"
+
+[[formation.source]]
+region = "reactor1"
+field = "md1stin"
 
 [[formation]]
 id = 305
@@ -2223,6 +2260,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nrthmk"
 
 [[formation]]
 id = 306
@@ -2232,6 +2270,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nrthmk"
 
 [[formation]]
 id = 307
@@ -2241,6 +2280,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nrthmk"
 
 [[formation]]
 id = 308
@@ -2250,6 +2290,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_2"
 
 [[formation]]
 id = 309
@@ -2259,6 +2300,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_2"
 
 [[formation]]
 id = 310
@@ -2268,6 +2310,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_1"
+
+[[formation.source]]
+region = "reactor1"
+field = "nmkin_2"
 
 [[formation]]
 id = 311
@@ -2277,6 +2324,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_1"
+
+[[formation.source]]
+region = "reactor1"
+field = "nmkin_2"
 
 [[formation]]
 id = 312
@@ -2286,6 +2338,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_1"
+
+[[formation.source]]
+region = "reactor1"
+field = "nmkin_2"
 
 [[formation]]
 id = 313
@@ -2295,6 +2352,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_1"
+
+[[formation.source]]
+region = "reactor1"
+field = "nmkin_2"
 
 [[formation]]
 id = 314
@@ -2305,6 +2367,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_2"
 
 [[formation]]
 id = 315
@@ -2315,6 +2378,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_2"
 
 [[formation]]
 id = 316
@@ -2324,6 +2388,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_3"
 
 [[formation]]
 id = 317
@@ -2333,6 +2398,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_3"
 
 [[formation]]
 id = 318
@@ -2342,6 +2408,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_3"
 
 [[formation]]
 id = 319
@@ -2352,6 +2419,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_3"
 
 [[formation]]
 id = 320
@@ -2361,6 +2429,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_4"
 
 [[formation]]
 id = 321
@@ -2370,6 +2439,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_4"
 
 [[formation]]
 id = 322
@@ -2379,6 +2449,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_4"
 
 [[formation]]
 id = 323
@@ -2389,6 +2460,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "reactor1"
+field = "nmkin_4"
 
 [[formation]]
 id = 332
@@ -2398,6 +2470,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "tunnel_1"
 
 [[formation]]
 id = 333
@@ -2407,6 +2480,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "tunnel_1"
 
 [[formation]]
 id = 334
@@ -2416,6 +2490,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "tunnel_1"
 
 [[formation]]
 id = 335
@@ -2426,6 +2501,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "tunnel_1"
 
 [[formation]]
 id = 336
@@ -2435,6 +2511,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "sbwy4_1"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_3"
 
 [[formation]]
 id = 337
@@ -2444,6 +2525,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "sbwy4_1"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_3"
 
 [[formation]]
 id = 338
@@ -2453,6 +2539,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "sbwy4_1"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_3"
 
 [[formation]]
 id = 339
@@ -2463,6 +2554,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "sbwy4_1"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_3"
 
 [[formation]]
 id = 340
@@ -2472,6 +2568,15 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "sbwy4_4"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_5"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_6"
 
 [[formation]]
 id = 341
@@ -2481,6 +2586,15 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "sbwy4_4"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_5"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_6"
 
 [[formation]]
 id = 342
@@ -2490,6 +2604,15 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "sbwy4_4"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_5"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_6"
 
 [[formation]]
 id = 343
@@ -2500,6 +2623,15 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "sbwy4_4"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_5"
+
+[[formation.source]]
+region = "reactor5"
+field = "sbwy4_6"
 
 [[formation]]
 id = 344
@@ -2509,6 +2641,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_1"
 
 [[formation]]
 id = 345
@@ -2518,6 +2651,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_1"
 
 [[formation]]
 id = 346
@@ -2527,6 +2661,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_1"
 
 [[formation]]
 id = 347
@@ -2536,6 +2671,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_1"
 
 [[formation]]
 id = 348
@@ -2545,6 +2681,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_1"
 
 [[formation]]
 id = 349
@@ -2555,6 +2692,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_1"
 
 [[formation]]
 id = 350
@@ -2565,6 +2703,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_1"
 
 [[formation]]
 id = 351
@@ -2575,6 +2714,7 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_1"
 
 [[formation]]
 id = 352
@@ -2584,6 +2724,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_2"
+
+[[formation.source]]
+region = "reactor5"
+field = "smkin_3"
 
 [[formation]]
 id = 353
@@ -2593,6 +2738,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_2"
+
+[[formation.source]]
+region = "reactor5"
+field = "smkin_3"
 
 [[formation]]
 id = 354
@@ -2602,6 +2752,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_2"
+
+[[formation.source]]
+region = "reactor5"
+field = "smkin_3"
 
 [[formation]]
 id = 355
@@ -2611,6 +2766,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_2"
+
+[[formation.source]]
+region = "reactor5"
+field = "smkin_3"
 
 [[formation]]
 id = 356
@@ -2620,6 +2780,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_4"
+
+[[formation.source]]
+region = "reactor5"
+field = "smkin_5"
 
 [[formation]]
 id = 357
@@ -2629,6 +2794,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_4"
+
+[[formation.source]]
+region = "reactor5"
+field = "smkin_5"
 
 [[formation]]
 id = 358
@@ -2638,6 +2808,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_4"
+
+[[formation.source]]
+region = "reactor5"
+field = "smkin_5"
 
 [[formation]]
 id = 359
@@ -2648,6 +2823,11 @@ pool = "option.character_barret"
 
 [[formation.source]]
 region = "reactor5"
+field = "smkin_4"
+
+[[formation.source]]
+region = "reactor5"
+field = "smkin_5"
 
 [[formation]]
 id = 376
@@ -2656,6 +2836,11 @@ enemies = [25]
 
 [[formation.source]]
 region = "sector5"
+field = "mds5_2"
+
+[[formation.source]]
+region = "sector5"
+field = "mds5_3"
 
 [[formation]]
 id = 377
@@ -2664,6 +2849,11 @@ enemies = [25, 28]
 
 [[formation.source]]
 region = "sector5"
+field = "mds5_2"
+
+[[formation.source]]
+region = "sector5"
+field = "mds5_3"
 
 [[formation]]
 id = 378
@@ -2672,6 +2862,11 @@ enemies = [34]
 
 [[formation.source]]
 region = "sector5"
+field = "mds5_2"
+
+[[formation.source]]
+region = "sector5"
+field = "mds5_3"
 
 [[formation]]
 id = 379
@@ -2681,6 +2876,11 @@ special = true
 
 [[formation.source]]
 region = "sector5"
+field = "mds5_2"
+
+[[formation.source]]
+region = "sector5"
+field = "mds5_3"
 
 [[formation]]
 id = 380
@@ -2689,6 +2889,7 @@ enemies = [44, 45]
 
 [[formation.source]]
 region = "sector5"
+field = "mds6_1"
 
 [[formation]]
 id = 381
@@ -2697,6 +2898,7 @@ enemies = [25]
 
 [[formation.source]]
 region = "sector5"
+field = "mds6_1"
 
 [[formation]]
 id = 382
@@ -2706,6 +2908,7 @@ special = true
 
 [[formation.source]]
 region = "sector5"
+field = "mds6_1"
 
 [[formation]]
 id = 383
@@ -2715,6 +2918,7 @@ special = true
 
 [[formation.source]]
 region = "sector5"
+field = "mds6_1"
 
 [[formation]]
 id = 388
@@ -2724,6 +2928,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "colne_b1"
+
+[[formation.source]]
+region = "sector7"
+field = "colne_b3"
 
 [[formation]]
 id = 389
@@ -2733,6 +2942,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "colne_b1"
+
+[[formation.source]]
+region = "sector7"
+field = "colne_b3"
 
 [[formation]]
 id = 390
@@ -2742,6 +2956,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "colne_b1"
+
+[[formation.source]]
+region = "sector7"
+field = "colne_b3"
 
 [[formation]]
 id = 391
@@ -2751,6 +2970,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "colne_b1"
+
+[[formation.source]]
+region = "sector7"
+field = "colne_b3"
 
 [[formation]]
 id = 396
@@ -2760,6 +2984,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "mds7st1"
 
 [[formation]]
 id = 397
@@ -2769,6 +2994,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "mds7st1"
+
+[[formation.source]]
+region = "sector7"
+field = "mds7st2"
 
 [[formation]]
 id = 398
@@ -2778,6 +3008,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "mds7st1"
+
+[[formation.source]]
+region = "sector7"
+field = "mds7st2"
 
 [[formation]]
 id = 399
@@ -2787,6 +3022,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "mds7st1"
+
+[[formation.source]]
+region = "sector7"
+field = "mds7st2"
 
 [[formation]]
 id = 400
@@ -2796,6 +3036,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "mds7st2"
 
 [[formation]]
 id = 401
@@ -2805,6 +3046,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "mds7st2"
 
 [[formation]]
 id = 404
@@ -2814,6 +3056,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "pillar_1"
+
+[[formation.source]]
+region = "sector7"
+field = "pillar_2"
 
 [[formation]]
 id = 405
@@ -2823,6 +3070,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "pillar_1"
+
+[[formation.source]]
+region = "sector7"
+field = "pillar_2"
 
 [[formation]]
 id = 406
@@ -2832,6 +3084,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "pillar_1"
+
+[[formation.source]]
+region = "sector7"
+field = "pillar_2"
 
 [[formation]]
 id = 407
@@ -2842,6 +3099,11 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "pillar_1"
+
+[[formation.source]]
+region = "sector7"
+field = "pillar_2"
 
 [[formation]]
 id = 408
@@ -2852,6 +3114,7 @@ pool = "(option.character_cloud | option.character_tifa | option.character_aerit
 
 [[formation.source]]
 region = "sector7"
+field = "pillar_2"
 
 [[formation]]
 id = 416
@@ -2860,9 +3123,19 @@ enemies = [60]
 
 [[formation.source]]
 region = "sector0"
+field = "sinbil_1"
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin1"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin2"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin3_1"
 
 [[formation]]
 id = 417
@@ -2871,9 +3144,19 @@ enemies = [60]
 
 [[formation.source]]
 region = "sector0"
+field = "sinbil_1"
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin1"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin2"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin3_1"
 
 [[formation]]
 id = 418
@@ -2883,6 +3166,11 @@ special = true
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin1"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin3_1"
 
 [[formation]]
 id = 419
@@ -2891,6 +3179,15 @@ enemies = [57, 58]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin2"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin3_1"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin59"
 
 [[formation]]
 id = 420
@@ -2899,6 +3196,7 @@ enemies = [57, 58]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin59"
 
 [[formation]]
 id = 421
@@ -2907,6 +3205,7 @@ enemies = [57, 58]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin59"
 
 [[formation]]
 id = 424
@@ -2915,6 +3214,13 @@ enemies = [53]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin63_1"
+requires = "shinra_keycard >= 3"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin65_1"
+requires = "shinra_keycard >= 3"
 
 [[formation]]
 id = 425
@@ -2923,6 +3229,13 @@ enemies = [55]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin63_1"
+requires = "shinra_keycard >= 3"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin65_1"
+requires = "shinra_keycard >= 3"
 
 [[formation]]
 id = 426
@@ -2931,6 +3244,13 @@ enemies = [53]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin63_1"
+requires = "shinra_keycard >= 3"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin65_1"
+requires = "shinra_keycard >= 3"
 
 [[formation]]
 id = 427
@@ -2939,6 +3259,13 @@ enemies = [55]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin63_1"
+requires = "shinra_keycard >= 3"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin65_1"
+requires = "shinra_keycard >= 3"
 
 [[formation]]
 id = 428
@@ -2947,6 +3274,8 @@ enemies = [55]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin65_1"
+requires = "shinra_keycard >= 3"
 
 [[formation]]
 id = 429
@@ -2956,6 +3285,8 @@ special = true
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin65_1"
+requires = "shinra_keycard >= 3"
 
 [[formation]]
 id = 433
@@ -2964,6 +3295,8 @@ enemies = [50, 51, 52]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin68_2"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 440
@@ -2972,6 +3305,8 @@ enemies = [56]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin68_2"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 441
@@ -2980,6 +3315,8 @@ enemies = [59]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin68_2"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 442
@@ -2988,6 +3325,8 @@ enemies = [56, 59]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin68_2"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 443
@@ -2997,6 +3336,8 @@ special = true
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin68_2"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 444
@@ -3005,6 +3346,13 @@ enemies = [61]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin671b"
+requires = "shinra_keycard >= 4"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin673b"
+requires = "shinra_keycard >= 4"
 
 [[formation]]
 id = 445
@@ -3013,6 +3361,13 @@ enemies = [61]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin671b"
+requires = "shinra_keycard >= 4"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin673b"
+requires = "shinra_keycard >= 4"
 
 [[formation]]
 id = 446
@@ -3021,6 +3376,13 @@ enemies = [62]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin671b"
+requires = "shinra_keycard >= 4"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin673b"
+requires = "shinra_keycard >= 4"
 
 [[formation]]
 id = 447
@@ -3030,6 +3392,13 @@ special = true
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin671b"
+requires = "shinra_keycard >= 4"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin673b"
+requires = "shinra_keycard >= 4"
 
 [[formation]]
 id = 448
@@ -3038,6 +3407,8 @@ enemies = [63]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin68_1"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 449
@@ -3046,6 +3417,13 @@ enemies = [62, 63]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin68_1"
+requires = "shinra_keycard >= 5"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin69_1"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 450
@@ -3054,6 +3432,13 @@ enemies = [61, 63]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin68_1"
+requires = "shinra_keycard >= 5"
+
+[[formation.source]]
+region = "shinra_building"
+field = "blin69_1"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 452
@@ -3062,6 +3447,8 @@ enemies = [63]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin69_1"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 453
@@ -3070,6 +3457,8 @@ enemies = [62]
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin69_1"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 454
@@ -3079,6 +3468,8 @@ special = true
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin69_1"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 455
@@ -3088,6 +3479,8 @@ special = true
 
 [[formation.source]]
 region = "shinra_building"
+field = "blin69_1"
+requires = "shinra_keycard >= 5"
 
 [[formation]]
 id = 471
@@ -3097,6 +3490,7 @@ special = true
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_3"
 
 [[formation]]
 id = 472
@@ -3105,6 +3499,11 @@ enemies = [82]
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_1"
+
+[[formation.source]]
+region = "mythril_mine"
+field = "psdun_2"
 
 [[formation]]
 id = 473
@@ -3113,6 +3512,11 @@ enemies = [82, 83]
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_1"
+
+[[formation.source]]
+region = "mythril_mine"
+field = "psdun_2"
 
 [[formation]]
 id = 474
@@ -3121,6 +3525,11 @@ enemies = [85]
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_1"
+
+[[formation.source]]
+region = "mythril_mine"
+field = "psdun_2"
 
 [[formation]]
 id = 475
@@ -3130,6 +3539,11 @@ special = true
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_1"
+
+[[formation.source]]
+region = "mythril_mine"
+field = "psdun_2"
 
 [[formation]]
 id = 476
@@ -3138,6 +3552,11 @@ enemies = [83, 84]
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_3"
+
+[[formation.source]]
+region = "mythril_mine"
+field = "psdun_4"
 
 [[formation]]
 id = 477
@@ -3146,6 +3565,11 @@ enemies = [85]
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_3"
+
+[[formation.source]]
+region = "mythril_mine"
+field = "psdun_4"
 
 [[formation]]
 id = 478
@@ -3154,6 +3578,11 @@ enemies = [83, 84, 85]
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_3"
+
+[[formation.source]]
+region = "mythril_mine"
+field = "psdun_4"
 
 [[formation]]
 id = 479
@@ -3162,6 +3591,7 @@ enemies = [83]
 
 [[formation.source]]
 region = "mythril_mine"
+field = "psdun_4"
 
 [[formation]]
 id = 484
@@ -3170,6 +3600,11 @@ enemies = [93]
 
 [[formation.source]]
 region = "cargo_ship"
+field = "shpin_2"
+
+[[formation.source]]
+region = "cargo_ship"
+field = "shpin_3"
 
 [[formation]]
 id = 485
@@ -3178,6 +3613,11 @@ enemies = [94]
 
 [[formation.source]]
 region = "cargo_ship"
+field = "shpin_2"
+
+[[formation.source]]
+region = "cargo_ship"
+field = "shpin_3"
 
 [[formation]]
 id = 486
@@ -3186,6 +3626,11 @@ enemies = [94]
 
 [[formation.source]]
 region = "cargo_ship"
+field = "shpin_2"
+
+[[formation.source]]
+region = "cargo_ship"
+field = "shpin_3"
 
 [[formation]]
 id = 487
@@ -3195,6 +3640,11 @@ special = true
 
 [[formation.source]]
 region = "cargo_ship"
+field = "shpin_2"
+
+[[formation.source]]
+region = "cargo_ship"
+field = "shpin_3"
 
 [[formation]]
 id = 492
@@ -3203,6 +3653,11 @@ enemies = [101]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_0"
+
+[[formation.source]]
+region = "mt_corel_front"
+field = "mtcrl_1"
 
 [[formation]]
 id = 493
@@ -3211,6 +3666,11 @@ enemies = [100, 101]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_0"
+
+[[formation.source]]
+region = "mt_corel_front"
+field = "mtcrl_1"
 
 [[formation]]
 id = 494
@@ -3219,6 +3679,11 @@ enemies = [100, 101, 103]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_0"
+
+[[formation.source]]
+region = "mt_corel_front"
+field = "mtcrl_1"
 
 [[formation]]
 id = 495
@@ -3228,6 +3693,11 @@ special = true
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_0"
+
+[[formation.source]]
+region = "mt_corel_front"
+field = "mtcrl_1"
 
 [[formation]]
 id = 496
@@ -3236,6 +3706,7 @@ enemies = [102]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_2"
 
 [[formation]]
 id = 497
@@ -3244,6 +3715,7 @@ enemies = [103]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_2"
 
 [[formation]]
 id = 498
@@ -3252,6 +3724,7 @@ enemies = [102]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_2"
 
 [[formation]]
 id = 499
@@ -3260,6 +3733,7 @@ enemies = [102, 103]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_2"
 
 [[formation]]
 id = 500
@@ -3268,6 +3742,7 @@ enemies = [105]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_3"
 
 [[formation]]
 id = 501
@@ -3276,6 +3751,7 @@ enemies = [105]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_3"
 
 [[formation]]
 id = 502
@@ -3284,6 +3760,7 @@ enemies = [102, 104]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_3"
 
 [[formation]]
 id = 503
@@ -3292,6 +3769,7 @@ enemies = [104]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_3"
 
 [[formation]]
 id = 504
@@ -3300,6 +3778,7 @@ enemies = [101, 104]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_4"
 
 [[formation]]
 id = 505
@@ -3308,6 +3787,7 @@ enemies = [104]
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_4"
 
 [[formation]]
 id = 506
@@ -3317,6 +3797,7 @@ special = true
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_4"
 
 [[formation]]
 id = 507
@@ -3326,6 +3807,7 @@ special = true
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_4"
 
 [[formation]]
 id = 508
@@ -3334,9 +3816,11 @@ enemies = [100]
 
 [[formation.source]]
 region = "mt_corel_back"
+field = "mtcrl_6"
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_6"
 
 [[formation]]
 id = 509
@@ -3345,9 +3829,11 @@ enemies = [101, 103]
 
 [[formation.source]]
 region = "mt_corel_back"
+field = "mtcrl_6"
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_6"
 
 [[formation]]
 id = 510
@@ -3356,9 +3842,11 @@ enemies = [100, 101]
 
 [[formation.source]]
 region = "mt_corel_back"
+field = "mtcrl_6"
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_6"
 
 [[formation]]
 id = 511
@@ -3368,9 +3856,11 @@ special = true
 
 [[formation.source]]
 region = "mt_corel_back"
+field = "mtcrl_6"
 
 [[formation.source]]
 region = "mt_corel_front"
+field = "mtcrl_6"
 
 [[formation]]
 id = 513
@@ -3379,6 +3869,7 @@ enemies = [105]
 
 [[formation.source]]
 region = "mt_corel_back"
+field = "mtcrl_9"
 
 [[formation]]
 id = 514
@@ -3387,6 +3878,7 @@ enemies = [103]
 
 [[formation.source]]
 region = "mt_corel_back"
+field = "mtcrl_9"
 
 [[formation]]
 id = 515
@@ -3396,6 +3888,7 @@ special = true
 
 [[formation.source]]
 region = "mt_corel_back"
+field = "mtcrl_9"
 
 [[formation]]
 id = 516
@@ -3404,6 +3897,15 @@ enemies = [107, 108]
 
 [[formation.source]]
 region = "corel_prison"
+field = "jail1"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail2"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail3"
 
 [[formation]]
 id = 517
@@ -3412,6 +3914,15 @@ enemies = [107, 108]
 
 [[formation.source]]
 region = "corel_prison"
+field = "jail1"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail2"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail4"
 
 [[formation]]
 id = 518
@@ -3420,6 +3931,11 @@ enemies = [107]
 
 [[formation.source]]
 region = "corel_prison"
+field = "jail1"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail2"
 
 [[formation]]
 id = 519
@@ -3429,6 +3945,11 @@ special = true
 
 [[formation.source]]
 region = "corel_prison"
+field = "jail1"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail2"
 
 [[formation]]
 id = 520
@@ -3437,6 +3958,7 @@ enemies = [107]
 
 [[formation.source]]
 region = "corel_prison"
+field = "jailin1"
 
 [[formation]]
 id = 521
@@ -3445,6 +3967,11 @@ enemies = [106]
 
 [[formation.source]]
 region = "corel_prison"
+field = "jail3"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail4"
 
 [[formation]]
 id = 522
@@ -3453,6 +3980,11 @@ enemies = [109]
 
 [[formation.source]]
 region = "corel_prison"
+field = "jail3"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail4"
 
 [[formation]]
 id = 523
@@ -3461,6 +3993,11 @@ enemies = [106, 109]
 
 [[formation.source]]
 region = "corel_prison"
+field = "jail3"
+
+[[formation.source]]
+region = "corel_prison"
+field = "jail4"
 
 [[formation]]
 id = 524
@@ -3469,6 +4006,7 @@ enemies = [110]
 
 [[formation.source]]
 region = "corel_prison"
+field = "desert1"
 
 [[formation]]
 id = 528
@@ -3477,6 +4015,11 @@ enemies = [125]
 
 [[formation.source]]
 region = "gongaga"
+field = "gonjun1"
+
+[[formation.source]]
+region = "gongaga"
+field = "gonjun2"
 
 [[formation]]
 id = 529
@@ -3485,6 +4028,11 @@ enemies = [119]
 
 [[formation.source]]
 region = "gongaga"
+field = "gonjun1"
+
+[[formation.source]]
+region = "gongaga"
+field = "gonjun2"
 
 [[formation]]
 id = 530
@@ -3493,6 +4041,11 @@ enemies = [125]
 
 [[formation.source]]
 region = "gongaga"
+field = "gonjun1"
+
+[[formation.source]]
+region = "gongaga"
+field = "gonjun2"
 
 [[formation]]
 id = 531
@@ -3502,6 +4055,7 @@ special = true
 
 [[formation.source]]
 region = "gongaga"
+field = "gonjun1"
 
 [[formation]]
 id = 532
@@ -3510,6 +4064,7 @@ enemies = [121, 122, 123]
 
 [[formation.source]]
 region = "gongaga"
+field = "gonjun2"
 
 [[formation]]
 id = 533
@@ -3519,6 +4074,7 @@ special = true
 
 [[formation.source]]
 region = "gongaga"
+field = "gonjun2"
 
 [[formation]]
 id = 536
@@ -3527,6 +4083,11 @@ enemies = [126]
 
 [[formation.source]]
 region = "gongaga"
+field = "gnmk"
+
+[[formation.source]]
+region = "gongaga"
+field = "gnmkf"
 
 [[formation]]
 id = 537
@@ -3536,6 +4097,11 @@ special = true
 
 [[formation.source]]
 region = "gongaga"
+field = "gnmk"
+
+[[formation.source]]
+region = "gongaga"
+field = "gnmkf"
 
 [[formation]]
 id = 540
@@ -3545,6 +4111,7 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_1"
 
 [[formation]]
 id = 541
@@ -3554,6 +4121,7 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_1"
 
 [[formation]]
 id = 542
@@ -3563,6 +4131,11 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_1"
+
+[[formation.source]]
+region = "cave_of_the_gi"
+field = "gidun_4"
 
 [[formation]]
 id = 543
@@ -3572,6 +4145,7 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_2"
 
 [[formation]]
 id = 544
@@ -3581,6 +4155,7 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_2"
 
 [[formation]]
 id = 545
@@ -3590,6 +4165,11 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_2"
+
+[[formation.source]]
+region = "cave_of_the_gi"
+field = "gidun_4"
 
 [[formation]]
 id = 546
@@ -3600,6 +4180,11 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_2"
+
+[[formation.source]]
+region = "cave_of_the_gi"
+field = "gidun_4"
 
 [[formation]]
 id = 547
@@ -3609,6 +4194,7 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_4"
 
 [[formation]]
 id = 548
@@ -3618,6 +4204,7 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_4"
 
 [[formation]]
 id = 549
@@ -3628,6 +4215,7 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_4"
 
 [[formation]]
 id = 552
@@ -3638,6 +4226,7 @@ pool = "option.character_red_xiii"
 
 [[formation.source]]
 region = "cave_of_the_gi"
+field = "gidun_4"
 
 [[formation]]
 id = 556
@@ -3646,6 +4235,11 @@ enemies = [146]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin1_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin1_2"
 
 [[formation]]
 id = 557
@@ -3654,6 +4248,11 @@ enemies = [146]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin1_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin1_2"
 
 [[formation]]
 id = 558
@@ -3662,6 +4261,23 @@ enemies = [149]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin1_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin1_2"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin2_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin2_2"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin3"
 
 [[formation]]
 id = 559
@@ -3671,6 +4287,11 @@ special = true
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin2_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin2_2"
 
 [[formation]]
 id = 560
@@ -3679,6 +4300,11 @@ enemies = [146]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin2_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin2_2"
 
 [[formation]]
 id = 561
@@ -3687,6 +4313,11 @@ enemies = [145, 146]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin2_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin2_2"
 
 [[formation]]
 id = 562
@@ -3695,6 +4326,11 @@ enemies = [147]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin2_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin2_2"
 
 [[formation]]
 id = 563
@@ -3704,6 +4340,15 @@ special = true
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin2_1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin2_2"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sinin3"
 
 [[formation]]
 id = 564
@@ -3712,6 +4357,7 @@ enemies = [146, 148]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin3"
 
 [[formation]]
 id = 565
@@ -3720,6 +4366,7 @@ enemies = [145, 146]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin3"
 
 [[formation]]
 id = 566
@@ -3729,6 +4376,7 @@ special = true
 
 [[formation.source]]
 region = "nibelheim"
+field = "sinin3"
 
 [[formation]]
 id = 567
@@ -3737,6 +4385,11 @@ enemies = [148]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sininb1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sininb2"
 
 [[formation]]
 id = 568
@@ -3745,6 +4398,11 @@ enemies = [148]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sininb1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sininb2"
 
 [[formation]]
 id = 569
@@ -3753,6 +4411,11 @@ enemies = [148]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sininb1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sininb2"
 
 [[formation]]
 id = 570
@@ -3762,6 +4425,11 @@ special = true
 
 [[formation.source]]
 region = "nibelheim"
+field = "sininb1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sininb2"
 
 [[formation]]
 id = 571
@@ -3771,6 +4439,11 @@ special = true
 
 [[formation.source]]
 region = "nibelheim"
+field = "sininb1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sininb2"
 
 [[formation]]
 id = 572
@@ -3779,6 +4452,11 @@ enemies = [151, 152]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sininb1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sininb2"
 
 [[formation]]
 id = 573
@@ -3787,6 +4465,11 @@ enemies = [151, 152]
 
 [[formation.source]]
 region = "nibelheim"
+field = "sininb1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sininb2"
 
 [[formation]]
 id = 574
@@ -3796,6 +4479,11 @@ special = true
 
 [[formation.source]]
 region = "nibelheim"
+field = "sininb1"
+
+[[formation.source]]
+region = "nibelheim"
+field = "sininb2"
 
 [[formation]]
 id = 580
@@ -3804,6 +4492,11 @@ enemies = [161]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl2"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl4"
 
 [[formation]]
 id = 581
@@ -3812,6 +4505,11 @@ enemies = [161]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl2"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl4"
 
 [[formation]]
 id = 582
@@ -3820,6 +4518,11 @@ enemies = [158, 161]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl2"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl4"
 
 [[formation]]
 id = 583
@@ -3828,6 +4531,11 @@ enemies = [158]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl2"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl4"
 
 [[formation]]
 id = 584
@@ -3836,6 +4544,7 @@ enemies = [158]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl3"
 
 [[formation]]
 id = 585
@@ -3844,6 +4553,7 @@ enemies = [158]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl3"
 
 [[formation]]
 id = 586
@@ -3852,6 +4562,7 @@ enemies = [160]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl3"
 
 [[formation]]
 id = 587
@@ -3861,6 +4572,7 @@ special = true
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl3"
 
 [[formation]]
 id = 588
@@ -3869,6 +4581,15 @@ enemies = [158, 159]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl5"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6b"
 
 [[formation]]
 id = 589
@@ -3877,6 +4598,15 @@ enemies = [159]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl5"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6b"
 
 [[formation]]
 id = 590
@@ -3885,6 +4615,15 @@ enemies = [158]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl5"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6b"
 
 [[formation]]
 id = 591
@@ -3893,6 +4632,15 @@ enemies = [160]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl5"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6b"
 
 [[formation]]
 id = 592
@@ -3901,6 +4649,15 @@ enemies = [159, 162]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl5"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6b"
 
 [[formation]]
 id = 593
@@ -3910,6 +4667,11 @@ special = true
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl6"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "mtnvl6b"
 
 [[formation]]
 id = 594
@@ -3919,6 +4681,7 @@ special = true
 
 [[formation.source]]
 region = "mt_nibel"
+field = "mtnvl6b"
 
 [[formation]]
 id = 596
@@ -3927,6 +4690,15 @@ enemies = [161]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "nvdun1"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "nvdun2"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "nvdun4"
 
 [[formation]]
 id = 597
@@ -3935,6 +4707,15 @@ enemies = [159]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "nvdun1"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "nvdun2"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "nvdun4"
 
 [[formation]]
 id = 598
@@ -3943,6 +4724,15 @@ enemies = [159, 161]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "nvdun1"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "nvdun2"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "nvdun4"
 
 [[formation]]
 id = 599
@@ -3951,6 +4741,15 @@ enemies = [157]
 
 [[formation.source]]
 region = "mt_nibel"
+field = "nvdun1"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "nvdun2"
+
+[[formation.source]]
+region = "mt_nibel"
+field = "nvdun4"
 
 [[formation]]
 id = 604
@@ -3959,6 +4758,7 @@ enemies = [168]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_1"
 
 [[formation]]
 id = 605
@@ -3967,6 +4767,11 @@ enemies = [170]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_1"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_5"
 
 [[formation]]
 id = 606
@@ -3975,6 +4780,11 @@ enemies = [170, 176]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_1"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_2"
 
 [[formation]]
 id = 607
@@ -3984,6 +4794,11 @@ special = true
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_1"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_7"
 
 [[formation]]
 id = 608
@@ -3992,6 +4807,11 @@ enemies = [170, 174]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_2"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_3"
 
 [[formation]]
 id = 609
@@ -4000,6 +4820,15 @@ enemies = [174]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_2"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_3"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_7"
 
 [[formation]]
 id = 610
@@ -4008,6 +4837,11 @@ enemies = [174]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_2"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_3"
 
 [[formation]]
 id = 611
@@ -4017,6 +4851,15 @@ special = true
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_2"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_3"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_7"
 
 [[formation]]
 id = 612
@@ -4025,6 +4868,11 @@ enemies = [175, 176]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_4"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_5"
 
 [[formation]]
 id = 613
@@ -4033,6 +4881,11 @@ enemies = [175]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_4"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_5"
 
 [[formation]]
 id = 614
@@ -4041,6 +4894,15 @@ enemies = [175, 176]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_4"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_5"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_7"
 
 [[formation]]
 id = 615
@@ -4050,6 +4912,11 @@ special = true
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_4"
+
+[[formation.source]]
+region = "wutai"
+field = "datiao_5"
 
 [[formation]]
 id = 616
@@ -4058,6 +4925,7 @@ enemies = [174, 175]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_7"
 
 [[formation]]
 id = 617
@@ -4066,6 +4934,7 @@ enemies = [175]
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_7"
 
 [[formation]]
 id = 618
@@ -4075,6 +4944,7 @@ special = true
 
 [[formation.source]]
 region = "wutai"
+field = "datiao_7"
 
 [[formation]]
 id = 632
@@ -4083,6 +4953,7 @@ enemies = [186]
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_1"
 
 [[formation]]
 id = 633
@@ -4091,6 +4962,7 @@ enemies = [185]
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_1"
 
 [[formation]]
 id = 634
@@ -4099,6 +4971,7 @@ enemies = [186, 189]
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_1"
 
 [[formation]]
 id = 635
@@ -4107,6 +4980,7 @@ enemies = [185, 189]
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_1"
 
 [[formation]]
 id = 636
@@ -4115,6 +4989,7 @@ enemies = [191]
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_1"
 
 [[formation]]
 id = 637
@@ -4124,6 +4999,7 @@ special = true
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_1"
 
 [[formation]]
 id = 638
@@ -4133,6 +5009,7 @@ special = true
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_1"
 
 [[formation]]
 id = 639
@@ -4142,6 +5019,7 @@ special = true
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_1"
 
 [[formation]]
 id = 640
@@ -4150,6 +5028,7 @@ enemies = [192]
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_82"
 
 [[formation]]
 id = 641
@@ -4158,6 +5037,7 @@ enemies = [191]
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_82"
 
 [[formation]]
 id = 642
@@ -4166,6 +5046,7 @@ enemies = [192]
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_82"
 
 [[formation]]
 id = 643
@@ -4175,6 +5056,7 @@ special = true
 
 [[formation.source]]
 region = "temple_of_the_ancients_inside"
+field = "kuro_82"
 
 [[formation]]
 id = 656
@@ -4183,6 +5065,7 @@ enemies = [200, 201]
 
 [[formation.source]]
 region = "corel_valley"
+field = "sango1"
 
 [[formation]]
 id = 657
@@ -4191,6 +5074,7 @@ enemies = [201]
 
 [[formation.source]]
 region = "corel_valley"
+field = "sango1"
 
 [[formation]]
 id = 658
@@ -4199,6 +5083,7 @@ enemies = [200, 201]
 
 [[formation.source]]
 region = "corel_valley"
+field = "sango1"
 
 [[formation]]
 id = 659
@@ -4207,6 +5092,7 @@ enemies = [203]
 
 [[formation.source]]
 region = "corel_valley"
+field = "sango2"
 
 [[formation]]
 id = 660
@@ -4215,6 +5101,7 @@ enemies = [200]
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sango3"
 
 [[formation]]
 id = 661
@@ -4223,6 +5110,7 @@ enemies = [198, 200]
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sango3"
 
 [[formation]]
 id = 662
@@ -4231,6 +5119,7 @@ enemies = [198]
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sango3"
 
 [[formation]]
 id = 663
@@ -4240,6 +5129,7 @@ special = true
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sango3"
 
 [[formation]]
 id = 664
@@ -4248,6 +5138,11 @@ enemies = [202]
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sandun_1"
+
+[[formation.source]]
+region = "forgotten_capital"
+field = "sandun_2"
 
 [[formation]]
 id = 665
@@ -4256,6 +5151,11 @@ enemies = [200, 203]
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sandun_1"
+
+[[formation.source]]
+region = "forgotten_capital"
+field = "sandun_2"
 
 [[formation]]
 id = 666
@@ -4264,6 +5164,11 @@ enemies = [200]
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sandun_1"
+
+[[formation.source]]
+region = "forgotten_capital"
+field = "sandun_2"
 
 [[formation]]
 id = 667
@@ -4273,6 +5178,11 @@ special = true
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sandun_1"
+
+[[formation.source]]
+region = "forgotten_capital"
+field = "sandun_2"
 
 [[formation]]
 id = 668
@@ -4281,6 +5191,11 @@ enemies = [204]
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sandun_1"
+
+[[formation.source]]
+region = "forgotten_capital"
+field = "sandun_2"
 
 [[formation]]
 id = 669
@@ -4289,6 +5204,11 @@ enemies = [203]
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sandun_1"
+
+[[formation.source]]
+region = "forgotten_capital"
+field = "sandun_2"
 
 [[formation]]
 id = 670
@@ -4298,6 +5218,11 @@ special = true
 
 [[formation.source]]
 region = "forgotten_capital"
+field = "sandun_1"
+
+[[formation.source]]
+region = "forgotten_capital"
+field = "sandun_2"
 
 [[formation]]
 id = 672
@@ -4306,6 +5231,39 @@ enemies = [206]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_d"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_f"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_i"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_r"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_s"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_u"
 
 [[formation]]
 id = 673
@@ -4314,6 +5272,39 @@ enemies = [208]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_d"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_f"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_i"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_r"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_s"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_u"
 
 [[formation]]
 id = 674
@@ -4322,6 +5313,39 @@ enemies = [206, 208]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_d"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_f"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_i"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_r"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_s"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_u"
 
 [[formation]]
 id = 675
@@ -4330,6 +5354,39 @@ enemies = [211]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_d"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_f"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_i"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_r"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_s"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_u"
 
 [[formation]]
 id = 676
@@ -4338,6 +5395,39 @@ enemies = [208]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_d"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_f"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_i"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_r"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_s"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_u"
 
 [[formation]]
 id = 677
@@ -4347,6 +5437,19 @@ special = true
 
 [[formation.source]]
 region = "great_glacier"
+field = "move_d"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_f"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_r"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_u"
 
 [[formation]]
 id = 678
@@ -4356,6 +5459,19 @@ special = true
 
 [[formation.source]]
 region = "great_glacier"
+field = "move_d"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_f"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_r"
+
+[[formation.source]]
+region = "great_glacier"
+field = "move_u"
 
 [[formation]]
 id = 680
@@ -4364,6 +5480,11 @@ enemies = [207]
 
 [[formation.source]]
 region = "great_glacier"
+field = "icedun_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "icedun_2"
 
 [[formation]]
 id = 681
@@ -4372,6 +5493,11 @@ enemies = [203]
 
 [[formation.source]]
 region = "great_glacier"
+field = "icedun_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "icedun_2"
 
 [[formation]]
 id = 682
@@ -4380,6 +5506,11 @@ enemies = [211]
 
 [[formation.source]]
 region = "great_glacier"
+field = "icedun_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "icedun_2"
 
 [[formation]]
 id = 683
@@ -4389,6 +5520,11 @@ special = true
 
 [[formation.source]]
 region = "great_glacier"
+field = "icedun_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "icedun_2"
 
 [[formation]]
 id = 684
@@ -4397,6 +5533,31 @@ enemies = [211]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou12"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou7"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou9"
 
 [[formation]]
 id = 685
@@ -4405,6 +5566,31 @@ enemies = [205]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou12"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou7"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou9"
 
 [[formation]]
 id = 686
@@ -4413,6 +5599,31 @@ enemies = [211]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou12"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou7"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou9"
 
 [[formation]]
 id = 687
@@ -4421,6 +5632,31 @@ enemies = [210]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou12"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou7"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou9"
 
 [[formation]]
 id = 688
@@ -4429,6 +5665,31 @@ enemies = [205]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou12"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou7"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou9"
 
 [[formation]]
 id = 689
@@ -4438,6 +5699,31 @@ special = true
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou12"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou7"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou9"
 
 [[formation]]
 id = 690
@@ -4447,6 +5733,31 @@ special = true
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou12"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou7"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou9"
 
 [[formation]]
 id = 691
@@ -4456,6 +5767,55 @@ special = true
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou11"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou12"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_3"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou5_4"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou6"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou7"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou9"
 
 [[formation]]
 id = 692
@@ -4464,6 +5824,27 @@ enemies = [207]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou11"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou6"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_2"
 
 [[formation]]
 id = 693
@@ -4472,6 +5853,27 @@ enemies = [211]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou11"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou6"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_2"
 
 [[formation]]
 id = 694
@@ -4480,6 +5882,27 @@ enemies = [207, 210]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou11"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou6"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_2"
 
 [[formation]]
 id = 695
@@ -4488,6 +5911,27 @@ enemies = [210]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou11"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou6"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_2"
 
 [[formation]]
 id = 696
@@ -4496,6 +5940,27 @@ enemies = [212]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou11"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou6"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_2"
 
 [[formation]]
 id = 697
@@ -4504,6 +5969,27 @@ enemies = [212]
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou11"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou6"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_2"
 
 [[formation]]
 id = 698
@@ -4513,6 +5999,27 @@ special = true
 
 [[formation.source]]
 region = "great_glacier"
+field = "hyou11"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou13_2"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou6"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_1"
+
+[[formation.source]]
+region = "great_glacier"
+field = "hyou8_2"
 
 [[formation]]
 id = 700
@@ -4521,6 +6028,19 @@ enemies = [218]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaia_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_31"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_4"
 
 [[formation]]
 id = 701
@@ -4529,6 +6049,19 @@ enemies = [215]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaia_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_31"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_4"
 
 [[formation]]
 id = 702
@@ -4537,6 +6070,19 @@ enemies = [220]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaia_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_31"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_4"
 
 [[formation]]
 id = 703
@@ -4545,6 +6091,19 @@ enemies = [218, 220]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaia_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_31"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_4"
 
 [[formation]]
 id = 704
@@ -4554,6 +6113,19 @@ special = true
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaia_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaia_31"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_4"
 
 [[formation]]
 id = 705
@@ -4562,6 +6134,15 @@ enemies = [219]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_3"
 
 [[formation]]
 id = 706
@@ -4570,6 +6151,15 @@ enemies = [218, 220]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_3"
 
 [[formation]]
 id = 707
@@ -4578,6 +6168,15 @@ enemies = [220]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_3"
 
 [[formation]]
 id = 708
@@ -4586,6 +6185,15 @@ enemies = [221]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_3"
 
 [[formation]]
 id = 709
@@ -4595,6 +6203,15 @@ special = true
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_3"
 
 [[formation]]
 id = 710
@@ -4604,6 +6221,15 @@ special = true
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_1"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_2"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_3"
 
 [[formation]]
 id = 711
@@ -4612,6 +6238,11 @@ enemies = [221]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_6"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_7"
 
 [[formation]]
 id = 712
@@ -4620,6 +6251,11 @@ enemies = [222]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_6"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_7"
 
 [[formation]]
 id = 713
@@ -4628,6 +6264,11 @@ enemies = [218, 222]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_6"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_7"
 
 [[formation]]
 id = 714
@@ -4636,6 +6277,11 @@ enemies = [216]
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_6"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_7"
 
 [[formation]]
 id = 715
@@ -4645,6 +6291,11 @@ special = true
 
 [[formation.source]]
 region = "gaeas_cliff"
+field = "gaiin_6"
+
+[[formation.source]]
+region = "gaeas_cliff"
+field = "gaiin_7"
 
 [[formation]]
 id = 720
@@ -4653,6 +6304,7 @@ enemies = [224]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "crater_1"
 
 [[formation]]
 id = 721
@@ -4661,6 +6313,7 @@ enemies = [223]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "crater_1"
 
 [[formation]]
 id = 722
@@ -4669,6 +6322,7 @@ enemies = [224]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "crater_1"
 
 [[formation]]
 id = 723
@@ -4678,6 +6332,7 @@ special = true
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "crater_1"
 
 [[formation]]
 id = 724
@@ -4686,6 +6341,7 @@ enemies = [225]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_3"
 
 [[formation]]
 id = 725
@@ -4694,6 +6350,7 @@ enemies = [227]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_3"
 
 [[formation]]
 id = 726
@@ -4702,6 +6359,7 @@ enemies = [226]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_3"
 
 [[formation]]
 id = 727
@@ -4710,6 +6368,7 @@ enemies = [225, 227]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_3"
 
 [[formation]]
 id = 728
@@ -4719,6 +6378,7 @@ special = true
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_3"
 
 [[formation]]
 id = 730
@@ -4727,6 +6387,7 @@ enemies = [230]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_4"
 
 [[formation]]
 id = 731
@@ -4735,6 +6396,7 @@ enemies = [231]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_4"
 
 [[formation]]
 id = 732
@@ -4743,6 +6405,7 @@ enemies = [226, 230]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_4"
 
 [[formation]]
 id = 733
@@ -4751,6 +6414,7 @@ enemies = [226]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_4"
 
 [[formation]]
 id = 734
@@ -4760,6 +6424,7 @@ special = true
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_4"
 
 [[formation]]
 id = 735
@@ -4769,6 +6434,7 @@ special = true
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_4"
 
 [[formation]]
 id = 736
@@ -4777,6 +6443,7 @@ enemies = [232]
 
 [[formation.source]]
 region = "whirlwind_maze"
+field = "trnad_4"
 
 [[formation]]
 id = 744
@@ -4785,6 +6452,7 @@ enemies = [235]
 
 [[formation.source]]
 region = "junon"
+field = "junair"
 
 [[formation]]
 id = 745
@@ -4793,6 +6461,7 @@ enemies = [237]
 
 [[formation.source]]
 region = "junon"
+field = "junair"
 
 [[formation]]
 id = 746
@@ -4801,6 +6470,7 @@ enemies = [235, 237]
 
 [[formation.source]]
 region = "junon"
+field = "junair"
 
 [[formation]]
 id = 747
@@ -4810,6 +6480,7 @@ special = true
 
 [[formation.source]]
 region = "junon"
+field = "junair"
 
 [[formation]]
 id = 748
@@ -4818,6 +6489,15 @@ enemies = [239]
 
 [[formation.source]]
 region = "junon"
+field = "junin2"
+
+[[formation.source]]
+region = "junon"
+field = "junin3"
+
+[[formation.source]]
+region = "junon"
+field = "junin4"
 
 [[formation]]
 id = 749
@@ -4826,6 +6506,15 @@ enemies = [239]
 
 [[formation.source]]
 region = "junon"
+field = "junin2"
+
+[[formation.source]]
+region = "junon"
+field = "junin3"
+
+[[formation.source]]
+region = "junon"
+field = "junin4"
 
 [[formation]]
 id = 750
@@ -4834,6 +6523,15 @@ enemies = [238]
 
 [[formation.source]]
 region = "junon"
+field = "junin2"
+
+[[formation.source]]
+region = "junon"
+field = "junin3"
+
+[[formation.source]]
+region = "junon"
+field = "junin4"
 
 [[formation]]
 id = 751
@@ -4843,6 +6541,23 @@ special = true
 
 [[formation.source]]
 region = "junon"
+field = "junin2"
+
+[[formation.source]]
+region = "junon"
+field = "junin3"
+
+[[formation.source]]
+region = "junon"
+field = "junin4"
+
+[[formation.source]]
+region = "junon"
+field = "junin5"
+
+[[formation.source]]
+region = "junon"
+field = "junin6"
 
 [[formation]]
 id = 752
@@ -4852,6 +6567,15 @@ special = true
 
 [[formation.source]]
 region = "junon"
+field = "junin2"
+
+[[formation.source]]
+region = "junon"
+field = "junin3"
+
+[[formation.source]]
+region = "junon"
+field = "junin4"
 
 [[formation]]
 id = 753
@@ -4860,6 +6584,11 @@ enemies = [238]
 
 [[formation.source]]
 region = "junon"
+field = "junin5"
+
+[[formation.source]]
+region = "junon"
+field = "junin6"
 
 [[formation]]
 id = 754
@@ -4868,6 +6597,11 @@ enemies = [237, 239]
 
 [[formation.source]]
 region = "junon"
+field = "junin5"
+
+[[formation.source]]
+region = "junon"
+field = "junin6"
 
 [[formation]]
 id = 755
@@ -4877,6 +6611,11 @@ special = true
 
 [[formation.source]]
 region = "junon"
+field = "junin5"
+
+[[formation.source]]
+region = "junon"
+field = "junin6"
 
 [[formation]]
 id = 756
@@ -4885,6 +6624,11 @@ enemies = [243, 244, 245]
 
 [[formation.source]]
 region = "junon"
+field = "junin5"
+
+[[formation.source]]
+region = "junon"
+field = "junin6"
 
 [[formation]]
 id = 757
@@ -4893,6 +6637,11 @@ enemies = [243, 244, 245]
 
 [[formation.source]]
 region = "junon"
+field = "junin5"
+
+[[formation.source]]
+region = "junon"
+field = "junin6"
 
 [[formation]]
 id = 760
@@ -4902,6 +6651,11 @@ special = true
 
 [[formation.source]]
 region = "junon"
+field = "junin5"
+
+[[formation.source]]
+region = "junon"
+field = "junin6"
 
 [[formation]]
 id = 764
@@ -4910,6 +6664,11 @@ enemies = [248]
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "spipe_1"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "spipe_2"
 
 [[formation]]
 id = 765
@@ -4918,6 +6677,11 @@ enemies = [246]
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "spipe_1"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "spipe_2"
 
 [[formation]]
 id = 766
@@ -4926,6 +6690,11 @@ enemies = [247]
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "spipe_1"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "spipe_2"
 
 [[formation]]
 id = 767
@@ -4935,6 +6704,11 @@ special = true
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "spipe_1"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "spipe_2"
 
 [[formation]]
 id = 772
@@ -4943,6 +6717,15 @@ enemies = [252, 257]
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "semkin_2"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_4"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_8"
 
 [[formation]]
 id = 773
@@ -4951,6 +6734,15 @@ enemies = [253]
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "semkin_2"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_4"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_8"
 
 [[formation]]
 id = 774
@@ -4959,6 +6751,11 @@ enemies = [252, 253]
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "semkin_2"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_8"
 
 [[formation]]
 id = 775
@@ -4968,6 +6765,15 @@ special = true
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "semkin_2"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_4"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_8"
 
 [[formation]]
 id = 776
@@ -4976,6 +6782,15 @@ enemies = [254]
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "semkin_2"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_4"
+
+[[formation.source]]
+region = "underwater_reactor"
+field = "semkin_8"
 
 [[formation]]
 id = 777
@@ -4984,6 +6799,7 @@ enemies = [254]
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "semkin_4"
 
 [[formation]]
 id = 778
@@ -4993,6 +6809,7 @@ special = true
 
 [[formation.source]]
 region = "underwater_reactor"
+field = "semkin_4"
 
 [[formation]]
 id = 788
@@ -5001,6 +6818,19 @@ enemies = [261]
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_1"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_2"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_3"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_4"
 
 [[formation]]
 id = 789
@@ -5009,6 +6839,19 @@ enemies = [263]
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_1"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_2"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_3"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_4"
 
 [[formation]]
 id = 790
@@ -5017,6 +6860,19 @@ enemies = [262]
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_1"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_2"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_3"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_4"
 
 [[formation]]
 id = 791
@@ -5025,6 +6881,19 @@ enemies = [261, 262]
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_1"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_2"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_3"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_4"
 
 [[formation]]
 id = 792
@@ -5034,6 +6903,11 @@ special = true
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_3"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_4"
 
 [[formation]]
 id = 793
@@ -5043,6 +6917,11 @@ special = true
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_3"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_4"
 
 [[formation]]
 id = 794
@@ -5052,6 +6931,11 @@ special = true
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_3"
+
+[[formation.source]]
+region = "ancient_forest"
+field = "anfrst_4"
 
 [[formation]]
 id = 796
@@ -5060,6 +6944,7 @@ enemies = [269]
 
 [[formation.source]]
 region = "gelnika"
+field = "qb"
 
 [[formation]]
 id = 797
@@ -5068,6 +6953,7 @@ enemies = [269, 270]
 
 [[formation.source]]
 region = "gelnika"
+field = "qb"
 
 [[formation]]
 id = 798
@@ -5076,6 +6962,7 @@ enemies = [270]
 
 [[formation.source]]
 region = "gelnika"
+field = "qb"
 
 [[formation]]
 id = 799
@@ -5085,6 +6972,7 @@ special = true
 
 [[formation.source]]
 region = "gelnika"
+field = "qb"
 
 [[formation]]
 id = 800
@@ -5093,6 +6981,11 @@ enemies = [271]
 
 [[formation.source]]
 region = "gelnika"
+field = "qc"
+
+[[formation.source]]
+region = "gelnika"
+field = "qd"
 
 [[formation]]
 id = 801
@@ -5101,6 +6994,11 @@ enemies = [272]
 
 [[formation.source]]
 region = "gelnika"
+field = "qc"
+
+[[formation.source]]
+region = "gelnika"
+field = "qd"
 
 [[formation]]
 id = 802
@@ -5109,6 +7007,11 @@ enemies = [273]
 
 [[formation.source]]
 region = "gelnika"
+field = "qc"
+
+[[formation.source]]
+region = "gelnika"
+field = "qd"
 
 [[formation]]
 id = 803
@@ -5118,6 +7021,7 @@ special = true
 
 [[formation.source]]
 region = "gelnika"
+field = "qc"
 
 [[formation]]
 id = 804
@@ -5126,6 +7030,7 @@ enemies = [268]
 
 [[formation.source]]
 region = "gelnika"
+field = "qd"
 
 [[formation]]
 id = 820
@@ -5134,6 +7039,7 @@ enemies = [286]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
 
 [[formation]]
 id = 821
@@ -5142,6 +7048,7 @@ enemies = [286]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 822
@@ -5150,6 +7057,11 @@ enemies = [287]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 823
@@ -5158,6 +7070,11 @@ enemies = [287]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 824
@@ -5166,6 +7083,11 @@ enemies = [285]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 825
@@ -5174,6 +7096,11 @@ enemies = [289]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 826
@@ -5182,6 +7109,11 @@ enemies = [286, 289]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 827
@@ -5191,6 +7123,11 @@ special = true
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 828
@@ -5200,6 +7137,11 @@ special = true
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 829
@@ -5209,6 +7151,11 @@ special = true
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_b1"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "md8_b2"
 
 [[formation]]
 id = 830
@@ -5217,6 +7164,15 @@ enemies = [289]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "tunnel_4"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_5"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_6"
 
 [[formation]]
 id = 831
@@ -5225,6 +7181,15 @@ enemies = [290]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "tunnel_4"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_5"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_6"
 
 [[formation]]
 id = 832
@@ -5233,6 +7198,15 @@ enemies = [290]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "tunnel_4"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_5"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_6"
 
 [[formation]]
 id = 833
@@ -5241,6 +7215,15 @@ enemies = [289, 290]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "tunnel_4"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_5"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_6"
 
 [[formation]]
 id = 834
@@ -5250,6 +7233,15 @@ special = true
 
 [[formation.source]]
 region = "midgar_raid"
+field = "tunnel_4"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_5"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_6"
 
 [[formation]]
 id = 835
@@ -5259,6 +7251,15 @@ special = true
 
 [[formation.source]]
 region = "midgar_raid"
+field = "tunnel_4"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_5"
+
+[[formation.source]]
+region = "midgar_raid"
+field = "tunnel_6"
 
 [[formation]]
 id = 836
@@ -5267,6 +7268,7 @@ enemies = [291, 292, 293]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_32"
 
 [[formation]]
 id = 837
@@ -5275,6 +7277,7 @@ enemies = [291, 292, 293]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_32"
 
 [[formation]]
 id = 838
@@ -5283,6 +7286,7 @@ enemies = [291, 292, 293]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_32"
 
 [[formation]]
 id = 839
@@ -5291,6 +7295,7 @@ enemies = [291, 292, 293]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "md8_32"
 
 [[formation]]
 id = 848
@@ -5299,6 +7304,7 @@ enemies = [301]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "canon_1"
 
 [[formation]]
 id = 849
@@ -5307,6 +7313,7 @@ enemies = [302]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "canon_1"
 
 [[formation]]
 id = 850
@@ -5315,6 +7322,7 @@ enemies = [301]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "canon_1"
 
 [[formation]]
 id = 851
@@ -5324,6 +7332,7 @@ special = true
 
 [[formation.source]]
 region = "midgar_raid"
+field = "canon_1"
 
 [[formation]]
 id = 852
@@ -5332,6 +7341,7 @@ enemies = [304]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "canon_1"
 
 [[formation]]
 id = 853
@@ -5340,6 +7350,7 @@ enemies = [301]
 
 [[formation.source]]
 region = "midgar_raid"
+field = "canon_1"
 
 [[formation]]
 id = 854
@@ -5349,6 +7360,7 @@ special = true
 
 [[formation.source]]
 region = "midgar_raid"
+field = "canon_1"
 
 [[formation]]
 id = 868
@@ -5357,6 +7369,7 @@ enemies = [294, 295]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_4"
 
 [[formation]]
 id = 869
@@ -5365,6 +7378,11 @@ enemies = [294, 295]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_4"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_5"
 
 [[formation]]
 id = 870
@@ -5373,6 +7391,23 @@ enemies = [322]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_4"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_5"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_6"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_7"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_8"
 
 [[formation]]
 id = 872
@@ -5381,6 +7416,11 @@ enemies = [317]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_7"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_8"
 
 [[formation]]
 id = 873
@@ -5389,6 +7429,23 @@ enemies = [321]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_4"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_5"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_6"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_7"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_8"
 
 [[formation]]
 id = 874
@@ -5397,6 +7454,15 @@ enemies = [321]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_6"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_7"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_8"
 
 [[formation]]
 id = 875
@@ -5406,6 +7472,19 @@ special = true
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_5"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_6"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_7"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_8"
 
 [[formation]]
 id = 876
@@ -5414,6 +7493,19 @@ enemies = [318]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las1_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_3"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_4"
 
 [[formation]]
 id = 877
@@ -5422,6 +7514,19 @@ enemies = [323]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las1_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_3"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_4"
 
 [[formation]]
 id = 878
@@ -5430,6 +7535,19 @@ enemies = [318, 321]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las1_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_3"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_4"
 
 [[formation]]
 id = 879
@@ -5438,6 +7556,19 @@ enemies = [321]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las1_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_3"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_4"
 
 [[formation]]
 id = 880
@@ -5446,6 +7577,19 @@ enemies = [215]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las1_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_3"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_4"
 
 [[formation]]
 id = 881
@@ -5454,6 +7598,19 @@ enemies = [315]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las1_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_3"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_4"
 
 [[formation]]
 id = 882
@@ -5463,6 +7620,19 @@ special = true
 
 [[formation.source]]
 region = "northern_cave"
+field = "las1_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_3"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_4"
 
 [[formation]]
 id = 883
@@ -5472,6 +7642,19 @@ special = true
 
 [[formation.source]]
 region = "northern_cave"
+field = "las1_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_3"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las1_4"
 
 [[formation]]
 id = 884
@@ -5480,6 +7663,11 @@ enemies = [311, 312]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_3"
 
 [[formation]]
 id = 885
@@ -5488,6 +7676,11 @@ enemies = [310]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_3"
 
 [[formation]]
 id = 886
@@ -5496,6 +7689,11 @@ enemies = [310]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_3"
 
 [[formation]]
 id = 887
@@ -5505,6 +7703,11 @@ special = true
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_3"
 
 [[formation]]
 id = 888
@@ -5514,6 +7717,11 @@ special = true
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_3"
 
 [[formation]]
 id = 889
@@ -5522,6 +7730,11 @@ enemies = [314]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_3"
 
 [[formation]]
 id = 890
@@ -5530,6 +7743,11 @@ enemies = [319]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_3"
 
 [[formation]]
 id = 891
@@ -5538,6 +7756,11 @@ enemies = [317]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_3"
 
 [[formation]]
 id = 892
@@ -5546,6 +7769,23 @@ enemies = [313]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_4"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_3"
 
 [[formation]]
 id = 893
@@ -5554,6 +7794,23 @@ enemies = [314]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_4"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_3"
 
 [[formation]]
 id = 894
@@ -5562,6 +7819,23 @@ enemies = [316]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_4"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_3"
 
 [[formation]]
 id = 895
@@ -5571,6 +7845,23 @@ special = true
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_4"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_3"
 
 [[formation]]
 id = 896
@@ -5579,6 +7870,23 @@ enemies = [317]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las2_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las2_4"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_1"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_2"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las3_3"
 
 [[formation]]
 id = 948
@@ -5587,6 +7895,19 @@ enemies = [240, 241, 242]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_5"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_6"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_7"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_8"
 
 [[formation]]
 id = 949
@@ -5595,6 +7916,15 @@ enemies = [240, 241, 242]
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_6"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_7"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_8"
 
 [[formation]]
 id = 950
@@ -5604,6 +7934,19 @@ special = true
 
 [[formation.source]]
 region = "northern_cave"
+field = "las0_5"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_6"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_7"
+
+[[formation.source]]
+region = "northern_cave"
+field = "las0_8"
 
 [[formation]]
 id = 976
@@ -5612,6 +7955,7 @@ enemies = [262]
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_5"
 
 [[formation]]
 id = 977
@@ -5620,6 +7964,7 @@ enemies = [261, 263]
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_5"
 
 [[formation]]
 id = 978
@@ -5628,6 +7973,7 @@ enemies = [262]
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_5"
 
 [[formation]]
 id = 979
@@ -5637,3 +7983,4 @@ special = true
 
 [[formation.source]]
 region = "ancient_forest"
+field = "anfrst_5"

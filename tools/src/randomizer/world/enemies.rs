@@ -86,8 +86,8 @@ type Source = Option<BTreeSet<String>>;
 struct Formation {
     /// Enemies that can die in the formation and in its chained formations.
     enemies: BTreeSet<u16>,
-    /// Sources by region key.
-    sources: BTreeMap<String, Source>,
+    /// Sources by region and field. World encounters have no field.
+    sources: BTreeMap<(String, Option<String>), Source>,
     /// Whether a normal slot without a rule holds the formation.
     regular: bool,
     /// Whether a chocobo slot holds the formation.
@@ -176,7 +176,7 @@ pub fn collect(
         for (area, terrain) in &coverage.terrains {
             let table = world.table(*area, *terrain);
             for (formation, rule, slot) in world_formations(table, input) {
-                enemies.add(&mut resolver, region, formation, rule, slot)?;
+                enemies.add(&mut resolver, region, None, formation, rule, slot)?;
             }
             // The Yuffie branch needs a successful roll of an enabled table
             // on forest or jungle terrain of an area with a chance.
@@ -197,6 +197,7 @@ pub fn collect(
                     enemies.add(
                         &mut resolver,
                         region,
+                        None,
                         slot,
                         Some(&input.wild_chocobo),
                         Slot::Chocobo,
@@ -240,8 +241,26 @@ pub fn collect(
             let Some(table) = field.tables.get(usize::from(table)) else {
                 bail!("field {name} has no table {table}");
             };
+            // The Shinra Building has a single region. Each keycard opens
+            // the next set of floors for encounters as well as treasure.
+            let access = match name.as_str() {
+                "blin60_1" => Some(1),
+                "blin61" | "blin62_1" => Some(2),
+                "blin63_1" | "blin64" | "blin65_1" | "blin65_2" => Some(3),
+                "blin66_1" | "blin671b" | "blin67_2" | "blin673b" => Some(4),
+                "blin68_1" | "blin68_2" | "blin69_1" | "blin70_1" | "blin70_3" => Some(5),
+                _ => None,
+            };
+            let rule = access.map(|count| format!("shinra_keycard >= {count}"));
             for (formation, slot) in field_formations(table) {
-                enemies.add(&mut resolver, &region.key, formation, None, slot)?;
+                enemies.add(
+                    &mut resolver,
+                    &region.key,
+                    Some(name),
+                    formation,
+                    rule.as_ref(),
+                    slot,
+                )?;
             }
         }
     }
@@ -292,6 +311,7 @@ impl Enemies {
         &mut self,
         resolver: &mut Resolver,
         region: &str,
+        field: Option<&str>,
         formation: u16,
         rule: Option<&String>,
         slot: Slot,
@@ -309,11 +329,11 @@ impl Enemies {
         let Some(entry) = self.formations.get_mut(&formation) else {
             return Ok(());
         };
-        entry.regular |= slot == Slot::Normal && rule.is_none();
+        entry.regular |= slot == Slot::Normal && (field.is_some() || rule.is_none());
         entry.chocobo |= slot == Slot::Chocobo;
         let source = entry
             .sources
-            .entry(region.to_string())
+            .entry((region.to_string(), field.map(str::to_owned)))
             .or_insert_with(|| Some(BTreeSet::new()));
         match (rule, source.as_mut()) {
             (None, _) => *source = None,
@@ -421,11 +441,14 @@ impl Enemies {
             if let Some(pool) = pools.get(id) {
                 text.push_str(&format!("pool = {}\n", quote(pool)));
             }
-            for (region, source) in &formation.sources {
+            for ((region, field), source) in &formation.sources {
                 text.push_str(&format!(
                     "\n[[formation.source]]\nregion = {}\n",
                     quote(region)
                 ));
+                if let Some(name) = field {
+                    text.push_str(&format!("field = {}\n", quote(name)));
+                }
                 if let Some(rules) = source {
                     let rule = match rules.len() {
                         1 => rules.iter().cloned().collect::<String>(),

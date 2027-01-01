@@ -3,8 +3,10 @@
 //! This module draws offer descriptions, rows, cursors, counts, comparisons,
 //! and quantity values into page-owned surfaces.
 
+use super::offer::ResolvedShopOffer;
 use super::*;
 use crate::art::{MenuContext, MenuDraw};
+use crate::shop::ShopOfferShown;
 use lifestream_state::character_state::CharacterState;
 
 /// Spawns the selected Buy offer description group.
@@ -51,6 +53,9 @@ pub(super) fn spawn_buy_rows_content(
         let Some(offer) = resolve_offer(offer, catalog) else {
             continue;
         };
+        if let ResolvedShopOffer::Check(check) = &offer {
+            commands.write_message(ShopOfferShown { offer: check.id });
+        }
         draw_offer(
             commands,
             ui,

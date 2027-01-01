@@ -34,7 +34,9 @@ mod transition;
 pub(crate) mod tutorial;
 mod widgets;
 
-pub use shop::{CheckOffer, ShopData, ShopExtensions, ShopOffer, ShopOfferBought, ShopOpened};
+pub use shop::{
+    CheckOffer, ShopData, ShopExtensions, ShopOffer, ShopOfferBought, ShopOfferShown, ShopOpened,
+};
 
 use self::{
     close::menu_handle_party_closed,

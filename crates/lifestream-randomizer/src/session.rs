@@ -13,7 +13,7 @@ use crate::start;
 use crate::traps::{spring, ReverseControls, TrapSiren};
 use crate::{RandomizerDefinition, SAVE_SECTION};
 
-use anyhow::{Context, Result};
+use anyhow::{ensure, Context, Result};
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::{
     Commands, Message, MessageReader, MessageWriter, Res, ResMut, Resource, State,
@@ -23,7 +23,7 @@ use lifestream_app::resource::{GrowthCatalog, ItemCatalog};
 use lifestream_app::scene::{Scene, SceneStack};
 use lifestream_battle::checks::BattleStatusRequest;
 use lifestream_field::vm::FieldScriptSignal;
-use lifestream_formats::{CharacterId, KeyItemId, MateriaId};
+use lifestream_formats::{CharacterId, EnemySkillSet, KeyItemId, MateriaId};
 use lifestream_localization::Localization;
 use lifestream_media::audio::PlaySound;
 use lifestream_randomizer_logic::definition::{
@@ -206,6 +206,10 @@ const REST_PARTY_SIGNAL: u16 = STATE_SIGNAL_BASE + 1;
 /// party of the player.
 const RETURN_PARTY_SIGNAL: u16 = STATE_SIGNAL_BASE + 2;
 
+const GP_OFFERS: u16 = STATE_SIGNAL_BASE + 3;
+const BP_FIRST_PAGE: u16 = STATE_SIGNAL_BASE + 4;
+const BP_SECOND_PAGE: u16 = STATE_SIGNAL_BASE + 5;
+
 /// Marks reported locations as checked and grants their placed items.
 ///
 /// Runs while a session exists. A location reports once; later signals of a
@@ -220,6 +224,20 @@ pub(crate) fn handle_signals(
     mut joining: Joining,
 ) {
     for FieldScriptSignal(signal) in signals.read() {
+        // The GP exchange shows eight rows. The BP exchange shows five per page.
+        let offers = match signal.id {
+            GP_OFFERS => Some(3030..3038),
+            BP_FIRST_PAGE => Some(3040..3045),
+            BP_SECOND_PAGE => Some(3045..3050),
+            _ => None,
+        };
+        if let Some(offers) = offers {
+            session.state.seen_offers.extend(offers);
+            if let Err(failure) = memory.memory.set_save_section(SAVE_SECTION, &session.state) {
+                error!("Randomizer save section: {failure:#}");
+            }
+            continue;
+        }
         if signal.id == HIGHWIND_PARK_SIGNAL {
             match memory
                 .memory
@@ -428,6 +446,14 @@ pub(crate) fn deliver_items(
             error!("Randomizer item {} is not defined", pending.item);
             continue;
         };
+        // Archipelago includes locally granted area keys in its starting
+        // inventory. Acknowledge the index above without a second grant.
+        if pending.index.is_some_and(|received| !received.from_check)
+            && session.state.open_keys.contains(&item.key)
+            && session.state.owned.contains_key(&item.id)
+        {
+            continue;
+        }
         match &pending.sender {
             Some(sender) => info!("Randomizer receives {} from {sender}", item.name),
             None => info!("Randomizer delivers {}", item.name),
@@ -663,6 +689,12 @@ fn grant(
                     }
                 }
             }
+        }
+        Effect::EnemySkill(index) => {
+            ensure!(*index < 24, "invalid Enemy Skill index {index}");
+            state.enemy_skill_bits |= 1 << index;
+            memory.teach_enemy_skills(EnemySkillSet::from_raw(state.enemy_skill_bits));
+            *state.owned.entry(item.id).or_insert(0) += 1;
         }
         Effect::Limit(limit) => {
             grant_limit(memory, &character_id(&limit.character), limit)?;

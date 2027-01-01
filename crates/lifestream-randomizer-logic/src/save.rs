@@ -113,6 +113,12 @@ pub struct SaveState {
     /// tracker lists them.
     #[serde(default)]
     pub visited_shops: BTreeSet<u8>,
+    /// Locations whose rewards appeared in a shop or prize exchange window.
+    #[serde(default)]
+    pub seen_offers: BTreeSet<u32>,
+    /// Skills from received items, with bit zero for Frog Song through bit 23 for Pandora's Box.
+    #[serde(default)]
+    pub enemy_skill_bits: u32,
     /// Trigger destinations of the shuffled world map entrances that the
     /// party tried to enter, open or locked; the tracker lists them with
     /// their areas.

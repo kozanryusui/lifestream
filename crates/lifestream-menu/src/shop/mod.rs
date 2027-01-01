@@ -21,7 +21,9 @@ use lifestream_ui::color::UiColorMaterial;
 use bevy::prelude::*;
 
 pub(crate) use data::ActiveShop;
-pub use data::{CheckOffer, ShopData, ShopExtensions, ShopOffer, ShopOfferBought, ShopOpened};
+pub use data::{
+    CheckOffer, ShopData, ShopExtensions, ShopOffer, ShopOfferBought, ShopOfferShown, ShopOpened,
+};
 pub(crate) use input::shop_handle_input;
 pub(crate) use render::{spawn_shop_screen, ShopUiEntities};
 pub(crate) use state::ShopState;

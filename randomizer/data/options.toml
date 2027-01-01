@@ -1026,12 +1026,12 @@ default = false
 key = "random_equipment_strength"
 name = "Equipment strength"
 page = "party"
-value_help = ["The weakest third of the gear.", "The weakest two thirds of the gear.", "Any gear."]
+value_help = ["The weakest third of the gear.", "The weakest two thirds of the gear.", "Any gear.", "The seed selects Low, Medium or High for this game."]
 visible = "option.random_equipment"
 indent = 1
 kind = "choice"
-values = ["low", "medium", "high"]
-labels = ["Low", "Medium", "High"]
+values = ["low", "medium", "high", "random_tier"]
+labels = ["Low", "Medium", "High", "Random"]
 default = "medium"
 
 [[option]]
@@ -1091,10 +1091,35 @@ kind = "toggle"
 default = false
 
 [[option]]
-key = "enemy_skills"
+key = "enemy_skill_mode"
 name = "Enemy Skills"
 page = "party"
-help = "Skills an Enemy Skill materia knows."
+help = "How Enemy Skill materia learn skills."
+kind = "choice"
+values = ["normal", "random_skills", "items"]
+labels = ["Normal", "Random", "Items"]
+value_help = ["Start empty and learn in battle.", "Start with random skills and learn in battle.", "Find skills as items for all current and future materia. Battles teach no skills."]
+default = "normal"
+
+[[option]]
+key = "enemy_skill_count"
+name = "Skill count"
+page = "party"
+help = "Use the selected number or draw from zero to that number per materia."
+kind = "choice"
+values = ["fixed", "up_to"]
+labels = ["Fixed", "Up to"]
+default = "fixed"
+visible = 'option.enemy_skill_mode == "random_skills"'
+indent = 1
+
+[[option]]
+key = "enemy_skills"
+name = "Starting skills"
+page = "party"
+help = "Number of starting skills per Enemy Skill materia."
+visible = 'option.enemy_skill_mode == "random_skills"'
+indent = 1
 kind = "range"
 min = 0
 max = 24

@@ -208,6 +208,13 @@ mesh = [20, 18]
 local = [6059, 2256]
 heading = 1024
 
+[[vehicle_place]]
+vehicle = "submarine"
+starts = ["costa_del_sol", "north_corel", "gongaga", "cosmo_canyon", "nibelheim", "rocket_town"]
+mesh = [15, 18]
+local = [4451, 1297]
+heading = 1024
+
 [[region]]
 key = "world_ancient_forest"
 name = "Ancient Forest Area"
@@ -1359,7 +1366,7 @@ requires = "highwind & (option.start_location != \"bone_village\" & option.start
 key = "submarine_ready"
 name = "Submarine Ready"
 region = "start"
-requires = "submarine & (region.world_junon)"
+requires = "submarine & (option.start_location != \"costa_del_sol\" & option.start_location != \"north_corel\" & option.start_location != \"gongaga\" & option.start_location != \"cosmo_canyon\" & option.start_location != \"nibelheim\" & option.start_location != \"rocket_town\" & region.world_junon | (option.start_location == \"costa_del_sol\" | option.start_location == \"north_corel\" | option.start_location == \"gongaga\" | option.start_location == \"cosmo_canyon\" | option.start_location == \"nibelheim\" | option.start_location == \"rocket_town\") & region.world_north_corel)"
 
 [[event]]
 key = "tiny_bronco_ready"

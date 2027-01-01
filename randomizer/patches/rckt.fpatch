@@ -11,12 +11,13 @@
 # The old man at the rocket gives two checks. The first talk plays his look
 # up to the rocket without his lines and his question, then gives the
 # Yoshiyuki check with its original flag (Bank5U8[84] bit 4). The next talk
-# gives the Venus Gospel check, which the original gives in the town after
-# the launch, with its original flag (Bank5U8[84] bit 5). After both he says
+# gives the Venus Gospel check once Cid's party opens the capsule. It sets
+# the original flag (Bank5U8[84] bit 5). After both checks he says
 # a line about the rocket.
 
 .flag yoshiyuki_given at bank5[84] bit 4
 .flag gospel_given at bank5[84] bit 5
+.flag capsule_open at bank2[134] bit 6
 
 entity oldman {
     entry talk {
@@ -53,11 +54,16 @@ entity oldman {
                 dialog.show(window=0, text=12)
                 host.signal(id=3102)
             } else if not gospel_given {
-                set gospel_given
-                sound.play(sound=360)
-                window.layout(window=0, x=70, y=16, width=180, height=25)
-                dialog.show(window=0, text=gospel_text)
-                host.signal(id=3103)
+                if capsule_open {
+                    set gospel_given
+                    sound.play(sound=360)
+                    window.layout(window=0, x=70, y=16, width=180, height=25)
+                    dialog.show(window=0, text=gospel_text)
+                    host.signal(id=3103)
+                } else {
+                    window.layout(window=3, x=38, y=28, width=168, height=41)
+                    dialog.show(window=3, text=46)
+                }
             } else {
                 window.layout(window=3, x=38, y=28, width=168, height=41)
                 dialog.show(window=3, text=46)

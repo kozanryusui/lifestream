@@ -105,7 +105,12 @@ fn check_row_location(key: &str) -> Option<u32> {
 
 /// Sets the rows of a reachable check or enemy list from the hidden
 /// locations, and moves the selection to a shown row.
-fn refresh_hidden_rows(list: &mut OptionList, hidden: &BTreeSet<u32>, show_hidden: bool) {
+fn refresh_hidden_rows(
+    list: &mut OptionList,
+    hidden: &BTreeSet<u32>,
+    seen: &BTreeSet<u32>,
+    show_hidden: bool,
+) {
     let selected = list.row;
     let Some(page) = list.pages.first_mut() else {
         return;
@@ -115,6 +120,8 @@ fn refresh_hidden_rows(list: &mut OptionList, hidden: &BTreeSet<u32>, show_hidde
         row.hidden = is_hidden && !show_hidden;
         row.color = Some(if is_hidden {
             FontColor::Normal
+        } else if check_row_location(&row.key).is_some_and(|id| seen.contains(&id)) {
+            FontColor::Cyan
         } else {
             FontColor::White
         });
@@ -363,9 +370,12 @@ fn tracker_list(
                 .iter()
                 .find(|region| region.key == source.region)
                 .map_or(source.region.as_str(), |region| region.name.as_str());
-            // A region can list the enemy for several sources.
-            if !areas.iter().any(|row| row.label == region) {
-                areas.push(label_row(region, ""));
+            let label = match &source.field {
+                Some(field) => format!("{region} ({field})"),
+                None => region.to_string(),
+            };
+            if !areas.iter().any(|row| row.label == label) {
+                areas.push(label_row(&label, ""));
             }
         }
         let enemy = name.strip_prefix("Enemy: ").unwrap_or(&name);
@@ -569,7 +579,12 @@ pub(crate) fn open_tracker(
                 error!("Randomizer save section: {failure:#}");
             }
         }
-        refresh_hidden_rows(list, &session.state.hidden_checks, open.show_hidden);
+        refresh_hidden_rows(
+            list,
+            &session.state.hidden_checks,
+            &session.state.seen_offers,
+            open.show_hidden,
+        );
         sounds.write(PlaySound::menu(SoundEffect::Cursor));
     }
     for key in activated {
@@ -598,7 +613,12 @@ pub(crate) fn open_tracker(
                     ENEMIES_ROW => open.enemies.clone(),
                     _ => return None,
                 };
-                refresh_hidden_rows(&mut list, &session.state.hidden_checks, open.show_hidden);
+                refresh_hidden_rows(
+                    &mut list,
+                    &session.state.hidden_checks,
+                    &session.state.seen_offers,
+                    open.show_hidden,
+                );
                 Some(list)
             })
         };

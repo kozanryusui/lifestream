@@ -29,7 +29,7 @@ use lifestream_app::game::GameMemory;
 use lifestream_app::resource::{ItemId, MateriaId};
 use lifestream_formats::common::text::{Field as FieldText, Text};
 use lifestream_menu::{
-    CheckOffer, ShopData, ShopExtensions, ShopOffer, ShopOfferBought, ShopOpened,
+    CheckOffer, ShopData, ShopExtensions, ShopOffer, ShopOfferBought, ShopOfferShown, ShopOpened,
 };
 use lifestream_randomizer_logic::definition::{Binding, Category, Definition, Effect};
 use lifestream_randomizer_logic::generate::item_in_game;
@@ -303,18 +303,23 @@ pub(crate) fn sync_shops(
         .collect();
 }
 
-/// Records the shops whose window opened, for the tracker.
+/// Records shops and visible offers for the tracker.
 ///
 /// Runs while a session exists.
 pub(crate) fn record_opened_shops(
     mut opened: MessageReader<ShopOpened>,
+    mut shown: MessageReader<ShopOfferShown>,
     mut session: ResMut<RandomizerSession>,
     mut memory: ResMut<GameMemory>,
 ) {
+    let mut changed = false;
     for ShopOpened { shop } in opened.read() {
-        if !session.state.visited_shops.insert(*shop) {
-            continue;
-        }
+        changed |= session.state.visited_shops.insert(*shop);
+    }
+    for row in shown.read() {
+        changed |= session.state.seen_offers.insert(row.offer);
+    }
+    if changed {
         if let Err(failure) = memory.memory.set_save_section(SAVE_SECTION, &session.state) {
             error!("Randomizer save section: {failure:#}");
         }

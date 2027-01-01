@@ -34,6 +34,9 @@ entity s1 {
             clear gil_plus_bought
             clear exp_plus_bought
         }
+        before dialog.choice(text=33) {
+            host.signal(id=58903)
+        }
         menu dialog.choice(text=33) "\t{check:3030} = 1 GP\n\t{check:3031} = 20 GP\n\t{check:3032} = 80 GP\n\t{check:3033} = 100 GP\n\t{check:3034} = 300 GP\n\t{check:3035} = 500 GP\n\t{check:3036} = 1000 GP\n\t{check:3037} = 2000 GP\n\tDon't want to exchange"
         replace inventory.add(item=0, nth=5) {
             potion_row = 0

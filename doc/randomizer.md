@@ -107,7 +107,11 @@ party members.
   move toward the scaling level, from Off to 100 percent in steps of 5
   (default 100). Further options limit the scaling for strong enemies, for the last
   bosses and for Emerald and Ruby WEAPON. An option, on by default, lets the
-  EXP, AP and gil of battles follow the scaled enemy levels.
+  EXP, AP and gil of battles follow the scaled enemy levels. Above level 50,
+  EXP growth follows the cost of gaining a level more closely. Scaled Battle
+  Square rounds keep double HP and use the same attack stats as field fights.
+  Hold both page buttons to forfeit a round and its BP.
+- Sense works even on enemies with 30,000 HP or more.
 
 ### Party
 
@@ -117,8 +121,13 @@ party members.
   the start roster. Each can be fixed or random.
 - Limit breaks as in the original, as items, as progressive items or as a
   random start set.
-- Random equipment when characters join, starting materia, materia with
-  random AP and the Enemy Skills of Enemy Skill materia.
+- Random equipment when characters join, starting materia and random AP.
+  Random equipment strength selects Low, Medium or High once per game.
+- Enemy Skill has three modes. Normal starts each materia empty. Random
+  gives each materia a fixed number of random skills or a count from zero
+  to the selected maximum. Both modes allow learning in battle. Items puts
+  all 24 skills in the item pool and disables learning in battle. Each skill
+  you find applies to all current and future Enemy Skill materia.
 - The copies of Master Command, Master Magic and Master Summon in the pool.
 - Extended items: equipment that the original game does not have.
 
@@ -177,6 +186,9 @@ shows "Nothing to steal".
   the world map first. An area without open checks is green.
 - In the lists of reachable checks and enemies, Switch hides an entry or
   shows it again. Menu shows the hidden entries in grey, or omits them.
+  Cyan marks offers you have seen in shops and at the GP and BP exchanges.
+  Enemy details include field names for the screens where you can fight
+  them. Use Page Up and Page Down to change tabs or page through a list.
 - Cancel can skip the ending credits. After the credits, a statistics window
   shows the checks, the play time, the battles and the levels. Its
   "Not found" list shows the locations that you did not check, with their

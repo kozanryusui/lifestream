@@ -38,6 +38,10 @@ entity produce {
 
 entity stagedr {
     entry main {
+        # Show the merchant at his usual position beside the pillar gate.
+        start {
+            request(man2.slot3, priority=6)
+        }
         replace triangle.lock(triangle=260, value=1) {
         }
     }

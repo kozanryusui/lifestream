@@ -410,6 +410,8 @@ pub enum Effect {
     ItemPack(ItemPack),
     /// Adds a vanilla materia; raw id 0 to `0x7F`.
     Materia(u8),
+    /// Grants the Enemy Skill at index 0 through 23 to all Enemy Skill materia.
+    EnemySkill(u8),
     /// Adds gil.
     Gil(u32),
     /// Adds Gold Saucer GP, up to the 10000 of the game.
@@ -906,6 +908,9 @@ pub struct Fight {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct EncounterSource {
+    /// Field of the encounter table. World map sources have no field.
+    #[serde(default)]
+    pub field: Option<String>,
     /// Region key.
     pub region: String,
     /// Rule inside the region, such as `chocobo_lure` for a wild chocobo

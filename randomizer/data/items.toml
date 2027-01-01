@@ -19,7 +19,7 @@ effect = { item = 103 }
 key = "potion"
 id = 1000
 name = "Potion"
-categories = ["filler", "shop", "unique"]
+categories = ["filler", "shop"]
 # Six come from the Junon parade reward, which randomizer games skip.
 count = 11
 effect = { item = 0 }
@@ -53,7 +53,7 @@ effect = { item = 20 }
 key = "elixir"
 id = 1005
 name = "Elixir"
-categories = ["filler"]
+categories = ["filler", "unique"]
 effect = { item = 5 }
 
 [[item]]
@@ -263,6 +263,200 @@ name = "Enemy Skill Materia"
 categories = ["unique"]
 count = 4
 effect = { materia = 44 }
+
+# The progression pool guarantees that all 24 skills fit before filler and traps.
+[[item]]
+key = "skill_frog_song"
+id = 7100
+name = "Enemy Skill: Frog Song"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 0 }
+
+[[item]]
+key = "skill_l4_suicide"
+id = 7101
+name = "Enemy Skill: L4 Suicide"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 1 }
+
+[[item]]
+key = "skill_magic_hammer"
+id = 7102
+name = "Enemy Skill: Magic Hammer"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 2 }
+
+[[item]]
+key = "skill_white_wind"
+id = 7103
+name = "Enemy Skill: White Wind"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 3 }
+
+[[item]]
+key = "skill_big_guard"
+id = 7104
+name = "Enemy Skill: Big Guard"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 4 }
+
+[[item]]
+key = "skill_angel_whisper"
+id = 7105
+name = "Enemy Skill: Angel Whisper"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 5 }
+
+[[item]]
+key = "skill_dragon_force"
+id = 7106
+name = "Enemy Skill: Dragon Force"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 6 }
+
+[[item]]
+key = "skill_death_force"
+id = 7107
+name = "Enemy Skill: Death Force"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 7 }
+
+[[item]]
+key = "skill_flame_thrower"
+id = 7108
+name = "Enemy Skill: Flame Thrower"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 8 }
+
+[[item]]
+key = "skill_laser"
+id = 7109
+name = "Enemy Skill: Laser"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 9 }
+
+[[item]]
+key = "skill_matra_magic"
+id = 7110
+name = "Enemy Skill: Matra Magic"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 10 }
+
+[[item]]
+key = "skill_bad_breath"
+id = 7111
+name = "Enemy Skill: Bad Breath"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 11 }
+
+[[item]]
+key = "skill_beta"
+id = 7112
+name = "Enemy Skill: Beta"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 12 }
+
+[[item]]
+key = "skill_aqualung"
+id = 7113
+name = "Enemy Skill: Aqualung"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 13 }
+
+[[item]]
+key = "skill_trine"
+id = 7114
+name = "Enemy Skill: Trine"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 14 }
+
+[[item]]
+key = "skill_magic_breath"
+id = 7115
+name = "Enemy Skill: Magic Breath"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 15 }
+
+[[item]]
+key = "skill_question_marks"
+id = 7116
+name = "Enemy Skill: ????"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 16 }
+
+[[item]]
+key = "skill_goblin_punch"
+id = 7117
+name = "Enemy Skill: Goblin Punch"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 17 }
+
+[[item]]
+key = "skill_chocobuckle"
+id = 7118
+name = "Enemy Skill: Chocobuckle"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 18 }
+
+[[item]]
+key = "skill_l5_death"
+id = 7119
+name = "Enemy Skill: L5 Death"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 19 }
+
+[[item]]
+key = "skill_death_sentence"
+id = 7120
+name = "Enemy Skill: Death Sentence"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 20 }
+
+[[item]]
+key = "skill_roulette"
+id = 7121
+name = "Enemy Skill: Roulette"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 21 }
+
+[[item]]
+key = "skill_shadow_flare"
+id = 7122
+name = "Enemy Skill: Shadow Flare"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 22 }
+
+[[item]]
+key = "skill_pandoras_box"
+id = 7123
+name = "Enemy Skill: Pandora's Box"
+categories = ["progression"]
+pool = 'option.enemy_skill_mode == "items"'
+effect = { enemy_skill = 23 }
+
 
 [[item]]
 key = "master_command"

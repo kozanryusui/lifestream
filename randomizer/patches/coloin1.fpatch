@@ -50,6 +50,12 @@
 
 entity lent1 {
     entry talk {
+        before dialog.choice(text=49) {
+            host.signal(id=58904)
+        }
+        before dialog.choice(text=50) {
+            host.signal(id=58905)
+        }
         # Both tests match the anchor; the later one goes first.
         replace opcode.IFUWL(left=80, right=0, nth=2) {
         }

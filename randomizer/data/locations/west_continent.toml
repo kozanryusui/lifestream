@@ -1174,6 +1174,8 @@ id = 3103
 name = "Rocket Town: Venus Gospel"
 region = "rocket_town"
 kind = "original"
+pool = "option.character_cid"
+requires = "character_cid"
 vanilla = "venus_gospel"
 binding = { site = { field = "rckt", entity = "oldman", reward = 1, patch = "rckt" } }
 
